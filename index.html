@@ -621,7 +621,7 @@ function finish(w){
   ex.innerHTML=`<div class="end"><img class="huhn" src="huhn.webp" alt="Huhn im Handtuch" width="200" height="200"><h2>Geschafft!</h2><p>${title(lesson)}</p><div class="bigstars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div><div class="nums"><div><b>+${gain}</b>XP</div><div><b>${S.streak}</b>Tage Serie</div><div><b>${hp}</b>Herzen übrig</div></div></div>`;
   go.textContent=gi0>=0&&gi0+1<L.length?'Nächste Lektion':'Fertig';
  }else{
-  ex.innerHTML=`<div class="end"><h2>Keine Herzen mehr</h2><p>Kein Stress – beim zweiten Mal sitzt es besser.</p></div>`;
+  ex.innerHTML=`<div class="end"><img class="huhn" src="katze.webp" alt="Zwinkernde Katze" width="200" height="200"><h2>Keine Herzen mehr</h2><p>Kein Stress – beim zweiten Mal sitzt es besser.</p></div>`;
   go.textContent='Nochmal';
  }
 }
