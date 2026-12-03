@@ -209,6 +209,8 @@ body.kbo .app{padding-bottom:320px}
 #ft.bad #fb>b{color:var(--bad)}
 .sol{margin-top:4px;font-size:17px}
 .sol i{color:var(--mut)}
+.spk.sm{width:36px;height:36px;display:inline-grid;vertical-align:middle;margin-right:8px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.spk.sm svg{width:18px;height:18px}
 .note{margin:4px 0 0;font-size:15px;color:var(--mut)}
 #fb .mn{margin-top:8px}
 #go{font-weight:800;font-size:17px;padding:14px 28px;border:0;border-radius:16px;background:var(--lc);color:#fff;min-width:170px;min-height:54px;margin-left:auto}
@@ -567,7 +569,6 @@ function show(){
    :q.t==='hear'?`<p class="k">Hör zu – was heißt das?</p><button class="spk big" data-s="${esc(q.p[0])}" aria-label="Nochmal anhören">${I.spk}</button>`
    :`<p class="k">Wie sagt man das auf Russisch?</p><div class="de">${q.p[2]}</div>`;
   h=head+`<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span>${i+1}</span><div>${q.f===0?`${o[0]}<small>${o[1]}</small>`:o[2]}</div></button>`).join('')}</div>`;
-  if(q.t!=='de2ru')setTimeout(()=>say(q.p[0]),250);
  }
  ex.innerHTML=h;ex.scrollTop=0;
  if(q.t==='build')renderBuild();
@@ -586,7 +587,6 @@ function renderBuild(){
 }
 function match(b){
  const q=Q[qi];if(b.classList.contains('ok'))return;
- if(b.dataset.side==='l')say(b.dataset.m);
  if(!q.a||q.a.dataset.side===b.dataset.side){ex.querySelectorAll('.mt.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');q.a=b;return}
  const a=q.a;q.a=null;a.classList.remove('sel');
  if(a.dataset.m===b.dataset.m){a.classList.add('ok');b.classList.add('ok');a.disabled=b.disabled=true;
@@ -599,7 +599,7 @@ ex.onclick=e=>{
  if(state!=='ask')return;
  const q=Q[qi];
  if(b.dataset.i!==undefined){ex.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));picked=+b.dataset.i;go.disabled=false}
- else if(b.dataset.b!==undefined){const t=q.bank[+b.dataset.b];if(t.used)return;t.used=true;q.sel.push(t);say(t.t);renderBuild()}
+ else if(b.dataset.b!==undefined){const t=q.bank[+b.dataset.b];if(t.used)return;t.used=true;q.sel.push(t);renderBuild()}
  else if(b.dataset.a!==undefined){q.sel.splice(+b.dataset.a,1)[0].used=false;renderBuild()}
  else if(b.dataset.m!==undefined)match(b);
  else if(b.dataset.k!==undefined)typeKey(b.dataset.k);
@@ -611,8 +611,8 @@ function check(){
  else{ok=q.o[picked][q.f]===q.p[q.f];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');if(q.o[i][q.f]===q.p[q.f])x.classList.add('right');else if(i===picked)x.classList.add('wrong')})}
  if(ok)good++;else{hp--;hpEl.textContent=hp;Q.push({t:q.t,p:q.p})} // wrong ones come back at the end
  ft.className=ok?'ok':'bad';
- fb.innerHTML=`<b>${typo?'Fast! Kleiner Tippfehler.':ok?pick(['Richtig!','Passt!','Super!','Genau!','Molodez!']):'Nicht ganz.'}</b><div class="sol"><strong>${q.p[0]}</strong> <i>${q.p[1]}</i> – ${q.p[2]}</div>${q.p[3]?`<p class="note">${q.p[3]}</p>`:''}${mnote(q.p[0])}`;
- say(q.p[0]);state='next';go.textContent=hp<=0?'Ergebnis':'Weiter';go.disabled=false;
+ fb.innerHTML=`<b>${typo?'Fast! Kleiner Tippfehler.':ok?pick(['Richtig!','Passt!','Super!','Genau!','Molodez!']):'Nicht ganz.'}</b><div class="sol"><button class="spk sm" data-s="${esc(q.p[0])}" aria-label="Anhören">${I.spk}</button><strong>${q.p[0]}</strong> <i>${q.p[1]}</i> – ${q.p[2]}</div>${q.p[3]?`<p class="note">${q.p[3]}</p>`:''}${mnote(q.p[0])}`;
+ state='next';go.textContent=hp<=0?'Ergebnis':'Weiter';go.disabled=false;
 }
 function finish(w){
  state='end';win=w;pb.style.width='100%';ft.className='';fb.innerHTML='';go.disabled=false;
@@ -634,6 +634,7 @@ go.onclick=()=>{
  if(state==='end'){if(!win)return start(gi0,gi0<0?lesson:null);if(gi0>=0&&gi0+1<L.length&&open(gi0+1)){renderHome();return start(gi0+1)}close()}
 };
 $('#x').onclick=close;
+fb.onclick=e=>{const b=e.target.closest('[data-s]');if(b)say(b.dataset.s)};
 document.addEventListener('keydown',e=>{
  if(ov.hidden)return;
  if(e.key==='Escape')return close();
