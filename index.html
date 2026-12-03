@@ -201,6 +201,7 @@ body.kbo .app{padding-bottom:320px}
 .mt.no{border-color:var(--bad);animation:shake .3s}
 .gs{font-size:clamp(24px,5.5vw,30px);font-weight:700;line-height:1.35;margin-bottom:8px}
 .blank{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--lc);margin:0 4px;text-align:center;line-height:1.1}
+.blank.e{margin:0;min-width:1.6em}
 .blank.fill{color:var(--lc);min-width:0;padding:0 2px}
 .gde{color:var(--mut);font-size:17px;margin-bottom:22px}
 .typed{min-height:62px;background:var(--card);border-radius:16px;padding:14px 16px;font-size:26px;font-weight:700;margin-bottom:16px;overflow-wrap:anywhere}
@@ -374,7 +375,7 @@ const KB=[
  [['KeyA','ф','A'],['KeyS','ы','S'],['KeyD','в','D'],['KeyF','а','F'],['KeyG','п','G'],['KeyH','р','H'],['KeyJ','о','J'],['KeyK','л','K'],['KeyL','д','L'],['Semicolon','ж','Ö'],['Quote','э','Ä']],
  [['Backquote','ё','^'],['KeyZ','я','Y'],['KeyX','ч','X'],['KeyC','с','C'],['KeyV','м','V'],['KeyB','и','B'],['KeyN','т','N'],['KeyM','ь','M'],['Comma','б',','],['Period','ю','.']]];
 const CODE=Object.fromEntries(KB.flat().map(k=>[k[0],k[1]]));
-const kbd=hint=>`<div class="kb">${KB.map(r=>`<div class="kr">${r.map(k=>`<button class="key" data-k="${k[1]}" data-c="${k[0]}"><small>${k[2]}</small>${k[1]}</button>`).join('')}</div>`).join('')}<div class="kr"><button class="key sp" data-k=" " data-c="Space">Leerzeichen</button><button class="key bs" data-k="⌫" data-c="Backspace" aria-label="Löschen">⌫</button></div></div>${hint?'<p class="kbh">Deine Tastatur geht auch: Die kleinen Buchstaben zeigen, welche Taste du drückst.</p>':''}`;
+const kbd=hint=>`<div class="kb">${KB.map(r=>`<div class="kr">${r.map(k=>`<button class="key" data-k="${k[1]}" data-c="${k[0]}"><small>${k[2]}</small>${k[1]}</button>`).join('')}</div>`).join('')}<div class="kr"><button class="key" data-k="-" data-c="Minus" aria-label="Bindestrich">-</button><button class="key sp" data-k=" " data-c="Space">Leerzeichen</button><button class="key bs" data-k="⌫" data-c="Backspace" aria-label="Löschen">⌫</button></div></div>${hint?'<p class="kbh">Deine Tastatur geht auch: Die kleinen Buchstaben zeigen, welche Taste du drückst.</p>':''}`;
 const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='ru-RU';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
 const I={
  star:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg>',
@@ -587,6 +588,12 @@ function renderGram(){
   return `<section class="card unit" style="--c:${LVC[lv]}"><header class="uh"><span class="ic">${lv}</span><div><h2>${LVN[lv]}</h2><p>${ts.length} Themen</p></div><span class="cnt">${n}/${ts.length}</span></header><div class="rows">${ts.map(t=>{const d=S.done['g-'+t.id];
    return `<button class="row ${d?'done':'cur'}" data-g="${t.id}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${esc(t.title)}</b><small>${d?stars(d):t.ex.length+' Übungen'}</small></div>${chev}</button>`}).join('')}</div></section>`}).join('');
 }
+// mix: half multiple choice, the rest typed – the ending only when all forms share a stem (Вен|е, Вен|у …)
+const stemLen=x=>{if(/[\s-]/.test(x.ok))return 0;let n=x.ok.length;for(const w of x.wr){let i=0;while(i<n&&i<w.length&&x.ok[i].toLowerCase()===w[i].toLowerCase())i++;n=i}return n>=2&&x.ok.length-n<=4&&x.ok.length>n?n:0};
+function gramEx(x){
+ const g=[x.ru,x.ok,shuf(x.wr).slice(0,3),x.de,x.rule],p=[x.full,'',x.de,x.rule],k=pick(['gap','gap','word','end']),n=stemLen(x);
+ return k==='gap'?{t:'gap',g,p}:{t:'gapt',g,p,end:k==='end'?n:0};
+}
 const gv=$('#gv'),gvc=$('#gvc');
 function openTopic(id){
  const t=GR.find(x=>x.id===id);if(!t)return;
@@ -599,7 +606,7 @@ $('#gvb').onclick=closeTopic;
 $('#gram').onclick=e=>{const b=e.target.closest('[data-g]');if(b)openTopic(b.dataset.g)};
 gvc.onclick=e=>{const b=e.target.closest('[data-gp]');if(!b)return;const t=GR.find(x=>x.id===b.dataset.gp);
  gv.hidden=true;
- start(-1,{id:'g-'+t.id,title:t.title,u:{name:t.title,c:LVC[t.lvl],p:[]},items:[],extra:t.ex.map(x=>({t:'gap',g:[x.ru,x.ok,shuf(x.wr).slice(0,3),x.de,x.rule],p:[x.full,'',x.de,x.rule]}))})};
+ start(-1,{id:'g-'+t.id,title:t.title,u:{name:t.title,c:LVC[t.lvl],p:[]},items:[],extra:t.ex.map(gramEx)})};
 
 // ---- saved words ----
 // Everyday sentences (sentences.json, built from tools/sentences.txt): gap = pick the right form, build = order the words.
@@ -683,6 +690,10 @@ function show(){
   const extra=shuf([...new Set(lesson.u.p.flatMap(p=>norm(p[0]).split(' ')))].filter(x=>!w.includes(x))).slice(0,2);
   q.bank=shuf(w.concat(extra)).map(t=>({t,used:false}));q.sel=[];
   h=`<p class="k">Übersetze ins Russische</p><div class="de">${q.p[2]}</div><div class="ans" id="ans"></div><div class="bank" id="bank"></div>`;
+ }else if(q.t==='gapt'){
+  // type the missing word, or only its ending (q.end = length of the shared stem)
+  q.v='';const st=q.end?q.g[1].slice(0,q.end):'';q.ans=q.g[1].slice(q.end||0);
+  h=`<p class="k">${q.end?'Ergänze die Endung':'Schreib das fehlende Wort'}</p><div class="gs">${esc(q.g[0]).replace('_',`${esc(st)}<span class="blank${q.end?' e':''}">&nbsp;</span>`)}</div><div class="gde">${esc(q.g[3])}</div><div class="typed" id="typed"></div>${kbd(true)}`;
  }else if(q.t==='gap'){
   q.o=shuf([q.g[1],...q.g[2]]);
   h=`<p class="k">Ergänze den Satz</p><div class="gs">${esc(q.g[0]).replace('_','<span class="blank">&nbsp;</span>')}</div><div class="gde">${esc(q.g[3])}</div><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span>${i+1}</span><div>${esc(o)}</div></button>`).join('')}</div>`;
@@ -699,11 +710,11 @@ function show(){
  }
  ex.innerHTML=h;ex.scrollTop=0;
  if(q.t==='build')renderBuild();
- if(q.t==='type')renderTyped();
+ if(q.t==='type'||q.t==='gapt')renderTyped();
 }
-function renderTyped(){const q=Q[qi];$('#typed').innerHTML=esc(q.v)+'<i class="caret"></i>';go.disabled=!q.v.trim()}
+function renderTyped(){const q=Q[qi];$('#typed').innerHTML=esc(q.v)+'<i class="caret"></i>';if(q.t==='gapt'){const bl=ex.querySelector('.blank');if(bl)bl.textContent=q.v||'\u00a0'}go.disabled=!q.v.trim()}
 function typeKey(k){
- const q=Q[qi];if(state!=='ask'||q.t!=='type')return;
+ const q=Q[qi];if(state!=='ask'||(q.t!=='type'&&q.t!=='gapt'))return;
  q.v=k==='⌫'?q.v.slice(0,-1):q.v+k;renderTyped();
 }
 function renderBuild(){
@@ -735,10 +746,11 @@ ex.onclick=e=>{
 function check(){
  const q=Q[qi];let ok,typo=false;
  if(q.t==='type'){const a=n2(q.v),b=n2(q.p[0]);ok=a===b;if(!ok&&b.length>4&&lev(a,b)<=1)ok=typo=true}
+ else if(q.t==='gapt'){ok=n2(q.v)===n2(q.ans);const bl=ex.querySelector('.blank');if(bl){bl.textContent=q.ans;bl.classList.add('fill')}} // endings count letter by letter: no typo tolerance
  else if(q.t==='build')ok=q.sel.map(t=>t.t).join(' ')===norm(q.p[0]);
  else if(q.t==='gap'){ok=q.o[picked]===q.g[1];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');if(q.o[i]===q.g[1])x.classList.add('right');else if(i===picked)x.classList.add('wrong')});const bl=ex.querySelector('.blank');if(bl){bl.textContent=q.g[1];bl.classList.add('fill')}}
  else{ok=q.o[picked][q.f]===q.p[q.f];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');if(q.o[i][q.f]===q.p[q.f])x.classList.add('right');else if(i===picked)x.classList.add('wrong')})}
- if(ok)good++;else{hp--;hpEl.textContent=hp;Q.push({t:q.t,p:q.p,g:q.g})} // wrong ones come back at the end
+ if(ok)good++;else{hp--;hpEl.textContent=hp;Q.push({t:q.t,p:q.p,g:q.g,end:q.end})} // wrong ones come back at the end
  ft.className=ok?'ok':'bad';
  fb.innerHTML=`<b>${typo?'Fast! Kleiner Tippfehler.':ok?pick(['Richtig!','Passt!','Super!','Genau!','Molodez!']):'Nicht ganz.'}</b><div class="sol"><strong>${q.p[0]}</strong>${q.p[1]?` <i>${q.p[1]}</i>`:''} – ${q.p[2]}</div>${q.p[3]?`<p class="note">${q.p[3]}</p>`:''}${mnote(q.p[0])}`;
  say(q.p[0]);state='next';go.textContent=hp<=0?'Ergebnis':'Weiter';go.disabled=false;
@@ -766,9 +778,9 @@ $('#x').onclick=close;
 document.addEventListener('keydown',e=>{
  if(ov.hidden)return;
  if(e.key==='Escape')return close();
- if(state==='ask'&&Q[qi].t==='type'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+ if(state==='ask'&&(Q[qi].t==='type'||Q[qi].t==='gapt')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
   let k=null;
-  if(e.key==='Backspace')k='⌫';else if(e.key===' ')k=' ';
+  if(e.key==='Backspace')k='⌫';else if(e.key===' ')k=' ';else if(e.key==='-')k='-';
   else if(/^[а-яё]$/i.test(e.key))k=e.key.toLowerCase(); // Russian layout already active
   else if(CODE[e.code])k=CODE[e.code];
   if(k!==null){e.preventDefault();typeKey(k);const el=ex.querySelector(`.key[data-c="${e.code}"]`);if(el){el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),120)}return}
