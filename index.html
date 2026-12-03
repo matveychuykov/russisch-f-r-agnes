@@ -605,16 +605,23 @@ gvc.onclick=e=>{const b=e.target.closest('[data-gp]');if(!b)return;const t=GR.fi
 // Everyday sentences (sentences.json, built from tools/sentences.txt): gap = pick the right form, build = order the words.
 let SENT=null;
 const sentEx=(x,kind)=>kind==='gap'?{t:'gap',g:[x.ru,x.ok,shuf(x.wr).slice(0,3),x.de,x.rule],p:[x.full,'',x.de,x.rule]}:{t:'build',p:[x.full,'',x.de,x.rule]};
+const nk=s=>s.toLowerCase().replace(/ё/g,'е');
+const toks=s=>nk(s).match(/[а-я-]+/g)||[];
+// every form of a word (дом → дома, доме, домом …) from its forms/*.json record, to find it inside sentences
+const formsOf=(w,f)=>{const set=new Set([w.k]);if(f)for(const v of Object.values(f))if(Array.isArray(v))for(const x of v.flat())if(typeof x==='string')for(const y of x.split(','))if(y.trim())set.add(nk(y.replace(/'/g,'').trim()));return set};
 async function practiceSaved(btn){
  btn.disabled=true;
- try{SENT=SENT||await fetch('sentences.json').then(r=>{if(!r.ok)throw r.status;return r.json()})}catch(e){SENT=[]}
- btn.disabled=false;
  const ws=shuf(S.saved.map(k=>D[DK.get(k)-1]).filter(Boolean)).slice(0,6);
- const used=new Set(),extra=[];
- // up to two real sentences per saved word: first fill the gap, then build it
- for(const w of ws)for(const [i,x] of shuf(SENT.filter(x=>x.lems.includes(w.k)&&!used.has(x))).slice(0,2).entries()){used.add(x);extra.push(sentEx(x,i?'build':'gap'))}
- // top up with other everyday sentences, so every session has enough grammar
- for(const x of shuf(SENT.filter(x=>!used.has(x))).slice(0,Math.max(0,8-extra.length)))extra.push(sentEx(x,pick(['gap','gap','build'])));
+ const [fs]=await Promise.all([
+  Promise.all(ws.map(w=>chunk(Math.floor((w.r-1)/500)).then(c=>c[(w.r-1)%500]).catch(()=>null))),
+  SENT?0:fetch('sentences.json').then(r=>r.json()).then(x=>SENT=x).catch(()=>SENT=[]),
+  GR?0:fetch('grammar.json').then(r=>r.json()).then(x=>GR=x).catch(()=>GR=[])]);
+ btn.disabled=false;
+ const gram=GR.flatMap(t=>t.ex),used=new Set(),extra=[];
+ // only sentences that contain one of the saved words: up to 2 everyday sentences (gap, then build) and 2 grammar sentences per word
+ ws.forEach((w,i)=>{const F=formsOf(w,fs[i]),has=x=>!used.has(x)&&toks(x.full).some(t=>F.has(t));
+  shuf(SENT.filter(has)).slice(0,2).forEach((x,j)=>{used.add(x);extra.push(sentEx(x,j?'build':'gap'))});
+  shuf(gram.filter(has)).slice(0,2).forEach(x=>{used.add(x);extra.push(sentEx(x,'gap'))})});
  const items=ws.map(w=>[w.acc,w.tr,w.de]);
  start(-1,{id:'saved',u:{name:'Gemerkt',c:'#f0625a',p:items},items,extra});
 }
@@ -624,7 +631,7 @@ function renderSaved(){
  if(!n){$('#saved').innerHTML=`<p class="empty">Tipp im Wörterbuch auf den Stern bei einem Wort, um es hier zu sammeln.</p>`;return}
  if(!D||!D.length){loadDict();$('#saved').innerHTML='<p class="empty">Wird geladen …</p>';return}
  const list=S.saved.map(k=>D[DK.get(k)-1]).filter(Boolean);
- $('#saved').innerHTML=(list.length>=3?`<div class="card prac"><div><b>Gemerkte Wörter üben</b><small>${Math.min(6,list.length)} Wörter: übersetzen und Alltagssätze mit Endungen und Präpositionen</small></div><button id="prac">Üben</button></div>`:`<p class="hint">Ab 3 gemerkten Wörtern kannst du sie hier üben.</p>`)+`<ul class="list">${list.map(wrow).join('')}</ul>`;
+ $('#saved').innerHTML=(list.length>=3?`<div class="card prac"><div><b>Gemerkte Wörter üben</b><small>${Math.min(6,list.length)} Wörter: übersetzen und Sätze, in denen sie vorkommen</small></div><button id="prac">Üben</button></div>`:`<p class="hint">Ab 3 gemerkten Wörtern kannst du sie hier üben.</p>`)+`<ul class="list">${list.map(wrow).join('')}</ul>`;
 }
 $('#saved').onclick=e=>{const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const b=e.target.closest('[data-s]');if(b)return say(b.dataset.s);if(e.target.closest('#prac'))return practiceSaved(e.target.closest('#prac'));
  const w=e.target.closest('[data-w]');if(w)openWord(+w.dataset.w)};
