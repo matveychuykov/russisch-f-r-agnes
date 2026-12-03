@@ -143,6 +143,10 @@ h1{font-size:clamp(32px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .wsec small{font-size:13px;font-weight:500;color:var(--mut);margin-left:6px}
 .mean{margin:0;padding-left:20px;font-size:17px}
 .mean li+li{margin-top:4px}
+.exs li{align-items:flex-start}
+.exs .spk{margin-top:2px}
+.er{font-size:17px;display:block}
+.er b{color:var(--acc)}
 .pairs{display:flex;flex-wrap:wrap;gap:8px}
 .pair{border:0;background:var(--card);border-radius:12px;padding:10px 14px;font-size:17px;font-weight:700;min-height:44px;text-align:left}
 .pair small{font-weight:500;color:var(--mut);font-size:13px;margin-left:4px}
@@ -559,6 +563,8 @@ async function showWord(r){
  let f=null;try{f=(await chunk(Math.floor((r-1)/500)))[(r-1)%500]}catch(e){}
  if(location.hash!=='#w'+r)return;
  let h=head+`<h3 class="wsec">Bedeutung</h3><ul class="mean">${(f?.de||w.de).split(';').map(x=>`<li>${esc(x.trim())}</li>`).join('')}</ul>`;
+ if(f?.ex?.length){const mark=(ru,t)=>esc(ru).replace(new RegExp(`(^|[^А-Яа-яЁё])(${esc(t).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})(?![А-Яа-яЁё])`),'$1<b>$2</b>');
+  h+=`<h3 class="wsec">Beispiele</h3><ul class="list exs">${f.ex.map(e=>`<li><button class="spk" data-s="${esc(e[0])}" aria-label="Anhören">${I.spk}</button><div><span class="er">${mark(e[0],e[2])}</span><small>${esc(e[1])}</small></div></li>`).join('')}</ul>`}
  if(w.pt){h+=`<h3 class="wsec">Aspektpaar</h3><div class="pairs">${w.pt.split(',').map(x=>{const pr=DK.get(x.trim().toLowerCase().replace(/ё/g,'е'));return pr?`<button class="pair" data-w="${pr}">${esc(D[pr-1].acc)} <small>${w.p==='vi'?'vollendet':'unvollendet'}</small></button>`:`<span class="pair">${esc(x.trim())}</span>`}).join('')}</div>`}
  if(f?.t==='n'&&(f.sg||f.pl)){
   h+=`<h3 class="wsec">Deklination${f.indecl?' <small>unveränderlich</small>':f.anim?' <small>belebt</small>':''}</h3>`+tbl(['Fall','Singular','Plural'],CASE.map((c,i)=>[caseRow(i),fm(f.sg?.[i]),fm(f.pl?.[i])]));
@@ -572,7 +578,7 @@ async function showWord(r){
   if(f.comp||f.sup)h+=`<h3 class="wsec">Steigerung</h3>`+tbl(['','Form'],[['Komparativ',fm(f.comp)],['Superlativ',fm(f.sup)]].filter(r=>r[1]!=='–'));
  }
  if(!f)h+='<p class="empty">Formen konnten nicht geladen werden.</p>';
- h+='<p class="src">Antippen einer Form spielt sie vor. Daten: OpenRussian.org, CC BY-SA 4.0.</p>';
+ h+=`<p class="src">Antippen einer Form spielt sie vor. Daten: OpenRussian.org, CC BY-SA 4.0${f?.ex?'. Beispielsätze: <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba.org</a>, CC BY 2.0 FR':''}.</p>`;
  wvc.innerHTML=h;
 }
 // ---- grammar tab (grammar.json, built from tools/grammar.txt) ----

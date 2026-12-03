@@ -1,5 +1,6 @@
 """Builds the dictionary from the OpenRussian.org CSVs (github.com/Badestrand/russian-dictionary, CC BY-SA 4.0).
-Usage: python3 tools/build_dict.py <path-to-russian-dictionary> <site-dir>
+Usage: python3 tools/build_dict.py <path-to-russian-dictionary> <site-dir> [tatoeba-rus-deu-pairs.tsv]
+The optional pairs file is a Tatoeba "Satzpaare" export (Russisch → Deutsch, CC BY 2.0 FR); it adds example sentences.
 Writes <site-dir>/dict.tsv (search index, one word per line, ordered by estimated frequency)
 and <site-dir>/forms/<n>.json (word details, CHUNK lines per file, same order).
 Each CSV is sorted by frequency; the global rank is estimated by scaling each file's rank by its
@@ -7,6 +8,7 @@ part of speech's share of running text. shortcut: approximate ranking, replace i
 import csv, sys, re, json, os
 
 src, out_dir = sys.argv[1], sys.argv[2]
+pairs_file = sys.argv[3] if len(sys.argv) > 3 else None
 N, CHUNK = 12000, 500
 PRIO = {'others': 0, 'verbs': 1, 'adjectives': 2, 'nouns': 3}
 SHARE = {'others': .30, 'nouns': .35, 'verbs': .22, 'adjectives': .13}
@@ -92,15 +94,6 @@ with open(f'{out_dir}/dict.tsv', 'w', encoding='utf-8') as f:
     for acc, pos, de, extra, bare, name, row in words:
         f.write('\t'.join([acc, pos, de, extra]) + '\n')
 
-os.makedirs(f'{out_dir}/forms', exist_ok=True)
-for c in range(0, N, CHUNK):
-    with open(f'{out_dir}/forms/{c // CHUNK}.json', 'w', encoding='utf-8') as f:
-        json.dump([forms(w[5], w[6]) for w in words[c:c + CHUNK]], f, ensure_ascii=False, separators=(',', ':'))
-
-# self-check: chunks line up with the index
-first = json.load(open(f'{out_dir}/forms/0.json', encoding='utf-8'))
-assert len(first) == CHUNK and first[0]['de'] and first[0]['t'] == 'n', first[0]
-print(f'{N} words, {N // CHUNK} form chunks', file=sys.stderr)
 
 # ---- everyday sentences (tools/sentences.txt) -> <site-dir>/sentences.json ----
 # Distractors for the gap come from the other forms of the gap word, so every exercise tests an ending or form;
@@ -199,3 +192,62 @@ if problems:
 with open(f'{out_dir}/sentences.json', 'w', encoding='utf-8') as f:
     json.dump(sents, f, ensure_ascii=False, separators=(',', ':'))
 print(f'{len(sents)} sentences', file=sys.stderr)
+
+# ---- example sentences from Tatoeba (optional) ----
+# For every word, pick up to 3 short sentences that contain one of its forms; prefer sentences whose
+# other words are frequent (easy to read) and short ones.
+examples = {}
+if pairs_file:
+    rank = {norm_k(w[4]): i for i, w in enumerate(words)}
+    cand = {}
+    seen_ru = set()
+    with open(pairs_file, encoding='utf-8-sig') as f:
+        for line in f:
+            parts = line.rstrip('\n').split('\t')
+            if len(parts) != 4:
+                continue
+            ru, de = parts[1].strip(), parts[3].strip()
+            key = ru.lower()
+            if key in seen_ru or len(ru) > 90 or len(de) > 120 or re.search(r'[A-Za-z]', ru):
+                continue
+            seen_ru.add(key)
+            toks = re.findall(r'[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)?', ru)
+            if not 2 <= len(toks) <= 10:
+                continue
+            lem = [(t, form2lemma.get(norm_k(t))) for t in toks]
+            hard = [rank.get(l, 20000) if l else 20000 for t, l in lem]
+            for i, (t, l) in enumerate(lem):
+                if l is None or l not in rank:
+                    continue
+                others = hard[:i] + hard[i + 1:] or [0]
+                score = max(others) + 300 * abs(len(toks) - 5) + (2000 if re.search(r'\b(Том|Мэри|Тома|Тому|Томом|Мэри)\b', ru) else 0)
+                cand.setdefault(l, []).append((score, ru, de, t))
+    words_of = lambda s: set(re.findall(r'[а-яё]+', s.lower()))
+    for l, cs in cand.items():
+        cs.sort(key=lambda c: c[0])
+        pick_ = []
+        # first pass: different forms of the word and clearly different sentences; second pass: fill up
+        for need_new_form in (True, False):
+            for c in cs:
+                if len(pick_) == 3: break
+                if c in pick_ or (need_new_form and any(c[3].lower() == p_[3].lower() for p_ in pick_)): continue
+                if any(len(words_of(c[1]) & words_of(p_[1])) / len(words_of(c[1]) | words_of(p_[1])) > .4 for p_ in pick_): continue
+                pick_.append(c)
+        examples[l] = [[ru, de, t] for _, ru, de, t in pick_]
+    print(f'examples for {len(examples)} of {N} words', file=sys.stderr)
+
+os.makedirs(f'{out_dir}/forms', exist_ok=True)
+for c in range(0, N, CHUNK):
+    recs = []
+    for w in words[c:c + CHUNK]:
+        r = forms(w[5], w[6])
+        ex = examples.get(norm_k(w[4]))
+        if ex: r['ex'] = ex
+        recs.append(r)
+    with open(f'{out_dir}/forms/{c // CHUNK}.json', 'w', encoding='utf-8') as f:
+        json.dump(recs, f, ensure_ascii=False, separators=(',', ':'))
+
+# self-check: chunks line up with the index
+first = json.load(open(f'{out_dir}/forms/0.json', encoding='utf-8'))
+assert len(first) == CHUNK and first[0]['de'] and first[0]['t'] == 'n', first[0]
+print(f'{N} words, {N // CHUNK} form chunks', file=sys.stderr)
