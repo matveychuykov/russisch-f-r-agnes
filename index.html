@@ -674,7 +674,7 @@ function start(gi,custom){
  const first=custom?[]:it.map(p=>({t:'ru2de',p,neu:true}));
  const second=shuf(it).map(p=>({t:pick(p[0].includes(' ')?['de2ru','hear','build','type']:['de2ru','hear','type','type']),p}));
  const gram=(lesson.g||[]).map(g=>({t:'gap',g,p:[g[0].replace('_',g[1]),'',g[3],g[4]]}));
- Q=[...first,...(it.length?[{t:'match',items:it}]:[]),...shuf([...second,...gram,...(lesson.extra||[])])];qi=0;hp=5;good=0;
+ Q=[...first,...shuf([...second,...gram,...(lesson.extra||[])])];qi=0;hp=5;good=0;
  ov.style.setProperty('--lc',lesson.u.c);ov.hidden=false;document.body.style.overflow='hidden';show();
 }
 function close(){ov.hidden=true;document.body.style.overflow='';speechSynthesis?.cancel?.();renderHome();renderGram()}
