@@ -213,6 +213,8 @@ body.kbo .app{padding-bottom:320px}
 #ft.ok #go{background:var(--ok)}
 #ft.bad #go{background:var(--bad)}
 .end{text-align:center;padding-top:6vh}
+.huhn{width:min(200px,50vw);height:auto;display:block;margin:0 auto;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(.4) rotate(-8deg);opacity:0}}
 .end h2{font-size:clamp(28px,6vw,38px);font-weight:800;letter-spacing:-.02em;margin:18px 0 6px}
 .end p{color:var(--mut)}
 .bigstars{font-size:44px;color:#f5b300;letter-spacing:6px;margin:10px 0 20px}
@@ -616,7 +618,7 @@ function finish(w){
   S.done[lesson.id]=Math.max(S.done[lesson.id]||0,stars);S.xp+=gain;
   if(S.last!==t){S.streak=streakNow()+1;S.last=t}
   save();
-  ex.innerHTML=`<div class="end"><svg viewBox="0 0 40 40" width="84" height="84" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="${lesson.u.c}"/><path d="m12 20.5 5.5 5.5L28.5 14" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Geschafft!</h2><p>${title(lesson)}</p><div class="bigstars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div><div class="nums"><div><b>+${gain}</b>XP</div><div><b>${S.streak}</b>Tage Serie</div><div><b>${hp}</b>Herzen übrig</div></div></div>`;
+  ex.innerHTML=`<div class="end"><img class="huhn" src="huhn.webp" alt="Huhn im Handtuch" width="200" height="200"><h2>Geschafft!</h2><p>${title(lesson)}</p><div class="bigstars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div><div class="nums"><div><b>+${gain}</b>XP</div><div><b>${S.streak}</b>Tage Serie</div><div><b>${hp}</b>Herzen übrig</div></div></div>`;
   go.textContent=gi0>=0&&gi0+1<L.length?'Nächste Lektion':'Fertig';
  }else{
   ex.innerHTML=`<div class="end"><h2>Keine Herzen mehr</h2><p>Kein Stress – beim zweiten Mal sitzt es besser.</p></div>`;
