@@ -106,6 +106,17 @@ h1{font-size:clamp(32px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .src{font-size:13px;color:var(--mut);margin-top:28px}
 .src a{color:inherit}
 .wl{cursor:pointer}
+#gv{position:fixed;inset:0;background:var(--bg);z-index:9;overflow:auto}
+#gv[hidden]{display:none}
+#gvc{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+#gvb{border:0;background:none;color:var(--c);font-weight:600;font-size:17px;min-height:44px;padding:0}
+.gt{font-size:clamp(28px,7vw,38px);margin:10px 0 14px}
+.gp{font-size:17px;line-height:1.55;margin-bottom:12px;max-width:62ch}
+#gvc .scroll{margin-top:18px}
+.gex{background:color-mix(in srgb,var(--c) 9%,var(--bg));border-radius:16px;padding:14px 16px;display:grid;gap:4px}
+.gex strong{font-size:19px}
+.gex span{color:var(--mut)}
+.gstart{display:block;width:100%;margin-top:22px;border:0;border-radius:16px;background:var(--c);color:#fff;font-weight:800;font-size:17px;min-height:54px}
 .sv{color:#f5b300;display:grid;place-items:center;width:44px;height:44px;border:0;background:none;padding:0;margin:-6px -8px -8px}
 .sv[aria-pressed=false]{color:var(--mut)}
 .sv svg{width:22px;height:22px}
@@ -144,8 +155,8 @@ h1{font-size:clamp(32px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .ft td span{cursor:pointer}
 .ft td span:hover{color:var(--acc)}
 @media(max-width:420px){.ft th,.ft td{padding:9px 7px;font-size:15px}.ft tbody th small{display:none}}
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:4;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--sep);display:flex;justify-content:center;gap:clamp(30px,15vw,90px);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px))}
-.tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--mut);min-width:80px;min-height:48px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:4;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--sep);display:flex;justify-content:center;gap:0;padding:8px max(8px,env(safe-area-inset-right,0px))  calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+.tabbar button{flex:1;max-width:120px;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--mut);min-width:0;min-height:48px}
 .tabbar button.on{color:var(--acc)}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:6;--lc:var(--acc);background:var(--bg);border-top:1px solid var(--sep);box-shadow:0 -10px 30px rgb(0 0 0/.08);padding:8px max(12px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px))}
 .sheet[hidden]{display:none}
@@ -245,6 +256,10 @@ body.kbo .app{padding-bottom:320px}
   <h2 class="sec">Alle Themen</h2>
   <div class="units" id="units"></div>
  </section>
+ <section class="tab" id="t-gram" hidden>
+  <header class="hd"><div><h1>Grammatik</h1><p id="gcount">Von A1 bis C2</p></div></header>
+  <div id="gram"></div>
+ </section>
  <section class="tab" id="t-saved" hidden>
   <header class="hd"><div><h1>Gemerkt</h1><p id="scount"></p></div></header>
   <div id="saved"></div>
@@ -260,12 +275,14 @@ body.kbo .app{padding-bottom:320px}
 
 <nav class="tabbar" aria-label="Navigation">
  <button data-tab="learn" class="on"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 3.2 2.5 10v10.3c0 .7.5 1.2 1.2 1.2H9v-6.2h6v6.2h5.3c.7 0 1.2-.5 1.2-1.2V10z"/></svg>Lernen</button>
+ <button data-tab="gram"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 3 1 8.5l11 5.5 9-4.5V16h2V8.5zM5 12.6v3.9c0 1.9 3.1 3.5 7 3.5s7-1.6 7-3.5v-3.9l-7 3.5z"/></svg>Grammatik</button>
  <button data-tab="saved"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg>Gemerkt</button>
  <button data-tab="dict"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M6.5 2A2.5 2.5 0 0 0 4 4.5v15A2.5 2.5 0 0 0 6.5 22H20v-2.2H6.6a.8.8 0 0 1 0-1.6H20V2zM9 6h7v2H9z"/></svg>Wörterbuch</button>
 </nav>
 
 <div id="dk" class="sheet" hidden><div><div class="sh"><span>Russische Tastatur</span><button id="dkx">Fertig</button></div><div id="dkb"></div></div></div>
 
+<div id="gv" hidden><div class="in wvh"><button id="gvb">‹ Grammatik</button></div><div id="gvc" class="in"></div></div>
 <div id="wv" hidden><div class="in wvh"><button id="wvb">‹ Zurück</button></div><div id="wvc" class="in"></div></div>
 
 <div id="ov" hidden>
@@ -431,7 +448,7 @@ U.forEach((u,i)=>u.g=G[i]);
 const L=[];
 U.forEach((u,ui)=>{const n=Math.ceil(u.p.length/4);for(let i=0;i<u.p.length;i+=4)L.push({id:ui+'-'+i/4,u,ui,items:u.p.slice(i,i+4),g:u.g.filter((x,j)=>j%n===i/4)})});
 const open=()=>true; // all topics unlocked
-const title=l=>l.items.slice(0,2).map(p=>p[2].split(' / ')[0]).join(', ');
+const title=l=>l.title||l.items.slice(0,2).map(p=>p[2].split(' / ')[0]).join(', ');
 const streakNow=()=>{const y=new Date();y.setDate(y.getDate()-1);return S.last===ymd(new Date())||S.last===ymd(y)?S.streak:0};
 
 // Matveys Notizen – Entwürfe, gern in eigenen Worten umschreiben
@@ -557,6 +574,33 @@ async function showWord(r){
  h+='<p class="src">Antippen einer Form spielt sie vor. Daten: OpenRussian.org, CC BY-SA 4.0.</p>';
  wvc.innerHTML=h;
 }
+// ---- grammar tab (grammar.json, built from tools/grammar.txt) ----
+let GR=null;
+const LVN={A1:'Anfänger',A2:'Grundlagen',B1:'Mittelstufe',B2:'Gute Mittelstufe',C1:'Fortgeschritten',C2:'Fast wie Muttersprache'};
+const LVC={A1:'#2f9e68',A2:'#1f8f86',B1:'#3a7ee0',B2:'#5b63e0',C1:'#8a5fd8',C2:'#a8509f'};
+function renderGram(){
+ if($('#t-gram').hidden)return;
+ if(!GR){$('#gram').innerHTML='<p class="empty">Wird geladen …</p>';fetch('grammar.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(g=>{GR=g;renderGram()}).catch(()=>{$('#gram').innerHTML='<p class="empty">Grammatik konnte nicht geladen werden.</p>'});return}
+ const done=GR.filter(t=>S.done['g-'+t.id]).length;
+ $('#gcount').textContent=`${GR.length} Themen von A1 bis C2 · ${done} geschafft`;
+ $('#gram').innerHTML=Object.keys(LVN).map(lv=>{const ts=GR.filter(t=>t.lvl===lv),n=ts.filter(t=>S.done['g-'+t.id]).length;
+  return `<section class="card unit" style="--c:${LVC[lv]}"><header class="uh"><span class="ic">${lv}</span><div><h2>${LVN[lv]}</h2><p>${ts.length} Themen</p></div><span class="cnt">${n}/${ts.length}</span></header><div class="rows">${ts.map(t=>{const d=S.done['g-'+t.id];
+   return `<button class="row ${d?'done':'cur'}" data-g="${t.id}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${esc(t.title)}</b><small>${d?stars(d):t.ex.length+' Übungen'}</small></div>${chev}</button>`}).join('')}</div></section>`}).join('');
+}
+const gv=$('#gv'),gvc=$('#gvc');
+function openTopic(id){
+ const t=GR.find(x=>x.id===id);if(!t)return;
+ gv.style.setProperty('--c',LVC[t.lvl]);gv.hidden=false;document.body.style.overflow='hidden';gv.scrollTop=0;
+ const tb=t.table.length?tbl(t.table[0].map(esc),t.table.slice(1).map(r=>r.map(esc))):'';
+ gvc.innerHTML=`<div class="wmeta" style="margin-top:4px"><span class="lv lv-${t.lvl}">${t.lvl}</span><span>${LVN[t.lvl]}</span></div><h2 class="wbig gt">${esc(t.title)}</h2>${t.text.map(p=>`<p class="gp">${esc(p)}</p>`).join('')}${tb}<h3 class="wsec">Beispiel</h3><div class="gex"><strong>${esc(t.ex[0].full)}</strong><span>${esc(t.ex[0].de)}</span></div><button class="gstart" data-gp="${t.id}">${t.ex.length} Übungen starten</button>`;
+}
+function closeTopic(){gv.hidden=true;document.body.style.overflow='';renderGram()}
+$('#gvb').onclick=closeTopic;
+$('#gram').onclick=e=>{const b=e.target.closest('[data-g]');if(b)openTopic(b.dataset.g)};
+gvc.onclick=e=>{const b=e.target.closest('[data-gp]');if(!b)return;const t=GR.find(x=>x.id===b.dataset.gp);
+ gv.hidden=true;
+ start(-1,{id:'g-'+t.id,title:t.title,u:{name:t.title,c:LVC[t.lvl],p:[]},items:[],extra:t.ex.map(x=>({t:'gap',g:[x.ru,x.ok,shuf(x.wr).slice(0,3),x.de,x.rule],p:[x.full,'',x.de,x.rule]}))})};
+
 // ---- saved words ----
 // Everyday sentences (sentences.json, built from tools/sentences.txt): gap = pick the right form, build = order the words.
 let SENT=null;
@@ -590,7 +634,8 @@ $('#dict').onclick=e=>{const v=e.target.closest('[data-save]');if(v)return toggl
 $('#q').oninput=()=>{more=0;renderDict()};
 document.querySelector('.tabbar').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;
  document.querySelectorAll('.tabbar button').forEach(x=>x.classList.toggle('on',x===b));
- for(const t of ['learn','saved','dict'])$('#t-'+t).hidden=b.dataset.tab!==t;
+ for(const t of ['learn','gram','saved','dict'])$('#t-'+t).hidden=b.dataset.tab!==t;
+ if(b.dataset.tab==='gram')renderGram();
  if(b.dataset.tab!=='dict')setKb(false);if(b.dataset.tab==='dict')renderDict();if(b.dataset.tab==='saved')renderSaved();scrollTo(0,0)};
 // on-screen keyboard for dictionary search
 const dk=$('#dk'),qi_=$('#q'),kbt=$('#kbt');
@@ -609,10 +654,10 @@ function start(gi,custom){
  const first=custom?[]:it.map(p=>({t:'ru2de',p,neu:true}));
  const second=shuf(it).map(p=>({t:pick(p[0].includes(' ')?['de2ru','hear','build','type']:['de2ru','hear','type','type']),p}));
  const gram=(lesson.g||[]).map(g=>({t:'gap',g,p:[g[0].replace('_',g[1]),'',g[3],g[4]]}));
- Q=[...first,{t:'match',items:it},...shuf([...second,...gram,...(lesson.extra||[])])];qi=0;hp=5;good=0;
+ Q=[...first,...(it.length?[{t:'match',items:it}]:[]),...shuf([...second,...gram,...(lesson.extra||[])])];qi=0;hp=5;good=0;
  ov.style.setProperty('--lc',lesson.u.c);ov.hidden=false;document.body.style.overflow='hidden';show();
 }
-function close(){ov.hidden=true;document.body.style.overflow='';speechSynthesis?.cancel?.();renderHome()}
+function close(){ov.hidden=true;document.body.style.overflow='';speechSynthesis?.cancel?.();renderHome();renderGram()}
 function opts(p,f){
  const out=[p];
  for(const q of shuf(lesson.u.p).concat(shuf(U.flatMap(u=>u.p)))){if(out.length>3)break;if(!out.some(o=>o[f]===q[f]))out.push(q)}
