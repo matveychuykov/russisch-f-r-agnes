@@ -1,8 +1,12 @@
 """Builds <site-dir>/grammar.json from tools/grammar.txt (see the header of that file for the format).
-Usage: python3 tools/build_grammar.py <site-dir>"""
+Usage: python3 tools/build_grammar.py <site-dir> <path-to-russian-dictionary>   (the dictionary adds stress marks)"""
 import json, os, re, sys
+sys.path.insert(0, os.path.dirname(__file__))
+import stress
 
 out_dir = sys.argv[1]
+stress.load(sys.argv[2])
+st = stress.text
 LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
 topics, problems, lvl = [], [], None
 for n, ln in enumerate(open(os.path.join(os.path.dirname(__file__), 'grammar.txt'), encoding='utf-8'), 1):
@@ -14,7 +18,7 @@ for n, ln in enumerate(open(os.path.join(os.path.dirname(__file__), 'grammar.txt
     elif ln.startswith('## '):
         topics.append({'lvl': lvl, 'id': f'{lvl}-{sum(t["lvl"] == lvl for t in topics) + 1}', 'title': ln[3:].strip(), 'text': [], 'table': [], 'ex': []})
     elif ln.startswith('|'):
-        topics[-1]['table'].append([c.strip() for c in ln.strip().strip('|').split('|')])
+        topics[-1]['table'].append([st(c.strip()) for c in ln.strip().strip('|').split('|')])
     elif ln.startswith('- '):
         parts = ln[2:].split('\t')
         m = re.search(r'\{([^|}]+)\|([^}]+)\}', parts[0]) if len(parts) == 3 else None
@@ -23,10 +27,10 @@ for n, ln in enumerate(open(os.path.join(os.path.dirname(__file__), 'grammar.txt
         ok, wrong = m.group(1), [w.strip() for w in m.group(2).split(',')]
         if ok in wrong or len(wrong) < 2 or len(set(wrong)) != len(wrong):
             problems.append(f'line {n}: distractors must differ from the answer and from each other'); continue
-        topics[-1]['ex'].append({'ru': parts[0][:m.start()] + '_' + parts[0][m.end():], 'ok': ok, 'wr': wrong,
-                                 'full': parts[0][:m.start()] + ok + parts[0][m.end():], 'de': parts[1], 'rule': parts[2]})
+        topics[-1]['ex'].append({'ru': st(parts[0][:m.start()] + '_' + parts[0][m.end():]), 'ok': st(ok), 'wr': [st(w) for w in wrong],
+                                 'full': st(parts[0][:m.start()] + ok + parts[0][m.end():]), 'de': parts[1], 'rule': st(parts[2])})
     else:
-        topics[-1]['text'].append(ln.strip())
+        topics[-1]['text'].append(st(ln.strip()))
 
 for t in topics:
     if len(t['ex']) < 4: problems.append(f'{t["id"]} {t["title"]}: only {len(t["ex"])} exercises')

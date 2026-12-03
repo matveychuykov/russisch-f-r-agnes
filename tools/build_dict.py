@@ -6,9 +6,12 @@ and <site-dir>/forms/<n>.json (word details, CHUNK lines per file, same order).
 Each CSV is sorted by frequency; the global rank is estimated by scaling each file's rank by its
 part of speech's share of running text. shortcut: approximate ranking, replace if a real frequency list is added."""
 import csv, sys, re, json, os
+sys.path.insert(0, os.path.dirname(__file__))
+import stress
 
 src, out_dir = sys.argv[1], sys.argv[2]
 pairs_file = sys.argv[3] if len(sys.argv) > 3 else None
+stress.load(src)
 N, CHUNK = 12000, 500
 PRIO = {'others': 0, 'verbs': 1, 'adjectives': 2, 'nouns': 3}
 SHARE = {'others': .30, 'nouns': .35, 'verbs': .22, 'adjectives': .13}
@@ -185,7 +188,8 @@ for ln in open(os.path.join(os.path.dirname(__file__), 'sentences.txt'), encodin
         problems.append(f'too few distractors for {ok}: {ru}'); continue
     toks = [norm_k(t) for t in re.findall(r'[А-Яа-яЁё-]+', full)]
     lems = sorted({form2lemma[t] for t in toks if t in form2lemma} | {norm_k(lemma)})
-    sents.append({'ru': ru[:m.start()] + '_' + ru[m.end():], 'ok': ok, 'wr': wrong[:6], 'full': full, 'de': de, 'rule': rule, 'lems': lems})
+    st = stress.text
+    sents.append({'ru': st(ru[:m.start()] + '_' + ru[m.end():]), 'ok': st(ok), 'wr': [st(x) for x in wrong[:6]], 'full': st(full), 'de': de, 'rule': st(rule), 'lems': lems})
 
 if problems:
     sys.exit('sentences.txt:\n  ' + '\n  '.join(problems))
@@ -251,10 +255,13 @@ def drill(w, d, ex):
     acc, pos, de, extra, bare, name, row = w
     ru, de_s, t = ex
     lo = norm_k(t)
+    if re.search(r'друг\s+(?:\w+\s+)?друг', ru.lower()): return None  # друг друга = each other, not a friend
     lem = f"{plain(acc)} ({re.split(r'[;,]', re.sub(r'\(.*?\)', '', de))[0].strip()})"
     if d['t'] == 'n':
         sg, pl = [plain(x) for x in d.get('sg', [])], [plain(x) for x in d.get('pl', [])]
-        grp, num = (sg, 'Singular') if lo in map(norm_k, sg) else (pl, 'Plural') if lo in map(norm_k, pl) else (None, '')
+        in_sg, in_pl = lo in map(norm_k, sg), lo in map(norm_k, pl)
+        if in_sg and in_pl: return None  # лица: Genitiv Singular or Plural? the sentence decides, we can't
+        grp, num = (sg, 'Singular') if in_sg else (pl, 'Plural') if in_pl else (None, '')
         if not grp: return None
         cases = [CASE_DE[i] for i, x in enumerate(grp) if norm_k(x) == lo]
         # after в/на/за/под/с/по more than one case can be right (в лабораторию / в лаборатории): drop those
@@ -305,6 +312,9 @@ if pairs_file:
         else:
             ds = [x for x in (drill(w, d, e) for e in examples.get(k, [])) if x]
         if ds: groups[kind].append(ds)
+    def st_drill(d):  # [gap sentence, answer, distractors, German, rule]
+        return [stress.text(d[0]), stress.word(d[1]), [stress.word(x) for x in d[2]], d[3], stress.text(d[4])]
+    groups = {k: (g if k == 'x' else [[st_drill(d) for d in ds] for ds in g]) for k, g in groups.items()}
     for kind, g in groups.items():
         json.dump(g, open(f'{out_dir}/drills-{kind}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('drills: ' + ', '.join(f'{k} {len(v)} words' for k, v in groups.items()), file=sys.stderr)
@@ -315,7 +325,7 @@ for c in range(0, N, CHUNK):
     for w in words[c:c + CHUNK]:
         r = forms(w[5], w[6])
         ex = examples.get(norm_k(w[4]))
-        if ex: r['ex'] = ex
+        if ex: r['ex'] = [[stress.text(ru), de, stress.word(t)] for ru, de, t in ex]
         recs.append(r)
     with open(f'{out_dir}/forms/{c // CHUNK}.json', 'w', encoding='utf-8') as f:
         json.dump(recs, f, ensure_ascii=False, separators=(',', ':'))
