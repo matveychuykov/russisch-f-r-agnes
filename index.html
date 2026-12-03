@@ -85,6 +85,23 @@ h1{font-size:clamp(32px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .list small{display:block;color:var(--mut);font-size:14px}
 .list .spk{background:var(--bg)}
 .empty{color:var(--mut);text-align:center;padding:40px 10px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chip{border:0;background:var(--card);border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px;min-height:36px;flex:none}
+.chip.on{background:var(--ink);color:var(--bg)}
+.wt{flex:1}
+.wd{font-size:15px;margin-top:2px}
+.lv{display:inline-block;font-size:12px;font-weight:700;line-height:1;padding:3px 6px;border-radius:6px;vertical-align:3px;color:#fff}
+.lv-A1{background:#2f9e68}.lv-A2{background:#1f8f86}.lv-B1{background:#3a7ee0}.lv-B2{background:#5b63e0}.lv-C1{background:#8a5fd8}.lv-C2{background:#a8509f}
+.wr{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none}
+.fq{display:flex;gap:2px;align-items:flex-end;height:14px}
+.fq i{width:4px;background:var(--sep);border-radius:1px}
+.fq i:nth-child(1){height:5px}.fq i:nth-child(2){height:8px}.fq i:nth-child(3){height:11px}.fq i:nth-child(4){height:14px}
+.fq i.on{background:var(--acc)}
+.wr a{color:var(--mut);display:grid;place-items:center;width:36px;height:36px}
+.more{width:100%;margin-top:10px;border:0;background:var(--card);border-radius:14px;min-height:48px;font-weight:600;color:var(--acc)}
+.ext{display:block;text-align:center;margin-top:16px;color:var(--acc);font-weight:600;text-decoration:none;padding:10px}
+.src{font-size:13px;color:var(--mut);margin-top:28px}
+.src a{color:inherit}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:4;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--sep);display:flex;justify-content:center;gap:clamp(30px,15vw,90px);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px))}
 .tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--mut);min-width:80px;min-height:48px}
 .tabbar button.on{color:var(--acc)}
@@ -182,8 +199,10 @@ body.kbo .app{padding-bottom:320px}
  </section>
  <section class="tab" id="t-dict" hidden>
   <header class="hd"><div><h1>Wörterbuch</h1><p id="dcount"></p></div></header>
-  <div class="srch"><input id="q" type="search" placeholder="Suchen: Danke, привет, dawaj …" autocomplete="off" aria-label="Wörterbuch durchsuchen"><button id="kbt" class="kbt" aria-pressed="false" aria-label="Russische Tastatur"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M8 15.5h8" stroke-width="2.2"/></svg></button></div>
+  <div class="srch"><input id="q" type="search" placeholder="Wort suchen: Haus, дом, dom …" autocomplete="off" aria-label="Wörterbuch durchsuchen"><button id="kbt" class="kbt" aria-pressed="false" aria-label="Russische Tastatur"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M8 15.5h8" stroke-width="2.2"/></svg></button></div>
+  <div class="chips" id="chips" role="group" aria-label="Niveau"></div>
   <div id="dict"></div>
+  <p class="src">Wörterbuch: <a href="https://de.openrussian.org" target="_blank" rel="noopener">OpenRussian.org</a>, CC BY-SA 4.0. Niveau und Häufigkeit sind aus der Worthäufigkeit geschätzt.</p>
  </section>
 </div>
 
@@ -334,22 +353,60 @@ function renderHome(){
    return `<button class="row ${dn?'done':ok?'cur':'lock'}" data-l="${gi}" ${ok?'':'disabled'}><span class="st">${dn?I.ok.replace('22','16').replace('22','16'):ok?'':I.lock}</span><div><b>${title(l)}</b><small>${dn?stars(dn):l.items.length+' Phrasen'}</small></div>${ok?chev:''}</button>`}).join('')}</div></section>`}).join('');
  renderDict();
 }
-function renderDict(){
- const q=$('#q').value.trim().toLowerCase();
- const learned=L.filter(l=>S.done[l.id]);
- const total=learned.reduce((a,l)=>a+l.items.length,0);
- $('#dcount').textContent=total?`${total} von ${ALL.length} Phrasen gelernt`:'Noch keine Phrasen gelernt';
- const groups=U.map((u,ui)=>({u,items:learned.filter(l=>l.ui===ui).flatMap(l=>l.items).filter(p=>!q||p.slice(0,3).join(' ').toLowerCase().includes(q))})).filter(g=>g.items.length);
- $('#dict').innerHTML=!total?'<p class="empty">Hier landen alle Phrasen aus abgeschlossenen Lektionen.</p>':!groups.length?'<p class="empty">Nichts gefunden.</p>':
-  groups.map(g=>`<h2 class="sec">${g.u.name}</h2><ul class="list">${g.items.map(p=>`<li><button class="spk" data-s="${esc(p[0])}" aria-label="Anhören">${I.spk}</button><div><span class="r">${esc(p[0])}</span><small>${esc(p[1])} · ${esc(p[2])}</small></div></li>`).join('')}</ul>`).join('');
+// ---- dictionary (OpenRussian.org data, built by tools/build_dict.py) ----
+let D=null,lvl='',more=0;
+const LV=[[750,'A1'],[1500,'A2'],[3000,'B1'],[6000,'B2'],[10000,'C1'],[Infinity,'C2']]; // shortcut: level estimated from frequency rank, swap for real TORFL lists if available
+const POS={m:'m.',f:'f.',n:'n.',p:'Pl.',N:'Subst.',vi:'Verb, ipf.',vp:'Verb, pf.',v:'Verb',a:'Adj.',x:''};
+const TR={а:'a',б:'b',в:'w',г:'g',д:'d',е:'e',ё:'jo',ж:'sch',з:'s',и:'i',й:'j',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'ch',ц:'z',ч:'tsch',ш:'sch',щ:'schtsch',ъ:'',ы:'y',ь:'',э:'e',ю:'ju',я:'ja'};
+const tl=s=>[...s.toLowerCase()].map((c,i,a)=>c==='е'&&(i===0||/[аеёиоуыэюяъь]/.test(a[i-1]))?'je':TR[c]??c).join('');
+const fz=s=>s.toLowerCase().replace(/[^a-zäöüß]/g,'').replace(/(.)\1+/g,'$1').replace(/[oa]/g,'a').replace(/[eiy]/g,'i').replace(/j/g,'').replace(/w/g,'v'); // loose match for hand-typed transliteration
+const ext='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+function loadDict(){
+ if(D!==null)return;D=[];
+ fetch('dict.tsv').then(r=>{if(!r.ok)throw r.status;return r.text()}).then(t=>{
+  D=t.trim().split('\n').map((l,i)=>{const [a,p,de,pt]=l.split('\t'),bare=a.replace(/'/g,''),dl=de.toLowerCase(),tr=tl(bare);
+   return{acc:a.replace(/'/g,'́'),bare,k:bare.toLowerCase().replace(/ё/g,'е'),tr,f:fz(tr),p,de,dl,dw:dl.split(/[^a-zäöüß]+/).filter(Boolean),pt,r:i+1,lv:LV.find(x=>i+1<=x[0])[1]}});
+  renderDict()}).catch(()=>{D=false;renderDict()});
 }
+function search(q){
+ const cyr=/[а-яё]/i.test(q),n=q.toLowerCase().replace(/ё/g,'е'),nf=fz(n),res=[];
+ for(const w of D){
+  if(lvl&&w.lv!==lvl)continue;let s=-1;
+  if(cyr){if(w.k===n)s=0;else if(w.k.startsWith(n))s=1;else if(n.length>2&&w.k.includes(n))s=3}
+  else{if(w.dw.includes(n)||w.f===nf)s=0;else if(w.dw.some(x=>x.startsWith(n))||(nf.length>2&&w.f.startsWith(nf)))s=1;else if(n.length>3&&w.dl.includes(n))s=3}
+  if(s>=0)res.push([s,w]);
+ }
+ return res.sort((a,b)=>a[0]-b[0]||a[1].r-b[1].r).map(x=>x[1]);
+}
+const bars=r=>{const n=r<=500?4:r<=2000?3:r<=6000?2:1;return `<span class="fq" title="Häufigkeit: Platz ${r}" aria-label="Häufigkeit ${n} von 4">${[1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`};
+const prow=p=>`<li><button class="spk" data-s="${esc(p[0])}" aria-label="Anhören">${I.spk}</button><div class="wt"><span class="r">${esc(p[0])}</span><small>${esc(p[1])} · ${esc(p[2])}</small></div></li>`;
+const wrow=w=>`<li><button class="spk" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button><div class="wt"><span class="r">${esc(w.acc)}</span> <span class="lv lv-${w.lv}">${w.lv}</span><small>${esc(w.tr)}${POS[w.p]?' · '+POS[w.p]:''}${w.pt?' · Paar: '+esc(w.pt.split(',')[0]):''}</small><div class="wd">${esc(w.de)}</div></div><div class="wr">${bars(w.r)}<a href="https://de.openrussian.org/ru/${encodeURIComponent(w.bare)}" target="_blank" rel="noopener" aria-label="${esc(w.bare)} auf OpenRussian öffnen">${ext}</a></div></li>`;
+function renderDict(){
+ const q=$('#q').value.trim(),ql=q.toLowerCase();
+ const learned=L.filter(l=>S.done[l.id]).flatMap(l=>l.items);
+ $('#dcount').textContent=`${D&&D.length?D.length.toLocaleString('de-AT'):'12.000'} Wörter · ${learned.length} Phrasen gelernt`;
+ $('#chips').innerHTML=['','A1','A2','B1','B2','C1','C2'].map(l=>`<button class="chip ${l===lvl?'on':''}" data-lv="${l}">${l||'Alle'}</button>`).join('');
+ if(D===null&&!$('#t-dict').hidden)loadDict();
+ const ph=learned.filter(p=>!ql||p.slice(0,3).join(' ').toLowerCase().includes(ql));
+ let h=ph.length&&!lvl?`<h2 class="sec">Meine Phrasen</h2><ul class="list">${ph.map(prow).join('')}</ul>`:'';
+ if(D===false)h+='<p class="empty">Wörterbuch konnte nicht geladen werden.</p>';
+ else if(!D||!D.length)h+='<p class="empty">Wörterbuch wird geladen …</p>';
+ else{
+  const list=q?search(q):lvl?D.filter(w=>w.lv===lvl):D,shown=list.slice(0,50+more);
+  h+=`<h2 class="sec">${q?`Wörter (${list.length})`:lvl?`Wortschatz ${lvl}`:'Häufigste Wörter'}</h2>`;
+  h+=shown.length?`<ul class="list">${shown.map(wrow).join('')}</ul>${list.length>shown.length?`<button class="more" id="more">Mehr anzeigen (${(list.length-shown.length).toLocaleString('de-AT')})</button>`:''}`:'<p class="empty">Nicht im Wörterbuch.</p>';
+  if(q&&/[а-яё]/i.test(q))h+=`<a class="ext" href="https://de.openrussian.org/ru/${encodeURIComponent(ql)}" target="_blank" rel="noopener">„${esc(q)}“ auf OpenRussian nachschlagen ↗</a>`;
+ }
+ $('#dict').innerHTML=h;
+}
+$('#chips').onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;lvl=b.dataset.lv;more=0;renderDict()};
 $('#t-learn').onclick=e=>{const s=e.target.closest('[data-s]');if(s)return say(s.dataset.s);const b=e.target.closest('button[data-l]');if(b&&!b.disabled)start(+b.dataset.l)};
-$('#dict').onclick=e=>{const b=e.target.closest('[data-s]');if(b)say(b.dataset.s)};
-$('#q').oninput=renderDict;
+$('#dict').onclick=e=>{const b=e.target.closest('[data-s]');if(b)return say(b.dataset.s);if(e.target.closest('#more')){more+=50;renderDict()}};
+$('#q').oninput=()=>{more=0;renderDict()};
 document.querySelector('.tabbar').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;
  document.querySelectorAll('.tabbar button').forEach(x=>x.classList.toggle('on',x===b));
  $('#t-learn').hidden=b.dataset.tab!=='learn';$('#t-dict').hidden=b.dataset.tab!=='dict';
- if(b.dataset.tab!=='dict')setKb(false);scrollTo(0,0)};
+ if(b.dataset.tab!=='dict')setKb(false);else renderDict();scrollTo(0,0)};
 // on-screen keyboard for dictionary search
 const dk=$('#dk'),qi_=$('#q'),kbt=$('#kbt');
 $('#dkb').innerHTML=kbd(false);
@@ -357,7 +414,7 @@ const setKb=on=>{dk.hidden=!on;kbt.setAttribute('aria-pressed',on);document.body
 kbt.onclick=()=>setKb(dk.hidden);
 $('#dkx').onclick=()=>setKb(false);
 dk.onpointerdown=e=>e.preventDefault(); // keep focus in the search field
-dk.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;qi_.value=k==='⌫'?qi_.value.slice(0,-1):qi_.value+k;renderDict()};
+dk.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;qi_.value=k==='⌫'?qi_.value.slice(0,-1):qi_.value+k;more=0;renderDict()};
 
 // ---- lesson ----
 const ov=$('#ov'),ex=$('#ex'),ft=$('#ft'),fb=$('#fb'),go=$('#go'),pb=$('#pb'),hpEl=$('#hp');
