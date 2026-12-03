@@ -1,0 +1,110 @@
+# Pronomen-Training nach Art. Gleiches Format wie grammar.txt.
+= P
+## Personalpronomen
+я, ты, он … mit allen Fällen: меня, мне, мной … Nach Präpositionen bekommen он, она, они ein н-: у него, к ней, с ними.
+- Я вижу {его|он,ему,им} каждый день.	Ich sehe ihn jeden Tag.	Akkusativ: его.
+- Позвони {ей|она,её,ней} вечером.	Ruf sie am Abend an.	звонить кому? → Dativ: ей.
+- Мы говорили о {тебе|ты,тебя,тобой}.	Wir haben über dich gesprochen.	о + Präpositiv: о тебе.
+- Это подарок для {вас|вы,вам,вами}.	Das ist ein Geschenk für Sie.	для + Genitiv: вас.
+- Пойдём с {нами|мы,нас,нам}!	Komm mit uns!	с + Instrumental: нами.
+- У {него|его,ему,нём} нет машины.	Er hat kein Auto.	nach Präpositionen: него (mit н-).
+- Я думаю о {ней|она,её,ей}.	Ich denke an sie.	о + Präpositiv: о ней.
+- Скажи {им|они,их,ими}, что я приду.	Sag ihnen, dass ich komme.	Dativ: им.
+- {Меня|Я,Мне,Мной} зовут Агнес.	Ich heiße Agnes.	Akkusativ: меня.
+- Я иду к {нему|ему,его,нём}.	Ich gehe zu ihm.	nach Präpositionen: нему.
+## Possessivpronomen
+мой, твой, наш, ваш richten sich nach dem Nomen. его (sein), её (ihr) und их (ihr, Mehrzahl) ändern sich nie.
+- Это {моя|мой,моё,мои} подруга.	Das ist meine Freundin.	weiblich: моя.
+- Где {твой|твоя,твоё,твои} телефон?	Wo ist dein Handy?	männlich: твой.
+- {Наша|Наш,Наше,Наши} квартира маленькая.	Unsere Wohnung ist klein.	weiblich: наша.
+- Это {ваши|ваш,ваша,ваше} ключи?	Sind das Ihre Schlüssel?	Mehrzahl: ваши.
+- Я знаю {его|ему,им,него} сестру.	Ich kenne seine Schwester.	его (sein) ändert sich nie.
+- Я был у {моего|мой,моему,моим} брата.	Ich war bei meinem Bruder.	у + Genitiv männlich: моего.
+- Мы говорили о {нашей|наша,нашу,наш} поездке.	Wir sprachen über unsere Reise.	о + Präpositiv weiblich: нашей.
+- Я позвоню {твоей|твоя,твою,твой} маме.	Ich rufe deine Mama an.	Dativ weiblich: твоей.
+- {Их|Ихний,Ихние,Им} дом очень большой.	Ihr Haus ist sehr groß.	их (ihr) ändert sich nie.
+- Это не моё, это {её|ей,ней,она} пальто.	Das ist nicht meins, das ist ihr Mantel.	её (ihr) ändert sich nie.
+## Reflexiv: себя und свой
+себя heißt „sich“ (für alle Personen), свой heißt „mein / dein / sein …“, wenn es dem Subjekt gehört.
+- Расскажи о {себе|себя,собой,сам}.	Erzähl von dir.	о + Präpositiv: о себе.
+- Он купил {себе|себя,собой,сам} новую машину.	Er hat sich ein neues Auto gekauft.	Dativ: себе.
+- Возьми зонт с {собой|себя,себе,сам}.	Nimm den Schirm mit.	с собой = mit sich.
+- Она любит только {себя|себе,собой,сам}.	Sie liebt nur sich selbst.	Akkusativ: себя.
+- Я забыл {свой|своя,своё,свои} паспорт.	Ich habe meinen Pass vergessen.	свой bezieht sich aufs Subjekt (паспорт männlich).
+- Она позвонила {своей|своя,свою,свой} маме.	Sie hat ihre Mama angerufen.	Dativ weiblich: своей.
+- Мы продали {свою|своя,своей,свой} машину.	Wir haben unser Auto verkauft.	Akkusativ weiblich: свою.
+- Он живёт со {своими|свои,своих,своим} родителями.	Er wohnt bei seinen Eltern.	с + Instrumental Mehrzahl: своими.
+- Как ты {себя|себе,собой,сам} чувствуешь?	Wie fühlst du dich?	чувствовать себя (Akkusativ).
+- Я сделал это для {себя|себе,собой,свой}.	Ich habe das für mich gemacht.	для + Genitiv: себя.
+## Demonstrativ: этот und тот
+этот = dieser (nah), тот = jener (weiter weg). Beide richten sich nach dem Nomen. „Das ist …“ heißt immer это.
+- {Этот|Эта,Это,Эти} фильм очень интересный.	Dieser Film ist sehr interessant.	männlich: этот.
+- {Эта|Этот,Это,Эти} книга моя.	Dieses Buch gehört mir.	weiblich: эта.
+- {Эти|Этот,Эта,Это} цветы для тебя.	Diese Blumen sind für dich.	Mehrzahl: эти.
+- Я живу в {этом|этот,этой,этим} доме.	Ich wohne in diesem Haus.	Präpositiv männlich: этом.
+- Ты знаешь {эту|эта,этой,этот} девушку?	Kennst du dieses Mädchen?	Akkusativ weiblich: эту.
+- Не этот, а {тот|та,то,те} дом.	Nicht dieses, sondern jenes Haus.	männlich: тот.
+- Я говорил с {этим|этот,этого,этом} человеком.	Ich habe mit diesem Mann gesprochen.	Instrumental männlich: этим.
+- В {той|та,ту,тот} квартире жил мой друг.	In jener Wohnung wohnte mein Freund.	Präpositiv weiblich: той.
+- У {этих|эти,этим,этими} людей много денег.	Diese Leute haben viel Geld.	у + Genitiv Mehrzahl: этих.
+- {Это|Этот,Эта,Эти} мой брат.	Das ist mein Bruder.	„Das ist …“ → immer это.
+## Fragepronomen
+кто (wer), что (was), какой (welcher), чей (wessen) – auch sie haben Fälle: кого, кому, кем, о чём …
+- {Кто|Что,Какой,Чей} это? – Это мой брат.	Wer ist das? – Das ist mein Bruder.	Personen → кто.
+- {Что|Кто,Чей,Какой} ты делаешь?	Was machst du?	Sachen → что.
+- {Кого|Кто,Кому,Кем} ты ждёшь?	Auf wen wartest du?	ждать кого? → Akkusativ: кого.
+- {Кому|Кто,Кого,Кем} ты пишешь?	Wem schreibst du?	Dativ: кому.
+- С {кем|кто,кого,кому} ты идёшь в кино?	Mit wem gehst du ins Kino?	с + Instrumental: кем.
+- О {чём|что,чего,чему} ты думаешь?	Woran denkst du?	о + Präpositiv: чём.
+- {Какая|Какой,Какое,Какие} сегодня погода?	Wie ist das Wetter heute?	погода weiblich → какая.
+- {Чья|Чей,Чьё,Чьи} это сумка?	Wessen Tasche ist das?	сумка weiblich → чья.
+- {Чей|Чья,Чьё,Чьи} это телефон?	Wessen Handy ist das?	телефон männlich → чей.
+- {Каким|Какой,Какого,Каком} автобусом ты едешь?	Mit welchem Bus fährst du?	Instrumental männlich: каким.
+## Relativpronomen который
+который (der, die, das) nimmt Geschlecht und Zahl vom Bezugswort, den Fall von seiner Rolle im Nebensatz.
+- Это девушка, {которая|который,которое,которые} живёт рядом.	Das ist das Mädchen, das nebenan wohnt.	Subjekt, weiblich: которая.
+- Это дом, {который|которая,которое,которые} построил мой дедушка.	Das ist das Haus, das mein Opa gebaut hat.	männlich, Akkusativ unbelebt: который.
+- Это письмо, {которое|который,которая,которые} я получил вчера.	Das ist der Brief, den ich gestern bekommen habe.	sächlich: которое.
+- Это друзья, {которые|который,которая,которое} мне помогли.	Das sind die Freunde, die mir geholfen haben.	Mehrzahl: которые.
+- Человек, {которого|который,которому,котором} я жду, опаздывает.	Der Mann, auf den ich warte, kommt zu spät.	ждать кого? → которого.
+- Город, в {котором|который,которого,которым} я родилась, маленький.	Die Stadt, in der ich geboren bin, ist klein.	в + Präpositiv: котором.
+- Подруга, {которой|которая,которую,который} я написала, не ответила.	Die Freundin, der ich geschrieben habe, hat nicht geantwortet.	писать кому? → которой.
+- Фильм, о {котором|который,которого,которым} ты говорил, очень хороший.	Der Film, von dem du gesprochen hast, ist sehr gut.	о + Präpositiv: котором.
+- Коллеги, с {которыми|которые,которых,которым} я работаю, милые.	Die Kollegen, mit denen ich arbeite, sind nett.	с + Instrumental Mehrzahl: которыми.
+- Это книга, без {которой|которая,которую,который} я не могу жить.	Das ist das Buch, ohne das ich nicht leben kann.	без + Genitiv weiblich: которой.
+## Verneinende Pronomen
+никто, ничего, никакой stehen immer zusammen mit не. Mit Präposition steht diese in der Mitte: ни с кем, ни о чём. некого / нечего + Infinitiv = es gibt niemanden / nichts.
+- {Никто|Кто-то,Все,Кто} не знает ответа.	Niemand kennt die Antwort.	никто + не.
+- Я {ничего|что-то,всё,что} не слышу.	Ich höre nichts.	ничего + не.
+- Я {никого|кого-то,всех,кто} здесь не знаю.	Ich kenne hier niemanden.	Akkusativ: никого.
+- Он {никому|кому-то,всем,кому} не верит.	Er glaubt niemandem.	Dativ: никому.
+- Она ни с {кем|кого,кому,кто} не говорит.	Sie spricht mit niemandem.	ни с кем (Präposition in der Mitte).
+- Я ни о {чём|чего,что,чему} не жалею.	Ich bereue nichts.	ни о чём (Präpositiv).
+- У меня нет {никаких|никакие,никаким,никакой} проблем.	Ich habe keinerlei Probleme.	нет + Genitiv Mehrzahl: никаких.
+- Мне {некого|никого,кого-то,всех} спросить.	Ich habe niemanden, den ich fragen kann.	некого + Infinitiv.
+- Мне {нечего|ничего,что-то,всё} сказать.	Ich habe nichts zu sagen.	нечего + Infinitiv.
+- {Никакой|Никакая,Никакое,Никакие} проблемы нет.	Es gibt überhaupt kein Problem.	нет + Genitiv weiblich: никакой.
+## Unbestimmte Pronomen
+-то: bestimmt, aber unbekannt (кто-то позвонил). -нибудь: egal wer / was, oft in Fragen, Bitten und der Zukunft. кое-: ich weiß es, sage es aber nicht.
+- {Кто-то|Кто-нибудь,Никто,Кто} стучит в дверь.	Jemand klopft an die Tür.	bestimmt, aber unbekannt → -то.
+- Ты {что-нибудь|кое-что,ничто,нечто} знаешь об этом?	Weißt du etwas darüber?	Frage → -нибудь.
+- Я {где-то|где-нибудь,нигде,кое-где} потеряла кольцо.	Ich habe irgendwo meinen Ring verloren.	Vergangenheit, bestimmter Ort → -то.
+- Купи {что-нибудь|кое-что,ничего,нечто} на ужин.	Kauf irgendwas zum Abendessen.	egal was → -нибудь.
+- Мне {кто-то|кто-нибудь,никто,некто} позвонил.	Jemand hat mich angerufen.	Vergangenheit → -то.
+- Спроси {кого-нибудь|кое-кого,никого,некого}.	Frag irgendjemanden.	egal wen → -нибудь.
+- Давай встретимся {когда-нибудь|когда-то,никогда,некогда}.	Treffen wir uns irgendwann.	Zukunft, egal wann → -нибудь.
+- Он {почему-то|почему-нибудь,никак,незачем} не пришёл.	Er ist aus irgendeinem Grund nicht gekommen.	Grund unbekannt → -то.
+- Я хочу тебе {кое-что|что-нибудь,ничего,нечто} показать.	Ich will dir etwas (Bestimmtes) zeigen.	кое- = ich weiß es, verrate es noch nicht.
+- Пусть {кто-нибудь|кое-кто,никто,некто} откроет окно.	Jemand soll das Fenster aufmachen.	egal wer → -нибудь.
+## весь, каждый, сам, любой
+весь (ganz, alle), каждый (jeder), сам (selbst), любой (beliebig) richten sich nach Geschlecht, Zahl und Fall.
+- Я ждал тебя {весь|вся,всё,все} день.	Ich habe den ganzen Tag auf dich gewartet.	день männlich → весь.
+- Она работала {всю|вся,всей,весь} ночь.	Sie hat die ganze Nacht gearbeitet.	Akkusativ weiblich: всю.
+- {Все|Весь,Вся,Всё} мои друзья живут в Вене.	Alle meine Freunde wohnen in Wien.	Mehrzahl: все.
+- {Всё|Весь,Вся,Все} будет хорошо.	Alles wird gut.	alles = всё (sächlich).
+- {Каждый|Каждая,Каждое,Каждые} день я учу русский.	Jeden Tag lerne ich Russisch.	день männlich → каждый.
+- Я звоню маме {каждую|каждая,каждой,каждый} неделю.	Ich rufe Mama jede Woche an.	Akkusativ weiblich: каждую.
+- Я сделала это {сама|сам,само,сами}.	Ich habe das selbst gemacht.	сделала → Frau → сама.
+- Мы {сами|сам,сама,само} всё приготовили.	Wir haben alles selbst gekocht.	Mehrzahl: сами.
+- Возьми {любую|любая,любой,любое} книгу.	Nimm irgendein Buch, egal welches.	Akkusativ weiblich: любую.
+- Я говорил со {всеми|все,всех,всем} коллегами.	Ich habe mit allen Kollegen gesprochen.	с + Instrumental Mehrzahl: всеми.

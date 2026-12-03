@@ -1,4 +1,5 @@
-"""Builds <site-dir>/grammar.json from tools/grammar.txt (see the header of that file for the format).
+"""Builds <site-dir>/grammar.json from tools/grammar.txt and <site-dir>/pronouns.json from tools/pronouns.txt
+(see the header of grammar.txt for the format).
 Usage: python3 tools/build_grammar.py <site-dir> <path-to-russian-dictionary>   (the dictionary adds stress marks)"""
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
@@ -7,35 +8,39 @@ import stress
 out_dir = sys.argv[1]
 stress.load(sys.argv[2])
 st = stress.text
-LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
-topics, problems, lvl = [], [], None
-for n, ln in enumerate(open(os.path.join(os.path.dirname(__file__), 'grammar.txt'), encoding='utf-8'), 1):
-    ln = ln.rstrip('\n')
-    if not ln.strip() or (ln.startswith('#') and not ln.startswith('## ')):
-        continue
-    if ln.startswith('= '):
-        lvl = ln[2:].strip(); assert lvl in LEVELS, ln
-    elif ln.startswith('## '):
-        topics.append({'lvl': lvl, 'id': f'{lvl}-{sum(t["lvl"] == lvl for t in topics) + 1}', 'title': ln[3:].strip(), 'text': [], 'table': [], 'ex': []})
-    elif ln.startswith('|'):
-        topics[-1]['table'].append([st(c.strip()) for c in ln.strip().strip('|').split('|')])
-    elif ln.startswith('- '):
-        parts = ln[2:].split('\t')
-        m = re.search(r'\{([^|}]+)\|([^}]+)\}', parts[0]) if len(parts) == 3 else None
-        if not m or parts[0].count('{') != 1:
-            problems.append(f'line {n}: needs "Satz mit {{richtig|falsch,…}}<TAB>Deutsch<TAB>Regel"'); continue
-        ok, wrong = m.group(1), [w.strip() for w in m.group(2).split(',')]
-        if ok in wrong or len(wrong) < 2 or len(set(wrong)) != len(wrong):
-            problems.append(f'line {n}: distractors must differ from the answer and from each other'); continue
-        topics[-1]['ex'].append({'ru': st(parts[0][:m.start()] + '_' + parts[0][m.end():]), 'ok': st(ok), 'wr': [st(w) for w in wrong],
-                                 'full': st(parts[0][:m.start()] + ok + parts[0][m.end():]), 'de': parts[1], 'rule': st(parts[2])})
-    else:
-        topics[-1]['text'].append(st(ln.strip()))
+LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'P']
 
-for t in topics:
-    if len(t['ex']) != 10: problems.append(f'{t["id"]} {t["title"]}: only {len(t["ex"])} exercises')
-    if t['table'] and len({len(r) for r in t['table']}) != 1: problems.append(f'{t["id"]} {t["title"]}: table rows differ in length')
-if problems:
-    sys.exit('grammar.txt:\n  ' + '\n  '.join(problems))
-json.dump(topics, open(f'{out_dir}/grammar.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-print(f'{len(topics)} topics, {sum(len(t["ex"]) for t in topics)} exercises', file=sys.stderr)
+def build(src, dst):
+    topics, problems, lvl = [], [], None
+    for n, ln in enumerate(open(os.path.join(os.path.dirname(__file__), src), encoding='utf-8'), 1):
+        ln = ln.rstrip('\n')
+        if not ln.strip() or (ln.startswith('#') and not ln.startswith('## ')):
+            continue
+        if ln.startswith('= '):
+            lvl = ln[2:].strip(); assert lvl in LEVELS, ln
+        elif ln.startswith('## '):
+            topics.append({'lvl': lvl, 'id': f'{lvl}-{sum(t["lvl"] == lvl for t in topics) + 1}', 'title': ln[3:].strip(), 'text': [], 'table': [], 'ex': []})
+        elif ln.startswith('|'):
+            topics[-1]['table'].append([st(c.strip()) for c in ln.strip().strip('|').split('|')])
+        elif ln.startswith('- '):
+            parts = ln[2:].split('\t')
+            m = re.search(r'\{([^|}]+)\|([^}]+)\}', parts[0]) if len(parts) == 3 else None
+            if not m or parts[0].count('{') != 1:
+                problems.append(f'line {n}: needs "Satz mit {{richtig|falsch,…}}<TAB>Deutsch<TAB>Regel"'); continue
+            ok, wrong = m.group(1), [w.strip() for w in m.group(2).split(',')]
+            if ok in wrong or len(wrong) < 2 or len(set(wrong)) != len(wrong):
+                problems.append(f'line {n}: distractors must differ from the answer and from each other'); continue
+            topics[-1]['ex'].append({'ru': st(parts[0][:m.start()] + '_' + parts[0][m.end():]), 'ok': st(ok), 'wr': [st(w) for w in wrong],
+                                     'full': st(parts[0][:m.start()] + ok + parts[0][m.end():]), 'de': parts[1], 'rule': st(parts[2])})
+        else:
+            topics[-1]['text'].append(st(ln.strip()))
+    for t in topics:
+        if len(t['ex']) != 10: problems.append(f'{t["id"]} {t["title"]}: {len(t["ex"])} exercises, need 10')
+        if t['table'] and len({len(r) for r in t['table']}) != 1: problems.append(f'{t["id"]} {t["title"]}: table rows differ in length')
+    if problems:
+        sys.exit(f'{src}:\n  ' + '\n  '.join(problems))
+    json.dump(topics, open(f'{out_dir}/{dst}', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print(f'{dst}: {len(topics)} topics, {sum(len(t["ex"]) for t in topics)} exercises', file=sys.stderr)
+
+build('grammar.txt', 'grammar.json')
+build('pronouns.txt', 'pronouns.json')

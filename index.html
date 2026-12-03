@@ -595,9 +595,10 @@ function renderGram(){
  const done=GR.filter(t=>S.done['g-'+t.id]).length;
  $('#gcount').textContent=S.gmode==='wa'?'Substantive, Verben, Adjektive, Pronomen und mehr':`${GR.length} Themen von A1 bis C2 · ${done} geschafft`;
  const seg=`<div class="seg" role="tablist">${[['lv','Themen nach Niveau'],['wa','Wortarten']].map(([m,l])=>`<button role="tab" aria-selected="${S.gmode===m||(!S.gmode&&m==='lv')}" data-gm="${m}">${l}</button>`).join('')}</div>`;
- const wa=`<p class="hint">Die 1000 häufigsten Wörter jeder Wortart, in echten Sätzen.</p><div class="units">${WA.map(([k,name,sub,c,ic])=>{const rs=k==='p'?[[0,1000]]:RANGES,n=rs.filter((r,i)=>S.done[`w-${k}-${i}`]).length;
+ if(S.gmode==='wa'&&!PRON){fetch('pronouns.json').then(r=>r.json()).then(x=>{PRON=x;renderGram()}).catch(()=>{PRON=[]})}
+ const wa=`<p class="hint">Die 1000 häufigsten Wörter jeder Wortart, in echten Sätzen. Pronomen nach Art.</p><div class="units">${WA.map(([k,name,sub,c,ic])=>{const rs=k==='p'?(PRON||[]).map(t=>[t.title]):RANGES,n=rs.filter((r,i)=>S.done[`w-${k}-${i}`]).length;
   return `<section class="card unit" style="--c:${c}"><header class="uh"><span class="ic">${ic}</span><div><h2>${name}</h2><p>${sub}</p></div><span class="cnt">${n}/${rs.length}</span></header><div class="rows">${rs.map(([a,b],i)=>{const d=S.done[`w-${k}-${i}`];
-   return `<button class="row ${d?'done':'cur'}" data-wa="${k}:${i}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${k==='p'?'Alle Pronomen':`Top ${a+1}–${b}`}</b><small>${d?stars(d):'10 Sätze pro Runde'}</small></div>${chev}</button>`}).join('')}</div></section>`}).join('')}</div>`;
+   return `<button class="row ${d?'done':'cur'}" data-wa="${k}:${i}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${k==='p'?esc(a):`Top ${a+1}–${b}`}</b><small>${d?stars(d):k==='p'?'10 Übungen':'10 Sätze pro Runde'}</small></div>${chev}</button>`}).join('')}</div></section>`}).join('')}</div>`;
  $('#gram').innerHTML=seg+(S.gmode==='wa'?wa:`<div class="units">`+Object.keys(LVN).map(lv=>{const ts=GR.filter(t=>t.lvl===lv),n=ts.filter(t=>S.done['g-'+t.id]).length;
   return `<section class="card unit" style="--c:${LVC[lv]}"><header class="uh"><span class="ic">${lv}</span><div><h2>${LVN[lv]}</h2><p>${ts.length} Themen</p></div><span class="cnt">${n}/${ts.length}</span></header><div class="rows">${ts.map(t=>{const d=S.done['g-'+t.id];
    return `<button class="row ${d?'done':'cur'}" data-g="${t.id}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${esc(t.title)}</b><small>${d?stars(d):t.ex.length+' Übungen'}</small></div>${chev}</button>`}).join('')}</div></section>`}).join('')+'</div>');
@@ -621,9 +622,11 @@ function closeTopic(){gv.hidden=true;document.body.style.overflow='';renderGram(
 $('#gvb').onclick=closeTopic;
 $('#gram').onclick=e=>{const gm=e.target.closest('[data-gm]');if(gm){S.gmode=gm.dataset.gm;save();return renderGram()}const w=e.target.closest('[data-wa]');if(w){const [k,i]=w.dataset.wa.split(':');return practiceWA(k,+i,w)}const b=e.target.closest('[data-g]');if(b)openTopic(b.dataset.g)};
 // ---- part-of-speech drills (drills-<k>.json, built by tools/build_dict.py from Tatoeba sentences) ----
-const WA=[['n','Substantive','Fälle in echten Sätzen','#e8743b','S'],['v','Verben','Konjugation in echten Sätzen','#3a86f0','V'],['a','Adjektive','Endungen in echten Sätzen','#8a6fe8','A'],['p','Pronomen','Fälle in echten Sätzen','#2f9e68','P'],['x','Andere Wörter','Adverbien, Präpositionen, Konjunktionen – Bedeutung','#b97a45','W']];
+const WA=[['n','Substantive','Fälle in echten Sätzen','#e8743b','S'],['v','Verben','Konjugation in echten Sätzen','#3a86f0','V'],['a','Adjektive','Endungen in echten Sätzen','#8a6fe8','A'],['p','Pronomen','Personal-, Possessiv-, Frage-, Relativpronomen …','#2f9e68','P'],['x','Andere Wörter','Adverbien, Präpositionen, Konjunktionen – Bedeutung','#b97a45','W']];
 const RANGES=[[0,250],[250,500],[500,750],[750,1000]],DR={};
+let PRON=null;
 async function practiceWA(k,i,btn){
+ if(k==='p'){const t=PRON[i];return start(-1,{id:`w-p-${i}`,title:`Pronomen · ${t.title}`,u:{name:t.title,c:'#2f9e68',p:[]},items:[],extra:shuf(t.ex).map(gramEx)})}
  btn.disabled=true;
  try{DR[k]=DR[k]||await fetch(`drills-${k}.json`).then(r=>{if(!r.ok)throw r.status;return r.json()})}catch(e){btn.disabled=false;return}
  btn.disabled=false;
