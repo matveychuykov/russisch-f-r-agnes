@@ -1,0 +1,205 @@
+# Alltagssätze für "Wörter üben". Format: Satz mit {Form|Lemma}<TAB>Deutsch<TAB>Regel
+# Die Lücke {Form|Lemma} wird abgefragt; falsche Antworten kommen aus den anderen Formen des Lemmas.
+Я встаю в семь {часов|час}.	Ich stehe um sieben Uhr auf.	Nach 5–20: Genitiv Plural (часов).
+Утром я пью чай с {лимоном|лимон}.	In der Früh trinke ich Tee mit Zitrone.	с + Instrumental = mit.
+Я {завтракаю|завтракать} дома.	Ich frühstücke zu Hause.	я → Endung -ю.
+Мы обедаем на {работе|работа}.	Wir essen in der Arbeit zu Mittag.	на работе = wo? (Präpositiv)
+Вечером я смотрю {фильм|фильм}.	Am Abend schaue ich einen Film.	смотреть что? → Akkusativ.
+Я иду в {магазин|магазин}.	Ich gehe ins Geschäft.	в + Akkusativ = wohin?
+Где лежит {хлеб|хлеб}?	Wo liegt das Brot?	Wer/was? → Nominativ.
+У нас нет {молока|молоко}.	Wir haben keine Milch.	нет + Genitiv.
+Мне нужна новая {куртка|куртка}.	Ich brauche eine neue Jacke.	нужна passt zu weiblich (куртка).
+Где мой {телефон|телефон}?	Wo ist mein Handy?	Wer/was? → Nominativ.
+Я не могу найти {ключи|ключ|ключам,ключами,ключах}.	Ich finde die Schlüssel nicht.	найти что? → Akkusativ Plural.
+Я забыл {зонт|зонт}.	Ich habe den Schirm vergessen.	забыть что? → Akkusativ.
+Позвони {мне|я} завтра.	Ruf mich morgen an.	звонить кому? → Dativ.
+Напиши {мне|я}, когда будешь дома.	Schreib mir, wenn du zu Hause bist.	писать кому? → Dativ.
+Я {тебе|ты} перезвоню.	Ich rufe dich zurück.	перезвонить кому? → Dativ.
+Я жду {тебя|ты} у входа.	Ich warte beim Eingang auf dich.	ждать кого? → Akkusativ.
+Я думаю о {тебе|ты}.	Ich denke an dich.	о + Präpositiv.
+Я скучаю по {тебе|ты}.	Ich vermisse dich.	скучать по + Dativ.
+Пойдёшь {с|с|в,на,о} нами в кино?	Kommst du mit uns ins Kino?	с + Instrumental = mit.
+Мы идём в {театр|театр}.	Wir gehen ins Theater.	в + Akkusativ = wohin?
+Вчера я был в {театре|театр}.	Gestern war ich im Theater.	в + Präpositiv = wo?
+Он живёт в {центре|центр}.	Er wohnt im Zentrum.	в + Präpositiv = wo?
+Я работаю в {больнице|больница}.	Ich arbeite im Krankenhaus.	в + Präpositiv: -ица → -ице.
+Она учится в {университете|университет}.	Sie studiert an der Uni.	в + Präpositiv.
+У меня завтра {экзамен|экзамен}.	Ich habe morgen eine Prüfung.	у меня (есть) + Nominativ.
+Я сдал {экзамен|экзамен}!	Ich habe die Prüfung bestanden!	сдать что? → Akkusativ.
+Я очень {устал|устать|устану,устанешь,устать}.	Ich bin sehr müde.	Vergangenheit männlich: -л.
+Она {заболела|заболеть}.	Sie ist krank geworden.	Vergangenheit weiblich: -ла.
+У меня болит {голова|голова}.	Ich habe Kopfweh.	Was tut weh? → Nominativ.
+Мне нужно к {врачу|врач}.	Ich muss zum Arzt.	к + Dativ.
+Выпей {таблетку|таблетка|таблетка,таблетке,таблеткой}.	Nimm eine Tablette.	выпить что? → Akkusativ: -а → -у.
+Сегодня хорошая {погода|погода}.	Heute ist schönes Wetter.	Nominativ.
+Завтра будет {дождь|дождь}.	Morgen regnet es.	Nominativ.
+Возьми {зонт|зонт}, идёт дождь.	Nimm den Schirm, es regnet.	взять что? → Akkusativ.
+Я люблю {зиму|зима}.	Ich mag den Winter.	любить что? → Akkusativ: -а → -у.
+Летом мы едем на {море|море}.	Im Sommer fahren wir ans Meer.	на + Akkusativ = wohin?
+Мы отдыхали на {озере|озеро}.	Wir haben am See Urlaub gemacht.	на + Präpositiv = wo?
+Сколько стоит {билет|билет}?	Wie viel kostet die Fahrkarte?	Nominativ.
+Дайте, пожалуйста, два {билета|билет}.	Zwei Karten, bitte.	Nach 2–4: Genitiv Singular.
+Поезд опаздывает на десять {минут|минута}.	Der Zug hat zehn Minuten Verspätung.	Nach 5–20: Genitiv Plural.
+Где ближайшая {остановка|остановка}?	Wo ist die nächste Haltestelle?	Nominativ.
+Я сел не в тот {автобус|автобус}.	Ich bin in den falschen Bus gestiegen.	в + Akkusativ = wohin?
+Я еду на {работу|работа}.	Ich fahre zur Arbeit.	на + Akkusativ = wohin?
+Я опоздал на {поезд|поезд}.	Ich habe den Zug verpasst.	опоздать на + Akkusativ.
+Мы поедем на {машине|машина}.	Wir fahren mit dem Auto.	Verkehrsmittel: на + Präpositiv.
+Как пройти к {вокзалу|вокзал}?	Wie komme ich zum Bahnhof?	к + Dativ.
+Это далеко от {центра|центр}?	Ist das weit vom Zentrum?	от + Genitiv.
+Идите прямо до {светофора|светофор}.	Gehen Sie geradeaus bis zur Ampel.	до + Genitiv.
+Я живу недалеко от {вокзала|вокзал}.	Ich wohne nicht weit vom Bahnhof.	от + Genitiv.
+Я хочу {пиццу|пицца|пицца,пицце,пиццей}.	Ich will eine Pizza.	хотеть что? → Akkusativ.
+Я не ем {мясо|мясо|мясу,мясом,мясе}.	Ich esse kein Fleisch.	есть что? → Akkusativ (sächlich bleibt gleich).
+Можно {счёт|счёт}?	Kann ich die Rechnung haben?	Akkusativ.
+Суп очень {вкусный|вкусный}.	Die Suppe ist sehr gut.	суп ist männlich → -ый.
+Каша очень {вкусная|вкусный}.	Der Brei ist sehr gut.	каша ist weiblich → -ая.
+Я пью чай без {сахара|сахар}.	Ich trinke Tee ohne Zucker.	без + Genitiv.
+Кофе с {молоком|молоко}, пожалуйста.	Kaffee mit Milch, bitte.	с + Instrumental.
+Я приготовил {ужин|ужин}.	Ich habe das Abendessen gekocht.	Akkusativ.
+Что ты хочешь на {ужин|ужин}?	Was willst du zum Abendessen?	на ужин = zum Abendessen (Akkusativ).
+Давай закажем {пиццу|пицца|пицца,пицце,пиццей}.	Bestellen wir eine Pizza.	заказать что? → Akkusativ.
+В холодильнике нет {сыра|сыр}.	Im Kühlschrank ist kein Käse.	нет + Genitiv.
+Я купил три {яблока|яблоко}.	Ich habe drei Äpfel gekauft.	Nach 2–4: Genitiv Singular.
+Я люблю русскую {кухню|кухня}.	Ich mag die russische Küche.	любить что? → Akkusativ: -я → -ю.
+Я {хочу|хотеть} есть.	Ich hab Hunger.	я хочу.
+Ты {будешь|быть} чай?	Magst du einen Tee?	ты будешь.
+Сколько стоит эта {сумка|сумка}?	Wie viel kostet diese Tasche?	Nominativ.
+Можно это {примерить|примерить}?	Kann ich das anprobieren?	Nach можно steht der Infinitiv.
+У вас есть {размер|размер} побольше?	Haben Sie eine größere Größe?	Nominativ.
+Я заплачу {картой|карта}.	Ich zahle mit Karte.	Instrumental: -а → -ой.
+Мне нужен {подарок|подарок} для мамы.	Ich brauche ein Geschenk für Mama.	нужен passt zu männlich.
+Это подарок для {мамы|мама}.	Das ist ein Geschenk für Mama.	для + Genitiv.
+Я купил подарок {маме|мама}.	Ich habe Mama ein Geschenk gekauft.	кому? → Dativ.
+Это моя {сестра|сестра}.	Das ist meine Schwester.	Nominativ.
+У меня есть {брат|брат}.	Ich habe einen Bruder.	у меня есть + Nominativ.
+У меня нет {брата|брат}.	Ich habe keinen Bruder.	нет + Genitiv.
+Я позвоню {маме|мама}.	Ich rufe Mama an.	звонить кому? → Dativ.
+Я живу с {родителями|родитель}.	Ich wohne bei meinen Eltern.	с + Instrumental Plural: -ями.
+Мы были у {бабушки|бабушка}.	Wir waren bei der Oma.	у + Genitiv = bei jemandem.
+Передай привет {бабушке|бабушка}!	Grüß die Oma von mir!	передать привет кому? → Dativ.
+Мой брат старше {меня|я}.	Mein Bruder ist älter als ich.	старше + Genitiv.
+Я горжусь {тобой|ты}.	Ich bin stolz auf dich.	гордиться + Instrumental.
+Я люблю {тебя|ты}.	Ich liebe dich.	любить кого? → Akkusativ.
+Мне {нравится|нравиться} твоя улыбка.	Mir gefällt dein Lächeln.	улыбка ist Einzahl → нравится.
+Мне нравятся твои {глаза|глаз}.	Mir gefallen deine Augen.	Mehrzahl: глаза.
+Ты мне очень {нравишься|нравиться}.	Ich mag dich sehr.	ты → нравишься.
+Я тебе {нравлюсь|нравиться}?	Gefalle ich dir?	я → нравлюсь.
+Спасибо за {помощь|помощь}!	Danke für die Hilfe!	спасибо за + Akkusativ.
+Спасибо за {подарок|подарок}!	Danke für das Geschenk!	за + Akkusativ.
+Извини за {опоздание|опоздание}.	Sorry für die Verspätung.	за + Akkusativ.
+Поздравляю с {днём|день} рождения!	Alles Gute zum Geburtstag!	поздравлять с + Instrumental.
+Поздравляю с {Новым|новый} годом!	Frohes neues Jahr!	с + Instrumental: -ым.
+Давай встретимся в {субботу|суббота}.	Treffen wir uns am Samstag.	в + Akkusativ bei Wochentagen.
+Я свободна в {пятницу|пятница}.	Ich habe am Freitag Zeit.	в + Akkusativ: -а → -у.
+Увидимся через {неделю|неделя}!	Wir sehen uns in einer Woche!	через + Akkusativ.
+Я приеду через два {дня|день}.	Ich komme in zwei Tagen.	Nach 2–4: Genitiv Singular (дня).
+Мы знакомы уже пять {лет|год}.	Wir kennen uns schon fünf Jahre.	Ab 5: лет.
+Мне двадцать два {года|год}.	Ich bin 22.	Nach 2–4: года.
+Я жду уже {час|час}.	Ich warte schon eine Stunde.	Akkusativ (= Nominativ).
+Встретимся после {работы|работа}.	Treffen wir uns nach der Arbeit.	после + Genitiv.
+Я позвоню после {обеда|обед}.	Ich rufe nach dem Mittagessen an.	после + Genitiv.
+До {встречи|встреча}!	Bis bald!	до + Genitiv.
+Что ты {делаешь|делать} сегодня вечером?	Was machst du heute Abend?	ты → -ешь.
+Мы {идём|идти} в кино.	Wir gehen ins Kino.	мы → -ём.
+Они {живут|жить} в Вене.	Sie wohnen in Wien.	они → -ут.
+Я {знаю|знать}, где это.	Ich weiß, wo das ist.	я → -ю.
+Я не {понимаю|понимать}.	Ich verstehe nicht.	я → -ю.
+Вы {говорите|говорить} по-немецки?	Sprechen Sie Deutsch?	вы → -ите.
+У меня есть {вопрос|вопрос}.	Ich habe eine Frage.	у меня есть + Nominativ.
+Как это {сказать|сказать} по-русски?	Wie sagt man das auf Russisch?	Nach как это steht der Infinitiv.
+Что это {значит|значить}?	Was bedeutet das?	это → он-Form: значит.
+Я {учу|учить} русский язык.	Ich lerne Russisch.	я → учу.
+Я учу русский {язык|язык}.	Ich lerne Russisch.	учить что? → Akkusativ.
+Я говорю по-русски с {ошибками|ошибка}.	Ich spreche Russisch mit Fehlern.	с + Instrumental Plural.
+Я работаю {программистом|программист}.	Ich arbeite als Programmierer.	работать кем? → Instrumental.
+У меня сегодня много {работы|работа}.	Ich habe heute viel Arbeit.	много + Genitiv.
+У меня нет {времени|время}.	Ich habe keine Zeit.	нет + Genitiv (время → времени).
+У тебя есть {время|время}?	Hast du Zeit?	у тебя есть + Nominativ.
+Отправь мне {адрес|адрес}.	Schick mir die Adresse.	Akkusativ.
+Я отправил тебе {сообщение|сообщение}.	Ich habe dir eine Nachricht geschickt.	Akkusativ.
+Я живу в {квартире|квартира}.	Ich wohne in einer Wohnung.	в + Präpositiv.
+Мы снимаем {квартиру|квартира|квартира,квартире,квартирой}.	Wir mieten eine Wohnung.	Akkusativ.
+Закрой {дверь|дверь|дверью,дверям,дверях}, пожалуйста.	Mach bitte die Tür zu.	Akkusativ (weiblich auf -ь bleibt gleich).
+Открой {окно|окно|окну,окном,окне}.	Mach das Fenster auf.	Akkusativ.
+Ключи лежат на {столе|стол}.	Die Schlüssel liegen auf dem Tisch.	на + Präpositiv = wo?
+Положи книгу на {стол|стол}.	Leg das Buch auf den Tisch.	на + Akkusativ = wohin?
+Я сижу на {диване|диван}.	Ich sitze auf dem Sofa.	на + Präpositiv.
+Кошка спит под {кроватью|кровать}.	Die Katze schläft unter dem Bett.	под + Instrumental = wo?
+Мне надо помыть {посуду|посуда}.	Ich muss das Geschirr abwaschen.	Akkusativ.
+Я убираю {комнату|комната|комната,комнате,комнатой}.	Ich räume das Zimmer auf.	Akkusativ.
+Не {волнуйся|волноваться|волнуюсь,волнуешься,волнуется}!	Mach dir keine Sorgen!	Imperativ (du): волнуйся.
+Не {переживай|переживать|переживаю,переживаешь,переживает}, всё будет хорошо.	Keine Sorge, alles wird gut.	Imperativ (du).
+Я {боюсь|бояться} собак.	Ich habe Angst vor Hunden.	я → боюсь.
+Я боюсь {собак|собака|собакам,собаками,собаках}.	Ich habe Angst vor Hunden.	бояться + Genitiv.
+Я {соскучился|соскучиться|соскучусь,соскучишься,соскучиться} по тебе.	Ich habe dich vermisst.	Vergangenheit männlich.
+Я тебе {верю|верить}.	Ich glaube dir.	я → верю.
+Это хорошая {идея|идея}!	Das ist eine gute Idee!	Nominativ.
+Я согласен с {тобой|ты}.	Ich bin deiner Meinung.	согласен с + Instrumental.
+У меня сел {телефон|телефон}.	Mein Akku ist leer.	Subjekt → Nominativ.
+Какой у тебя {номер|номер}?	Welche Nummer hast du?	Nominativ.
+Дай мне свой {номер|номер}.	Gib mir deine Nummer.	Akkusativ.
+Я тебе {звонил|звонить|звоню,звонишь,звонить}.	Ich habe dich angerufen.	Vergangenheit männlich.
+Ты {видела|видеть|вижу,видит,видеть} моё сообщение?	Hast du meine Nachricht gesehen?	Vergangenheit weiblich: -ла.
+Вчера мы {гуляли|гулять} в парке.	Gestern waren wir im Park spazieren.	Vergangenheit Mehrzahl: -ли.
+Вчера мы гуляли в {парке|парк}.	Gestern waren wir im Park spazieren.	в + Präpositiv.
+Завтра я {буду|быть} дома.	Morgen bin ich zu Hause.	я буду.
+Я {куплю|купить} хлеб.	Ich kaufe Brot.	vollendet → Zukunft: я куплю.
+Мы {поедем|поехать} в Москву летом.	Wir fahren im Sommer nach Moskau.	vollendet → Zukunft: мы поедем.
+Я {позвоню|позвонить} тебе вечером.	Ich rufe dich am Abend an.	vollendet → я позвоню.
+Ты {придёшь|прийти} на ужин?	Kommst du zum Abendessen?	ты придёшь.
+Она {пришла|прийти} домой поздно.	Sie ist spät nach Hause gekommen.	Vergangenheit weiblich: пришла.
+Он {сказал|сказать}, что придёт.	Er hat gesagt, dass er kommt.	Vergangenheit männlich.
+Мы {купили|купить} билеты.	Wir haben die Tickets gekauft.	Vergangenheit Mehrzahl: -ли.
+Я {забыл|забыть|забуду,забудешь,забыть} пароль.	Ich habe das Passwort vergessen.	Vergangenheit männlich: -л.
+Ты {можешь|мочь} мне помочь?	Kannst du mir helfen?	ты можешь.
+Можешь мне {помочь|помочь}?	Kannst du mir helfen?	Nach мочь steht der Infinitiv.
+Помоги {мне|я}, пожалуйста.	Hilf mir bitte.	помочь кому? → Dativ.
+Я {хочу|хотеть} спать.	Ich will schlafen.	я хочу.
+Мы {хотим|хотеть} пойти в кино.	Wir wollen ins Kino gehen.	мы хотим.
+У тебя очень {красивое|красивый} платье!	Du hast ein sehr schönes Kleid!	платье ist sächlich → -ое.
+Это мой {любимый|любимый} фильм.	Das ist mein Lieblingsfilm.	фильм ist männlich → -ый.
+Сегодня {хороший|хороший} день.	Heute ist ein guter Tag.	день ist männlich → -ий.
+У меня {новая|новый} работа.	Ich habe einen neuen Job.	работа ist weiblich → -ая.
+Мы купили {новую|новый} машину.	Wir haben ein neues Auto gekauft.	Akkusativ weiblich: -ую.
+Я живу в {большом|большой} доме.	Ich wohne in einem großen Haus.	в + Präpositiv, männlich: -ом.
+Я люблю {русскую|русский} музыку.	Ich mag russische Musik.	Akkusativ weiblich: -ую.
+Я читаю {интересную|интересный} книгу.	Ich lese ein interessantes Buch.	Akkusativ weiblich: -ую.
+Это очень {старый|старый} город.	Das ist eine sehr alte Stadt.	город ist männlich → -ый.
+У меня {плохое|плохой} настроение.	Ich bin schlecht gelaunt.	настроение ist sächlich → -ое.
+У меня {хорошее|хороший} настроение.	Ich bin gut gelaunt.	настроение ist sächlich → -ее.
+Спасибо за {вкусный|вкусный} ужин!	Danke für das gute Abendessen!	за + Akkusativ, männlich (unbelebt) = Nominativ.
+Желаю тебе {хорошего|хороший} дня!	Ich wünsche dir einen schönen Tag!	желать + Genitiv: -его.
+{Спокойной|спокойный} ночи!	Gute Nacht!	Genitiv weiblich: -ой.
+{Приятного|приятный} аппетита!	Guten Appetit!	Genitiv männlich: -ого.
+{Доброе|добрый} утро!	Guten Morgen!	утро ist sächlich → -ое.
+{Добрый|добрый} вечер!	Guten Abend!	вечер ist männlich → -ый.
+Я живу {в|в|на,из,к} Австрии.	Ich wohne in Österreich.	в + Präpositiv = wo?
+Мы встретимся {у|у|к,из,о} метро.	Wir treffen uns bei der U-Bahn.	у + Genitiv = bei.
+Книга лежит {на|на|к,из,о} столе.	Das Buch liegt auf dem Tisch.	на + Präpositiv = auf.
+Я иду {к|к|у,на,о} другу.	Ich gehe zu einem Freund.	к + Dativ = zu (Personen).
+Я приехал {из|из|в,на,к} Вены.	Ich bin aus Wien gekommen.	из + Genitiv = aus.
+Я пришёл {с|с|в,на,к} работы.	Ich bin von der Arbeit gekommen.	с + Genitiv = von (Gegenstück zu на).
+Это подарок {для|для|о,на,к} тебя.	Das ist ein Geschenk für dich.	для + Genitiv = für.
+Мы говорили {о|о|к,у,из} фильме.	Wir haben über den Film gesprochen.	о + Präpositiv = über.
+Я сделаю это {через|через|о,у,к} час.	Ich mache das in einer Stunde.	через = in (Zeit ab jetzt).
+Кофе {без|без|в,на,у} сахара, пожалуйста.	Kaffee ohne Zucker, bitte.	без + Genitiv = ohne.
+Я гуляю {по|по|в,на,из} городу.	Ich spaziere durch die Stadt.	по + Dativ = durch / entlang.
+Аптека {за|за|на,в,по} углом.	Die Apotheke ist um die Ecke.	за углом = um die Ecke (Instrumental).
+Я работаю {до|до|в,на,о} шести.	Ich arbeite bis sechs.	до + Genitiv = bis.
+Позвони {после|после|в,на,к} обеда.	Ruf nach dem Mittagessen an.	после + Genitiv = nach.
+Мы ехали {на|на|у,о,из} такси.	Wir sind mit dem Taxi gefahren.	Verkehrsmittel: на.
+Как {тебя|ты} зовут?	Wie heißt du?	Akkusativ: тебя.
+{Меня|я} зовут Агнес.	Ich heiße Agnes.	Akkusativ: меня.
+Как у {тебя|ты} дела?	Wie geht's dir?	у + Genitiv: у тебя.
+У {меня|я} всё хорошо.	Bei mir ist alles gut.	у + Genitiv: у меня.
+Я приду {к|к|у,в,на} тебе вечером.	Ich komme am Abend zu dir.	к + Dativ.
+Я подарю {ей|она|она,ней,неё} цветы.	Ich schenke ihr Blumen.	кому? → Dativ: ей.
+Я давно не видел {его|он}.	Ich habe ihn lange nicht gesehen.	Akkusativ: его.
+Спроси {их|они}.	Frag sie.	Akkusativ: их.
+Мы говорили о {нём|он}.	Wir haben über ihn gesprochen.	о + Präpositiv: о нём.
+Пойдём с {нами|мы}!	Komm mit uns!	с + Instrumental: нами.
+Это {моя|мой} подруга.	Das ist meine Freundin.	подруга ist weiblich → моя.
+Где {твои|твой} ключи?	Wo sind deine Schlüssel?	Mehrzahl → твои.
+Это {наш|наш} дом.	Das ist unser Haus.	дом ist männlich → наш.
+Я забыл {свой|свой} телефон.	Ich habe mein Handy vergessen.	Akkusativ männlich (unbelebt): свой.

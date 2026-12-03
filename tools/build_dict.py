@@ -101,3 +101,101 @@ for c in range(0, N, CHUNK):
 first = json.load(open(f'{out_dir}/forms/0.json', encoding='utf-8'))
 assert len(first) == CHUNK and first[0]['de'] and first[0]['t'] == 'n', first[0]
 print(f'{N} words, {N // CHUNK} form chunks', file=sys.stderr)
+
+# ---- everyday sentences (tools/sentences.txt) -> <site-dir>/sentences.json ----
+# Distractors for the gap come from the other forms of the gap word, so every exercise tests an ending or form;
+# the script also checks that the written answer really is a form of its lemma.
+PREPS = ['в', 'на', 'о', 'с', 'к', 'у', 'из', 'до', 'по', 'за', 'без', 'для', 'через', 'после', 'от', 'под']
+CLOSED = {  # pronoun / possessive forms are not in the CSV tables
+    'я': 'я меня мне мной', 'ты': 'ты тебя тебе тобой', 'он': 'он его ему им нём него',
+    'она': 'она её ей ней неё', 'мы': 'мы нас нам нами', 'вы': 'вы вас вам вами', 'они': 'они их им ими них',
+    'мой': 'мой моя моё мои моего моей моему моим', 'твой': 'твой твоя твоё твои твоего твоей твоему твоим',
+    'наш': 'наш наша наше наши нашего нашей нашему', 'быть': 'буду будешь будет будем будете будут', 'свой': 'свой своя своё свои своего своей своему',
+}
+plain = lambda s: s.split(',')[0].replace("'", '').strip()
+norm_k = lambda s: s.lower().replace('ё', 'е')
+
+all_rows = {}
+for name in PRIO:
+    with open(f'{src}/{name}.csv', encoding='utf-8') as f:
+        for row in csv.DictReader(f, delimiter='\t'):
+            k = norm_k(row['bare'].strip())
+            if k and (k not in all_rows or PRIO[name] < PRIO[all_rows[k][0]]) and clean(row.get('translations_de')):
+                all_rows[k] = (name, row)
+
+def form_lists(lemma):
+    """Groups of forms of a lemma; the group holding the answer gives the best distractors."""
+    k = norm_k(lemma)
+    if k in CLOSED:
+        return [CLOSED[k].split()]
+    if k not in all_rows:
+        return None
+    d = forms(*all_rows[k])
+    if d['t'] == 'n':
+        return [[plain(x) for x in d.get('sg', [])], [plain(x) for x in d.get('pl', [])]]
+    if d['t'] == 'v':
+        return [[plain(x) for x in d.get('pres', [])] + [plain(all_rows[k][1]['bare'])], [plain(x) for x in d.get('past', [])], [plain(x) for x in d.get('imp', [])]]
+    if d['t'] == 'a':
+        rows_ = d.get('decl', [])
+        return [[plain(x) for x in r] for r in rows_] + [[plain(r[g]) for r in rows_] for g in range(4)]
+    return None
+
+# every form of the dictionary words -> lemma, to find which words a sentence uses
+form2lemma = {}
+for acc, pos, de, extra, bare, name, row in words:
+    k = norm_k(bare)
+    groups = form_lists(bare) or []
+    for g in groups:
+        for x in g:
+            form2lemma.setdefault(norm_k(x), k)
+    form2lemma.setdefault(k, k)
+for k, v in CLOSED.items():
+    for x in v.split():
+        form2lemma.setdefault(norm_k(x), k)
+
+sents, problems = [], []
+for ln in open(os.path.join(os.path.dirname(__file__), 'sentences.txt'), encoding='utf-8'):
+    if not ln.strip() or ln.startswith('#'):
+        continue
+    ru, de, rule = ln.rstrip('\n').split('\t')
+    m = re.search(r'\{([^|}]+)\|([^|}]+)(?:\|([^}]+))?\}', ru)
+    ok, lemma, fixed = m.group(1), m.group(2), m.group(3)
+    full = ru[:m.start()] + ok + ru[m.end():]
+    if fixed:  # hand-picked distractors where another form would also be correct (e.g. окна, Не волнуйтесь)
+        wrong = fixed.split(',')
+        if ok in wrong or (norm_k(lemma) not in PREPS and form_lists(lemma) is None):
+            problems.append(f'bad fixed distractors: {ru}'); continue
+    elif norm_k(lemma) in PREPS:
+        wrong = [p for p in PREPS if p != ok.lower()]
+    else:
+        groups = form_lists(lemma)
+        if groups is None:
+            problems.append(f'unknown lemma {lemma}: {ru}'); continue
+        hit = [g for g in groups if ok.lower() in [x.lower() for x in g]]
+        if not hit:
+            problems.append(f'{ok} is not a form of {lemma}: {ru}'); continue
+        # the same case in the other number is often also correct (сдал экзамен / экзамены): never offer it
+        same_case = set()
+        if norm_k(lemma) in all_rows and forms(*all_rows[norm_k(lemma)])['t'] == 'n' and len(groups) == 2:
+            sg, pl = groups
+            for i in range(min(len(sg), len(pl))):
+                if sg[i].lower() == ok.lower(): same_case.add(pl[i].lower())
+                if pl[i].lower() == ok.lower(): same_case.add(sg[i].lower())
+        wrong = []
+        for g in hit + groups:
+            for x in g:
+                if x and x.lower() != ok.lower() and norm_k(x) != norm_k(ok) and x.lower() not in same_case and x not in wrong:
+                    wrong.append(x)
+        if ok[0].isupper():
+            wrong = [w[0].upper() + w[1:] for w in wrong]
+    if len(wrong) < 2:
+        problems.append(f'too few distractors for {ok}: {ru}'); continue
+    toks = [norm_k(t) for t in re.findall(r'[А-Яа-яЁё-]+', full)]
+    lems = sorted({form2lemma[t] for t in toks if t in form2lemma} | {norm_k(lemma)})
+    sents.append({'ru': ru[:m.start()] + '_' + ru[m.end():], 'ok': ok, 'wr': wrong[:6], 'full': full, 'de': de, 'rule': rule, 'lems': lems})
+
+if problems:
+    sys.exit('sentences.txt:\n  ' + '\n  '.join(problems))
+with open(f'{out_dir}/sentences.json', 'w', encoding='utf-8') as f:
+    json.dump(sents, f, ensure_ascii=False, separators=(',', ':'))
+print(f'{len(sents)} sentences', file=sys.stderr)

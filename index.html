@@ -558,40 +558,21 @@ async function showWord(r){
  wvc.innerHTML=h;
 }
 // ---- saved words ----
-// Grammar drills generated from a word's forms (forms/*.json): case endings, verb forms, adjective agreement, short sentences.
-const cf=s=>(s||'').split(',')[0].replace(/'/g,'').trim();
-const dw=w=>w.de.split(/[;,(]/)[0].trim();
-const NT=[[1,'без _','ohne','без + Genitiv'],[3,'Я вижу _.','ich sehe','видеть + Akkusativ'],[4,'с _','mit','с (mit) + Instrumental'],[5,'Мы говорим о _.','wir sprechen über','о + Präpositiv'],[2,'Я иду к _.','ich gehe zu','к + Dativ']];
-const PRON=[['Я','ich'],['Ты','du'],['Он','er'],['Мы','wir'],['Вы','ihr / Sie'],['Они','sie']];
-const ADJN=[['дом','Haus','männlich'],['книга','Buch','weiblich'],['окно','Fenster','sächlich'],['друзья','Freunde','Mehrzahl']];
-function gap(sent,ok,forms,de,ex){
- const wr=[...new Set(forms.map(cf).filter(x=>x&&x!==ok))].slice(0,3);
- if(!ok||wr.length<2)return [];
- const g=[sent,ok,wr,de,ex];return [{t:'gap',g,p:[sent.replace('_',ok),'',de,ex]}];
-}
-function wordDrills(w,f){
- if(!f)return [];const d=dw(w),out=[];
- if(f.t==='n'&&f.sg&&!f.indecl){
-  for(const [i,t,de,ex] of shuf(NT).slice(0,2))out.push(...gap(t,cf(f.sg[i]),f.sg,`${de} … „${d}“`,`${ex}: ${cf(f.sg[0])} → ${cf(f.sg[i])}`));
-  const poss={m:'мой',f:'моя',n:'моё',p:'мои'}[w.p];
-  if(poss)out.push({t:'build',p:[`Это ${poss} ${cf(f.sg[0])||w.bare}.`,'',`Das ist mein(e) „${d}“.`,`${poss}: ${w.p==='m'?'männlich':w.p==='f'?'weiblich':w.p==='n'?'sächlich':'Mehrzahl'}`]});
- }else if(f.t==='v'){
-  if(f.pres){const i=pick([0,1,2,3,5]);out.push(...gap(`${PRON[i][0]} _.`,cf(f.pres[i]),f.pres,`${PRON[i][1]} … „${d}“${w.p==='vp'?' (Zukunft)':''}`,`${PRON[i][0].toLowerCase()} → ${cf(f.pres[i])}${w.p==='vp'?' – vollendet, also Zukunft':''}`))}
-  if(f.past){const i=pick([0,1,3]),who=[['Вчера он _.','gestern … er'],['Вчера она _.','gestern … sie (f.)'],,['Вчера они _.','gestern … sie (Pl.)']][i];out.push(...gap(who[0],cf(f.past[i]),f.past,`${who[1]} „${d}“`,`Vergangenheit ${['männlich: -л','weiblich: -ла','','Mehrzahl: -ли'][i]}`))}
- }else if(f.t==='a'&&f.decl){
-  const [n,nd,gn]=pick(ADJN),gi=ADJN.findIndex(x=>x[0]===n);
-  out.push(...gap(`_ ${n}`,cf(f.decl[0][gi]),f.decl[0],`„${d}“ + ${nd}`,`${n} ist ${gn} → ${cf(f.decl[0][gi])}`));
-  out.push(...gap('Мы живём в _ доме.',cf(f.decl[5][0]),f.decl.map(r=>r[0]),`Wir wohnen in einem Haus (${d}).`,`в + Präpositiv, männlich: -ом / -ем`));
- }
- return out;
-}
+// Everyday sentences (sentences.json, built from tools/sentences.txt): gap = pick the right form, build = order the words.
+let SENT=null;
+const sentEx=(x,kind)=>kind==='gap'?{t:'gap',g:[x.ru,x.ok,shuf(x.wr).slice(0,3),x.de,x.rule],p:[x.full,'',x.de,x.rule]}:{t:'build',p:[x.full,'',x.de,x.rule]};
 async function practiceSaved(btn){
  btn.disabled=true;
- const ws=shuf(S.saved.map(k=>D[DK.get(k)-1]).filter(Boolean)).slice(0,6);
- const fs=await Promise.all(ws.map(w=>chunk(Math.floor((w.r-1)/500)).then(c=>c[(w.r-1)%500]).catch(()=>null)));
+ try{SENT=SENT||await fetch('sentences.json').then(r=>{if(!r.ok)throw r.status;return r.json()})}catch(e){SENT=[]}
  btn.disabled=false;
+ const ws=shuf(S.saved.map(k=>D[DK.get(k)-1]).filter(Boolean)).slice(0,6);
+ const used=new Set(),extra=[];
+ // up to two real sentences per saved word: first fill the gap, then build it
+ for(const w of ws)for(const [i,x] of shuf(SENT.filter(x=>x.lems.includes(w.k)&&!used.has(x))).slice(0,2).entries()){used.add(x);extra.push(sentEx(x,i?'build':'gap'))}
+ // top up with other everyday sentences, so every session has enough grammar
+ for(const x of shuf(SENT.filter(x=>!used.has(x))).slice(0,Math.max(0,8-extra.length)))extra.push(sentEx(x,pick(['gap','gap','build'])));
  const items=ws.map(w=>[w.acc,w.tr,w.de]);
- start(-1,{id:'saved',u:{name:'Gemerkt',c:'#f0625a',p:items},items,extra:ws.flatMap((w,i)=>wordDrills(w,fs[i]))});
+ start(-1,{id:'saved',u:{name:'Gemerkt',c:'#f0625a',p:items},items,extra});
 }
 function renderSaved(){
  if($('#t-saved').hidden)return;
@@ -599,7 +580,7 @@ function renderSaved(){
  if(!n){$('#saved').innerHTML=`<p class="empty">Tipp im Wörterbuch auf den Stern bei einem Wort, um es hier zu sammeln.</p>`;return}
  if(!D||!D.length){loadDict();$('#saved').innerHTML='<p class="empty">Wird geladen …</p>';return}
  const list=S.saved.map(k=>D[DK.get(k)-1]).filter(Boolean);
- $('#saved').innerHTML=(list.length>=3?`<div class="card prac"><div><b>Gemerkte Wörter üben</b><small>${Math.min(6,list.length)} Wörter: übersetzen, Endungen, Sätze bauen</small></div><button id="prac">Üben</button></div>`:`<p class="hint">Ab 3 gemerkten Wörtern kannst du sie hier üben.</p>`)+`<ul class="list">${list.map(wrow).join('')}</ul>`;
+ $('#saved').innerHTML=(list.length>=3?`<div class="card prac"><div><b>Gemerkte Wörter üben</b><small>${Math.min(6,list.length)} Wörter: übersetzen und Alltagssätze mit Endungen und Präpositionen</small></div><button id="prac">Üben</button></div>`:`<p class="hint">Ab 3 gemerkten Wörtern kannst du sie hier üben.</p>`)+`<ul class="list">${list.map(wrow).join('')}</ul>`;
 }
 $('#saved').onclick=e=>{const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const b=e.target.closest('[data-s]');if(b)return say(b.dataset.s);if(e.target.closest('#prac'))return practiceSaved(e.target.closest('#prac'));
  const w=e.target.closest('[data-w]');if(w)openWord(+w.dataset.w)};
