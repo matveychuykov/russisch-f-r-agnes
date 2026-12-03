@@ -188,6 +188,10 @@ body.kbo .app{padding-bottom:320px}
 .mt{padding:12px;min-height:60px;font-size:17px;text-align:center}
 .mt.ok{opacity:.35;border-color:var(--ok);cursor:default}
 .mt.no{border-color:var(--bad);animation:shake .3s}
+.gs{font-size:clamp(24px,5.5vw,30px);font-weight:700;line-height:1.35;margin-bottom:8px}
+.blank{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--lc);margin:0 4px;text-align:center;line-height:1.1}
+.blank.fill{color:var(--lc);min-width:0;padding:0 2px}
+.gde{color:var(--mut);font-size:17px;margin-bottom:22px}
 .typed{min-height:62px;background:var(--card);border-radius:16px;padding:14px 16px;font-size:26px;font-weight:700;margin-bottom:16px;overflow-wrap:anywhere}
 .caret{display:inline-block;width:2px;height:1.1em;background:var(--lc);vertical-align:-.15em;margin-left:2px;animation:blink 1s steps(1) infinite}
 .kb{display:grid;gap:6px;user-select:none;-webkit-user-select:none}
@@ -370,8 +374,62 @@ if(!Array.isArray(S.saved))S.saved=[];
 const save=()=>{try{localStorage.setItem('poyekhali',JSON.stringify(S))}catch(e){}};
 
 // lessons: 4 phrases per station
+// Grammatik pro Thema: [Satz mit _, richtig, [falsch…], Deutsch, Erklärung]
+const G=[
+ [['Как _ зовут?','тебя',['ты','тебе','твой'],'Wie heißt du?','Wörtlich „Wie nennt man dich?“ – Akkusativ von ты ist тебя.'],
+  ['_ зовут Анна.','Меня',['Я','Мне','Мой'],'Ich heiße Anna.','Akkusativ von я ist меня.'],
+  ['Как у _ дела?','вас',['вы','вам','ваш'],'Wie geht es Ihnen?','у + Genitiv: у вас = bei Ihnen.'],
+  ['Это _ брат.','мой',['моя','моё','мои'],'Das ist mein Bruder.','брат ist männlich → мой.'],
+  ['Это _ мама.','моя',['мой','моё','мои'],'Das ist meine Mama.','мама ist weiblich → моя.'],
+  ['Спасибо _ помощь!','за',['на','для','о'],'Danke für die Hilfe!','спасибо за + Akkusativ.'],
+  ['Ты говоришь _?','по-русски',['русский','русского','русскому'],'Sprichst du Russisch?','Sprache sprechen: по- + -ски (по-русски, по-немецки).'],
+  ['Рад тебя _!','видеть',['вижу','видит','видел'],'Freut mich, dich zu sehen!','Nach рад steht der Infinitiv.'],
+  ['Это _ окно.','моё',['мой','моя','мои'],'Das ist mein Fenster.','окно endet auf -о → sächlich → моё.']],
+ [['Можно _, пожалуйста?','воду',['вода','воды','водой'],'Kann ich Wasser haben, bitte?','Akkusativ: -а wird zu -у.'],
+  ['Чай без _.','сахара',['сахар','сахаром','сахару'],'Tee ohne Zucker.','без + Genitiv.'],
+  ['Кофе с _.','молоком',['молоко','молока','молоку'],'Kaffee mit Milch.','с (mit) + Instrumental: -о → -ом.'],
+  ['Я _ пиццу.','хочу',['хочет','хочешь','хотим'],'Ich will Pizza.','я хочу, ты хочешь, он хочет.'],
+  ['Ты _ кофе?','будешь',['буду','будет','будем'],'Nimmst du einen Kaffee?','Beim Bestellen: Ты будешь …? = Nimmst du …?'],
+  ['Я люблю _.','рыбу',['рыба','рыбы','рыбой'],'Ich mag Fisch.','любить + Akkusativ: -а → -у.'],
+  ['Две _ воды, пожалуйста.','бутылки',['бутылка','бутылок','бутылку'],'Zwei Flaschen Wasser, bitte.','Nach 2, 3, 4 steht der Genitiv Singular.'],
+  ['Это очень _ суп.','вкусный',['вкусная','вкусное','вкусные'],'Das ist eine sehr gute Suppe.','суп ist männlich → -ый.']],
+ [['Я живу _ Вене.','в',['на','из','к'],'Ich wohne in Wien.','в + Präpositiv = wo?'],
+  ['Мы живём в _.','Москве',['Москва','Москву','Москвы'],'Wir wohnen in Moskau.','Präpositiv: -а → -е.'],
+  ['Я еду _ метро.','на',['в','с','по'],'Ich fahre mit der U-Bahn.','Verkehrsmittel: на + Präpositiv (на метро, на автобусе).'],
+  ['Мы едем на _.','автобусе',['автобус','автобуса','автобусом'],'Wir fahren mit dem Bus.','на + Präpositiv: Endung -е.'],
+  ['Я иду _ работу.','на',['в','из','к'],'Ich gehe zur Arbeit.','работа geht mit на: на работу (wohin), на работе (wo).'],
+  ['Аптека _ углом.','за',['на','в','под'],'Die Apotheke ist um die Ecke.','за углом = um die Ecke (за + Instrumental).'],
+  ['Как доехать _ центра?','до',['в','на','к'],'Wie komme ich ins Zentrum?','до + Genitiv = bis zu.'],
+  ['Завтра я _ в Вену.','еду',['иду','хожу','езжу'],'Morgen fahre ich nach Wien.','ехать = mit einem Fahrzeug, идти = zu Fuß.']],
+ [['Я из _.','Австрии',['Австрия','Австрию','Австрией'],'Ich komme aus Österreich.','из + Genitiv: -ия → -ии.'],
+  ['Мне _ Москва.','нравится',['нравятся','нравлюсь','нравишься'],'Mir gefällt Moskau.','Москва ist Einzahl → нравится.'],
+  ['Мне нравятся _ фильмы.','русские',['русский','русская','русское'],'Mir gefallen russische Filme.','Mehrzahl → -ие.'],
+  ['_ двадцать лет.','Мне',['Я','Меня','Мой'],'Ich bin zwanzig.','Alter mit Dativ: мне … лет.'],
+  ['Ей двадцать два _.','года',['год','лет','году'],'Sie ist 22.','Nach 1: год, nach 2–4: года, ab 5: лет.'],
+  ['Ты _ по-немецки?','говоришь',['говорю','говорит','говорим'],'Sprichst du Deutsch?','ты → Endung -ешь / -ишь.'],
+  ['Мы _ в Клагенфурте.','живём',['живу','живёт','живут'],'Wir wohnen in Klagenfurt.','мы → Endung -ем / -ём.'],
+  ['Я думаю _ тебе.','о',['в','на','к'],'Ich denke an dich.','думать о + Präpositiv.']],
+ [['Давай _ в кино!','пойдём',['пойду','пойдёшь','пойдёт'],'Gehen wir ins Kino!','давай + wir-Form: давай пойдём.'],
+  ['Не _!','переживай',['переживаю','переживает','переживать'],'Mach dir keine Sorgen!','Verneinter Imperativ: не + unvollendeter Imperativ.'],
+  ['Вчера мы _ до утра.','гуляли',['гулял','гуляла','гуляло'],'Gestern waren wir bis in die Früh unterwegs.','Vergangenheit Mehrzahl: -ли.'],
+  ['Это так _!','круто',['крутой','крутая','крутые'],'Das ist so cool!','Nach это так steht die Form auf -о.'],
+  ['Пиши _ в WhatsApp!','мне',['меня','мной','я'],'Schreib mir auf WhatsApp!','писать кому? → Dativ: мне.'],
+  ['Давай встретимся _ субботу.','в',['на','по','к'],'Treffen wir uns am Samstag.','Wochentage: в + Akkusativ (в субботу).'],
+  ['Я опаздываю _ десять минут.','на',['в','за','через'],'Ich bin zehn Minuten zu spät.','опаздывать на + Zeitspanne.'],
+  ['Увидимся _ неделю!','через',['на','за','в'],'Wir sehen uns in einer Woche!','через = in (Zeit ab jetzt).'],
+  ['Ну ты _!','даёшь',['даю','даёт','дать'],'Na du bist mir eine!','Feste Wendung: Ну ты даёшь! = Krass / Na hör mal!']],
+ [['_ холодно.','Мне',['Я','Меня','Мой'],'Mir ist kalt.','Zustände: Dativ + Form auf -о (мне холодно).'],
+  ['Ей _.','скучно',['скучный','скучная','скучать'],'Ihr ist fad.','Zustand: Form auf -о.'],
+  ['Он очень _.','устал',['устала','устало','устали'],'Er ist sehr müde.','Vergangenheit, männlich: -л.'],
+  ['Она очень _.','устала',['устал','устало','устали'],'Sie ist sehr müde.','Vergangenheit, weiblich: -ла.'],
+  ['Мы _ тебя видеть!','рады',['рад','рада','радо'],'Wir freuen uns, dich zu sehen!','Mehrzahl: рады.'],
+  ['Я скучаю _ тебе.','по',['о','к','на'],'Ich vermisse dich.','скучать по + Dativ.'],
+  ['Я боюсь _.','собак',['собаки','собакам','собаками'],'Ich habe Angst vor Hunden.','бояться + Genitiv (Mehrzahl: собак).'],
+  ['Я _ тебя.','люблю',['любишь','любит','любим'],'Ich liebe dich.','я → Endung -ю: я люблю.']]
+];
+U.forEach((u,i)=>u.g=G[i]);
 const L=[];
-U.forEach((u,ui)=>{for(let i=0;i<u.p.length;i+=4)L.push({id:ui+'-'+i/4,u,ui,items:u.p.slice(i,i+4)})});
+U.forEach((u,ui)=>{const n=Math.ceil(u.p.length/4);for(let i=0;i<u.p.length;i+=4)L.push({id:ui+'-'+i/4,u,ui,items:u.p.slice(i,i+4),g:u.g.filter((x,j)=>j%n===i/4)})});
 const open=i=>i===0||!!S.done[L[i-1].id];
 const title=l=>l.items.slice(0,2).map(p=>p[2].split(' / ')[0]).join(', ');
 const streakNow=()=>{const y=new Date();y.setDate(y.getDate()-1);return S.last===ymd(new Date())||S.last===ymd(y)?S.streak:0};
@@ -536,7 +594,8 @@ function start(gi,custom){
  gi0=gi;lesson=custom||L[gi];const it=lesson.items;
  const first=it.map(p=>({t:'ru2de',p,neu:true}));
  const second=shuf(it).map(p=>({t:pick(p[0].includes(' ')?['de2ru','hear','build','type']:['de2ru','hear','type','type']),p}));
- Q=[...first,{t:'match',items:it},...second];qi=0;hp=5;good=0;
+ const gram=(lesson.g||[]).map(g=>({t:'gap',g,p:[g[0].replace('_',g[1]),'',g[3],g[4]]}));
+ Q=[...first,{t:'match',items:it},...shuf([...second,...gram])];qi=0;hp=5;good=0;
  ov.style.setProperty('--lc',lesson.u.c);ov.hidden=false;document.body.style.overflow='hidden';show();
 }
 function close(){ov.hidden=true;document.body.style.overflow='';speechSynthesis?.cancel?.();renderHome()}
@@ -558,6 +617,9 @@ function show(){
   const extra=shuf([...new Set(lesson.u.p.flatMap(p=>norm(p[0]).split(' ')))].filter(x=>!w.includes(x))).slice(0,2);
   q.bank=shuf(w.concat(extra)).map(t=>({t,used:false}));q.sel=[];
   h=`<p class="k">Übersetze ins Russische</p><div class="de">${q.p[2]}</div><div class="ans" id="ans"></div><div class="bank" id="bank"></div>`;
+ }else if(q.t==='gap'){
+  q.o=shuf([q.g[1],...q.g[2]]);
+  h=`<p class="k">Ergänze den Satz</p><div class="gs">${esc(q.g[0]).replace('_','<span class="blank">&nbsp;</span>')}</div><div class="gde">${esc(q.g[3])}</div><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span>${i+1}</span><div>${esc(o)}</div></button>`).join('')}</div>`;
  }else if(q.t==='type'){
   q.v='';
   h=`<p class="k">Schreib es auf Russisch</p><div class="de">${q.p[2]}</div><div class="typed" id="typed"></div>${kbd(true)}`;
@@ -608,10 +670,11 @@ function check(){
  const q=Q[qi];let ok,typo=false;
  if(q.t==='type'){const a=n2(q.v),b=n2(q.p[0]);ok=a===b;if(!ok&&b.length>4&&lev(a,b)<=1)ok=typo=true}
  else if(q.t==='build')ok=q.sel.map(t=>t.t).join(' ')===norm(q.p[0]);
+ else if(q.t==='gap'){ok=q.o[picked]===q.g[1];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');if(q.o[i]===q.g[1])x.classList.add('right');else if(i===picked)x.classList.add('wrong')});const bl=ex.querySelector('.blank');if(bl){bl.textContent=q.g[1];bl.classList.add('fill')}}
  else{ok=q.o[picked][q.f]===q.p[q.f];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');if(q.o[i][q.f]===q.p[q.f])x.classList.add('right');else if(i===picked)x.classList.add('wrong')})}
- if(ok)good++;else{hp--;hpEl.textContent=hp;Q.push({t:q.t,p:q.p})} // wrong ones come back at the end
+ if(ok)good++;else{hp--;hpEl.textContent=hp;Q.push({t:q.t,p:q.p,g:q.g})} // wrong ones come back at the end
  ft.className=ok?'ok':'bad';
- fb.innerHTML=`<b>${typo?'Fast! Kleiner Tippfehler.':ok?pick(['Richtig!','Passt!','Super!','Genau!','Molodez!']):'Nicht ganz.'}</b><div class="sol"><strong>${q.p[0]}</strong> <i>${q.p[1]}</i> – ${q.p[2]}</div>${q.p[3]?`<p class="note">${q.p[3]}</p>`:''}${mnote(q.p[0])}`;
+ fb.innerHTML=`<b>${typo?'Fast! Kleiner Tippfehler.':ok?pick(['Richtig!','Passt!','Super!','Genau!','Molodez!']):'Nicht ganz.'}</b><div class="sol"><strong>${q.p[0]}</strong>${q.p[1]?` <i>${q.p[1]}</i>`:''} – ${q.p[2]}</div>${q.p[3]?`<p class="note">${q.p[3]}</p>`:''}${mnote(q.p[0])}`;
  say(q.p[0]);state='next';go.textContent=hp<=0?'Ergebnis':'Weiter';go.disabled=false;
 }
 function finish(w){
