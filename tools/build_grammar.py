@@ -33,7 +33,7 @@ for n, ln in enumerate(open(os.path.join(os.path.dirname(__file__), 'grammar.txt
         topics[-1]['text'].append(st(ln.strip()))
 
 for t in topics:
-    if len(t['ex']) < 4: problems.append(f'{t["id"]} {t["title"]}: only {len(t["ex"])} exercises')
+    if len(t['ex']) != 10: problems.append(f'{t["id"]} {t["title"]}: only {len(t["ex"])} exercises')
     if t['table'] and len({len(r) for r in t['table']}) != 1: problems.append(f'{t["id"]} {t["title"]}: table rows differ in length')
 if problems:
     sys.exit('grammar.txt:\n  ' + '\n  '.join(problems))
