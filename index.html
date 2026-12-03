@@ -430,7 +430,7 @@ const G=[
 U.forEach((u,i)=>u.g=G[i]);
 const L=[];
 U.forEach((u,ui)=>{const n=Math.ceil(u.p.length/4);for(let i=0;i<u.p.length;i+=4)L.push({id:ui+'-'+i/4,u,ui,items:u.p.slice(i,i+4),g:u.g.filter((x,j)=>j%n===i/4)})});
-const open=i=>i===0||!!S.done[L[i-1].id];
+const open=()=>true; // all topics unlocked
 const title=l=>l.items.slice(0,2).map(p=>p[2].split(' / ')[0]).join(', ');
 const streakNow=()=>{const y=new Date();y.setDate(y.getDate()-1);return S.last===ymd(new Date())||S.last===ymd(y)?S.streak:0};
 
