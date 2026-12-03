@@ -236,6 +236,79 @@ if pairs_file:
         examples[l] = [[ru, de, t] for _, ru, de, t in pick_]
     print(f'examples for {len(examples)} of {N} words', file=sys.stderr)
 
+# ---- part-of-speech drills: real Tatoeba sentences, the word blanked, other forms of it as answers ----
+# drills-<n|v|a|p|x>.json: the 1000 most frequent words of each part of speech, in frequency order.
+PREP_CASES = {'в': [3, 5], 'во': [3, 5], 'на': [3, 5], 'за': [3, 4], 'под': [3, 4], 'с': [1, 4], 'со': [1, 4], 'по': [2, 3, 5]}
+CASE_DE = ['Nominativ', 'Genitiv', 'Dativ', 'Akkusativ', 'Instrumental', 'Präpositiv']
+PERS = ['я-Form', 'ты-Form', 'он/она-Form', 'мы-Form', 'вы-Form', 'они-Form']
+GEN_DE = ['männlich', 'weiblich', 'sächlich', 'Mehrzahl']
+def cap_like(ok, xs): return [x[0].upper() + x[1:] for x in xs] if ok[0].isupper() else xs
+def gap_in(ru, t):
+    m = re.search(r'(?<![А-Яа-яЁё])' + re.escape(t) + r'(?![А-Яа-яЁё])', ru)
+    return ru[:m.start()] + '_' + ru[m.end():] if m else None
+
+def drill(w, d, ex):
+    acc, pos, de, extra, bare, name, row = w
+    ru, de_s, t = ex
+    lo = norm_k(t)
+    lem = f"{plain(acc)} ({re.split(r'[;,]', re.sub(r'\(.*?\)', '', de))[0].strip()})"
+    if d['t'] == 'n':
+        sg, pl = [plain(x) for x in d.get('sg', [])], [plain(x) for x in d.get('pl', [])]
+        grp, num = (sg, 'Singular') if lo in map(norm_k, sg) else (pl, 'Plural') if lo in map(norm_k, pl) else (None, '')
+        if not grp: return None
+        cases = [CASE_DE[i] for i, x in enumerate(grp) if norm_k(x) == lo]
+        # after в/на/за/под/с/по more than one case can be right (в лабораторию / в лаборатории): drop those
+        prev = re.findall(r'([А-Яа-яЁё]+)\s+' + re.escape(t) + r'(?![А-Яа-яЁё])', ru)
+        open_cases = PREP_CASES.get(norm_k(prev[0]), []) if prev else []
+        wr = [x for i, x in enumerate(grp) if x and norm_k(x) != lo and i not in open_cases]
+        rule = f"{lem} → {t.lower()}: {' / '.join(cases)} {num}"
+    elif d['t'] == 'v':
+        pres, past, inf = [plain(x) for x in d.get('pres', [])], [plain(x) for x in d.get('past', [])], plain(bare)
+        if lo in map(norm_k, pres):
+            i = [norm_k(x) for x in pres].index(lo)
+            wr = [x for x in pres if x and norm_k(x) != lo]
+            rule = f"{lem} → {t.lower()}: {PERS[i]}" + (' (Zukunft)' if pos == 'vp' else '')
+        elif lo == norm_k(inf):
+            wr = [x for x in pres if x][:3]
+            rule = f"{lem} → {t.lower()}: Infinitiv"
+        # past forms are skipped: other genders or tenses would often fit too (я сказал / сказала, что ты ушёл / уйдёшь)
+        else:
+            return None
+        wr = [x for x in dict.fromkeys(wr) if norm_k(x) != lo]
+    elif d['t'] == 'a':
+        decl = [[plain(x) for x in r] for r in d.get('decl', [])]
+        at = [(c, g) for c, r in enumerate(decl) for g, x in enumerate(r) if norm_k(x) == lo]
+        if not at: return None
+        cand = [decl[c2][g] for c, g in at for c2 in range(len(decl))] + [decl[c][g2] for c, g in at for g2 in range(4)]
+        wr = [x for x in dict.fromkeys(cand) if x and norm_k(x) != lo]
+        rule = f"{lem} → {t.lower()}: " + ' / '.join(dict.fromkeys(f'{CASE_DE[c]} {GEN_DE[g]}' for c, g in at[:2]))
+    else:
+        return None
+    wr = list(dict.fromkeys(wr))
+    gs = gap_in(ru, t)
+    if not gs or len(wr) < 2: return None
+    return [gs, t, cap_like(t, wr[:6]), de_s, rule]
+
+if pairs_file:
+    groups = {'n': [], 'v': [], 'a': [], 'p': [], 'x': []}
+    for w in words:
+        k = norm_k(w[4]); d = forms(w[5], w[6]); kind = {'nouns': 'n', 'verbs': 'v', 'adjectives': 'a'}.get(w[5], 'p' if k in CLOSED else 'x')
+        if len(groups[kind]) >= 1000: continue
+        if kind == 'x':
+            groups['x'].append([w[0], de_short(w[2])]); continue
+        if kind == 'p':
+            ds = []
+            for ru, de_s, t in examples.get(k, []):
+                wr = [x for x in CLOSED[k].split() if norm_k(x) != norm_k(t) and norm_k(x) != 'н' + norm_k(t)]
+                gs = gap_in(ru, t)
+                if gs: ds.append([gs, t, cap_like(t, wr), de_s, f'{plain(w[0])} → {t.lower()}'])
+        else:
+            ds = [x for x in (drill(w, d, e) for e in examples.get(k, [])) if x]
+        if ds: groups[kind].append(ds)
+    for kind, g in groups.items():
+        json.dump(g, open(f'{out_dir}/drills-{kind}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print('drills: ' + ', '.join(f'{k} {len(v)} words' for k, v in groups.items()), file=sys.stderr)
+
 os.makedirs(f'{out_dir}/forms', exist_ok=True)
 for c in range(0, N, CHUNK):
     recs = []
