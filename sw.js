@@ -1,0 +1,36 @@
+// Offline cache and updates. DV is set by tools/stamp.py, so every data build makes a new service worker.
+const DV = '55a2b034';
+const C = 'russisch-ok-' + DV;
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'favicon.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'huhn.webp', 'katze.webp',
+  ...['dict.tsv', 'grammar.json', 'pronouns.json', 'sentences.json'].map(f => f + '?v=' + DV)];
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys()
+    .then(ks => Promise.all(ks.filter(k => k.startsWith('russisch-ok-') && k !== C).map(k => caches.delete(k))))
+    .then(() => self.clients.claim())
+    .then(() => self.clients.matchAll())
+    .then(cs => cs.forEach(c => c.postMessage({ dv: DV }))));  // an open page with older data shows the update bar
+});
+
+const put = (req, res) => { if (res.ok || res.type === 'opaque') { const cp = res.clone(); caches.open(C).then(c => c.put(req, cp)); } return res; };
+const within = (p, ms) => new Promise((ok, no) => { const t = setTimeout(no, ms); p.then(v => { clearTimeout(t); ok(v); }, no); });
+
+self.addEventListener('fetch', e => {
+  const r = e.request;
+  if (r.method !== 'GET') return;
+  const u = new URL(r.url);
+  if (r.mode === 'navigate') {
+    // the page: network first so a new version shows at once; the cached copy when offline or the network hangs
+    e.respondWith(within(fetch(r), 4000).then(res => put('index.html', res)).catch(() => caches.match('index.html').then(m => m || fetch(r))));
+  } else if (u.origin === location.origin && u.searchParams.has('v')) {
+    // versioned data never changes: cache first
+    e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => put(r, res))));
+  } else {
+    // images, fonts: from the cache, refreshed in the background
+    e.respondWith(caches.match(r).then(m => { const net = fetch(r).then(res => put(r, res)).catch(() => m); return m || net; }));
+  }
+});

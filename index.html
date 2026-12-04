@@ -6,6 +6,12 @@
 <title>Russisch ok</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e11" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Russisch ok">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -106,6 +112,8 @@ h1{font-size:clamp(32px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .src{font-size:13px;color:var(--mut);margin-top:28px}
 .src a{color:inherit}
 .wl{cursor:pointer}
+#upd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:8;border:0;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;padding:12px 20px;min-height:44px;box-shadow:0 6px 24px rgb(0 0 0/.2);white-space:nowrap}
+#upd[hidden]{display:none}
 #gv{position:fixed;inset:0;background:var(--bg);z-index:9;overflow:auto}
 #gv[hidden]{display:none}
 #gvc{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
@@ -291,6 +299,7 @@ body.kbo .app{padding-bottom:320px}
  <button data-tab="dict"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M6.5 2A2.5 2.5 0 0 0 4 4.5v15A2.5 2.5 0 0 0 6.5 22H20v-2.2H6.6a.8.8 0 0 1 0-1.6H20V2zM9 6h7v2H9z"/></svg>Wörterbuch</button>
 </nav>
 
+<button id="upd" hidden>Neue Version da – tippen zum Aktualisieren</button>
 <div id="dk" class="sheet" hidden><div><div class="sh"><span>Russische Tastatur</span><button id="dkx">Fertig</button></div><div id="dkb"></div></div></div>
 
 <div id="gv" hidden><div class="in wvh"><button id="gvb">‹ Grammatik</button></div><div id="gvc" class="in"></div></div>
@@ -870,6 +879,12 @@ document.addEventListener('keydown',e=>{
 
 
 renderHome();
+// offline cache + updates (sw.js); not available inside Claude's preview frame, which is fine
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.register('sw.js').then(reg=>setInterval(()=>reg.update().catch(()=>{}),30*60e3)).catch(()=>{});
+ navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.dv&&e.data.dv!==DV)$('#upd').hidden=false});
+ $('#upd').onclick=()=>location.reload();
+}
 {const h=location.hash.slice(1),tab=Object.keys(TABS).find(k=>TABS[k]===h);
  if(tab)showTab(tab,true);
  else if(h.startsWith('g-')){wantTopic=h.slice(2);showTab('gram',true)}
