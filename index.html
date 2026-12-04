@@ -515,10 +515,10 @@ function loadDict(){
    return{acc:a.replace(/'/g,'́'),bare,k:bare.toLowerCase().replace(/ё/g,'е'),tr,f:fz(tr),p,de,dl,dw:dl.split(/[^a-zäöüß]+/).filter(Boolean),pt:pt==='-'?'':pt,r:i+1,lv:LV.find(x=>i+1<=x[0])[1]}});
   DK=new Map(D.map(w=>[w.k,w.r]));renderDict();renderSaved();route()}).catch(()=>{D=false;renderDict()});
 }
-// inflected forms (книги → книга) from fx/<letters>.tsv, one small file per first two letters, loaded on demand
+// inflected forms (книги → книга) from fx/<code point>.tsv, one file per first letter, loaded on demand
 const FXC={};
 function fxGet(n){
- const id=n.codePointAt(0)+'-'+n.codePointAt(1);
+ const id=n.codePointAt(0);
  if(!(id in FXC)){FXC[id]=null;fetch(`fx/${id}.tsv?v=${DV}`).then(r=>r.ok?r.text():'').then(t=>{
   FXC[id]=new Map(t.split('\n').filter(Boolean).map(l=>{const [f,rs]=l.split('\t');return [f,rs.split(',').map(Number)]}));renderDict()}).catch(()=>{delete FXC[id]})}
  return FXC[id]?.get(n)||[];

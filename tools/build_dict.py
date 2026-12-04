@@ -355,11 +355,11 @@ for c in range(0, N, CHUNK):
     with open(f'{out_dir}/forms/{c // CHUNK}.json', 'w', encoding='utf-8') as f:
         json.dump(recs, f, ensure_ascii=False, separators=(',', ':'))
 
-# form index sharded by the first two letters: fx/<code points>.tsv, loaded only for the letters being searched
+# form index sharded by the first letter: fx/<code point>.tsv, loaded only for the letter being searched
 import shutil
 shutil.rmtree(f'{out_dir}/fx', ignore_errors=True); os.makedirs(f'{out_dir}/fx')
 shards = {}
-for k, rs in sorted(FX.items()): shards.setdefault(f'{ord(k[0])}-{ord(k[1])}', []).append(f"{k}\t{','.join(map(str, sorted(rs)))}")
+for k, rs in sorted(FX.items()): shards.setdefault(ord(k[0]), []).append(f"{k}\t{','.join(map(str, sorted(rs)))}")
 for o, ls in shards.items():
     with open(f'{out_dir}/fx/{o}.tsv', 'w', encoding='utf-8') as f: f.write('\n'.join(ls) + '\n')
 kn = FX.get('книги')
