@@ -548,7 +548,7 @@ const tbl=(head,rows)=>`<div class="scroll"><table class="ft"><thead><tr>${head.
 const caseRow=i=>`${CASE[i][0]}<small>${CASE[i][1]}</small>`;
 let fromList=false;
 function openWord(r){fromList=true;location.hash='w'+r}
-function closeWord(){if(fromList){fromList=false;history.back()}else location.hash=''}
+function closeWord(){if(fromList){fromList=false;history.back()}else location.hash=TABS[curTab]}
 $('#wvb').onclick=closeWord;
 function toggleSave(v){const k=v.dataset.save,i=S.saved.indexOf(k);i<0?S.saved.unshift(k):S.saved.splice(i,1);save();renderDict();renderSaved();const st=wvc.querySelector('.star');if(st&&st.dataset.save===k){st.setAttribute('aria-pressed',i<0);st.innerHTML=i<0?I.star:I.staro}}
 wvc.onclick=e=>{const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const s=e.target.closest('[data-s]');if(s)return say(s.dataset.s);const w=e.target.closest('[data-w]');if(w)openWord(+w.dataset.w)};
@@ -591,7 +591,7 @@ const LVN={A1:'Anfänger',A2:'Grundlagen',B1:'Mittelstufe',B2:'Gute Mittelstufe'
 const LVC={A1:'#2f9e68',A2:'#1f8f86',B1:'#3a7ee0',B2:'#5b63e0',C1:'#8a5fd8',C2:'#a8509f'};
 function renderGram(){
  if($('#t-gram').hidden)return;
- if(!GR){$('#gram').innerHTML='<p class="empty">Wird geladen …</p>';fetch('grammar.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(g=>{GR=g;renderGram()}).catch(()=>{$('#gram').innerHTML='<p class="empty">Grammatik konnte nicht geladen werden.</p>'});return}
+ if(!GR){$('#gram').innerHTML='<p class="empty">Wird geladen …</p>';fetch('grammar.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(g=>{GR=g;renderGram();if(wantTopic){openTopic(wantTopic);wantTopic=null}}).catch(()=>{$('#gram').innerHTML='<p class="empty">Grammatik konnte nicht geladen werden.</p>'});return}
  const done=GR.filter(t=>S.done['g-'+t.id]).length;
  $('#gcount').textContent=S.gmode==='wa'?'Substantive, Verben, Adjektive, Pronomen und mehr':`${GR.length} Themen von A1 bis C2 · ${done} geschafft`;
  const seg=`<div class="seg" role="tablist">${[['lv','Themen nach Niveau'],['wa','Wortarten']].map(([m,l])=>`<button role="tab" aria-selected="${S.gmode===m||(!S.gmode&&m==='lv')}" data-gm="${m}">${l}</button>`).join('')}</div>`;
@@ -614,11 +614,12 @@ function gramEx(x){
 const gv=$('#gv'),gvc=$('#gvc');
 function openTopic(id){
  const t=GR.find(x=>x.id===id);if(!t)return;
+ history.replaceState(null,'','#g-'+id);
  gv.style.setProperty('--c',LVC[t.lvl]);gv.hidden=false;document.body.style.overflow='hidden';gv.scrollTop=0;
  const tb=t.table.length?tbl(t.table[0].map(esc),t.table.slice(1).map(r=>r.map(esc))):'';
  gvc.innerHTML=`<div class="wmeta" style="margin-top:4px"><span class="lv lv-${t.lvl}">${t.lvl}</span><span>${LVN[t.lvl]}</span></div><h2 class="wbig gt">${esc(t.title)}</h2>${t.text.map(p=>`<p class="gp">${esc(p)}</p>`).join('')}${tb}<h3 class="wsec">Beispiel</h3><div class="gex"><strong>${esc(t.ex[0].full)}</strong><span>${esc(t.ex[0].de)}</span></div><button class="gstart" data-gp="${t.id}">${t.ex.length} Übungen starten</button>`;
 }
-function closeTopic(){gv.hidden=true;document.body.style.overflow='';renderGram()}
+function closeTopic(){gv.hidden=true;document.body.style.overflow='';history.replaceState(null,'','#grammatik');renderGram()}
 $('#gvb').onclick=closeTopic;
 $('#gram').onclick=e=>{const gm=e.target.closest('[data-gm]');if(gm){S.gmode=gm.dataset.gm;save();return renderGram()}const w=e.target.closest('[data-wa]');if(w){const [k,i]=w.dataset.wa.split(':');return practiceWA(k,+i,w)}const b=e.target.closest('[data-g]');if(b)openTopic(b.dataset.g)};
 // ---- part-of-speech drills (drills-<k>.json, built by tools/build_dict.py from Tatoeba sentences) ----
@@ -679,11 +680,18 @@ $('#chips').onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;lvl=b
 $('#t-learn').onclick=e=>{const s=e.target.closest('[data-s]');if(s)return say(s.dataset.s);const b=e.target.closest('button[data-l]');if(b&&!b.disabled)start(+b.dataset.l)};
 $('#dict').onclick=e=>{const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const b=e.target.closest('[data-s]');if(b)return say(b.dataset.s);if(e.target.closest('#more')){more+=50;return renderDict()}const w=e.target.closest('[data-w]');if(w)openWord(+w.dataset.w)};
 $('#q').oninput=()=>{more=0;renderDict()};
-document.querySelector('.tabbar').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;
- document.querySelectorAll('.tabbar button').forEach(x=>x.classList.toggle('on',x===b));
- for(const t of ['learn','gram','saved','dict'])$('#t-'+t).hidden=b.dataset.tab!==t;
- if(b.dataset.tab==='gram')renderGram();
- if(b.dataset.tab!=='dict')setKb(false);if(b.dataset.tab==='dict')renderDict();if(b.dataset.tab==='saved')renderSaved();scrollTo(0,0)};
+// the open tab / grammar topic lives in the URL hash, so a reload lands on the same page
+const TABS={learn:'lernen',gram:'grammatik',saved:'gemerkt',dict:'woerterbuch'};
+let curTab='learn',wantTopic=null;
+function showTab(tab,keepHash){
+ curTab=tab;
+ document.querySelectorAll('.tabbar button').forEach(x=>x.classList.toggle('on',x.dataset.tab===tab));
+ for(const t of Object.keys(TABS))$('#t-'+t).hidden=tab!==t;
+ if(tab==='gram')renderGram();
+ if(tab!=='dict')setKb(false);if(tab==='dict')renderDict();if(tab==='saved')renderSaved();
+ if(!keepHash)history.replaceState(null,'','#'+TABS[tab]);
+}
+document.querySelector('.tabbar').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){showTab(b.dataset.tab);scrollTo(0,0)}};
 // on-screen keyboard for dictionary search
 const dk=$('#dk'),qi_=$('#q'),kbt=$('#kbt');
 $('#dkb').innerHTML=kbd(false);
@@ -824,7 +832,10 @@ document.addEventListener('keydown',e=>{
 
 
 renderHome();
-if(location.hash)route();
+{const h=location.hash.slice(1),tab=Object.keys(TABS).find(k=>TABS[k]===h);
+ if(tab)showTab(tab,true);
+ else if(h.startsWith('g-')){wantTopic=h.slice(2);showTab('gram',true)}
+ else if(/^w\d+$/.test(h)){showTab('dict',true);route()}}
 }
 </script>
 </body>
