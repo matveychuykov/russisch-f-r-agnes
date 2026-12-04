@@ -143,7 +143,7 @@ Adjektive enden auf -ый / -ий / -ой (männlich), -ая / -яя (weiblich),
 - {Хорошая|Хороший,Хорошее,Хорошие} идея!	Gute Idee!	идея weiblich → -ая.
 - Какой {большой|большая,большое,большие} город!	Was für eine große Stadt!	город männlich → -ой (betont).
 - Сегодня {холодная|холодный,холодное,холодные} погода.	Heute ist kaltes Wetter.	погода weiblich → -ая.
-- Это {русские|русский,русская,русское} песни.	Das sind russische Lieder.	Mehrzahl, nach с … к → -ие.
+- Это {русские|русский,русская,русское} песни.	Das sind russische Lieder.	Mehrzahl, nach к → -ие.
 - У тебя {синее|синий,синяя,синие} пальто.	Du hast einen blauen Mantel.	пальто sächlich → -ее.
 - Это {маленький|маленькая,маленькое,маленькие} ребёнок.	Das ist ein kleines Kind.	ребёнок männlich → -ий.
 ## Haben und Sein
@@ -1014,7 +1014,7 @@ Dativ + Infinitiv drückt Notwendigkeit, Möglichkeit oder Zweifel aus – ganz 
 - Что {мне|я,меня,мной} делать?	Was soll ich tun?	Dativ + Infinitiv.
 - Куда {нам|мы,нас,нами} идти?	Wohin sollen wir gehen?	Dativ: нам.
 - {Тебе|Ты,Тебя,Тобой} не понять.	Das verstehst du nicht.	Dativ: тебе.
-- Что мне {делать|делаю,делал,сделаю}?	Was soll ich tun?	Dativ + Infinitiv.
+- Когда мне {прийти|приду,пришёл,приходил}?	Wann soll ich kommen?	Dativ + Infinitiv.
 - Как {ему|он,его,им} это объяснить?	Wie soll er das erklären?	Dativ: ему.
 - Где {нам|мы,нас,нами} встретиться?	Wo sollen wir uns treffen?	Dativ: нам.
 - Не {видать|видишь,видел,увидишь} тебе этих денег!	Dieses Geld siehst du nie!	Dativ + Infinitiv (Drohung).
