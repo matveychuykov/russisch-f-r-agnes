@@ -9,7 +9,7 @@ Wörter auf -ь können männlich oder weiblich sein (день m., ночь f.) 
 | männlich | Konsonant, -й | дом, чай | мой |
 | weiblich | -а, -я | мама, неделя | моя |
 | sächlich | -о, -е | окно, море | моё |
-| Mehrzahl | -ы, -и, -а | дома, книги | мои |
+| Mehrzahl | -ы, -и, -а | дома́, книги | мои |
 - Это {мой|моя,моё,мои} дом.	Das ist mein Haus.	дом endet auf Konsonant → männlich.
 - Это {моя|мой,моё,мои} сестра.	Das ist meine Schwester.	-а → weiblich.
 - Где {моё|мой,моя,мои} письмо?	Wo ist mein Brief?	-о → sächlich.
@@ -110,7 +110,7 @@ Bei männlichen Personen und Tieren ist der Akkusativ gleich dem Genitiv: я в�
 - {Когда|Где,Куда,Чей} начинается фильм?	Wann beginnt der Film?	wann → когда.
 - {Почему|Где,Сколько,Куда} ты не спишь?	Warum schläfst du nicht?	warum → почему.
 - {Как|Где,Куда,Чей} тебя зовут?	Wie heißt du?	wie → как.
-- {Сколько|Как,Когда,Где} стоит кофе?	Wie viel kostet der Kaffee?	wie viel → сколько.
+- {Сколько|Как,Когда,Где} сто́ит кофе?	Wie viel kostet der Kaffee?	wie viel → сколько.
 - {Кто|Что,Где,Куда} это?	Wer ist das?	wer → кто.
 - {Что|Кто,Где,Когда} это?	Was ist das?	was → что.
 - {Зачем|Где,Сколько,Чей} ты это купила?	Wozu hast du das gekauft?	wozu → зачем.
@@ -134,7 +134,7 @@ Bei männlichen Personen und Tieren ist der Akkusativ gleich dem Genitiv: я в�
 ## Adjektive im Nominativ
 Adjektive enden auf -ый / -ий / -ой (männlich), -ая / -яя (weiblich), -ое / -ее (sächlich), -ые / -ие (Mehrzahl). Nach г, к, х, ж, ш, ч, щ steht -и statt -ы.
 | | männlich | weiblich | sächlich | Mehrzahl |
-| новый | новый дом | новая книга | новое окно | новые дома |
+| новый | новый дом | новая книга | новое окно | новые дома́ |
 | хороший | хороший день | хорошая идея | хорошее кафе | хорошие друзья |
 - Это {новый|новая,новое,новые} телефон.	Das ist ein neues Handy.	телефон männlich → -ый.
 - У меня {новая|новый,новое,новые} работа.	Ich habe einen neuen Job.	работа weiblich → -ая.
@@ -209,7 +209,7 @@ Der Genitiv antwortet auf кого? чего? Man braucht ihn nach нет (kein)
 | мама | мамы | для мамы |
 | машина | машины | нет машины |
 | время | времени | нет времени |
-| окно | окна | у окна |
+| окно | окна́ | у окна́ |
 - У меня нет {машины|машина,машину,машиной}.	Ich habe kein Auto.	нет + Genitiv.
 - Это подарок для {сестры|сестра,сестре,сестрой}.	Das ist ein Geschenk für meine Schwester.	для + Genitiv.
 - Я живу у {друга|друг,другу,другом}.	Ich wohne bei einem Freund.	у + Genitiv.
@@ -428,7 +428,7 @@ Nach 1 steht der Nominativ Singular, nach 2, 3, 4 der Genitiv Singular, ab 5 der
 - В группе двадцать пять {студентов|студента,студент,студенты}.	In der Gruppe sind 25 Studierende.	letzte Ziffer 5 → Genitiv Plural.
 - Я купила пять {яблок|яблоко,яблока,яблоки}.	Ich habe fünf Äpfel gekauft.	ab 5 → Genitiv Plural.
 - У меня одна {сестра|сестры,сестёр,сестру}.	Ich habe eine Schwester.	1 → Nominativ Singular.
-- Это стоит сто {рублей|рубль,рубля,рубли}.	Das kostet hundert Rubel.	100 → Genitiv Plural.
+- Это сто́ит сто {рублей|рубль,рубля,рубли}.	Das kostet hundert Rubel.	100 → Genitiv Plural.
 ## Verben auf -ся
 Verben auf -ся / -сь sind oft reflexiv (sich waschen) oder wechselseitig (sich treffen). Nach Vokal steht -сь, nach Konsonant -ся.
 | Person | учиться | встречаться |
@@ -654,7 +654,7 @@ Die indirekte Rede behält die Zeit der direkten Rede: „Я приду“ → �
 - Он сказал, что {придёт|пришёл,приду,придёшь} завтра.	Er sagte, dass er morgen kommt.	Zeit bleibt (Zukunft): придёт.
 - Она сказала, что {живёт|живу,живёшь,живут} в Вене.	Sie sagte, dass sie in Wien wohnt.	Zeit bleibt (Präsens): живёт.
 - Спроси его, {когда|что,ли,чтобы} он придёт.	Frag ihn, wann er kommt.	Fragewort: когда.
-- Я спросила, {сколько|что,ли,чтобы} это стоит.	Ich fragte, wie viel das kostet.	Fragewort: сколько.
+- Я спросила, {сколько|что,ли,чтобы} это сто́ит.	Ich fragte, wie viel das kostet.	Fragewort: сколько.
 - Он сказал мне, {чтобы|что,ли,если} я не волновался.	Er sagte mir, ich solle mir keine Sorgen machen.	Aufforderung → чтобы.
 ## Zeitsätze
 пока = während, пока … не = bis, как только = sobald, перед тем как = bevor, после того как = nachdem.
@@ -723,7 +723,7 @@ Das Partizip Präsens Aktiv heißt „der, der gerade … tut“. Es kommt von d
 - Поезд, {идущий|идущая,идущее,идущем} в Москву, опаздывает.	Der Zug nach Moskau hat Verspätung.	männlich, Nominativ.
 - Я говорил с людьми, {знающими|знающие,знающих,знающим} эту страну.	Ich sprach mit Leuten, die dieses Land kennen.	Instrumental Mehrzahl: -щими.
 - В комнате {спящий|спящая,спящие,спящим} ребёнок.	Im Zimmer ist ein schlafendes Kind.	ребёнок männlich → -щий.
-- Женщина, {сидящая|сидящий,сидящие,сидящую} у окна, – моя мама.	Die Frau, die am Fenster sitzt, ist meine Mama.	weiblich, Nominativ: -щая.
+- Женщина, {сидящая|сидящий,сидящие,сидящую} у окна́, – моя мама.	Die Frau, die am Fenster sitzt, ist meine Mama.	weiblich, Nominativ: -щая.
 - Я не знаю людей, {живущих|живущие,живущий,живущим} рядом.	Ich kenne die Leute nicht, die nebenan wohnen.	Genitiv Mehrzahl: -щих.
 - Мы помогаем детям, {изучающим|изучающие,изучающих,изучающий} русский.	Wir helfen Kindern, die Russisch lernen.	Dativ Mehrzahl: -щим.
 - Это книга для {начинающих|начинающие,начинающим,начинающий}.	Das ist ein Buch für Anfänger.	для + Genitiv Mehrzahl: -щих.
@@ -741,7 +741,7 @@ Das Partizip Präsens Aktiv heißt „der, der gerade … tut“. Es kommt von d
 - Это книга, {написанная|написанный,написанное,написанные} Толстым.	Das ist ein Buch, geschrieben von Tolstoi.	weiblich, Nominativ: -ная.
 - Работа {сделана|сделан,сделано,сделаны}.	Die Arbeit ist erledigt.	работа weiblich → -а.
 - Окно {открыто|открыт,открыта,открыты}.	Das Fenster ist offen.	окно sächlich → -о.
-- Все места {заняты|занят,занята,занято}.	Alle Plätze sind besetzt.	Mehrzahl → -ы.
+- Все места́ {заняты|занят,занята,занято}.	Alle Plätze sind besetzt.	Mehrzahl → -ы.
 - Стол {накрыт|накрыта,накрыто,накрыты}.	Der Tisch ist gedeckt.	стол männlich → накрыт.
 - Я нашёл {потерянный|потерянная,потерянное,потерянные} телефон.	Ich habe das verlorene Handy gefunden.	männlich, Akkusativ unbelebt: -нный.
 ## Adverbialpartizip
@@ -860,7 +860,7 @@ Einige Verben verlangen den Genitiv: бояться, избегать, дост�
 - Она достигла своей {цели|цель,целью,целям}.	Sie hat ihr Ziel erreicht.	достичь + Genitiv.
 - Желаю тебе {удачи|удача,удачу,удачей}!	Ich wünsche dir viel Glück!	желать + Genitiv.
 - Эта работа требует {времени|время,временем,времена}.	Diese Arbeit braucht Zeit.	требовать + Genitiv.
-- Это не стоит {внимания|внимание,вниманию,вниманием}.	Das ist keine Beachtung wert.	стоить + Genitiv.
+- Это не сто́ит {внимания|внимание,вниманию,вниманием}.	Das ist keine Beachtung wert.	стоить + Genitiv.
 - Это тебя не {касается|касаюсь,касаешься,касаемся}.	Das geht dich nichts an.	это → касается.
 - Мы ждём {ответа|ответу,ответом,ответе}.	Wir warten auf eine Antwort.	ждать (unbestimmt) + Genitiv.
 - Он лишился {работы|работа,работу,работой}.	Er hat seine Arbeit verloren.	лишиться + Genitiv.
@@ -1032,7 +1032,7 @@ Nach 2, 3, 4 steht das Nomen im Genitiv Singular. Das Adjektiv steht bei männli
 - Три {больших|большие,большой,большого} города.	Drei große Städte.	männlich: Genitiv Plural.
 - Пять {новых|новые,новый,новым} студентов.	Fünf neue Studierende.	ab 5: Genitiv Plural.
 - Два {старых|старые,старый,старого} друга.	Zwei alte Freunde.	männlich: Genitiv Plural.
-- Два {красивых|красивый,красивого,красивом} окна.	Zwei schöne Fenster.	sächlich: Genitiv Plural.
+- Два {красивых|красивый,красивого,красивом} окна́.	Zwei schöne Fenster.	sächlich: Genitiv Plural.
 - Три {русских|русские,русский,русского} писателя.	Drei russische Schriftsteller.	männlich: Genitiv Plural.
 - Десять {больших|большие,большой,большим} комнат.	Zehn große Zimmer.	ab 5: Genitiv Plural.
 - Две {маленькие|маленькая,маленькую,маленькой} девочки.	Zwei kleine Mädchen.	weiblich nach 2: meist Nominativ Plural.

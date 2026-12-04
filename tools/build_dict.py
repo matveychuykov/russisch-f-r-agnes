@@ -12,7 +12,7 @@ import stress
 src, out_dir = sys.argv[1], sys.argv[2]
 pairs_file = sys.argv[3] if len(sys.argv) > 3 else None
 stress.load(src)
-N, CHUNK = 12000, 500
+N, CHUNK = 10 ** 6, 500  # all words that have a German translation
 PRIO = {'others': 0, 'verbs': 1, 'adjectives': 2, 'nouns': 3}
 SHARE = {'others': .30, 'nouns': .35, 'verbs': .22, 'adjectives': .13}
 CASES = ['nom', 'gen', 'dat', 'acc', 'inst', 'prep']
@@ -91,10 +91,12 @@ for score, prio, rest in rows:
         if prio < old[1]:
             old[1], old[2] = prio, rest
 words = [b[2] for b in sorted(best.values(), key=lambda t: t[0])[:N]]
-assert len(words) == N
+N = len(words)
+assert N > 12000, N
 
 with open(f'{out_dir}/dict.tsv', 'w', encoding='utf-8') as f:
     for acc, pos, de, extra, bare, name, row in words:
+        if "'" not in acc: acc = stress.word(acc).replace(stress.ACUTE, "'")  # one-syllable words, homographs settled by MANUAL
         f.write('\t'.join([acc, pos, de, extra]) + '\n')
 
 
@@ -294,7 +296,15 @@ def drill(w, d, ex):
     wr = list(dict.fromkeys(wr))
     gs = gap_in(ru, t)
     if not gs or len(wr) < 2: return None
-    return [gs, t, cap_like(t, wr[:6]), de_s, rule]
+    acc_of = {}
+    for v in d.values():
+        for x in (v if isinstance(v, list) else []):
+            for y in (x if isinstance(x, list) else [x]):
+                if isinstance(y, str) and "'" in y:
+                    for part in y.split(','):
+                        acc_of.setdefault(norm_k(plain(part)), part.strip().replace("'", stress.ACUTE))
+    A = lambda x: (lambda a: a[0].upper() + a[1:] if x[0].isupper() else a)(acc_of[norm_k(x)]) if norm_k(x) in acc_of else x
+    return [gs, A(t), [A(x) for x in cap_like(t, wr[:6])], de_s, rule]
 
 if pairs_file:
     groups = {'n': [], 'v': [], 'a': [], 'p': [], 'x': []}
@@ -319,11 +329,17 @@ if pairs_file:
         json.dump(g, open(f'{out_dir}/drills-{kind}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('drills: ' + ', '.join(f'{k} {len(v)} words' for k, v in groups.items()), file=sys.stderr)
 
+def acc_fix(v):
+    if isinstance(v, list): return [acc_fix(x) for x in v]
+    return ', '.join(p if "'" in p or not p.strip() else stress.word(p.strip()).replace(stress.ACUTE, "'") for p in v.split(', '))
+
 os.makedirs(f'{out_dir}/forms', exist_ok=True)
 for c in range(0, N, CHUNK):
     recs = []
     for w in words[c:c + CHUNK]:
         r = forms(w[5], w[6])
+        for key in ('sg', 'pl', 'pres', 'past', 'imp', 'decl', 'short', 'comp', 'sup'):
+            if key in r: r[key] = acc_fix(r[key])
         ex = examples.get(norm_k(w[4]))
         if ex: r['ex'] = [[stress.text(ru), de, stress.word(t)] for ru, de, t in ex]
         recs.append(r)
