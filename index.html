@@ -371,6 +371,8 @@ const U=[
   ['Мне́ всё равно́́','mnje fsjo rawnó','Ist mir wurscht']]}
 ];
 
+// data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
+const DV='55a2b034';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -504,7 +506,7 @@ const tl=s=>[...s.toLowerCase()].map((c,i,a)=>c==='е'&&(i===0||/[аеёиоуы
 const fz=s=>s.toLowerCase().replace(/[^a-zäöüß]/g,'').replace(/(.)\1+/g,'$1').replace(/[oa]/g,'a').replace(/[eiy]/g,'i').replace(/j/g,'').replace(/w/g,'v'); // loose match for hand-typed transliteration
 function loadDict(){
  if(D!==null)return;D=[];
- fetch('dict.tsv').then(r=>{if(!r.ok)throw r.status;return r.text()}).then(t=>{
+ fetch('dict.tsv?v='+DV).then(r=>{if(!r.ok)throw r.status;return r.text()}).then(t=>{
   D=t.trim().split('\n').map((l,i)=>{const [a,p,de,pt]=l.split('\t'),bare=a.replace(/'/g,''),dl=de.toLowerCase(),tr=tl(bare);
    return{acc:a.replace(/'/g,'́'),bare,k:bare.toLowerCase().replace(/ё/g,'е'),tr,f:fz(tr),p,de,dl,dw:dl.split(/[^a-zäöüß]+/).filter(Boolean),pt,r:i+1,lv:LV.find(x=>i+1<=x[0])[1]}});
   DK=new Map(D.map(w=>[w.k,w.r]));renderDict();renderSaved();route()}).catch(()=>{D=false;renderDict()});
@@ -541,7 +543,7 @@ function renderDict(){
 }
 // ---- word page (#w<rank>) ----
 const FC={},wv=$('#wv'),wvc=$('#wvc');
-const chunk=n=>FC[n]||(FC[n]=fetch(`forms/${n}.json`).then(r=>{if(!r.ok)throw r.status;return r.json()}).catch(e=>{delete FC[n];throw e}));
+const chunk=n=>FC[n]||(FC[n]=fetch(`forms/${n}.json?v=${DV}`).then(r=>{if(!r.ok)throw r.status;return r.json()}).catch(e=>{delete FC[n];throw e}));
 const POSL={m:'Substantiv, männlich',f:'Substantiv, weiblich',n:'Substantiv, sächlich',p:'Substantiv, nur Plural',N:'Substantiv',vi:'Verb, unvollendet',vp:'Verb, vollendet',v:'Verb',a:'Adjektiv',x:'Wort'};
 const CASE=[['Nominativ','кто? что?'],['Genitiv','кого? чего?'],['Dativ','кому? чему?'],['Akkusativ','кого? что?'],['Instrumental','кем? чем?'],['Präpositiv','о ком? о чём?']];
 const stress=w=>w.replace(/'/g,'\u0301');
@@ -593,11 +595,11 @@ const LVN={A1:'Anfänger',A2:'Grundlagen',B1:'Mittelstufe',B2:'Gute Mittelstufe'
 const LVC={A1:'#2f9e68',A2:'#1f8f86',B1:'#3a7ee0',B2:'#5b63e0',C1:'#8a5fd8',C2:'#a8509f'};
 function renderGram(){
  if($('#t-gram').hidden)return;
- if(!GR){$('#gram').innerHTML='<p class="empty">Wird geladen …</p>';fetch('grammar.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(g=>{GR=g;renderGram();if(wantTopic){openTopic(wantTopic);wantTopic=null}}).catch(()=>{$('#gram').innerHTML='<p class="empty">Grammatik konnte nicht geladen werden.</p>'});return}
+ if(!GR){$('#gram').innerHTML='<p class="empty">Wird geladen …</p>';fetch('grammar.json?v='+DV).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(g=>{GR=g;renderGram();if(wantTopic){openTopic(wantTopic);wantTopic=null}}).catch(()=>{$('#gram').innerHTML='<p class="empty">Grammatik konnte nicht geladen werden.</p>'});return}
  const done=GR.filter(t=>S.done['g-'+t.id]).length;
  $('#gcount').textContent=S.gmode==='wa'?'Substantive, Verben, Adjektive, Pronomen und mehr':`${GR.length} Themen von A1 bis C2 · ${done} geschafft`;
  const seg=`<div class="seg" role="tablist">${[['lv','Themen nach Niveau'],['wa','Wortarten']].map(([m,l])=>`<button role="tab" aria-selected="${S.gmode===m||(!S.gmode&&m==='lv')}" data-gm="${m}">${l}</button>`).join('')}</div>`;
- if(S.gmode==='wa'&&!PRON){fetch('pronouns.json').then(r=>r.json()).then(x=>{PRON=x;renderGram()}).catch(()=>{PRON=[]})}
+ if(S.gmode==='wa'&&!PRON){fetch('pronouns.json?v='+DV).then(r=>r.json()).then(x=>{PRON=x;renderGram()}).catch(()=>{PRON=[]})}
  const wa=`<p class="hint">Die 1000 häufigsten Wörter jeder Wortart, in echten Sätzen. Pronomen nach Art.</p><div class="units">${WA.map(([k,name,sub,c,ic])=>{const rs=k==='p'?(PRON||[]).map(t=>[t.title]):k==='r'?PREP_ROWS.map(r=>[r]):RANGES,n=rs.filter((r,i)=>S.done[`w-${k}-${i}`]).length;
   return `<section class="card unit" style="--c:${c}"><header class="uh"><span class="ic">${ic}</span><div><h2>${name}</h2><p>${sub}</p></div><span class="cnt">${n}/${rs.length}</span></header><div class="rows">${rs.map(([a,b],i)=>{const d=S.done[`w-${k}-${i}`];
    return `<button class="row ${d?'done':'cur'}" data-wa="${k}:${i}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${k==='p'||k==='r'?esc(a):`Top ${a+1}–${b}`}</b><small>${d?stars(d):k==='p'?'10 Übungen':k==='r'?(i<3?'Präposition selbst schreiben':'Bedeutung erkennen'):'10 Sätze pro Runde'}</small></div>${chev}</button>`}).join('')}</div></section>`}).join('')}</div>`;
@@ -664,7 +666,7 @@ async function practiceWA(k,i,btn){
  if(k==='p'){const t=PRON[i];return start(-1,{id:`w-p-${i}`,title:`Pronomen · ${t.title}`,u:{name:t.title,c:'#2f9e68',p:[]},items:[],extra:shuf(t.ex).map(gramEx)})}
  btn.disabled=true;
  const f=k==='r'?'x':k;
- try{DR[f]=DR[f]||await fetch(`drills-${f}.json`).then(r=>{if(!r.ok)throw r.status;return r.json()})}catch(e){btn.disabled=false;return}
+ try{DR[f]=DR[f]||await fetch(`drills-${f}.json?v=${DV}`).then(r=>{if(!r.ok)throw r.status;return r.json()})}catch(e){btn.disabled=false;return}
  btn.disabled=false;
  const [a,b]=k==='r'?[0,1000]:RANGES[i],part=DR[f].slice(a,b),m=WA.find(x=>x[0]===k);
  const title=`${m[1]} · ${k==='r'?PREP_ROWS[i]:`Top ${a+1}–${b}`}`,id=`w-${k}-${i}`;
@@ -691,8 +693,8 @@ async function practiceSaved(btn){
  const ws=shuf(S.saved.map(k=>D[DK.get(k)-1]).filter(Boolean)).slice(0,6);
  const [fs]=await Promise.all([
   Promise.all(ws.map(w=>chunk(Math.floor((w.r-1)/500)).then(c=>c[(w.r-1)%500]).catch(()=>null))),
-  SENT?0:fetch('sentences.json').then(r=>r.json()).then(x=>SENT=x).catch(()=>SENT=[]),
-  GR?0:fetch('grammar.json').then(r=>r.json()).then(x=>GR=x).catch(()=>GR=[])]);
+  SENT?0:fetch('sentences.json?v='+DV).then(r=>r.json()).then(x=>SENT=x).catch(()=>SENT=[]),
+  GR?0:fetch('grammar.json?v='+DV).then(r=>r.json()).then(x=>GR=x).catch(()=>GR=[])]);
  btn.disabled=false;
  const gram=GR.flatMap(t=>t.ex),used=new Set(),extra=[];
  // only sentences that contain one of the saved words: up to 2 everyday sentences (gap, then build) and 2 grammar sentences per word
