@@ -1,6 +1,6 @@
 """Stress marks (combining acute U+0301) for Russian text, taken from the OpenRussian tables.
 A word is marked when every form spelled that way has the same stress (дома́ / до́ма stays unmarked),
-or when it has only one vowel; words with ё (always stressed) and unstressed little words stay as they are."""
+Words with one vowel, words with ё (always stressed) and unstressed little words get no mark."""
 import csv, re
 
 ACUTE = '́'
@@ -32,14 +32,13 @@ MANUAL = {k: v.lower().index(ACUTE) for k, v in (x.split(' ') for x in """авс
 CLITICS = set('в во на по за до из от у о об обо с со к ко под над при про не ни же ли бы и а но да то ль нибудь либо кое'.split())
 
 def word(w):
-    lo = w.lower()
-    if ACUTE in w or 'ё' in lo or lo in CLITICS:
-        return w
     if '-' in w:  # кто-нибудь, по-русски: mark each part
         return '-'.join(word(p) for p in w.split('-'))
-    vow = [i for i, c in enumerate(lo) if c in VOW]
-    if len(vow) == 1:  # one vowel: the stress can only be there
-        return w[:vow[0] + 1] + ACUTE + w[vow[0] + 1:]
+    lo = w.lower().replace(ACUTE, '')
+    if sum(c in VOW for c in lo) <= 1:  # one vowel: no mark needed (and an existing one is removed)
+        return w.replace(ACUTE, '')
+    if ACUTE in w or 'ё' in lo or lo in CLITICS:
+        return w
     if lo in MANUAL:
         i = MANUAL[lo]
         return w[:i] + ACUTE + w[i:]
@@ -48,8 +47,12 @@ def word(w):
     i = _map[lo]
     return w[:i] + ACUTE + w[i:]
 
+def mono(acc):
+    """OpenRussian notation (до'м): drop the apostrophe on one-syllable forms."""
+    return re.sub(r"[^,\s]+", lambda m: m.group(0).replace("'", '') if '-' not in m.group(0) and sum(c in VOW for c in m.group(0).lower()) <= 1 else m.group(0), acc)
+
 def text(s):
-    return re.sub(r'[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)?', lambda m: word(m.group(0)), s)
+    return re.sub(r'[А-Яа-яЁё\u0301]+(?:-[А-Яа-яЁё\u0301]+)?', lambda m: word(m.group(0)), s)
 
 if __name__ == '__main__':
     import sys

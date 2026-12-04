@@ -96,7 +96,8 @@ assert N > 12000, N
 
 with open(f'{out_dir}/dict.tsv', 'w', encoding='utf-8') as f:
     for acc, pos, de, extra, bare, name, row in words:
-        if "'" not in acc: acc = stress.word(acc).replace(stress.ACUTE, "'")  # one-syllable words, homographs settled by MANUAL
+        if "'" not in acc: acc = stress.word(acc).replace(stress.ACUTE, "'")  # homographs settled by MANUAL
+        acc = stress.mono(acc)
         f.write('\t'.join([acc, pos, de, extra]) + '\n')
 
 
@@ -304,7 +305,7 @@ def drill(w, d, ex):
                     for part in y.split(','):
                         acc_of.setdefault(norm_k(plain(part)), part.strip().replace("'", stress.ACUTE))
     A = lambda x: (lambda a: a[0].upper() + a[1:] if x[0].isupper() else a)(acc_of[norm_k(x)]) if norm_k(x) in acc_of else x
-    return [gs, A(t), [A(x) for x in cap_like(t, wr[:6])], de_s, rule]
+    return [gs, stress.word(A(t)), [stress.word(A(x)) for x in cap_like(t, wr[:6])], de_s, rule]
 
 if pairs_file:
     groups = {'n': [], 'v': [], 'a': [], 'p': [], 'x': []}
@@ -312,7 +313,7 @@ if pairs_file:
         k = norm_k(w[4]); d = forms(w[5], w[6]); kind = {'nouns': 'n', 'verbs': 'v', 'adjectives': 'a'}.get(w[5], 'p' if k in CLOSED else 'x')
         if len(groups[kind]) >= 1000: continue
         if kind == 'x':
-            groups['x'].append([w[0], de_short(w[2])]); continue
+            groups['x'].append([stress.mono(w[0]), de_short(w[2])]); continue
         if kind == 'p':
             ds = []
             for ru, de_s, t in examples.get(k, []):
@@ -331,7 +332,7 @@ if pairs_file:
 
 def acc_fix(v):
     if isinstance(v, list): return [acc_fix(x) for x in v]
-    return ', '.join(p if "'" in p or not p.strip() else stress.word(p.strip()).replace(stress.ACUTE, "'") for p in v.split(', '))
+    return stress.mono(', '.join(p if "'" in p or not p.strip() else stress.word(p.strip()).replace(stress.ACUTE, "'") for p in v.split(', ')))
 
 os.makedirs(f'{out_dir}/forms', exist_ok=True)
 for c in range(0, N, CHUNK):
