@@ -256,6 +256,7 @@ body.kbo .app{padding-bottom:320px}
 @keyframes blink{50%{opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:600px){.k{font-size:19px}.opt{font-size:17px}#go{width:100%}.next button{width:100%}}
+.fh{color:var(--acc);font-weight:600}
 </style>
 </head>
 <body>
@@ -375,7 +376,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const DV='b29c5881';
+const DV='e8575a2d';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -511,14 +512,24 @@ function loadDict(){
  if(D!==null)return;D=[];
  fetch('dict.tsv?v='+DV).then(r=>{if(!r.ok)throw r.status;return r.text()}).then(t=>{
   D=t.trim().split('\n').map((l,i)=>{const [a,p,de,pt]=l.split('\t'),bare=a.replace(/'/g,''),dl=de.toLowerCase(),tr=tl(bare);
-   return{acc:a.replace(/'/g,'́'),bare,k:bare.toLowerCase().replace(/ё/g,'е'),tr,f:fz(tr),p,de,dl,dw:dl.split(/[^a-zäöüß]+/).filter(Boolean),pt,r:i+1,lv:LV.find(x=>i+1<=x[0])[1]}});
+   return{acc:a.replace(/'/g,'́'),bare,k:bare.toLowerCase().replace(/ё/g,'е'),tr,f:fz(tr),p,de,dl,dw:dl.split(/[^a-zäöüß]+/).filter(Boolean),pt:pt==='-'?'':pt,r:i+1,lv:LV.find(x=>i+1<=x[0])[1]}});
   DK=new Map(D.map(w=>[w.k,w.r]));renderDict();renderSaved();route()}).catch(()=>{D=false;renderDict()});
 }
+// inflected forms (книги → книга) from fx/<letters>.tsv, one small file per first two letters, loaded on demand
+const FXC={};
+function fxGet(n){
+ const id=n.codePointAt(0)+'-'+n.codePointAt(1);
+ if(!(id in FXC)){FXC[id]=null;fetch(`fx/${id}.tsv?v=${DV}`).then(r=>r.ok?r.text():'').then(t=>{
+  FXC[id]=new Map(t.split('\n').filter(Boolean).map(l=>{const [f,rs]=l.split('\t');return [f,rs.split(',').map(Number)]}));renderDict()}).catch(()=>{delete FXC[id]})}
+ return FXC[id]?.get(n)||[];
+}
+let FH=new Set(); // ranks found through a form, for the "Form: …" note
 function search(q){
- const cyr=/[а-яё]/i.test(q),n=q.toLowerCase().replace(/ё/g,'е'),nf=fz(n),res=[];
+ const cyr=/[а-яё]/i.test(q),n=q.toLowerCase().replace(/ё/g,'е').replace(/\u0301/g,''),nf=fz(n),res=[];
+ FH=new Set(cyr&&/^[а-я][а-я-]+$/.test(n)?fxGet(n):[]);
  for(const w of D){
   if(lvl&&w.lv!==lvl)continue;let s=-1;
-  if(cyr){if(w.k===n)s=0;else if(w.k.startsWith(n))s=1;else if(n.length>2&&w.k.includes(n))s=3}
+  if(cyr){if(w.k===n)s=0;else if(FH.has(w.r))s=.5;else if(w.k.startsWith(n))s=1;else if(n.length>2&&w.k.includes(n))s=3}
   else{if(w.dw.includes(n)||w.f===nf)s=0;else if(w.dw.some(x=>x.startsWith(n))||(nf.length>2&&w.f.startsWith(nf)))s=1;else if(n.length>3&&w.dl.includes(n))s=3}
   if(s>=0)res.push([s,w]);
  }
@@ -526,7 +537,7 @@ function search(q){
 }
 const bars=r=>{const n=r<=500?4:r<=2000?3:r<=6000?2:1;return `<span class="fq" title="Häufigkeit: Platz ${r}" aria-label="Häufigkeit ${n} von 4">${[1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`};
 const prow=p=>`<li><button class="spk" data-s="${esc(p[0])}" aria-label="Anhören">${I.spk}</button><div class="wt"><span class="r">${esc(p[0])}</span><small>${esc(p[1])} · ${esc(p[2])}</small></div></li>`;
-const wrow=w=>`<li class="wl" data-w="${w.r}"><button class="spk" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button><button class="wt" data-w="${w.r}"><span class="r">${esc(w.acc)}</span> <span class="lv lv-${w.lv}">${w.lv}</span><small>${esc(w.tr)}${POS[w.p]?' · '+POS[w.p]:''}${w.pt?' · Paar: '+esc(w.pt.split(',')[0]):''}</small><span class="wd">${esc(w.de)}</span></button><div class="wr">${bars(w.r)}<button class="sv" data-save="${esc(w.k)}" aria-pressed="${S.saved.includes(w.k)}" aria-label="Merken">${S.saved.includes(w.k)?I.stars:I.staros}</button></div></li>`;
+const wrow=(w,form)=>`<li class="wl" data-w="${w.r}"><button class="spk" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button><button class="wt" data-w="${w.r}"><span class="r">${esc(w.acc)}</span> <span class="lv lv-${w.lv}">${w.lv}</span><small>${esc(w.tr)}${POS[w.p]?' · '+POS[w.p]:''}${w.pt?' · Paar: '+esc(w.pt.split(',')[0]):''}${form?` · <b class="fh">Form: ${esc(form)}</b>`:''}</small><span class="wd">${esc(w.de)}</span></button><div class="wr">${bars(w.r)}<button class="sv" data-save="${esc(w.k)}" aria-pressed="${S.saved.includes(w.k)}" aria-label="Merken">${S.saved.includes(w.k)?I.stars:I.staros}</button></div></li>`;
 function renderDict(){
  const q=$('#q').value.trim(),ql=q.toLowerCase();
  const learned=L.filter(l=>S.done[l.id]).flatMap(l=>l.items);
@@ -540,7 +551,7 @@ function renderDict(){
  else{
   const list=q?search(q):lvl?D.filter(w=>w.lv===lvl):D,shown=list.slice(0,50+more);
   h+=`<h2 class="sec">${q?`Wörter (${list.length})`:lvl?`Wortschatz ${lvl}`:'Häufigste Wörter'}</h2>`;
-  h+=shown.length?`<ul class="list">${shown.map(wrow).join('')}</ul>${list.length>shown.length?`<button class="more" id="more">Mehr anzeigen (${(list.length-shown.length).toLocaleString('de-AT')})</button>`:''}`:'<p class="empty">Nicht im Wörterbuch.</p>';
+  h+=shown.length?`<ul class="list">${shown.map(w=>wrow(w,q&&FH.has(w.r)&&w.k!==q.toLowerCase().replace(/ё/g,'е')?q:'')).join('')}</ul>${list.length>shown.length?`<button class="more" id="more">Mehr anzeigen (${(list.length-shown.length).toLocaleString('de-AT')})</button>`:''}`:'<p class="empty">Nicht im Wörterbuch.</p>';
  }
  $('#dict').innerHTML=h;
 }
@@ -713,7 +724,7 @@ function renderSaved(){
  if(!n){$('#saved').innerHTML=`<p class="empty">Tipp im Wörterbuch auf den Stern bei einem Wort, um es hier zu sammeln.</p>`;return}
  if(!D||!D.length){loadDict();$('#saved').innerHTML='<p class="empty">Wird geladen …</p>';return}
  const list=S.saved.map(k=>D[DK.get(k)-1]).filter(Boolean);
- $('#saved').innerHTML=(list.length>=3?`<div class="card prac"><div><b>Gemerkte Wörter üben</b><small>${Math.min(6,list.length)} Wörter: übersetzen und Sätze, in denen sie vorkommen</small></div><button id="prac">Üben</button></div>`:`<p class="hint">Ab 3 gemerkten Wörtern kannst du sie hier üben.</p>`)+`<ul class="list">${list.map(wrow).join('')}</ul>`;
+ $('#saved').innerHTML=(list.length>=3?`<div class="card prac"><div><b>Gemerkte Wörter üben</b><small>${Math.min(6,list.length)} Wörter: übersetzen und Sätze, in denen sie vorkommen</small></div><button id="prac">Üben</button></div>`:`<p class="hint">Ab 3 gemerkten Wörtern kannst du sie hier üben.</p>`)+`<ul class="list">${list.map(w=>wrow(w)).join('')}</ul>`;
 }
 $('#saved').onclick=e=>{const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const b=e.target.closest('[data-s]');if(b)return say(b.dataset.s);if(e.target.closest('#prac'))return practiceSaved(e.target.closest('#prac'));
  const w=e.target.closest('[data-w]');if(w)openWord(+w.dataset.w)};

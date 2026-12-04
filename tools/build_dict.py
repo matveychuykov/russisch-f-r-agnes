@@ -335,17 +335,36 @@ def acc_fix(v):
     return stress.mono(', '.join(p if "'" in p or not p.strip() else stress.word(p.strip()).replace(stress.ACUTE, "'") for p in v.split(', ')))
 
 os.makedirs(f'{out_dir}/forms', exist_ok=True)
+FX = {}  # inflected form -> ranks of the words it belongs to, for the dictionary search (книги → книга)
+def fx_add(v, rank, lemma):
+    if isinstance(v, list):
+        for x in v: fx_add(x, rank, lemma)
+    elif isinstance(v, str):
+        for y in v.split(','):
+            y = norm_k(y.replace("'", '').replace(stress.ACUTE, '').strip())
+            if y != lemma and re.fullmatch(r'[а-я][а-я-]+', y): FX.setdefault(y, set()).add(rank)
 for c in range(0, N, CHUNK):
     recs = []
     for w in words[c:c + CHUNK]:
         r = forms(w[5], w[6])
         for key in ('sg', 'pl', 'pres', 'past', 'imp', 'decl', 'short', 'comp', 'sup'):
-            if key in r: r[key] = acc_fix(r[key])
+            if key in r: r[key] = acc_fix(r[key]); fx_add(r[key], c + len(recs) + 1, norm_k(w[4]))
         ex = examples.get(norm_k(w[4]))
         if ex: r['ex'] = [[stress.text(ru), de, stress.word(t)] for ru, de, t in ex]
         recs.append(r)
     with open(f'{out_dir}/forms/{c // CHUNK}.json', 'w', encoding='utf-8') as f:
         json.dump(recs, f, ensure_ascii=False, separators=(',', ':'))
+
+# form index sharded by the first two letters: fx/<code points>.tsv, loaded only for the letters being searched
+import shutil
+shutil.rmtree(f'{out_dir}/fx', ignore_errors=True); os.makedirs(f'{out_dir}/fx')
+shards = {}
+for k, rs in sorted(FX.items()): shards.setdefault(f'{ord(k[0])}-{ord(k[1])}', []).append(f"{k}\t{','.join(map(str, sorted(rs)))}")
+for o, ls in shards.items():
+    with open(f'{out_dir}/fx/{o}.tsv', 'w', encoding='utf-8') as f: f.write('\n'.join(ls) + '\n')
+kn = FX.get('книги')
+assert kn and words[min(kn) - 1][4] == 'книга', kn
+print(f'{len(FX)} forms in {len(shards)} fx shards', file=sys.stderr)
 
 # self-check: chunks line up with the index
 first = json.load(open(f'{out_dir}/forms/0.json', encoding='utf-8'))
