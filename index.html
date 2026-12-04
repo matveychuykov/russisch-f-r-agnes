@@ -408,7 +408,7 @@ const I={
 
 let S={done:{},xp:0,streak:0,last:'',saved:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem('poyekhali')||'{}'))}catch(e){}
-if(!Array.isArray(S.saved))S.saved=[];if(!Array.isArray(S.rnd))S.rnd=[]; // saved = „Wichtig“, rnd = „Zufällig“
+if(!Array.isArray(S.saved))S.saved=[];if(!Array.isArray(S.rnd))S.rnd=[]; // saved = „Wichtig“, rnd = „Random“
 const save=()=>{try{localStorage.setItem('poyekhali',JSON.stringify(S))}catch(e){}};
 
 // lessons: 4 phrases per station
@@ -542,8 +542,8 @@ function search(q){
 const bars=r=>{const n=r<=500?4:r<=2000?3:r<=6000?2:1;return `<span class="fq" title="Häufigkeit: Platz ${r}" aria-label="Häufigkeit ${n} von 4">${[1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`};
 const prow=p=>`<li><button class="spk" data-s="${esc(p[0])}" aria-label="Anhören">${I.spk}</button><div class="wt"><span class="r">${esc(p[0])}</span><small>${esc(p[1])} · ${esc(p[2])}</small></div></li>`;
 const wrow=(w,form)=>`<li class="wl" data-w="${w.r}"><button class="spk" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button><button class="wt" data-w="${w.r}"><span class="r">${esc(w.acc)}</span> <span class="lv lv-${w.lv}">${w.lv}</span><small>${esc(w.tr)}${POS[w.p]?' · '+POS[w.p]:''}${w.pt?' · Paar: '+esc(w.pt.split(',')[0]):''}${form?` · <b class="fh">Form: ${esc(form)}</b>`:''}</small><span class="wd">${esc(w.de)}</span></button><div class="wr">${bars(w.r)}<div class="svs">${svb(w.k,'rnd','sv')}${svb(w.k,'saved','sv')}</div></div></li>`;
-// star = Wichtig (S.saved), dice = Zufällig (S.rnd); cls 'sv' in lists, 'star' on the word page
-const svb=(k,c,cls)=>{const on=S[c].includes(k),r=c==='rnd';return `<button class="${cls}${r?' rn':''}" data-save="${esc(k)}" data-cat="${c}" aria-pressed="${on}" aria-label="${r?'Zufällig':'Wichtig'}">${r?(on?I.dice:I.diceo):(on?I.star:I.staro)}</button>`};
+// star = Wichtig (S.saved), dice = Random (S.rnd); cls 'sv' in lists, 'star' on the word page
+const svb=(k,c,cls)=>{const on=S[c].includes(k),r=c==='rnd';return `<button class="${cls}${r?' rn':''}" data-save="${esc(k)}" data-cat="${c}" aria-pressed="${on}" aria-label="${r?'Random':'Wichtig'}">${r?(on?I.dice:I.diceo):(on?I.star:I.staro)}</button>`};
 function renderDict(){
  const q=$('#q').value.trim(),ql=q.toLowerCase();
  const learned=L.filter(l=>S.done[l.id]).flatMap(l=>l.items);
@@ -733,11 +733,11 @@ function renderSaved(){
  if($('#t-saved').hidden)return;
  const c=S.scat||'saved',n=S[c].length,all=S.saved.length+S.rnd.length;
  $('#scount').textContent=all?`${all} ${all===1?'Wort':'Wörter'}`:'Noch keine Wörter';
- const seg=`<div class="seg" role="tablist">${[['saved','Wichtig'],['rnd','Zufällig']].map(([m,l])=>`<button role="tab" aria-selected="${c===m}" data-sc="${m}">${l} · ${S[m].length}</button>`).join('')}</div>`;
+ const seg=`<div class="seg" role="tablist">${[['saved','Wichtig'],['rnd','Random']].map(([m,l])=>`<button role="tab" aria-selected="${c===m}" data-sc="${m}">${l} · ${S[m].length}</button>`).join('')}</div>`;
  if(!n){$('#saved').innerHTML=seg+`<p class="empty">Tipp im Wörterbuch auf ${c==='rnd'?'den Würfel':'den Stern'} bei einem Wort, um es hier zu sammeln.</p>`;return}
  if(!D||!D.length){loadDict();$('#saved').innerHTML='<p class="empty">Wird geladen …</p>';return}
  const list=S[c].map(k=>D[DK.get(k)-1]).filter(Boolean);
- $('#saved').innerHTML=seg+(list.length>=3?`<div class="card prac"><div><b>${c==='rnd'?'Zufällige':'Wichtige'} Wörter üben</b><small>${Math.min(6,list.length)} Wörter: übersetzen und Sätze, in denen sie vorkommen</small></div><button id="prac">Üben</button></div>`:`<p class="hint">Ab 3 gemerkten Wörtern kannst du sie hier üben.</p>`)+`<ul class="list">${list.map(w=>wrow(w)).join('')}</ul>`;
+ $('#saved').innerHTML=seg+(list.length>=3?`<div class="card prac"><div><b>${c==='rnd'?'Random-':'Wichtige'} Wörter üben</b><small>${Math.min(6,list.length)} Wörter: übersetzen und Sätze, in denen sie vorkommen</small></div><button id="prac">Üben</button></div>`:`<p class="hint">Ab 3 gemerkten Wörtern kannst du sie hier üben.</p>`)+`<ul class="list">${list.map(w=>wrow(w)).join('')}</ul>`;
 }
 $('#saved').onclick=e=>{const sc=e.target.closest('[data-sc]');if(sc){S.scat=sc.dataset.sc;save();return renderSaved()}const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const b=e.target.closest('[data-s]');if(b)return say(b.dataset.s);if(e.target.closest('#prac'))return practiceSaved(e.target.closest('#prac'));
  const w=e.target.closest('[data-w]');if(w)openWord(+w.dataset.w)};
