@@ -37,7 +37,12 @@ def word(w):
     lo = w.lower().replace(ACUTE, '')
     if sum(c in VOW for c in lo) <= 1:  # one vowel: no mark needed (and an existing one is removed)
         return w.replace(ACUTE, '')
-    if ACUTE in w or 'ё' in lo or lo in CLITICS:
+    if 'ё' in lo:
+        return w.replace(ACUTE, '')
+    if ACUTE in w:  # keep the first mark only
+        i = w.index(ACUTE)
+        return w[:i + 1] + w[i + 1:].replace(ACUTE, '')
+    if lo in CLITICS:
         return w
     if lo in MANUAL:
         i = MANUAL[lo]
@@ -48,8 +53,13 @@ def word(w):
     return w[:i] + ACUTE + w[i:]
 
 def mono(acc):
-    """OpenRussian notation (до'м): drop the apostrophe on one-syllable forms."""
-    return re.sub(r"[^,\s]+", lambda m: m.group(0).replace("'", '') if '-' not in m.group(0) and sum(c in VOW for c in m.group(0).lower()) <= 1 else m.group(0), acc)
+    """OpenRussian notation (до'м): no mark on one-syllable forms, at most one mark per word."""
+    def fix(w):
+        if '-' not in w and sum(c in VOW for c in w.lower()) <= 1:
+            return w.replace("'", '')
+        i = w.find("'")  # OpenRussian sometimes lists two possible stresses (фро'нте'): show only the first
+        return w if i < 0 else w[:i + 1] + w[i + 1:].replace("'", '')
+    return re.sub(r"[^,\s/]+", lambda m: fix(m.group(0)), acc)
 
 def text(s):
     return re.sub(r'[А-Яа-яЁё\u0301]+(?:-[А-Яа-яЁё\u0301]+)?', lambda m: word(m.group(0)), s)
