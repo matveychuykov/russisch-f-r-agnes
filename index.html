@@ -28,6 +28,7 @@
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
+html,body,button,a,input{touch-action:manipulation} /* no double-tap zoom on iPhone, pinch zoom stays */
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Golos Text',system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,p{margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
