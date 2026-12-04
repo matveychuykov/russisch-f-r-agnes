@@ -378,7 +378,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const DV='e8575a2d';
+const DV='78387928';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -635,6 +635,7 @@ function renderGram(){
 // mix: half multiple choice, the rest typed – the ending only when all forms share a stem (Вен|е, Вен|у …)
 const stemLen=x=>{if(/[\s-]/.test(x.ok))return 0;let n=x.ok.length;for(const w of x.wr){let i=0;while(i<n&&i<w.length&&x.ok[i].toLowerCase()===w[i].toLowerCase())i++;n=i}return n>=2&&x.ok.length-n<=4&&x.ok.length>n?n:0};
 function gramEx(x){
+ if(x.b)return {t:'build',p:[x.full,'',x.de,x.rule],alt:x.alt}; // sentence building: any listed word order counts
  // typing the whole word needs to know which word: only with a hint (the dictionary form); otherwise just the ending
  const n=stemLen(x),k=pick(['gap','gap',x.hint?'word':'end','end']);
  const g=[x.ru,x.ok,shuf(x.wr).slice(0,3),x.de,x.rule,x.hint],p=[x.full,'',x.de,x.rule];
@@ -703,12 +704,12 @@ async function practiceWA(k,i,btn){
 }
 gvc.onclick=e=>{const b=e.target.closest('[data-gp]');if(!b)return;const t=GR.find(x=>x.id===b.dataset.gp);
  gv.hidden=true;
- start(-1,{id:'g-'+t.id,title:t.title,u:{name:t.title,c:LVC[t.lvl],p:[]},items:[],extra:t.ex.map(gramEx)})};
+ start(-1,{id:'g-'+t.id,title:t.title,u:{name:t.title,c:LVC[t.lvl],p:t.ex.filter(x=>x.b).map(x=>[x.full])},items:[],extra:t.ex.map(gramEx)})}; // p: spare tiles for sentence building
 
 // ---- saved words ----
 // Everyday sentences (sentences.json, built from tools/sentences.txt): gap = pick the right form, build = order the words.
 let SENT=null;
-const sentEx=(x,kind)=>kind==='gap'?{t:'gap',g:[x.ru,x.ok,shuf(x.wr).slice(0,3),x.de,x.rule],p:[x.full,'',x.de,x.rule]}:{t:'build',p:[x.full,'',x.de,x.rule]};
+const sentEx=(x,kind)=>x.b?gramEx(x):kind==='gap'?{t:'gap',g:[x.ru,x.ok,shuf(x.wr).slice(0,3),x.de,x.rule],p:[x.full,'',x.de,x.rule]}:{t:'build',p:[x.full,'',x.de,x.rule]};
 const nk=s=>s.toLowerCase().replace(/ё/g,'е').replace(/\u0301/g,'');
 const toks=s=>nk(s).match(/[а-я-]+/g)||[];
 // every form of a word (дом → дома, доме, домом …) from its forms/*.json record, to find it inside sentences
@@ -840,10 +841,10 @@ function check(){
  const q=Q[qi];let ok,typo=false;
  if(q.t==='type'){const a=n2(q.v),b=n2(q.p[0]);ok=a===b;if(!ok&&b.length>4&&lev(a,b)<=1)ok=typo=true}
  else if(q.t==='gapt'){ok=n2(q.v)===n2(q.ans);const bl=ex.querySelector('.blank');if(bl){bl.textContent=q.ans;bl.classList.add('fill')}} // endings count letter by letter: no typo tolerance
- else if(q.t==='build')ok=q.sel.map(t=>t.t).join(' ')===norm(q.p[0]);
+ else if(q.t==='build'){const a=n2(q.sel.map(t=>t.t).join(' '));ok=(q.alt||[q.p[0]]).some(x=>n2(x)===a)}
  else if(q.t==='gap'){ok=q.o[picked]===q.g[1];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');if(q.o[i]===q.g[1])x.classList.add('right');else if(i===picked)x.classList.add('wrong')});const bl=ex.querySelector('.blank');if(bl){bl.textContent=q.g[1];bl.classList.add('fill')}}
  else{ok=q.o[picked][q.f]===q.p[q.f];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');if(q.o[i][q.f]===q.p[q.f])x.classList.add('right');else if(i===picked)x.classList.add('wrong')})}
- if(ok)good++;else{hp--;hpEl.textContent=hp;Q.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic})} // wrong ones come back at the end
+ if(ok)good++;else{hp--;hpEl.textContent=hp;Q.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt})} // wrong ones come back at the end
  ft.className=ok?'ok':'bad';
  fb.innerHTML=`<b>${typo?'Fast! Kleiner Tippfehler.':ok?pick(['Richtig!','Passt!','Super!','Genau!','Molodez!']):'Nicht ganz.'}</b><div class="sol"><strong>${q.p[0]}</strong>${q.p[1]?` <i>${q.p[1]}</i>`:''} – ${q.p[2]}</div>${q.p[3]?`<p class="note">${q.p[3]}</p>`:''}${mnote(q.p[0])}`;
  say(q.p[0]);state='next';go.textContent=hp<=0?'Ergebnis':'Weiter';go.disabled=false;

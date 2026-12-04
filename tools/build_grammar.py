@@ -22,6 +22,13 @@ def build(src, dst):
             topics.append({'lvl': lvl, 'id': f'{lvl}-{sum(t["lvl"] == lvl for t in topics) + 1}', 'title': ln[3:].strip(), 'text': [], 'table': [], 'ex': []})
         elif ln.startswith('|'):
             topics[-1]['table'].append([st(c.strip()) for c in ln.strip().strip('|').split('|')])
+        elif ln.startswith('- > '):
+            parts = ln[4:].split('\t')
+            alts = [x.strip() for x in parts[0].split(' | ')]
+            bag = lambda x: sorted(re.sub(r'[?!.,]', '', x).lower().split())
+            if len(parts) != 3 or any(bag(x) != bag(alts[0]) for x in alts):
+                problems.append(f'line {n}: needs "> Satz | andere Wortstellung<TAB>Deutsch<TAB>Regel", same words in every variant'); continue
+            topics[-1]['ex'].append({'b': 1, 'full': st(alts[0]), 'alt': [st(x) for x in alts], 'de': parts[1], 'rule': st(parts[2])})
         elif ln.startswith('- '):
             parts = ln[2:].split('\t')
             m = re.search(r'\{([^|}]+)\|([^}]+)\}', parts[0]) if len(parts) == 3 else None
@@ -37,7 +44,7 @@ def build(src, dst):
     if src == 'grammar.txt':
         for l in LEVELS[:6]:
             n = sum(t['lvl'] == l for t in topics)
-            if n != 10: problems.append(f'level {l}: {n} topics, need 10')
+            if n != 11: problems.append(f'level {l}: {n} topics, need 11')
     for t in topics:
         if len(t['ex']) != 10: problems.append(f'{t["id"]} {t["title"]}: {len(t["ex"])} exercises, need 10')
         if t['table'] and len({len(r) for r in t['table']}) != 1: problems.append(f'{t["id"]} {t["title"]}: table rows differ in length')

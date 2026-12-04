@@ -1,6 +1,7 @@
 # Grammatik-Themen. Aufbau:
 #   "= A1" Niveau, "## Titel" Thema, Textzeilen = Erklärung, "| a | b |" = Tabelle (erste Zeile = Kopf),
 #   "- Satz mit {richtig|falsch1,falsch2,falsch3}<TAB>Deutsch<TAB>Regel" = Übung.
+#   "- > Satz | andere erlaubte Wortstellung<TAB>Deutsch<TAB>Regel" = Satz aus Wörtern bauen.
 = A1
 ## Geschlecht der Nomen
 Russische Nomen sind männlich, weiblich oder sächlich. Fast immer verrät es die Endung, und Wörter wie мой (mein) passen sich daran an.
@@ -183,6 +184,19 @@ Adjektive enden auf -ый / -ий / -ой (männlich), -ая / -яя (weiblich),
 - Я люблю {танцевать|танцую,танцует,танцевал}.	Ich tanze gern.	nach люблю → Infinitiv.
 - Он хочет {спать|спит,сплю,спал}.	Er will schlafen.	nach хотеть → Infinitiv.
 - Мы {любим|люблю,любит,любят} море.	Wir lieben das Meer.	мы любим.
+## Satzbau: einfache Sätze
+Die Grundordnung ist wie im Deutschen: Subjekt – Verb – Ergänzung. „Sein“ fällt im Präsens weg: Это мой брат.
+Fragen ohne Fragewort klingen wie Aussagen, nur die Stimme geht hoch. Ein Fragewort steht vorne, не steht direkt vor dem Wort, das verneint wird.
+- > Я живу в Клагенфурте.	Ich wohne in Klagenfurt.	Subjekt – Verb – Ort.
+- > Меня зовут Агнес.	Ich heiße Agnes.	Wörtlich „mich nennt man Agnes“: меня steht vorne.
+- > Это мой брат.	Das ist mein Bruder.	„ist“ fällt weg: это + Nomen.
+- > Где ты живёшь?	Wo wohnst du?	Fragewort vorne, dann Subjekt und Verb.
+- > Ты говоришь по-русски?	Sprichst du Russisch?	Ja/Nein-Frage: Wortstellung wie im Aussagesatz, nur die Stimme geht hoch.
+- > Я не понимаю тебя. | Я тебя не понимаю.	Ich verstehe dich nicht.	не steht direkt vor dem Verb, Pronomen oft davor.
+- > Мы пьём чай с молоком.	Wir trinken Tee mit Milch.	Ergänzungen kommen nach dem Verb.
+- > Как тебя зовут?	Wie heißt du?	Fragewort как vorne, dann тебя.
+- > У меня есть кошка.	Ich habe eine Katze.	„haben“ = у меня есть + Nominativ.
+- > Сегодня очень холодно. | Очень холодно сегодня.	Heute ist es sehr kalt.	Kein „es“ und kein „ist“.
 = A2
 ## Vergangenheit
 Die Vergangenheit ist einfach: Infinitiv ohne -ть + -л. Sie richtet sich nicht nach der Person, sondern nach Geschlecht und Zahl.
@@ -358,6 +372,19 @@ Einige sehr häufige Verben sind unregelmäßig: есть (essen), дать (geb
 - Он {живёт|живу,живёшь,живут} в Вене.	Er wohnt in Wien.	он живёт.
 - Она {может|могу,можешь,могут} прийти завтра.	Sie kann morgen kommen.	она может.
 - Кошка {ест|ем,ешь,едим} рыбу.	Die Katze frisst Fisch.	она ест.
+## Satzbau: Zeit, Ort und „gefallen“
+Zeit- und Ortsangaben stehen gern am Satzanfang: Завтра я работаю. Das Neue, Wichtige kommt eher ans Ende.
+Bei нравиться steht die Person im Dativ, die Sache ist das Subjekt: Мне нравится музыка. Auch bei нужно, можно und надо steht die Person im Dativ vorne.
+- > Завтра я иду в кино. | Я завтра иду в кино.	Morgen gehe ich ins Kino.	Zeit vorne oder direkt nach dem Subjekt.
+- > Мне нравится эта песня. | Эта песня мне нравится.	Mir gefällt dieses Lied.	Person im Dativ, die Sache ist das Subjekt.
+- > Мне нужно купить хлеб.	Ich muss Brot kaufen.	мне нужно + Infinitiv.
+- > Вчера мы были в Вене. | Мы вчера были в Вене.	Gestern waren wir in Wien.	Zeit vorne oder nach dem Subjekt.
+- > В субботу у нас гости. | У нас в субботу гости.	Am Samstag haben wir Gäste.	у нас + Nomen, ohne есть bei Ereignissen.
+- > Можно здесь сесть? | Здесь можно сесть?	Darf man sich hier hinsetzen?	можно + Infinitiv, Frage nur durch die Stimme.
+- > Я тоже люблю кофе.	Ich mag auch Kaffee.	тоже steht direkt nach dem Subjekt.
+- > Сколько сто́ит этот билет? | Сколько этот билет сто́ит?	Wie viel kostet dieses Ticket?	Fragewort vorne.
+- > Я уже был в Москве.	Ich war schon in Moskau.	уже steht vor dem Verb.
+- > Нам было очень весело.	Wir hatten viel Spaß.	Dativ + было + Adverb, wörtlich „uns war lustig“.
 = B1
 ## Verbalaspekt
 Fast jedes Verb hat zwei Formen. Unvollendet: Vorgang, Dauer, Wiederholung, Gewohnheit. Vollendet: einmaliges, abgeschlossenes Ergebnis.
@@ -537,6 +564,19 @@ Der Genitiv Plural ist die schwierigste Form: männlich meist -ов / -ев, wei
 - Сколько у вас {детей|дети,ребёнок,ребёнка}?	Wie viele Kinder haben Sie?	дети → детей.
 - У нас нет {денег|деньги,деньгам,деньгами}.	Wir haben kein Geld.	деньги → денег.
 - Здесь много {людей|люди,людям,людьми}.	Hier sind viele Leute.	люди → людей.
+## Satzbau: Nebensätze
+Nebensätze werden immer mit Komma abgetrennt. Anders als im Deutschen wandert das Verb nicht ans Ende – die Wortstellung bleibt wie im Hauptsatz.
+Typische Bindewörter: что (dass), потому что (weil), когда (wenn, als), если (falls), чтобы (damit, um zu), который (der, die, das).
+- > Я знаю, что ты прав.	Ich weiß, dass du recht hast.	Nach что normale Wortstellung, kein Verb am Ende.
+- > Я не пришёл, потому что болел.	Ich bin nicht gekommen, weil ich krank war.	потому что + ganz normaler Satz.
+- > Когда я был маленьким, я жил в деревне.	Als ich klein war, wohnte ich auf dem Land.	Der когда-Satz kann vorne stehen.
+- > Если будет дождь, мы останемся до́ма. | Мы останемся до́ма, если будет дождь.	Wenn es regnet, bleiben wir zu Hause.	если + Zukunft, nicht Präsens wie im Deutschen.
+- > Я учу русский, чтобы говорить с тобой.	Ich lerne Russisch, um mit dir zu sprechen.	чтобы + Infinitiv bei gleichem Subjekt.
+- > Это девушка, которая живёт рядом.	Das ist das Mädchen, das nebenan wohnt.	которая richtet sich nach девушка, das Verb folgt direkt.
+- > Скажи, где ты сейчас.	Sag, wo du gerade bist.	Indirekte Frage: Fragewort + normale Wortstellung.
+- > Я не знаю, придёт ли он.	Ich weiß nicht, ob er kommt.	„ob“ = ли direkt nach dem Verb.
+- > Мама хочет, чтобы я позвонил.	Mama will, dass ich anrufe.	Anderes Subjekt: чтобы + Vergangenheitsform.
+- > Пока ты спал, я приготовил завтрак.	Während du geschlafen hast, habe ich Frühstück gemacht.	пока = während.
 = B2
 ## Konjunktiv mit бы
 Konjunktiv = Vergangenheitsform + бы. So drückt man Wünsche, höfliche Bitten und irreale Bedingungen aus (если бы …, то …).
@@ -709,6 +749,19 @@ Der Superlativ wird meist mit самый + Adjektiv gebildet: самый кра�
 - Это {самое|самый,самая,самые} важное.	Das ist das Wichtigste.	sächlich: самое.
 - Это были {самые|самый,самая,самое} счастливые дни.	Das waren die glücklichsten Tage.	Mehrzahl: самые.
 - Он {старше|старый,старая,старым} всех в классе.	Er ist der Älteste in der Klasse.	старше всех = am ältesten.
+## Satzbau: Wortstellung und Betonung
+Weil die Endungen zeigen, wer was macht, ist die Wortstellung frei – aber nicht beliebig. Am Satzende steht das Neue, die eigentliche Information.
+Vergleich: Книгу написал Толстой (wer? – Tolstoi) und Толстой написал книгу (was? – ein Buch). Achte in den Übungen auf die deutsche Übersetzung: Sie zeigt, was neu ist.
+- > Эту книгу написал Толстой.	Dieses Buch hat Tolstoi geschrieben (und nicht jemand anderes).	Die neue Info (wer?) steht am Ende.
+- > В комнату вошла женщина.	Eine Frau kam ins Zimmer.	Neues Subjekt („eine Frau“) steht nach dem Verb.
+- > Женщина вошла в комнату.	Die Frau kam ins Zimmer.	Bekanntes Subjekt („die Frau“) steht vorne.
+- > На столе лежит телефон.	Auf dem Tisch liegt ein Handy.	Ort vorne, das Neue am Ende.
+- > Телефон лежит на столе.	Das Handy liegt auf dem Tisch.	Bekanntes vorne, der Ort ist die neue Info.
+- > Мне подарили цветы.	Man hat mir Blumen geschenkt.	Ohne Subjekt: Verb in der Mehrzahl = „man“.
+- > Об этом никто не знает. | Никто об этом не знает.	Davon weiß niemand.	Doppelte Verneinung: никто + не.
+- > Тебе звонила мама. | Мама тебе звонила.	Deine Mama hat dich angerufen.	Was am Ende steht, wird betont.
+- > Сегодня в Вене идёт снег. | В Вене сегодня идёт снег.	Heute schneit es in Wien.	Wetter: идёт снег, das Verb steht vor dem Subjekt.
+- > Мне кажется, ты устал.	Mir scheint, du bist müde.	мне кажется als Einschub, mit Komma.
 = C1
 ## Partizip Präsens Aktiv
 Das Partizip Präsens Aktiv heißt „der, der gerade … tut“. Es kommt von der они-Form: -ут/-ют → -ущий/-ющий, -ат/-ят → -ащий/-ящий, und wird wie ein Adjektiv dekliniert. Typisch für Schriftsprache und Nachrichten.
@@ -883,6 +936,19 @@ Kleine Wörter geben Gefühl und Betonung: же (doch, denn), ведь (ja, schl
 - Он {даже|же,ли,разве} не позвонил.	Er hat nicht einmal angerufen.	nicht einmal → даже не.
 - Не знаю, придёт {ли|же,разве,даже} он.	Ich weiß nicht, ob er kommt.	ob → ли.
 - Ты {ведь|ли,разве,даже} обещал!	Du hast es doch versprochen!	doch, ja → ведь.
+## Satzbau: Partizipien und Einschübe
+Partizipialkonstruktionen ersetzen Relativsätze. Steht die Konstruktion nach dem Nomen, wird sie mit Kommas abgetrennt; steht sie davor, ohne Komma.
+Adverbialpartizipien (делая, сделав) haben dasselbe Subjekt wie der Hauptsatz und werden immer durch Komma abgetrennt. Einschübe wie к сожалению oder кажется stehen ebenfalls zwischen Kommas.
+- > Человек, сидящий у окна́, мой коллега.	Der Mann, der am Fenster sitzt, ist mein Kollege.	Partizip nach dem Nomen → mit Kommas.
+- > Я прочитал присланное тобой письмо.	Ich habe den Brief gelesen, den du geschickt hast.	Partizip vor dem Nomen: ohne Komma, die Ergänzung (тобой) steht dazwischen.
+- > Вернувшись домой, я сразу лёг спать.	Als ich nach Hause kam, ging ich sofort schlafen.	Adverbialpartizip vorne, gleiches Subjekt.
+- > Он ушёл, не сказав ни слова.	Er ging, ohne ein Wort zu sagen.	не + Adverbialpartizip = „ohne zu“.
+- > К сожалению, я не смогу прийти.	Leider werde ich nicht kommen können.	Einschub к сожалению mit Komma, meist vorne.
+- > Кажется, она уже уехала. | Она, кажется, уже уехала.	Sie ist anscheinend schon weggefahren.	Einschub кажется: flexibel, immer mit Kommas.
+- > Дом, построенный в прошлом веке, стоит до сих пор.	Das Haus, das im letzten Jahrhundert gebaut wurde, steht bis heute.	Passivpartizip nach dem Nomen → Kommas.
+- > Слушая музыку, она готовила ужин. | Она готовила ужин, слушая музыку.	Sie kochte das Abendessen und hörte dabei Musik.	Gleichzeitig: unvollendetes Adverbialpartizip.
+- > По словам врача, всё в порядке.	Laut dem Arzt ist alles in Ordnung.	по словам + Genitiv als Einschub.
+- > Честно говоря, мне это не нравится. | Мне это, честно говоря, не нравится.	Ehrlich gesagt gefällt mir das nicht.	честно говоря = „ehrlich gesagt“, mit Komma.
 = C2
 ## Partizip Präteritum Aktiv
 „der, der … hat“: Vergangenheitsstamm + -вший (nach Vokal) oder -ший (nach Konsonant). Sehr typisch für Literatur und Presse.
@@ -1054,3 +1120,16 @@ Lage (wo?): стоять, лежать, сидеть, висеть. Bewegung (wo
 - Я {посадила|поставила,положила,повесила} ребёнка на стул.	Ich habe das Kind auf den Stuhl gesetzt.	setzen → посадить.
 - Куда ты {положил|посадил,повесил,сидел} мой телефон?	Wohin hast du mein Handy gelegt?	legen → положить.
 - Машина {стоит|лежит,сидит,висит} у дома.	Das Auto steht vor dem Haus.	Fahrzeuge „stehen“ → стоять.
+## Satzbau: Stil und Inversion
+Wer mit der Wortstellung spielt, klingt emotional oder literarisch. Ein Adjektiv oder Verb ganz vorne (Хорошая была погода, Пришла весна) ist ein typisches Mittel.
+Unpersönliche Sätze ohne Subjekt sind im Russischen sehr häufig: Мне не спится, Стемнело. Auch verallgemeinernde Wendungen mit ни (что ни говори) gehören zum gehobenen Stil.
+- > Наконец пришла весна.	Endlich ist der Frühling gekommen.	Verb vor dem Subjekt: neues Ereignis, typisch für Erzählungen.
+- > Мне сегодня не спится. | Сегодня мне не спится.	Ich kann heute nicht einschlafen.	Unpersönlich: Dativ + не + Verb auf -ся.
+- > На улице стемнело.	Draußen ist es dunkel geworden.	Unpersönliches Verb ohne Subjekt.
+- > Хорошая была погода! | Погода была хорошая!	Das war ein schönes Wetter!	Adjektiv vorne → emotionale Betonung.
+- > Ждать я больше не могу. | Я больше не могу ждать.	Warten kann ich nicht mehr.	Infinitiv vorne → Betonung (Inversion).
+- > Знал бы я раньше, не поехал бы.	Hätte ich das früher gewusst, wäre ich nicht gefahren.	Verb + бы vorne statt если, бы in beiden Teilen.
+- > Что ни говори, а он прав.	Was man auch sagt, er hat recht.	что ни + Imperativ = „was auch immer“.
+- > Его чуть не сбила машина.	Ihn hätte fast ein Auto überfahren.	Objekt vorne, das neue Subjekt (машина) am Ende.
+- > Мне сейчас не до шуток. | Не до шуток мне сейчас.	Mir ist jetzt nicht nach Scherzen.	не до + Genitiv, die Person im Dativ.
+- > Куда ни посмотри, везде снег.	Wohin man auch schaut, überall Schnee.	куда ни + Imperativ = „wohin auch immer“.
