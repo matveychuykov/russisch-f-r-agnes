@@ -23,9 +23,11 @@ self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
+  if (u.searchParams.has('pv')) return;  // the page's own update check goes straight to the network
   if (r.mode === 'navigate') {
-    // the page: network first so a new version shows at once; the cached copy when offline or the network hangs
-    e.respondWith(within(fetch(r), 4000).then(res => put('index.html', res)).catch(() => caches.match('index.html').then(m => m || fetch(r))));
+    // the page: network first, past the HTTP cache (GitHub Pages allows 10 min), so a new version shows at once;
+    // the cached copy when offline or the network hangs
+    e.respondWith(within(fetch(r.url, { cache: 'no-cache' }), 4000).then(res => put('index.html', res)).catch(() => caches.match('index.html').then(m => m || fetch(r))));
   } else if (u.origin === location.origin && u.searchParams.has('v')) {
     // versioned data never changes: cache first
     e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => put(r, res))));

@@ -469,6 +469,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
+const PV='97bd827a';
 const DV='78387928';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1041,10 +1042,14 @@ document.addEventListener('keydown',e=>{
 renderHome();
 // offline cache + updates (sw.js); not available inside Claude's preview frame, which is fine
 if('serviceWorker' in navigator){
- navigator.serviceWorker.register('sw.js').then(reg=>setInterval(()=>reg.update().catch(()=>{}),30*60e3)).catch(()=>{});
+ navigator.serviceWorker.register('sw.js').then(reg=>{setInterval(()=>reg.update().catch(()=>{}),30*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})})}).catch(()=>{});
  navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.dv&&e.data.dv!==DV)$('#upd').hidden=false});
  $('#upd').onclick=()=>location.reload();
 }
+// iPhone home-screen apps resume the old page instead of reloading: compare the page version (PV, set by tools/stamp.py) with the live one
+const checkPage=()=>fetch('./?pv='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const PV='(\w+)'/);if(m&&m[1]!==PV)$('#upd').hidden=false}).catch(()=>{});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkPage()});
+setTimeout(checkPage,3000);
 {const h=location.hash.slice(1),tab=Object.keys(TABS).find(k=>TABS[k]===h);
  if(tab)showTab(tab,true);
  else if(h.startsWith('g-')){wantTopic=h.slice(2);showTab('gram',true)}
