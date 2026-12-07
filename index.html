@@ -225,6 +225,7 @@ body.kbo .app{padding-bottom:320px}
 #x{width:44px;height:44px;border:0;background:var(--card);border-radius:50%;font-size:24px;line-height:1;color:var(--mut);flex:none}
 .lbar{flex:1;height:10px;border-radius:5px;background:var(--card);overflow:hidden}
 #pb{display:block;height:100%;width:0;background:var(--lc);border-radius:5px;transition:width .35s}
+.nohp .hp{display:none}
 .hp{color:var(--bad);display:flex;gap:4px;align-items:center;font-weight:700;font-size:17px}
 #ex{flex:1;overflow:auto;padding-top:14px;padding-bottom:24px}
 .k{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:6px 0 22px}
@@ -532,7 +533,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='ff8606a3';
+const PV='bc5ee00e';
 const DV='0f99105a';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1250,6 +1251,7 @@ dk.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.datas
 // ---- lesson ----
 const ov=$('#ov'),ex=$('#ex'),ft=$('#ft'),fb=$('#fb'),go=$('#go'),pb=$('#pb'),hpEl=$('#hp');
 let lesson,gi0,Q,qi,hp,good,state,picked,win;
+const noHp=()=>/^(err-)?g-/.test(lesson.id); // grammar topics: no lives, mistakes only cost stars
 // slow speech for beginners: all Lernen lessons, grammar topics A1–B1, pronouns and the picture prepositions
 const slowFor=l=>(l=l.src?{id:l.src}:l,!/^(g-|w-|saved|err)/.test(l.id)||/^g-(A1|A2|B1)-/.test(l.id)||/^w-p-|^w-h-|^w-r-[012]$/.test(l.id));
 // an unfinished lesson is kept per id (S.runs) and continues where it was left, also after closing the app
@@ -1258,7 +1260,7 @@ const keepRun=()=>{S.runs[lesson.id]={Q:Q.map(q=>({t:q.t,p:q.p,g:q.g,end:q.end,p
 function start(gi,custom){
  gi0=gi;lesson=custom||L[gi];const it=lesson.items;rate=slowFor(lesson)?.65:.85;
  const run=S.runs[lesson.id];
- if(run&&run.qi<run.Q.length&&run.hp>0){({Q,qi,hp,good}=run);ov.style.setProperty('--lc',lesson.u.c);ov.hidden=false;document.body.style.overflow='hidden';return show()}
+ if(run&&run.qi<run.Q.length&&(run.hp>0||noHp())){({Q,qi,hp,good}=run);ov.style.setProperty('--lc',lesson.u.c);ov.hidden=false;document.body.style.overflow='hidden';return show()}
  const first=custom?[]:it.map(p=>({t:'ru2de',p,neu:true}));
  const second=shuf(it).map(p=>({t:pick(lesson.noType?['ru2de','de2ru','hear']:p[0].includes(' ')?['de2ru','hear','build','type']:['de2ru','hear','type','type']),p}));
  const gram=(lesson.g||[]).map(g=>({t:'gap',g,p:[g[0].replace('_',g[1]),'',g[3],g[4]]}));
@@ -1273,7 +1275,7 @@ function opts(p,f){
 }
 function show(){
  const q=Q[qi];picked=null;state='ask';keepRun();
- pb.style.width=qi/Q.length*100+'%';hpEl.textContent=hp;
+ pb.style.width=qi/Q.length*100+'%';hpEl.textContent=hp;ov.classList.toggle('nohp',noHp());
  ft.className='';fb.innerHTML='';go.textContent='Prüfen';go.disabled=true;
  let h='';
  if(q.t==='build'){
@@ -1404,7 +1406,7 @@ function check(){
  if(ok)good++;else{hp--;hpEl.textContent=hp;Q.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,src:q.src,form:q.form})} // wrong ones come back at the end
  ft.className=ok?'ok':'bad';
  fb.innerHTML=`<b>${typo?'Fast! Kleiner Tippfehler.':ok?pick(['Richtig!','Passt!','Super!','Genau!','Molodez!']):'Nicht ganz.'}</b><div class="sol"><strong>${q.p[0]}</strong> – ${q.p[2]}</div>${q.p[3]?`<p class="note">${q.p[3]}</p>`:''}${rxHtml(q,ok)}${mnote(q.p[0])}`;
- say(q.p[0]);state='next';go.textContent=hp<=0?'Ergebnis':'Weiter';go.disabled=false;
+ say(q.p[0]);state='next';go.textContent=hp<=0&&!noHp()?'Ergebnis':'Weiter';go.disabled=false;
 }
 function finish(w){
  state='end';win=w;delete S.runs[lesson.id];save();pb.style.width='100%';ft.className='';fb.innerHTML='';go.disabled=false;
@@ -1422,7 +1424,7 @@ function finish(w){
 }
 go.onclick=()=>{
  if(state==='ask')return check();
- if(state==='next'){if(hp<=0)return finish(false);if(++qi>=Q.length)return finish(true);return show()}
+ if(state==='next'){if(hp<=0&&!noHp())return finish(false);if(++qi>=Q.length)return finish(true);return show()}
  if(state==='end'){if(!win)return start(gi0,gi0<0?lesson:null);if(gi0>=0&&gi0+1<L.length&&open(gi0+1)){renderHome();return start(gi0+1)}close()}
 };
 $('#x').onclick=close;
