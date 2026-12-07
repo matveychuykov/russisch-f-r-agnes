@@ -499,7 +499,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='35939561';
+const PV='36cc554a';
 const DV='9078e0ed';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -531,7 +531,8 @@ const I={
 
 let S={done:{},xp:0,streak:0,last:'',saved:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem('poyekhali')||'{}'))}catch(e){}
-if(!Array.isArray(S.saved))S.saved=[];if(!Array.isArray(S.rnd))S.rnd=[];if(!S.fck)S.fck=[];if(!S.fcn)S.fcn=[];if(!S.err)S.err={};if(!S.errw)S.errw={};if(!S.runs)S.runs={};if(!S.seen)S.seen={}; // seen: rule explanations already shown // saved = „Wichtig“, rnd = „Random“
+if(!Array.isArray(S.saved))S.saved=[];if(!Array.isArray(S.rnd))S.rnd=[];if(!S.known){S.known=[...(S.fck||[])];S.learn=[...(S.fcn||[])];S.saved=S.saved.filter(k=>!S.known.includes(k)); // cards used to file into Wichtig / Fehler
+ for(const k in S.errw||{})if(S.errw[k].neu&&S.errw[k].n<=1){delete S.errw[k];if(!S.learn.includes(k))S.learn.push(k)}delete S.fck;delete S.fcn}if(!S.err)S.err={};if(!S.errw)S.errw={};if(!S.runs)S.runs={};if(!S.seen)S.seen={}; // seen: rule explanations already shown // saved = „Wichtig“, rnd = „Random“
 const save=()=>{try{localStorage.setItem('poyekhali',JSON.stringify(S))}catch(e){}};
 
 // lessons: 4 phrases per station
@@ -675,11 +676,11 @@ const chev='<svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="n
 const stars=d=>`<span class="stars">${'★'.repeat(d)}${'☆'.repeat(3-d)}</span>`;
 
 // ---- word cards on the home screen: 5 a day, tap to flip, then „kenne ich“ / „noch nicht“ ----
-// S.fck = known words, S.fcn = not yet known (they come back first), S.fc = today's deck (word keys)
+// S.known = „Kann ich schon“, S.learn = „Möchte ich lernen“ (they come back first), S.fc = today's deck (word keys)
 let fcFlip=false;
 function pickCards(n,skip=[]){
- const out=S.fcn.filter(k=>!skip.includes(k)&&DK.has(k)).slice(0,3);
- for(const w of D){if(out.length>=n||w.r>3000)break;if(w.p==='x'||w.k.length<3||S.fck.includes(w.k)||S.fcn.includes(w.k)||skip.includes(w.k)||out.includes(w.k))continue;out.push(w.k)}
+ const out=S.learn.filter(k=>!skip.includes(k)&&DK.has(k)).slice(0,3);
+ for(const w of D){if(out.length>=n||w.r>3000)break;if(w.p==='x'||w.k.length<3||S.known.includes(w.k)||S.learn.includes(w.k)||skip.includes(w.k)||out.includes(w.k))continue;out.push(w.k)}
  return out;
 }
 function renderPod(){
@@ -700,9 +701,8 @@ function cardClick(e){
  if(e.target.closest('[data-fcflip]')){fcFlip=!fcFlip;if(fcFlip){const w=D[DK.get(S.fc.ids[S.fc.i])-1];if(w)say(w.bare,.65)}renderPod();return true}
  const k=e.target.closest('[data-fck]');
  if(k){const key=S.fc.ids[S.fc.i],yes=k.dataset.fck==='1';
-  S.fcn=S.fcn.filter(x=>x!==key);
-  if(yes){if(!S.fck.includes(key))S.fck.push(key);S.fc.ok++;if(!S.saved.includes(key))S.saved.unshift(key);S.rnd=S.rnd.filter(x=>x!==key)} // known → Wichtig
-  else{S.fcn.push(key);const x=S.errw[key]||={n:0,r:[]};x.n++;x.neu=1} // not known → Fehler/Neue Wörter
+  S.learn=S.learn.filter(x=>x!==key);S.known=S.known.filter(x=>x!==key);
+  if(yes){S.known.unshift(key);S.fc.ok++}else S.learn.unshift(key); // → „Kann ich schon“ / „Möchte ich lernen“
   S.fc.i++;fcFlip=false;save();renderPod();return true}
  if(e.target.closest('[data-fcmore]')){S.fc.ids.push(...pickCards(5,S.fc.ids));save();renderPod();return true}
 }
@@ -756,7 +756,7 @@ function search(q){
 }
 const bars=r=>{const n=r<=500?4:r<=2000?3:r<=6000?2:1;return `<span class="fq" title="Häufigkeit: Platz ${r}" aria-label="Häufigkeit ${n} von 4">${[1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`};
 const prow=p=>`<li><button class="spk" data-s="${esc(p[0])}" aria-label="Anhören">${I.spk}</button><div class="wt"><span class="r">${esc(p[0])}</span><small>${esc(p[2])}</small></div></li>`;
-const wrow=(w,form,rm)=>`<li class="wl" data-w="${w.r}"><button class="spk" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button><button class="wt" data-w="${w.r}"><span class="r">${esc(w.acc)}</span> <span class="lv lv-${w.lv}">${w.lv}</span><small>${[w.p!=='x'&&POSL[w.p],w.pt&&'Aspektpaar: '+esc(w.pt.split(',')[0]),form&&`<b class="fh">Form: ${esc(form)}</b>`,errOf(w)&&`<span class="eb">${S.errw[w.k]?.neu&&errOf(w)===1?'Neu':`✗ ${errOf(w)} Fehler`}</span>`].filter(Boolean).join(' · ')}</small><span class="wd">${esc(w.de)}</span></button><div class="wr">${w.lv==='Slang'?'':bars(w.r)}<div class="svs">${rm?`<button class="sv erm" data-erm="${w.r}" aria-label="Aus den Fehlern entfernen">✕</button>`:''}${svb(w.k,'rnd','sv')}${svb(w.k,'saved','sv')}</div></div></li>`;
+const wrow=(w,form,rm)=>`<li class="wl" data-w="${w.r}"><button class="spk" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button><button class="wt" data-w="${w.r}"><span class="r">${esc(w.acc)}</span> <span class="lv lv-${w.lv}">${w.lv}</span><small>${[w.p!=='x'&&POSL[w.p],w.pt&&'Aspektpaar: '+esc(w.pt.split(',')[0]),form&&`<b class="fh">Form: ${esc(form)}</b>`,errOf(w)&&`<span class="eb">${S.errw[w.k]?.neu&&errOf(w)===1?'Neu':`✗ ${errOf(w)} Fehler`}</span>`].filter(Boolean).join(' · ')}</small><span class="wd">${esc(w.de)}</span></button><div class="wr">${w.lv==='Slang'?'':bars(w.r)}<div class="svs">${rm==='err'?`<button class="sv erm" data-erm="${w.r}" aria-label="Aus den Fehlern entfernen">✕</button>`:rm?`<button class="sv erm" data-rml="${rm}" data-k="${esc(w.k)}" aria-label="Aus der Liste entfernen">✕</button>`:''}${svb(w.k,'rnd','sv')}${svb(w.k,'saved','sv')}</div></div></li>`;
 // star = Wichtig (S.saved), dice = Random (S.rnd); cls 'sv' in lists, 'star' on the word page
 const svb=(k,c,cls)=>{const on=S[c].includes(k),r=c==='rnd';return `<button class="${cls}${r?' rn':''}" data-save="${esc(k)}" data-cat="${c}" aria-pressed="${on}" aria-label="${r?'Random':'Wichtig'}">${r?(on?I.dice:I.diceo):(on?I.star:I.staro)}</button>`};
 function renderDict(){
@@ -974,27 +974,29 @@ async function practiceSaved(btn){
   const F=formsOf(w,fs[i]),x=shuf(SENT.filter(x=>!used.has(x)&&toks(x.full).some(t=>F.has(t))))[0];if(x){used.add(x);rest.push(sentEx(x,'gap'))}});
  start(-1,{id:'saved',title:'Wörter üben',u:{name:'Gemerkt',c:'#f0625a',p:[...items,...pad]},items:[],lead:shuf(items.map(p=>({t:'ru2de',p}))),extra:rest}); // meaning first, then the rest mixed
 }
+const WL=[['saved','Allgemein'],['rnd','Random'],['known','Kann ich schon'],['learn','Möchte ich lernen']]; // word lists in „Gemerkt“
 function renderSaved(){
  if($('#t-saved').hidden)return;
- const c=S.scat||'saved',all=S.saved.length+S.rnd.length,ne=Object.values(S.err).reduce((a,e)=>a+e.qs.length,0);
+ const c=S.scat||'saved',ne=Object.values(S.err).reduce((a,e)=>a+e.qs.length,0),all=WL.reduce((a,[m])=>a+S[m].length,0);
  $('#scount').textContent=all?`${all} ${all===1?'Wort':'Wörter'}`:'Noch keine Wörter';
- const seg=`<div class="seg" role="tablist">${[['saved','Wichtig',S.saved.length],['rnd','Random',S.rnd.length],['err','Fehler/Neue Wörter',ne+Object.keys(S.errw).length]].map(([m,l,k])=>`<button role="tab" aria-selected="${c===m}" data-sc="${m}">${l} · ${k}</button>`).join('')}</div>`;
+ const seg=`<div class="seg" role="tablist"><button role="tab" aria-selected="${c!=='err'}" data-sc="${S.wcat||'saved'}">Wörter · ${all}</button><button role="tab" aria-selected="${c==='err'}" data-sc="err">Fehler · ${ne+Object.keys(S.errw).length}</button></div>`
+  +(c==='err'?'':`<div class="chips" role="group" aria-label="Wortlisten" style="margin:-8px 0 14px;flex-wrap:wrap">${WL.map(([m,l])=>`<button class="chip ${c===m?'on':''}" data-sc="${m}">${l} · ${S[m].length}</button>`).join('')}</div>`);
  if(c==='err'){
-  if(!ne&&!Object.keys(S.errw).length){$('#saved').innerHTML=seg+'<p class="empty">Noch nichts hier. Übungen mit Fehlern und Wortkarten, die du noch nicht kanntest, landen hier – zum gezielten Wiederholen.</p>';return}
+  if(!ne&&!Object.keys(S.errw).length){$('#saved').innerHTML=seg+'<p class="empty">Noch keine Fehler. Übungen, in denen du dich vertust, landen hier – zum gezielten Wiederholen.</p>';return}
   const ts=Object.entries(S.err).sort((a,b)=>b[1].at-a[1].at);
   const ws=D&&D.length?[...new Set(Object.keys(S.errw).flatMap(k=>[DK.get(k),...S.errw[k].r]).filter(Boolean))].map(r=>D[r-1]).filter(Boolean):[];
   if(!D)loadDict();
   $('#saved').innerHTML=seg+(ne?`<div class="card prac"><div><b>Alle Fehler üben</b><small>${ne} Aufgaben aus ${ts.length} ${ts.length===1?'Thema':'Themen'}</small></div><button data-err="*">Üben</button></div>`
    +`<h3 class="wsec">Nach Thema</h3><section class="card unit" style="--c:#e03131"><div class="rows">${ts.map(([id,e])=>`<button class="row" data-err="${esc(id)}"><div><b>${esc(e.title)}</b><small><span class="eb">${e.qs.length} Fehler</span>${e.name!==e.title?' · '+esc(e.name):''}</small></div>${chev}</button>`).join('')}</div></section>`:'')
-   +(ws.length?`<h3 class="wsec">Fehler und neue Wörter</h3><p class="hint">Bleiben hier, bis du sie mit ✕ entfernst.</p><ul class="list">${ws.map(w=>wrow(w,'',1)).join('')}</ul>`:'');
+   +(ws.length?`<h3 class="wsec">Wörter mit Fehlern</h3><p class="hint">Bleiben hier, bis du sie mit ✕ entfernst.</p><ul class="list">${ws.map(w=>wrow(w,'','err')).join('')}</ul>`:'');
   return}
- const n=S[c].length;
- if(!n){$('#saved').innerHTML=seg+`<p class="empty">Tipp im Wörterbuch auf ${c==='rnd'?'den Würfel':'den Stern'} bei einem Wort, um es hier zu sammeln.</p>`;return}
+ const n=S[c].length,lab=WL.find(x=>x[0]===c)[1];
+ if(!n){$('#saved').innerHTML=seg+`<p class="empty">${{saved:'Tipp im Wörterbuch auf den Stern bei einem Wort, um es hier zu sammeln.',rnd:'Tipp im Wörterbuch auf den Würfel bei einem Wort, um es hier zu sammeln.',known:'Wortkarten auf der Startseite, bei denen du „Kenne ich“ tippst, landen hier.',learn:'Wortkarten auf der Startseite, bei denen du „Noch nicht“ tippst, landen hier.'}[c]}</p>`;return}
  if(!D||!D.length){loadDict();$('#saved').innerHTML='<p class="empty">Wird geladen …</p>';return}
  const list=S[c].map(k=>D[DK.get(k)-1]).filter(Boolean);
- $('#saved').innerHTML=seg+(list.length>=3?`<div class="card prac"><div><b>${c==='rnd'?'Random-':'Wichtige'} Wörter üben</b><small>${Math.min(5,list.length)} Wörter: Bedeutung, schreiben, Formen und ein Satz pro Wort</small></div><button id="prac">Üben</button></div>`:`<p class="hint">Ab 3 gemerkten Wörtern kannst du sie hier üben.</p>`)+`<ul class="list">${list.map(w=>wrow(w)).join('')}</ul>`;
+ $('#saved').innerHTML=seg+(list.length>=3?`<div class="card prac"><div><b>${lab} · üben</b><small>${Math.min(5,list.length)} Wörter: Bedeutung, schreiben, Formen und ein Satz pro Wort</small></div><button id="prac">Üben</button></div>`:`<p class="hint">Ab 3 gemerkten Wörtern kannst du sie hier üben.</p>`)+`<ul class="list">${list.map(w=>wrow(w,'',c==='known'||c==='learn'?c:'')).join('')}</ul>`;
 }
-$('#saved').onclick=e=>{const rm=e.target.closest('[data-erm]');if(rm)return removeErrWord(+rm.dataset.erm);const er=e.target.closest('[data-err]');if(er)return practiceErr(er.dataset.err);const sc=e.target.closest('[data-sc]');if(sc){S.scat=sc.dataset.sc;save();return renderSaved()}const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const b=e.target.closest('[data-s]');if(b)return say(b.dataset.s);if(e.target.closest('#prac'))return practiceSaved(e.target.closest('#prac'));
+$('#saved').onclick=e=>{const rm=e.target.closest('[data-erm]');if(rm)return removeErrWord(+rm.dataset.erm);const er=e.target.closest('[data-err]');if(er)return practiceErr(er.dataset.err);const rl=e.target.closest('[data-rml]');if(rl){S[rl.dataset.rml]=S[rl.dataset.rml].filter(k=>k!==rl.dataset.k);save();return renderSaved()}const sc=e.target.closest('[data-sc]');if(sc){S.scat=sc.dataset.sc;if(S.scat!=='err')S.wcat=S.scat;save();return renderSaved()}const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const b=e.target.closest('[data-s]');if(b)return say(b.dataset.s);if(e.target.closest('#prac'))return practiceSaved(e.target.closest('#prac'));
  const w=e.target.closest('[data-w]');if(w)openWord(+w.dataset.w)};
 $('#chips').onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;lvl=b.dataset.lv;more=0;renderDict()};
 $('#t-learn').onclick=e=>{if(cardClick(e))return;const s=e.target.closest('[data-s]');if(s)return say(s.dataset.s,.65);const b=e.target.closest('button[data-l]');if(b&&!b.disabled)start(+b.dataset.l)};
