@@ -515,7 +515,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='4381f973';
+const PV='6aeca925';
 const DV='0f99105a';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -559,7 +559,7 @@ const save=()=>{S._t=Date.now();try{localStorage.setItem('poyekhali',JSON.string
 
 // ---- accounts (Supabase): login link by e-mail, progress = one JSON row per person in table „progress“ ----
 // The publishable key is meant to be public; the row-level policy lets everyone read and write only their own row.
-const SB='https://kpwncoazmhrzsuqnodo.supabase.co',SBK='sb_publishable_w2egZiwDuWc-GY_reKtEoQ_I2Ij-q1P';
+const SB='https://kpwncoazmhrzrsuqnodo.supabase.co',SBK='sb_publishable_w2egZiwDuWc-GY_reKtEoQ_I2Ij-q1P';
 let AU=null,syncReady=false,dirty=false,pushT=0,lastSync=0,accMsg='';
 try{AU=JSON.parse(localStorage.getItem('poyekhali-auth'))}catch(e){}
 const keepAuth=()=>{try{AU?localStorage.setItem('poyekhali-auth',JSON.stringify(AU)):localStorage.removeItem('poyekhali-auth')}catch(e){}};
