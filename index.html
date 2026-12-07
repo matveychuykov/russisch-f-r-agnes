@@ -59,7 +59,7 @@ h1{font-size:clamp(32px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .fcb{display:flex;gap:10px;margin-top:12px}
 .fcb button{flex:1;min-height:48px;border:0;border-radius:14px;font-weight:700;font-size:16px;color:#fff}
 .fcb .spk{flex:0 0 48px;color:var(--ink);background:var(--card)}
-.fcb .no{background:var(--bad)}.fcb .yes{background:var(--ok)}
+.fcb .no{background:var(--bad)}.fcb .no,.fcb .yes{font-size:22px}.fcb .yes{background:var(--ok)}
 .fcd{display:flex;gap:6px;justify-content:center;margin-top:12px}.fcd i{width:8px;height:8px;border-radius:50%;background:var(--sep)}.fcd i.on{background:var(--acc)}
 .tip{color:var(--mut);font-size:15px;margin-top:10px}
 .mn{display:flex;gap:10px;align-items:flex-start;margin-top:14px}
@@ -502,7 +502,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='996a5976';
+const PV='9f7df6d2';
 const DV='9078e0ed';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -969,7 +969,7 @@ function formEx(w,f){
 }
 async function practiceSaved(btn){
  btn.disabled=true;
- const ws=shuf(S[S.scat||'saved'].map(k=>D[DK.get(k)-1]).filter(Boolean)).slice(0,5);
+ const ws=shuf(S[S.scat||'saved'].map(k=>D[DK.get(k)-1]).filter(Boolean)).slice(0,5); // only words of the open list
  const [fs]=await Promise.all([
   Promise.all(ws.map(w=>chunk(Math.floor((w.r-1)/500)).then(c=>c[(w.r-1)%500]).catch(()=>null))),
   SENT?0:fetch('sentences.json?v='+DV).then(r=>r.json()).then(x=>SENT=x).catch(()=>SENT=[])]);
@@ -980,7 +980,22 @@ async function practiceSaved(btn){
   rest.push({t:pick(['de2ru','hear']),p});if(!w.bare.includes(' '))rest.push({t:'type',p});
   rest.push(...shuf(formEx(w,fs[i])).slice(0,2));
   const F=formsOf(w,fs[i]),x=shuf(SENT.filter(x=>!used.has(x)&&toks(x.full).some(t=>F.has(t))))[0];if(x){used.add(x);rest.push(sentEx(x,'gap'))}});
- start(-1,{id:'saved',title:'Wörter üben',u:{name:'Gemerkt',c:'#f0625a',p:[...items,...pad]},items:[],lead:shuf(items.map(p=>({t:'ru2de',p}))),extra:rest}); // meaning first, then the rest mixed
+ const cat=S.scat||'saved',lab=WL.find(x=>x[0]===cat)[1];
+ start(-1,{id:'saved-'+cat,title:lab+' · üben',u:{name:'Gemerkt',c:'#f0625a',p:[...items,...pad]},items:[],lead:shuf(items.map(p=>({t:'ru2de',p}))),extra:rest}); // meaning first, then the rest mixed
+}
+// „Möchte ich lernen“: look at the word, flip, then say whether you knew it – ✓ moves it to Allgemein, ✕ puts it at the back
+let lFlip=false;
+const learnCard=w=>w?`<div class="card pod"><div class="podh"><span>Karte</span><small>${S.learn.length} ${S.learn.length===1?'Wort':'Wörter'} übrig</small></div>
+ <button class="fc${lFlip?' flip':''}" data-lflip aria-label="Karte umdrehen"><div class="fci">
+  <div class="fcf"><div class="pru">${esc(w.acc)}</div><small>${lFlip?'':'Sag die Übersetzung laut und tipp zum Umdrehen'}</small></div>
+  <div class="fcf back"><div class="pde">${esc(w.de)}</div><small>${esc(w.acc)}${w.p==='x'?'':' · '+POSL[w.p]}</small></div></div></button>
+ ${lFlip?`<div class="fcb"><button class="no" data-lans="0" aria-label="Falsch – bleibt hier">✕</button><button class="spk" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button><button class="yes" data-lans="1" aria-label="Richtig – nach Allgemein">✓</button></div><p class="note" style="text-align:center">✓ wandert nach Allgemein, ✕ bleibt hier</p>`:''}</div>`:'';
+function learnClick(e){
+ if(e.target.closest('[data-lflip]')){lFlip=!lFlip;if(lFlip){const w=D[DK.get(S.learn[0])-1];if(w)say(w.bare,.65)}renderSaved();return true}
+ const a=e.target.closest('[data-lans]');if(!a)return false;
+ const k=S.learn.shift();
+ if(a.dataset.lans==='1'){S.saved=[k,...S.saved.filter(x=>x!==k)];S.known=S.known.filter(x=>x!==k)}else S.learn.push(k);
+ lFlip=false;save();renderSaved();return true;
 }
 const WL=[['saved','Allgemein'],['rnd','Random'],['known','Kann ich schon'],['learn','Möchte ich lernen']]; // word lists in „Gemerkt“
 function renderSaved(){
@@ -1002,9 +1017,9 @@ function renderSaved(){
  if(!n){$('#saved').innerHTML=seg+`<p class="empty">${{saved:'Tipp im Wörterbuch auf den Stern bei einem Wort, um es hier zu sammeln.',rnd:'Tipp im Wörterbuch auf den Würfel bei einem Wort, um es hier zu sammeln.',known:'Wortkarten auf der Startseite, bei denen du „Kenne ich“ tippst, landen hier.',learn:'Wortkarten auf der Startseite, bei denen du „Noch nicht“ tippst, landen hier.'}[c]}</p>`;return}
  if(!D||!D.length){loadDict();$('#saved').innerHTML='<p class="empty">Wird geladen …</p>';return}
  const list=S[c].map(k=>D[DK.get(k)-1]).filter(Boolean);
- $('#saved').innerHTML=seg+(list.length>=3?`<div class="card prac"><div><b>${lab} · üben</b><small>${Math.min(5,list.length)} Wörter: Bedeutung, schreiben, Formen und ein Satz pro Wort</small></div><button id="prac">Üben</button></div>`:`<p class="hint">Ab 3 gemerkten Wörtern kannst du sie hier üben.</p>`)+`<ul class="list">${list.map(w=>wrow(w)).join('')}</ul>`;
+ $('#saved').innerHTML=seg+(c==='learn'?learnCard(list[0]):'')+(list.length>=3?`<div class="card prac"><div><b>${lab} · üben</b><small>${Math.min(5,list.length)} Wörter: Bedeutung, schreiben, Formen und ein Satz pro Wort</small></div><button id="prac">Üben</button></div>`:`<p class="hint">Ab 3 gemerkten Wörtern kannst du sie hier üben.</p>`)+`<ul class="list">${list.map(w=>wrow(w)).join('')}</ul>`;
 }
-$('#saved').onclick=e=>{const rm=e.target.closest('[data-erm]');if(rm)return removeErrWord(+rm.dataset.erm);const er=e.target.closest('[data-err]');if(er)return practiceErr(er.dataset.err);const sc=e.target.closest('[data-sc]');if(sc){S.scat=sc.dataset.sc;if(S.scat!=='err')S.wcat=S.scat;save();return renderSaved()}const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const b=e.target.closest('[data-s]');if(b)return say(b.dataset.s);if(e.target.closest('#prac'))return practiceSaved(e.target.closest('#prac'));
+$('#saved').onclick=e=>{if(learnClick(e))return;const rm=e.target.closest('[data-erm]');if(rm)return removeErrWord(+rm.dataset.erm);const er=e.target.closest('[data-err]');if(er)return practiceErr(er.dataset.err);const sc=e.target.closest('[data-sc]');if(sc){S.scat=sc.dataset.sc;if(S.scat!=='err')S.wcat=S.scat;save();return renderSaved()}const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const b=e.target.closest('[data-s]');if(b)return say(b.dataset.s);if(e.target.closest('#prac'))return practiceSaved(e.target.closest('#prac'));
  const w=e.target.closest('[data-w]');if(w)openWord(+w.dataset.w)};
 $('#chips').onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;lvl=b.dataset.lv;more=0;renderDict()};
 $('#t-learn').onclick=e=>{if(cardClick(e))return;const s=e.target.closest('[data-s]');if(s)return say(s.dataset.s,.65);const b=e.target.closest('button[data-l]');if(b&&!b.disabled)start(+b.dataset.l)};
