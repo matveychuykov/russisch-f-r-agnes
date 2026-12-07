@@ -476,7 +476,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='ff3698b9';
+const PV='ede0bd05';
 const DV='78387928';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -493,7 +493,8 @@ const KB=[
  [['Backquote','ё','^'],['KeyZ','я','Y'],['KeyX','ч','X'],['KeyC','с','C'],['KeyV','м','V'],['KeyB','и','B'],['KeyN','т','N'],['KeyM','ь','M'],['Comma','б',','],['Period','ю','.']]];
 const CODE=Object.fromEntries(KB.flat().map(k=>[k[0],k[1]]));
 const kbd=hint=>`<div class="kb">${KB.map(r=>`<div class="kr">${r.map(k=>`<button class="key" data-k="${k[1]}" data-c="${k[0]}"><small>${k[2]}</small>${k[1]}</button>`).join('')}</div>`).join('')}<div class="kr"><button class="key" data-k="-" data-c="Minus" aria-label="Bindestrich">-</button><button class="key sp" data-k=" " data-c="Space">Leerzeichen</button><button class="key bs" data-k="⌫" data-c="Backspace" aria-label="Löschen">⌫</button></div></div>${hint?'<p class="kbh">Deine Tastatur geht auch: Die kleinen Buchstaben zeigen, welche Taste du drückst.</p>':''}`;
-const say=t=>{try{const u=new SpeechSynthesisUtterance(t.replace(/\u0301/g,''));u.lang='ru-RU';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+let rate=.85; // .65 in lessons up to B1, see slowFor()
+const say=(t,r=rate)=>{try{const u=new SpeechSynthesisUtterance(t.replace(/\u0301/g,''));u.lang='ru-RU';u.rate=r;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
 const I={
  dice:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 2.5h10A4.5 4.5 0 0 1 21.5 7v10a4.5 4.5 0 0 1-4.5 4.5H7A4.5 4.5 0 0 1 2.5 17V7A4.5 4.5 0 0 1 7 2.5Zm1.5 4.4a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Zm3.5 3.5a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Zm3.5 3.5a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z"/></svg>',
  diceo:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><g fill="currentColor" stroke="none"><circle cx="8.5" cy="8.5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="15.5" cy="15.5" r="1.6"/></g></svg>',
@@ -507,7 +508,7 @@ const I={
 
 let S={done:{},xp:0,streak:0,last:'',saved:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem('poyekhali')||'{}'))}catch(e){}
-if(!Array.isArray(S.saved))S.saved=[];if(!Array.isArray(S.rnd))S.rnd=[];if(!S.seen)S.seen={}; // seen: rule explanations already shown // saved = „Wichtig“, rnd = „Random“
+if(!Array.isArray(S.saved))S.saved=[];if(!Array.isArray(S.rnd))S.rnd=[];if(!S.runs)S.runs={};if(!S.seen)S.seen={}; // seen: rule explanations already shown // saved = „Wichtig“, rnd = „Random“
 const save=()=>{try{localStorage.setItem('poyekhali',JSON.stringify(S))}catch(e){}};
 
 // lessons: 4 phrases per station
@@ -664,7 +665,7 @@ function renderHome(){
   const ls=L.filter(l=>l.ui===ui),n=ls.filter(l=>S.done[l.id]).length;
   return `<section class="card unit" style="--c:${u.c}"><header class="uh"><span class="ic">${ui+1}</span><div><h2>${u.name}</h2><p>${u.sub}</p></div><span class="cnt">${n}/${ls.length}</span></header><div class="rows">${ls.map(l=>{
    const gi=L.indexOf(l),dn=S.done[l.id],ok=open(gi);
-   return `<button class="row ${dn?'done':ok?'cur':'lock'}" data-l="${gi}" ${ok?'':'disabled'}><span class="st">${dn?I.ok.replace('22','16').replace('22','16'):ok?'':I.lock}</span><div><b>${title(l)}</b><small>${dn?stars(dn):l.items.length+' Phrasen'}</small></div>${ok?chev:''}</button>`}).join('')}</div></section>`}).join('');
+   return `<button class="row ${dn?'done':ok?'cur':'lock'}" data-l="${gi}" ${ok?'':'disabled'}><span class="st">${dn?I.ok.replace('22','16').replace('22','16'):ok?'':I.lock}</span><div><b>${title(l)}</b><small>${S.runs[l.id]?`Angefangen · ${S.runs[l.id].qi} von ${S.runs[l.id].Q.length}`:dn?stars(dn):l.items.length+' Phrasen'}</small></div>${ok?chev:''}</button>`}).join('')}</div></section>`}).join('');
  renderDict();
 }
 // ---- dictionary (OpenRussian.org data, built by tools/build_dict.py) ----
@@ -809,7 +810,7 @@ function openTopic(id){
  history.replaceState(null,'','#g-'+id);
  gv.style.setProperty('--c',LVC[t.lvl]);gv.hidden=false;document.body.style.overflow='hidden';gv.scrollTop=0;
  const tb=t.table.length?tbl(t.table[0].map(esc),t.table.slice(1).map(r=>r.map(esc))):'';
- gvc.innerHTML=`<div class="wmeta" style="margin-top:4px"><span class="lv lv-${t.lvl}">${t.lvl}</span><span>${LVN[t.lvl]}</span></div><h2 class="wbig gt">${esc(t.title)}</h2>${t.text.map(p=>`<p class="gp">${esc(p)}</p>`).join('')}${tb}<h3 class="wsec">Beispiel</h3><div class="gex"><strong>${esc(t.ex[0].full)}</strong><span>${esc(t.ex[0].de)}</span></div><button class="gstart" data-gp="${t.id}">${t.ex.length} Übungen starten</button>`;
+ gvc.innerHTML=`<div class="wmeta" style="margin-top:4px"><span class="lv lv-${t.lvl}">${t.lvl}</span><span>${LVN[t.lvl]}</span></div><h2 class="wbig gt">${esc(t.title)}</h2>${t.text.map(p=>`<p class="gp">${esc(p)}</p>`).join('')}${tb}<h3 class="wsec">Beispiel</h3><div class="gex"><strong>${esc(t.ex[0].full)}</strong><span>${esc(t.ex[0].de)}</span></div><button class="gstart" data-gp="${t.id}">${S.runs['g-'+t.id]?`Weitermachen · ${S.runs['g-'+t.id].qi} von ${S.runs['g-'+t.id].Q.length}`:t.ex.length+' Übungen starten'}</button>`;
 }
 function closeTopic(){gv.hidden=true;document.body.style.overflow='';history.replaceState(null,'','#grammatik');renderGram()}
 $('#gvb').onclick=closeTopic;
@@ -905,7 +906,7 @@ function renderSaved(){
 $('#saved').onclick=e=>{const sc=e.target.closest('[data-sc]');if(sc){S.scat=sc.dataset.sc;save();return renderSaved()}const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const b=e.target.closest('[data-s]');if(b)return say(b.dataset.s);if(e.target.closest('#prac'))return practiceSaved(e.target.closest('#prac'));
  const w=e.target.closest('[data-w]');if(w)openWord(+w.dataset.w)};
 $('#chips').onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;lvl=b.dataset.lv;more=0;renderDict()};
-$('#t-learn').onclick=e=>{const s=e.target.closest('[data-s]');if(s)return say(s.dataset.s);const b=e.target.closest('button[data-l]');if(b&&!b.disabled)start(+b.dataset.l)};
+$('#t-learn').onclick=e=>{const s=e.target.closest('[data-s]');if(s)return say(s.dataset.s,.65);const b=e.target.closest('button[data-l]');if(b&&!b.disabled)start(+b.dataset.l)};
 $('#dict').onclick=e=>{const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const b=e.target.closest('[data-s]');if(b)return say(b.dataset.s);if(e.target.closest('#more')){more+=50;return renderDict()}const w=e.target.closest('[data-w]');if(w)openWord(+w.dataset.w)};
 $('#q').oninput=()=>{more=0;renderDict()};
 // the open tab / grammar topic lives in the URL hash, so a reload lands on the same page
@@ -932,22 +933,29 @@ dk.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.datas
 // ---- lesson ----
 const ov=$('#ov'),ex=$('#ex'),ft=$('#ft'),fb=$('#fb'),go=$('#go'),pb=$('#pb'),hpEl=$('#hp');
 let lesson,gi0,Q,qi,hp,good,state,picked,win;
+// slow speech for beginners: all Lernen lessons, grammar topics A1–B1, pronouns and the picture prepositions
+const slowFor=l=>!/^(g-|w-|saved)/.test(l.id)||/^g-(A1|A2|B1)-/.test(l.id)||/^w-p-|^w-r-[012]$/.test(l.id);
+// an unfinished lesson is kept per id (S.runs) and continues where it was left, also after closing the app
+const keepRun=()=>{S.runs[lesson.id]={Q:Q.map(q=>({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,neu:q.neu})),qi,hp,good,at:Date.now()};
+ const ids=Object.keys(S.runs).sort((a,b)=>S.runs[b].at-S.runs[a].at);ids.slice(15).forEach(k=>delete S.runs[k]);save()};
 function start(gi,custom){
- gi0=gi;lesson=custom||L[gi];const it=lesson.items;
+ gi0=gi;lesson=custom||L[gi];const it=lesson.items;rate=slowFor(lesson)?.65:.85;
+ const run=S.runs[lesson.id];
+ if(run&&run.qi<run.Q.length&&run.hp>0){({Q,qi,hp,good}=run);ov.style.setProperty('--lc',lesson.u.c);ov.hidden=false;document.body.style.overflow='hidden';return show()}
  const first=custom?[]:it.map(p=>({t:'ru2de',p,neu:true}));
  const second=shuf(it).map(p=>({t:pick(lesson.noType?['ru2de','de2ru','hear']:p[0].includes(' ')?['de2ru','hear','build','type']:['de2ru','hear','type','type']),p}));
  const gram=(lesson.g||[]).map(g=>({t:'gap',g,p:[g[0].replace('_',g[1]),'',g[3],g[4]]}));
  Q=[...first,...shuf([...second,...gram,...(lesson.extra||[])])];qi=0;hp=5;good=0;
  ov.style.setProperty('--lc',lesson.u.c);ov.hidden=false;document.body.style.overflow='hidden';show();
 }
-function close(){ov.hidden=true;document.body.style.overflow='';speechSynthesis?.cancel?.();renderHome();renderGram()}
+function close(){rate=.85;ov.hidden=true;document.body.style.overflow='';speechSynthesis?.cancel?.();renderHome();renderGram()}
 function opts(p,f){
  const out=[p];
  for(const q of shuf(lesson.u.p).concat(shuf(U.flatMap(u=>u.p)))){if(out.length>3)break;if(!out.some(o=>o[f]===q[f]))out.push(q)}
  return shuf(out);
 }
 function show(){
- const q=Q[qi];picked=null;state='ask';
+ const q=Q[qi];picked=null;state='ask';keepRun();
  pb.style.width=qi/Q.length*100+'%';hpEl.textContent=hp;
  ft.className='';fb.innerHTML='';go.textContent='Prüfen';go.disabled=true;
  let h='';
@@ -1051,7 +1059,7 @@ function check(){
  say(q.p[0]);state='next';go.textContent=hp<=0?'Ergebnis':'Weiter';go.disabled=false;
 }
 function finish(w){
- state='end';win=w;pb.style.width='100%';ft.className='';fb.innerHTML='';go.disabled=false;
+ state='end';win=w;delete S.runs[lesson.id];save();pb.style.width='100%';ft.className='';fb.innerHTML='';go.disabled=false;
  if(w){
   const stars=hp>=5?3:hp>=3?2:1,gain=10+good*2,t=ymd(new Date());
   S.done[lesson.id]=Math.max(S.done[lesson.id]||0,stars);S.xp+=gain;
