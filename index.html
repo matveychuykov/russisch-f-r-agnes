@@ -525,7 +525,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='0f8fc5c3';
+const PV='e0bc5621';
 const DV='0f99105a';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -640,6 +640,7 @@ async function updUser(body,ok){
  const j=await authCall('user',body,'PUT',t);
  if(j){const m=j.user_metadata||{};if(m.name!==undefined)AU.name=m.name;if(m.av!==undefined)AU.av=m.av;keepAuth();accMsg=ok;if(accView==='reset')accView='in'}
  renderAcc();if(j&&body.password)$('#accp')&&($('#accp').value='');
+ return j;
 }
 
 // lessons: 4 phrases per station
@@ -860,7 +861,7 @@ $('#accd').onclick=e=>{
   if(a==='forgot')return forgot(m);
   if(p.length<6)return bad('Das Passwort braucht mindestens 6 Zeichen.');
   a==='in'?signIn(m,p):signUp(v('#accn'),m,p)}
- if(a==='prof')updUser({data:{name:v('#accn'),av:$('#accd .avs .on')?.dataset.av||''}},'Profil gespeichert.');
+ if(a==='prof')updUser({data:{name:v('#accn'),av:$('#accd .avs .on')?.dataset.av||''}},'').then(j=>j&&$('#accd').close());
  if(a==='setpw'){const p=$('#accp')?.value||'';if(p.length<6)return bad('Das Passwort braucht mindestens 6 Zeichen.');updUser({password:p},'Passwort geändert.')}
  if(a==='out'){AU=null;syncReady=false;dirty=false;keepAuth();accView='in';accMsg='Abgemeldet. Deine Daten bleiben auf diesem Gerät.';renderAcc()}
  if(a==='sync'){accMsg='';dirty?push():pull(false)}
