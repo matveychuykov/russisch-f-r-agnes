@@ -1,5 +1,6 @@
 # Jugend- und Internetslang (Zoomer), wird von build_dict.py ans Wörterbuch angehängt, Stufe „Slang“.
 # Wort mit ' nach dem betonten Vokal<TAB>Wortart (m f n p N vi vp a x)<TAB>Deutsch
+# Deutsch = „=“: das Wort steht schon im Wörterbuch und wird nur als Slang markiert
 кринж	m	Fremdscham, Cringe
 кринжо'вый	a	peinlich, cringe
 кринжану'ть	vp	sich fremdschämen
@@ -52,3 +53,4 @@
 ми'нус а'ура	x	peinlich, kostet Ansehen („Aura-Punkte“)
 ла'рпить	vi	so tun, als wäre man jemand anderes (vom engl. LARP, Live-Rollenspiel)
 свэг	m	Swag, cooler Stil
+шмо'тки	p	=

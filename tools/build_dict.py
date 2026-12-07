@@ -94,10 +94,12 @@ words = [b[2] for b in sorted(best.values(), key=lambda t: t[0])[:N]]
 assert len(words) > 12000, len(words)
 # youth slang (tools/slang.tsv) goes after the frequency-ranked words and is marked S ("Slang" level)
 have = {w[4].lower().replace('ё', 'е') for w in words}
+mark_slang = set()
 for line in open(os.path.join(os.path.dirname(__file__), 'slang.tsv'), encoding='utf-8'):
     if line.startswith('#') or not line.strip(): continue
     acc, pos, de = line.rstrip('\n').split('\t')
     bare = acc.replace("'", '')
+    if de == '=': mark_slang.add(bare.lower().replace('ё', 'е')); continue  # word already in OpenRussian: keep it, just label it Slang
     if bare.lower().replace('ё', 'е') not in have: words.append((acc, pos, de, '', bare, 'slang', {'translations_de': de}))
 N = len(words)
 
@@ -105,7 +107,7 @@ with open(f'{out_dir}/dict.tsv', 'w', encoding='utf-8') as f:
     for acc, pos, de, extra, bare, name, row in words:
         if "'" not in acc: acc = stress.word(acc).replace(stress.ACUTE, "'")  # homographs settled by MANUAL
         acc = stress.mono(acc)
-        f.write('\t'.join([acc, pos, de, extra] + (['S'] if name == 'slang' else [])) + '\n')
+        f.write('\t'.join([acc, pos, de, extra] + (['S'] if name == 'slang' or bare.lower().replace('ё', 'е') in mark_slang else [])) + '\n')
 
 
 # ---- everyday sentences (tools/sentences.txt) -> <site-dir>/sentences.json ----
