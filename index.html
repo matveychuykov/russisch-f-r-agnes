@@ -44,7 +44,17 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .hd p{white-space:nowrap}
 .pill.acc i{position:absolute;top:5px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--ok);display:none}
 .pill.acc.on i{display:block}
-#accd{border:0;border-radius:20px;padding:22px;width:min(92vw,400px);background:var(--bg);color:var(--ink);box-shadow:0 10px 40px rgb(0 0 0/.25)}
+.pill.acc .av{display:none;font-size:19px;line-height:20px;width:20px;text-align:center}.pill.acc.hasav svg{display:none}.pill.acc.hasav .av{display:inline-block}
+#accd .tabs{display:flex;background:var(--card);border-radius:14px;padding:4px;margin:4px 0 6px}
+#accd .tabs button{flex:1;border:0;background:none;color:var(--mut);font-weight:700;font-size:16px;min-height:40px;border-radius:11px}
+#accd .tabs .on{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0/.12)}
+#accd input{margin:6px 0}#accd label{display:block;font-size:14px;font-weight:700;color:var(--mut);margin-top:10px}
+#accd .lnk{border:0;background:none;color:var(--acc);font-size:15px;padding:6px 0;font-weight:600}
+#accd .avs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+#accd .avs button{font-size:24px;width:44px;height:44px;border-radius:12px;border:2px solid transparent;background:var(--card)}
+#accd .avs .on{border-color:var(--acc)}
+#accd hr{border:0;border-top:1px solid var(--sep);margin:16px 0 4px}
+#accd{border:0;border-radius:20px;padding:22px;max-height:88vh;overflow:auto;width:min(92vw,400px);background:var(--bg);color:var(--ink);box-shadow:0 10px 40px rgb(0 0 0/.25)}
 #accd::backdrop{background:rgb(0 0 0/.35)}
 #accd h2{margin:0 0 6px;font-size:22px}
 #accd input{width:100%;box-sizing:border-box;font-size:17px;padding:12px 14px;border:1px solid var(--sep);border-radius:12px;background:var(--card);color:var(--ink);margin:12px 0 10px}
@@ -299,7 +309,7 @@ body.kbo .app{padding-bottom:320px}
 <div class="app">
  <section class="tab" id="t-learn">
   <header class="hd"><div><h1>Russisch ok</h1><p>Russisch für Agnesь</p></div>
-   <div class="pills"><span class="pill fl" title="Tage in Folge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5 5.5 5.6 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.3 1.1-3.9 2.3-5 0 2.2 1 3.3 2.2 3.3 0-3.2-1-5.2 1-8.8z"/></svg><b id="ss">0</b></span><span class="pill xp" title="XP"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><b id="sx">0</b></span><button class="pill acc" id="acc" aria-label="Konto"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg><i></i></button></div>
+   <div class="pills"><span class="pill fl" title="Tage in Folge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5 5.5 5.6 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.3 1.1-3.9 2.3-5 0 2.2 1 3.3 2.2 3.3 0-3.2-1-5.2 1-8.8z"/></svg><b id="ss">0</b></span><span class="pill xp" title="XP"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><b id="sx">0</b></span><button class="pill acc" id="acc" aria-label="Konto"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg><span class="av"></span><i></i></button></div>
   </header>
   <article class="card pod" id="pod"></article>
   <article class="card next" id="next"></article>
@@ -515,7 +525,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='6aeca925';
+const PV='50e9f199';
 const DV='0f99105a';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -564,7 +574,7 @@ let AU=null,syncReady=false,dirty=false,pushT=0,lastSync=0,accMsg='';
 try{AU=JSON.parse(localStorage.getItem('poyekhali-auth'))}catch(e){}
 const keepAuth=()=>{try{AU?localStorage.setItem('poyekhali-auth',JSON.stringify(AU)):localStorage.removeItem('poyekhali-auth')}catch(e){}};
 const jwt=t=>{try{return JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))}catch(e){return {}}};
-const setSession=(at,rt,exp)=>{const p=jwt(at);AU={at,rt,exp:+exp||p.exp,uid:p.sub,email:p.email};keepAuth()};
+const setSession=(at,rt,exp)=>{const p=jwt(at),m=p.user_metadata||{};AU={at,rt,exp:+exp||p.exp,uid:p.sub,email:p.email,name:AU?.uid===p.sub&&AU.name||m.name||'',av:AU?.uid===p.sub&&AU.av||m.av||''};keepAuth()};
 async function token(){
  if(!AU)return null;
  if(AU.exp*1000>Date.now()+60e3)return AU.at;
@@ -589,12 +599,45 @@ async function pull(first){
  catch(e){if(e!=='auth')accMsg='Keine Verbindung zum Konto – die Daten bleiben hier gespeichert.'}
  renderAcc();
 }
-async function sendLink(email){
- accMsg='Wird gesendet …';renderAcc();
- try{const r=await fetch(SB+'/auth/v1/otp?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify({email,create_user:true})});
-  accMsg=r.ok?`Link geschickt an ${email}. Öffne ihn auf diesem Gerät.`:r.status===429?'Zu viele Versuche – bitte in ein paar Minuten nochmal.':'Das hat nicht geklappt. Stimmt die Adresse?'}
- catch(e){accMsg='Keine Verbindung.'}
+let accView='in',accBusy=false;
+const RED=()=>encodeURIComponent(location.origin+location.pathname);
+// GoTrue error → German message
+const authErr=(j,st)=>{const c=j.error_code||j.code||j.error||'';
+ return st===429||c==='over_email_send_rate_limit'||c==='over_request_rate_limit'?'Zu viele Versuche – bitte in ein paar Minuten nochmal.'
+ :c==='invalid_credentials'||c==='invalid_grant'?'E-Mail oder Passwort falsch.'
+ :c==='email_not_confirmed'?'Bitte zuerst die E-Mail bestätigen – der Link ist in deinem Postfach.'
+ :c==='user_already_exists'||c==='email_exists'?'Diese E-Mail ist schon registriert – melde dich an.'
+ :c==='weak_password'?'Das Passwort ist zu schwach – mindestens 6 Zeichen.'
+ :c==='same_password'?'Das ist schon dein Passwort.'
+ :'Das hat nicht geklappt'+(j.msg||j.error_description?': '+(j.msg||j.error_description):'.')};
+async function authCall(path,body,method='POST',tok){
+ accBusy=true;renderAcc();
+ try{const r=await fetch(SB+'/auth/v1/'+path,{method,headers:{apikey:SBK,'Content-Type':'application/json',...(tok?{Authorization:'Bearer '+tok}:{})},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));return r.ok?j:(accMsg=authErr(j,r.status),null)}
+ catch(e){accMsg='Keine Verbindung.';return null}
+ finally{accBusy=false}
+}
+async function signUp(name,email,pw){
+ const j=await authCall('signup?redirect_to='+RED(),{email,password:pw,data:{name}});
+ if(j?.access_token){setSession(j.access_token,j.refresh_token,j.expires_at);accMsg='';syncReady=false;pull(true)}
+ else if(j){accMsg=j.identities&&!j.identities.length?'Diese E-Mail ist schon registriert – melde dich an.':`Fast geschafft! Wir haben dir eine E-Mail an ${email} geschickt. Tipp auf den Link darin, dann bist du angemeldet.`;if(j.identities&&!j.identities.length)accView='in'}
  renderAcc();
+}
+async function signIn(email,pw){
+ const j=await authCall('token?grant_type=password',{email,password:pw});
+ if(j?.access_token){setSession(j.access_token,j.refresh_token,j.expires_at);accMsg='';syncReady=false;pull(true)}
+ renderAcc();
+}
+async function forgot(email){
+ const j=await authCall('recover?redirect_to='+RED(),{email});
+ if(j)accMsg=`Wenn ${email} registriert ist, kommt gleich eine E-Mail mit einem Link zum Zurücksetzen.`;
+ renderAcc();
+}
+async function updUser(body,ok){
+ const t=await token().catch(()=>null);if(!t){accMsg='Keine Verbindung.';return renderAcc()}
+ const j=await authCall('user',body,'PUT',t);
+ if(j){const m=j.user_metadata||{};if(m.name!==undefined)AU.name=m.name;if(m.av!==undefined)AU.av=m.av;keepAuth();accMsg=ok;if(accView==='reset')accView='in'}
+ renderAcc();if(j&&body.password)$('#accp')&&($('#accp').value='');
 }
 
 // lessons: 4 phrases per station
@@ -768,25 +811,56 @@ function cardClick(e){
   S.fc.i++;fcFlip=false;save();renderPod();return true}
  if(e.target.closest('[data-fcmore]')){S.fc.ids.push(...pickCards(5,S.fc.ids));save();renderPod();return true}
 }
-function renderAcc(){
- $('#acc')?.classList.toggle('on',!!AU);
+const AVS=['🐔','🐣','🐥','🦊','🐻','🐱','🐶','🐸','🦉','🐼','🌻','⭐'];
+function renderAcc(){ // keeps what was typed across re-renders
+ const typed=['#accn','#acce','#accp'].map(id=>$(id)?.value);
+ renderAcc0();
+ ['#accn','#acce','#accp'].forEach((id,i)=>{const el=$(id);if(el&&typed[i]!=null)el.value=typed[i]});
+}
+function renderAcc0(){
+ const pb=$('#acc');pb?.classList.toggle('on',!!AU);pb?.classList.toggle('hasav',!!AU?.av);if(pb)pb.querySelector('.av').textContent=AU?.av||'';
  const b=$('#accb');if(!b)return;
  const t=lastSync?new Date(lastSync).toLocaleTimeString('de-AT',{hour:'2-digit',minute:'2-digit'}):'';
- b.innerHTML=AU?`<h2>Konto</h2><p class="note">Angemeldet als <b>${esc(AU.email||'')}</b>. Fortschritt, Wortlisten und Fehler werden auf allen Geräten abgeglichen.</p>
-  <p class="note">${accMsg?esc(accMsg):t?`Zuletzt synchronisiert um ${t}.`:'Wird synchronisiert …'}</p>
-  <div class="btns"><button data-acc="out">Abmelden</button><button class="main" data-acc="sync">Jetzt abgleichen</button></div><div class="btns"><button data-acc="close">Schließen</button></div>`
- :`<h2>Anmelden</h2><p class="note">Mit Konto ist dein Fortschritt auf allen Geräten gleich. Du bekommst einen Link per E-Mail – kein Passwort nötig. Ohne Anmeldung bleibt alles nur auf diesem Gerät.</p>
-  <input id="acce" type="email" inputmode="email" autocomplete="email" placeholder="deine@email.at" aria-label="E-Mail-Adresse">
-  ${accMsg?`<p class="note">${esc(accMsg)}</p>`:''}
-  <div class="btns"><button data-acc="close">Schließen</button><button class="main" data-acc="send">Link schicken</button></div>`;
+ const msg=accMsg?`<p class="note">${esc(accMsg)}</p>`:'',dis=accBusy?' disabled':'';
+ const pw=(id,ph,ac)=>`<input id="${id}" type="password" autocomplete="${ac}" placeholder="${ph}" minlength="6" aria-label="${ph}">`;
+ const em=`<input id="acce" type="email" inputmode="email" autocomplete="email" placeholder="deine@email.at" aria-label="E-Mail-Adresse">`;
+ if(AU&&accView==='reset'){b.innerHTML=`<h2>Neues Passwort</h2><p class="note">Du bist angemeldet. Leg jetzt ein neues Passwort fest.</p>${pw('accp','Neues Passwort (mind. 6 Zeichen)','new-password')}${msg}
+  <div class="btns"><button data-acc="close">Später</button><button class="main" data-acc="setpw"${dis}>Speichern</button></div>`;return}
+ if(AU){b.innerHTML=`<h2>${AU.av?AU.av+' ':''}${esc(AU.name||'Konto')}</h2><p class="note">${esc(AU.email||'')}</p>
+  <p class="note">${accMsg?esc(accMsg):t?`Fortschritt synchronisiert um ${t}.`:'Wird synchronisiert …'}</p>
+  <hr><label for="accn">Name</label><input id="accn" type="text" autocomplete="nickname" maxlength="30" value="${esc(AU.name||'')}" placeholder="Wie sollen wir dich nennen?">
+  <label>Bild</label><div class="avs">${AVS.map(x=>`<button data-av="${x}" class="${x===AU.av?'on':''}" aria-label="Bild ${x}">${x}</button>`).join('')}</div>
+  <div class="btns"><button class="main" data-acc="prof"${dis}>Profil speichern</button></div>
+  <hr><label for="accp">Passwort ändern</label>${pw('accp','Neues Passwort (mind. 6 Zeichen)','new-password')}
+  <div class="btns"><button data-acc="setpw"${dis}>Passwort ändern</button></div>
+  <hr><div class="btns"><button data-acc="sync">Jetzt abgleichen</button><button data-acc="out">Abmelden</button></div><div class="btns"><button data-acc="close">Schließen</button></div>`;return}
+ const tabs=`<div class="tabs"><button data-acc="v-in" class="${accView==='in'?'on':''}">Anmelden</button><button data-acc="v-up" class="${accView==='up'?'on':''}">Registrieren</button></div>`;
+ const intro=`<p class="note">Mit Konto ist dein Fortschritt auf allen Geräten gleich. Ohne Konto bleibt alles nur auf diesem Gerät.</p>`;
+ b.innerHTML=accView==='up'?`${tabs}${intro}<label for="accn">Name</label><input id="accn" type="text" autocomplete="nickname" maxlength="30" placeholder="z. B. Agnes">
+  <label for="acce">E-Mail</label>${em}<label for="accp">Passwort</label>${pw('accp','Mindestens 6 Zeichen','new-password')}${msg}
+  <div class="btns"><button data-acc="close">Schließen</button><button class="main" data-acc="up"${dis}>Registrieren</button></div>`
+ :accView==='forgot'?`<h2>Passwort vergessen</h2><p class="note">Gib deine E-Mail ein – du bekommst einen Link, mit dem du ein neues Passwort festlegst.</p>${em}${msg}
+  <div class="btns"><button data-acc="v-in">Zurück</button><button class="main" data-acc="forgot"${dis}>Link schicken</button></div>`
+ :`${tabs}${intro}<label for="acce">E-Mail</label>${em}<label for="accp">Passwort</label>${pw('accp','Passwort','current-password')}
+  <button class="lnk" data-acc="v-forgot">Passwort vergessen?</button>${msg}
+  <div class="btns"><button data-acc="close">Schließen</button><button class="main" data-acc="in"${dis}>Anmelden</button></div>`;
 }
 $('#acc').onclick=()=>{renderAcc();$('#accd').showModal()};
 $('#accd').onclick=e=>{
  if(e.target===$('#accd'))return $('#accd').close(); // tap outside
- const a=e.target.closest('[data-acc]')?.dataset.acc;if(!a)return;
- if(a==='close')$('#accd').close();
- if(a==='send'){const m=$('#acce').value.trim();if(/^\S+@\S+\.\S+$/.test(m))sendLink(m);else{accMsg='Bitte eine gültige E-Mail-Adresse eingeben.';renderAcc()}}
- if(a==='out'){AU=null;syncReady=false;dirty=false;keepAuth();accMsg='Abgemeldet. Deine Daten bleiben auf diesem Gerät.';renderAcc()}
+ const av=e.target.closest('[data-av]');if(av){document.querySelectorAll('#accd .avs button').forEach(x=>x.classList.toggle('on',x===av));return}
+ const a=e.target.closest('[data-acc]')?.dataset.acc;if(!a||accBusy)return;
+ const v=id=>$(id)?.value.trim()||'',bad=m=>{accMsg=m;renderAcc()};
+ if(a==='close'){accMsg='';$('#accd').close()}
+ if(a.startsWith('v-')){accView=a.slice(2);accMsg='';renderAcc()}
+ if(a==='in'||a==='up'||a==='forgot'){const m=v('#acce'),p=$('#accp')?.value||'';
+  if(!/^\S+@\S+\.\S+$/.test(m))return bad('Bitte eine gültige E-Mail-Adresse eingeben.');
+  if(a==='forgot')return forgot(m);
+  if(p.length<6)return bad('Das Passwort braucht mindestens 6 Zeichen.');
+  a==='in'?signIn(m,p):signUp(v('#accn'),m,p)}
+ if(a==='prof')updUser({data:{name:v('#accn'),av:$('#accd .avs .on')?.dataset.av||''}},'Profil gespeichert.');
+ if(a==='setpw'){const p=$('#accp')?.value||'';if(p.length<6)return bad('Das Passwort braucht mindestens 6 Zeichen.');updUser({password:p},'Passwort geändert.')}
+ if(a==='out'){AU=null;syncReady=false;dirty=false;keepAuth();accView='in';accMsg='Abgemeldet. Deine Daten bleiben auf diesem Gerät.';renderAcc()}
  if(a==='sync'){accMsg='';dirty?push():pull(false)}
 };
 function renderHome(){
@@ -1340,8 +1414,8 @@ setTimeout(checkPage,3000);
 function authFromHash(){
  if(!/access_token=|error_description=/.test(location.hash))return false;
  const q=new URLSearchParams(location.hash.slice(1));
- if(q.get('access_token')){setSession(q.get('access_token'),q.get('refresh_token'),q.get('expires_at'));accMsg=''}
- else accMsg=q.get('error_code')==='otp_expired'?'Der Link ist abgelaufen – lass dir einen neuen schicken.':'Anmeldung fehlgeschlagen: '+q.get('error_description');
+ if(q.get('access_token')){setSession(q.get('access_token'),q.get('refresh_token'),q.get('expires_at'));accMsg=q.get('type')==='signup'?'E-Mail bestätigt – willkommen!':'';if(q.get('type')==='recovery')accView='reset'}
+ else accMsg=q.get('error_code')==='otp_expired'?'Der Link ist abgelaufen – bitte nochmal anfordern.':'Anmeldung fehlgeschlagen: '+q.get('error_description');
  history.replaceState(null,'',location.pathname+'#lernen');showTab('learn',true);
  setTimeout(()=>{renderAcc();if(!$('#accd').open)$('#accd').showModal()},300);
  return true;
