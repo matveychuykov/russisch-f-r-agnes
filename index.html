@@ -528,7 +528,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='f0462337';
+const PV='dd7e7d67';
 const DV='0f99105a';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -871,7 +871,9 @@ function renderAcc0(){
   <button class="lnk" data-acc="v-forgot">Passwort vergessen?</button>${msg}
   <div class="btns"><button data-acc="close">Schließen</button><button class="main" data-acc="in"${dis}>Anmelden</button></div>${kbSet()}`;
 }
-$('#acc').onclick=()=>{renderAcc();$('#accd').showModal()};
+// showModal focuses the first field, which pops up the phone keyboard: only open it when a field is tapped
+const openAcc=()=>{renderAcc();$('#accd').showModal();document.activeElement?.blur()};
+$('#acc').onclick=openAcc;
 $('#accd').onclick=e=>{
  if(e.target===$('#accd'))return $('#accd').close(); // tap outside
  const kb=e.target.closest('[data-kb]');if(kb){setKBM(kb.dataset.kb);return renderAcc()}
@@ -1444,7 +1446,7 @@ function authFromHash(){
  if(q.get('access_token')){setSession(q.get('access_token'),q.get('refresh_token'),q.get('expires_at'));accMsg=q.get('type')==='signup'?'E-Mail bestätigt – willkommen!':'';if(q.get('type')==='recovery')accView='reset'}
  else accMsg=q.get('error_code')==='otp_expired'?'Der Link ist abgelaufen – bitte nochmal anfordern.':'Anmeldung fehlgeschlagen: '+q.get('error_description');
  history.replaceState(null,'',location.pathname+'#lernen');showTab('learn',true);
- setTimeout(()=>{renderAcc();if(!$('#accd').open)$('#accd').showModal()},300);
+ setTimeout(()=>{if($('#accd').open)renderAcc();else openAcc()},300);
  return true;
 }
 window.addEventListener('hashchange',()=>{if(authFromHash()&&AU){syncReady=false;pull(true,true)}});
