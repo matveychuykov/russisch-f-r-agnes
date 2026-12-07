@@ -483,12 +483,16 @@ const U=[
   ["Мы про́сто чи́лим", "my prósta tschílim", "Wir chillen einfach"],
   ["Рил?", "ril?", "Echt jetzt?", "Vom engl. real."],
   ["Спаси́бо, кэп", "spassíba, kep", "Danke, Captain Obvious", "Wenn jemand das Offensichtliche sagt."],
-  ["Хва́тит фле́ксить", "chwátit fléksit", "Hör auf anzugeben", "Vom engl. flex."]]}
+  ["Хва́тит фле́ксить", "chwátit fléksit", "Hör auf anzugeben", "Vom engl. flex."],
+  ["Всё, на связи́!", "fsjo, na swjasí!", "Also, wir hören uns!", "Typischer Abschied am Telefon oder im Chat – wörtlich „in Verbindung“."],
+  ["Ми́нус а́ура", "mínus áura", "Das kostet Aura", "Wer sich blamiert, verliert „Aura“; wer cool ist, bekommt плюс а́ура."],
+  ["Хва́тит ла́рпить", "chwátit lárpit", "Hör auf, so zu tun, als wärst du wer", "Vom engl. LARP (Live-Rollenspiel)."],
+  ["Вот э́то свэг!", "wot éta swäg!", "Was für ein Swag!", "свэг = cooler Stil, vom engl. swag."]]}
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='ffb234f0';
-const DV='5291581d';
+const PV='ebeb8c99';
+const DV='9078e0ed';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -640,7 +644,8 @@ const G=[
   ["Дава́й, до _!", "свида́ния", ["свида́ние", "свида́нию", "свида́нием"], "Und tschüss!", "до + Genitiv."],
   ["Он мой _.", "краш", ["кра́ша", "кра́шу", "кра́шем"], "Er ist mein Schwarm.", "Nach мой: Nominativ."],
   ["Мы про́сто _.", "чи́лим", ["чи́лю", "чи́лишь", "чи́лит"], "Wir chillen einfach.", "мы → -им."],
-  ["Не _!", "душни́", ["душни́ть", "душни́т", "душню́"], "Sei keine Spaßbremse!", "Verbot: не + Imperativ."]]
+  ["Не _!", "душни́", ["душни́ть", "душни́т", "душню́"], "Sei keine Spaßbremse!", "Verbot: не + Imperativ."],
+  ["Всё, на _!", "связи́", ["связь", "свя́зью", "свя́зям"], "Also, wir hören uns!", "на + Präpositiv: связь → связи́ (Betonung auf dem Ende)."]]
 ];
 U.forEach((u,i)=>u.g=G[i]);
 const L=[];
