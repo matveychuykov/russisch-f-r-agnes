@@ -223,7 +223,7 @@ body.kbo .app{padding-bottom:320px}
 .blank.fill{color:var(--lc);min-width:0;padding:0 2px}
 .ghint{display:inline-block;background:var(--card);border-radius:10px;padding:5px 10px;font-size:15px;margin:-10px 0 18px}
 .seg{display:flex;background:var(--card);border-radius:12px;padding:3px;margin:0 0 18px}
-.seg button{flex:1;border:0;background:none;border-radius:9px;min-height:40px;font-weight:600;font-size:15px;color:var(--mut)}
+.seg button{white-space:normal;line-height:1.2;flex:1;border:0;background:none;border-radius:9px;min-height:40px;font-weight:600;font-size:15px;color:var(--mut)}
 .seg button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
 .pic{background:var(--card);border-radius:18px;padding:8px;margin:-6px 0 16px}
 .pic svg{display:block;width:100%;max-height:34vh}
@@ -499,7 +499,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='203f6d79';
+const PV='5c0474fb';
 const DV='9078e0ed';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -700,7 +700,9 @@ function cardClick(e){
  if(e.target.closest('[data-fcflip]')){fcFlip=!fcFlip;if(fcFlip){const w=D[DK.get(S.fc.ids[S.fc.i])-1];if(w)say(w.bare,.65)}renderPod();return true}
  const k=e.target.closest('[data-fck]');
  if(k){const key=S.fc.ids[S.fc.i],yes=k.dataset.fck==='1';
-  S.fcn=S.fcn.filter(x=>x!==key);if(yes){if(!S.fck.includes(key))S.fck.push(key);S.fc.ok++}else S.fcn.push(key);
+  S.fcn=S.fcn.filter(x=>x!==key);
+  if(yes){if(!S.fck.includes(key))S.fck.push(key);S.fc.ok++;if(!S.saved.includes(key))S.saved.unshift(key);S.rnd=S.rnd.filter(x=>x!==key)} // known → Wichtig
+  else{S.fcn.push(key);const x=S.errw[key]||={n:0,r:[]};x.n++;x.neu=1} // not known → Fehler/Neue Wörter
   S.fc.i++;fcFlip=false;save();renderPod();return true}
  if(e.target.closest('[data-fcmore]')){S.fc.ids.push(...pickCards(5,S.fc.ids));save();renderPod();return true}
 }
@@ -754,7 +756,7 @@ function search(q){
 }
 const bars=r=>{const n=r<=500?4:r<=2000?3:r<=6000?2:1;return `<span class="fq" title="Häufigkeit: Platz ${r}" aria-label="Häufigkeit ${n} von 4">${[1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`};
 const prow=p=>`<li><button class="spk" data-s="${esc(p[0])}" aria-label="Anhören">${I.spk}</button><div class="wt"><span class="r">${esc(p[0])}</span><small>${esc(p[2])}</small></div></li>`;
-const wrow=(w,form,rm)=>`<li class="wl" data-w="${w.r}"><button class="spk" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button><button class="wt" data-w="${w.r}"><span class="r">${esc(w.acc)}</span> <span class="lv lv-${w.lv}">${w.lv}</span><small>${[w.p!=='x'&&POSL[w.p],w.pt&&'Aspektpaar: '+esc(w.pt.split(',')[0]),form&&`<b class="fh">Form: ${esc(form)}</b>`,errOf(w)&&`<span class="eb">✗ ${errOf(w)} Fehler</span>`].filter(Boolean).join(' · ')}</small><span class="wd">${esc(w.de)}</span></button><div class="wr">${w.lv==='Slang'?'':bars(w.r)}<div class="svs">${rm?`<button class="sv erm" data-erm="${w.r}" aria-label="Aus den Fehlern entfernen">✕</button>`:''}${svb(w.k,'rnd','sv')}${svb(w.k,'saved','sv')}</div></div></li>`;
+const wrow=(w,form,rm)=>`<li class="wl" data-w="${w.r}"><button class="spk" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button><button class="wt" data-w="${w.r}"><span class="r">${esc(w.acc)}</span> <span class="lv lv-${w.lv}">${w.lv}</span><small>${[w.p!=='x'&&POSL[w.p],w.pt&&'Aspektpaar: '+esc(w.pt.split(',')[0]),form&&`<b class="fh">Form: ${esc(form)}</b>`,errOf(w)&&`<span class="eb">${S.errw[w.k]?.neu&&errOf(w)===1?'Neu':`✗ ${errOf(w)} Fehler`}</span>`].filter(Boolean).join(' · ')}</small><span class="wd">${esc(w.de)}</span></button><div class="wr">${w.lv==='Slang'?'':bars(w.r)}<div class="svs">${rm?`<button class="sv erm" data-erm="${w.r}" aria-label="Aus den Fehlern entfernen">✕</button>`:''}${svb(w.k,'rnd','sv')}${svb(w.k,'saved','sv')}</div></div></li>`;
 // star = Wichtig (S.saved), dice = Random (S.rnd); cls 'sv' in lists, 'star' on the word page
 const svb=(k,c,cls)=>{const on=S[c].includes(k),r=c==='rnd';return `<button class="${cls}${r?' rn':''}" data-save="${esc(k)}" data-cat="${c}" aria-pressed="${on}" aria-label="${r?'Random':'Wichtig'}">${r?(on?I.dice:I.diceo):(on?I.star:I.staro)}</button>`};
 function renderDict(){
@@ -962,15 +964,15 @@ function renderSaved(){
  if($('#t-saved').hidden)return;
  const c=S.scat||'saved',all=S.saved.length+S.rnd.length,ne=Object.values(S.err).reduce((a,e)=>a+e.qs.length,0);
  $('#scount').textContent=all?`${all} ${all===1?'Wort':'Wörter'}`:'Noch keine Wörter';
- const seg=`<div class="seg" role="tablist">${[['saved','Wichtig',S.saved.length],['rnd','Random',S.rnd.length],['err','Fehler',ne+Object.keys(S.errw).length]].map(([m,l,k])=>`<button role="tab" aria-selected="${c===m}" data-sc="${m}">${l} · ${k}</button>`).join('')}</div>`;
+ const seg=`<div class="seg" role="tablist">${[['saved','Wichtig',S.saved.length],['rnd','Random',S.rnd.length],['err','Fehler/Neue Wörter',ne+Object.keys(S.errw).length]].map(([m,l,k])=>`<button role="tab" aria-selected="${c===m}" data-sc="${m}">${l} · ${k}</button>`).join('')}</div>`;
  if(c==='err'){
-  if(!ne&&!Object.keys(S.errw).length){$('#saved').innerHTML=seg+'<p class="empty">Noch keine Fehler. Wenn du dich in einer Übung vertust, landet sie hier – zum gezielten Wiederholen.</p>';return}
+  if(!ne&&!Object.keys(S.errw).length){$('#saved').innerHTML=seg+'<p class="empty">Noch nichts hier. Übungen mit Fehlern und Wortkarten, die du noch nicht kanntest, landen hier – zum gezielten Wiederholen.</p>';return}
   const ts=Object.entries(S.err).sort((a,b)=>b[1].at-a[1].at);
   const ws=D&&D.length?[...new Set(Object.keys(S.errw).flatMap(k=>[DK.get(k),...S.errw[k].r]).filter(Boolean))].map(r=>D[r-1]).filter(Boolean):[];
   if(!D)loadDict();
   $('#saved').innerHTML=seg+(ne?`<div class="card prac"><div><b>Alle Fehler üben</b><small>${ne} Aufgaben aus ${ts.length} ${ts.length===1?'Thema':'Themen'}</small></div><button data-err="*">Üben</button></div>`
-   +`<h3 class="wsec">Nach Thema</h3><section class="card unit" style="--c:#e03131"><div class="rows">${ts.map(([id,e])=>`<button class="row" data-err="${esc(id)}"><div><b>${esc(e.title)}</b><small><span class="eb">${e.qs.length} Fehler</span>${e.name!==e.title?' · '+esc(e.name):''}</small></div>${chev}</button>`).join('')}</div></section>`:'<p class="hint">Alle Aufgaben mit Fehlern sind wiederholt.</p>')
-   +(ws.length?`<h3 class="wsec">Wörter mit Fehlern</h3><p class="hint">Bleiben hier, bis du sie mit ✕ entfernst.</p><ul class="list">${ws.map(w=>wrow(w,'',1)).join('')}</ul>`:'');
+   +`<h3 class="wsec">Nach Thema</h3><section class="card unit" style="--c:#e03131"><div class="rows">${ts.map(([id,e])=>`<button class="row" data-err="${esc(id)}"><div><b>${esc(e.title)}</b><small><span class="eb">${e.qs.length} Fehler</span>${e.name!==e.title?' · '+esc(e.name):''}</small></div>${chev}</button>`).join('')}</div></section>`:'')
+   +(ws.length?`<h3 class="wsec">Fehler und neue Wörter</h3><p class="hint">Bleiben hier, bis du sie mit ✕ entfernst.</p><ul class="list">${ws.map(w=>wrow(w,'',1)).join('')}</ul>`:'');
   return}
  const n=S[c].length;
  if(!n){$('#saved').innerHTML=seg+`<p class="empty">Tipp im Wörterbuch auf ${c==='rnd'?'den Würfel':'den Stern'} bei einem Wort, um es hier zu sammeln.</p>`;return}
