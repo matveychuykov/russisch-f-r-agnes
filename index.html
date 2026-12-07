@@ -50,6 +50,17 @@ h1{font-size:clamp(32px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .podb{display:flex;gap:16px;align-items:center;justify-content:space-between}
 .pru{font-size:clamp(28px,7vw,36px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .pde{font-size:18px;font-weight:600;margin-top:8px}
+.fc{display:block;width:100%;height:170px;border:0;padding:0;background:none;perspective:900px;cursor:pointer}
+.fci{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.fc.flip .fci{transform:rotateY(180deg)}
+.fcf{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;text-align:center}
+.fcf.back{transform:rotateY(180deg)}
+.fcf small{color:var(--mut);font-size:14px}
+.fcb{display:flex;gap:10px;margin-top:12px}
+.fcb button{flex:1;min-height:48px;border:0;border-radius:14px;font-weight:700;font-size:16px;color:#fff}
+.fcb .spk{flex:0 0 48px;color:var(--ink);background:var(--card)}
+.fcb .no{background:var(--bad)}.fcb .yes{background:var(--ok)}
+.fcd{display:flex;gap:6px;justify-content:center;margin-top:12px}.fcd i{width:8px;height:8px;border-radius:50%;background:var(--sep)}.fcd i.on{background:var(--acc)}
 .tip{color:var(--mut);font-size:15px;margin-top:10px}
 .mn{display:flex;gap:10px;align-items:flex-start;margin-top:14px}
 .av{width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;flex:none}
@@ -492,7 +503,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='ed70baa5';
+const PV='a5572a11';
 const DV='9078e0ed';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -524,7 +535,7 @@ const I={
 
 let S={done:{},xp:0,streak:0,last:'',saved:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem('poyekhali')||'{}'))}catch(e){}
-if(!Array.isArray(S.saved))S.saved=[];if(!Array.isArray(S.rnd))S.rnd=[];if(!S.err)S.err={};if(!S.errw)S.errw={};if(!S.runs)S.runs={};if(!S.seen)S.seen={}; // seen: rule explanations already shown // saved = „Wichtig“, rnd = „Random“
+if(!Array.isArray(S.saved))S.saved=[];if(!Array.isArray(S.rnd))S.rnd=[];if(!S.fck)S.fck=[];if(!S.fcn)S.fcn=[];if(!S.err)S.err={};if(!S.errw)S.errw={};if(!S.runs)S.runs={};if(!S.seen)S.seen={}; // seen: rule explanations already shown // saved = „Wichtig“, rnd = „Random“
 const save=()=>{try{localStorage.setItem('poyekhali',JSON.stringify(S))}catch(e){}};
 
 // lessons: 4 phrases per station
@@ -669,14 +680,41 @@ const M={
 };
 const mnote=ru=>M[ru]?`<div class="mn"><span class="av">M</span><p><b>Matvey</b>${M[ru]}</p></div>`:'';
 const chev='<svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
-const ALL=U.flatMap(u=>u.p.map(p=>({p,u})));
 const stars=d=>`<span class="stars">${'★'.repeat(d)}${'☆'.repeat(3-d)}</span>`;
 
+// ---- word cards on the home screen: 5 a day, tap to flip, then „kenne ich“ / „noch nicht“ ----
+// S.fck = known words, S.fcn = not yet known (they come back first), S.fc = today's deck (word keys)
+let fcFlip=false;
+function pickCards(n,skip=[]){
+ const out=S.fcn.filter(k=>!skip.includes(k)&&DK.has(k)).slice(0,3);
+ for(const w of D){if(out.length>=n||w.r>3000)break;if(w.p==='x'||w.k.length<3||S.fck.includes(w.k)||S.fcn.includes(w.k)||skip.includes(w.k)||out.includes(w.k))continue;out.push(w.k)}
+ return out;
+}
+function renderPod(){
+ const pod=$('#pod'),h='<div class="podh"><span>Wörter des Tages</span>';
+ if(!D||!D.length){if(D!==false)loadDict();pod.innerHTML=h+`</div><p class="empty">${D===false?'Wörterbuch nicht erreichbar.':'Lade …'}</p>`;return}
+ const t=ymd(new Date());if(S.fc?.day!==t){S.fc={day:t,ids:pickCards(5),i:0,ok:0};save()}
+ const c=S.fc,n=c.ids.length;
+ if(c.i>=n){pod.innerHTML=h+`<small>${n} Karten</small></div><p class="pde">Geschafft! ${c.ok} von ${n} gewusst.</p><p class="note">Was du noch nicht kanntest, kommt in den nächsten Tagen wieder.</p><div class="fcb"><button class="yes" data-fcmore>Noch 5 Karten</button></div>`;return}
+ const w=D[DK.get(c.ids[c.i])-1];if(!w){c.i++;save();return renderPod()}
+ pod.innerHTML=h+`<small>${c.i+1} von ${n}</small></div>
+  <button class="fc${fcFlip?' flip':''}" data-fcflip aria-label="Karte umdrehen"><div class="fci">
+   <div class="fcf"><div class="pru">${esc(w.acc)}</div><small>${fcFlip?'':'Tippen zum Umdrehen'}</small></div>
+   <div class="fcf back"><div class="pde">${esc(w.de)}</div><small>${esc(w.acc)}${w.p==='x'?'':' · '+POSL[w.p]}</small></div></div></button>
+  ${fcFlip?`<div class="fcb"><button class="no" data-fck="0">Noch nicht</button><button class="spk" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button><button class="yes" data-fck="1">Kenne ich</button></div>`
+   :`<div class="fcd">${c.ids.map((x,i)=>`<i class="${i<c.i?'on':''}"></i>`).join('')}</div>`}`;
+}
+function cardClick(e){
+ if(e.target.closest('[data-fcflip]')){fcFlip=!fcFlip;if(fcFlip){const w=D[DK.get(S.fc.ids[S.fc.i])-1];if(w)say(w.bare,.65)}renderPod();return true}
+ const k=e.target.closest('[data-fck]');
+ if(k){const key=S.fc.ids[S.fc.i],yes=k.dataset.fck==='1';
+  S.fcn=S.fcn.filter(x=>x!==key);if(yes){if(!S.fck.includes(key))S.fck.push(key);S.fc.ok++}else S.fcn.push(key);
+  S.fc.i++;fcFlip=false;save();renderPod();return true}
+ if(e.target.closest('[data-fcmore]')){S.fc.ids.push(...pickCards(5,S.fc.ids));save();renderPod();return true}
+}
 function renderHome(){
  $('#sx').textContent=S.xp;$('#ss').textContent=streakNow();
- // phrase of the day: same for the whole local day
- const d=new Date(),{p,u}=ALL[Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%ALL.length];
- $('#pod').innerHTML=`<div class="podh"><span>Phrase des Tages</span><small>${u.name}</small></div><div class="podb"><div><div class="pru">${p[0]}</div><div class="pde">${p[2]}</div></div><button class="spk lg" data-s="${esc(p[0])}" aria-label="Anhören">${I.spk}</button></div>${p[3]?`<p class="tip">${p[3]}</p>`:''}${mnote(p[0])}`;
+ renderPod();
  const ni=L.findIndex(l=>!S.done[l.id]),nx=$('#next');
  if(ni<0){nx.style.setProperty('--c','var(--acc)');nx.innerHTML='<div><small>Alles geschafft</small><h3>Молодец! Alle Lektionen fertig.</h3></div>'}
  else{const l=L[ni],ls=L.filter(x=>x.ui===l.ui),n=ls.filter(x=>S.done[x.id]).length;nx.style.setProperty('--c',l.u.c);
@@ -699,7 +737,7 @@ function loadDict(){
  fetch('dict.tsv?v='+DV).then(r=>{if(!r.ok)throw r.status;return r.text()}).then(t=>{
   D=t.trim().split('\n').map((l,i)=>{const [a,p,de,pt,fl]=l.split('\t'),bare=a.replace(/'/g,''),dl=de.toLowerCase(),tr=tl(bare);
    return{acc:a.replace(/'/g,'́'),bare,k:bare.toLowerCase().replace(/ё/g,'е'),tr,f:fz(tr),p,de,dl,dw:dl.split(/[^a-zäöüß]+/).filter(Boolean),pt:pt==='-'?'':pt,r:i+1,lv:fl==='S'?'Slang':LV.find(x=>i+1<=x[0])[1]}}); // S = youth slang from tools/slang.tsv
-  DK=new Map(D.map(w=>[w.k,w.r]));renderDict();renderSaved();route()}).catch(()=>{D=false;renderDict()});
+  DK=new Map(D.map(w=>[w.k,w.r]));renderDict();renderSaved();renderPod();route()}).catch(()=>{D=false;renderDict()});
 }
 // inflected forms (книги → книга) from fx/<code point>.tsv, one file per first letter, loaded on demand
 const FXC={};
@@ -951,7 +989,7 @@ function renderSaved(){
 $('#saved').onclick=e=>{const rm=e.target.closest('[data-erm]');if(rm)return removeErrWord(+rm.dataset.erm);const er=e.target.closest('[data-err]');if(er)return practiceErr(er.dataset.err);const sc=e.target.closest('[data-sc]');if(sc){S.scat=sc.dataset.sc;save();return renderSaved()}const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const b=e.target.closest('[data-s]');if(b)return say(b.dataset.s);if(e.target.closest('#prac'))return practiceSaved(e.target.closest('#prac'));
  const w=e.target.closest('[data-w]');if(w)openWord(+w.dataset.w)};
 $('#chips').onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;lvl=b.dataset.lv;more=0;renderDict()};
-$('#t-learn').onclick=e=>{const s=e.target.closest('[data-s]');if(s)return say(s.dataset.s,.65);const b=e.target.closest('button[data-l]');if(b&&!b.disabled)start(+b.dataset.l)};
+$('#t-learn').onclick=e=>{if(cardClick(e))return;const s=e.target.closest('[data-s]');if(s)return say(s.dataset.s,.65);const b=e.target.closest('button[data-l]');if(b&&!b.disabled)start(+b.dataset.l)};
 $('#dict').onclick=e=>{const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const b=e.target.closest('[data-s]');if(b)return say(b.dataset.s);if(e.target.closest('#more')){more+=50;return renderDict()}const w=e.target.closest('[data-w]');if(w)openWord(+w.dataset.w)};
 $('#q').oninput=()=>{more=0;renderDict()};
 // the open tab / grammar topic lives in the URL hash, so a reload lands on the same page
