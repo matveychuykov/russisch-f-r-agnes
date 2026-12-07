@@ -528,7 +528,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='945661d7';
+const PV='f0462337';
 const DV='0f99105a';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -594,18 +594,32 @@ async function token(){
 }
 const api=async(path,o={})=>{const t=await token();if(!t)throw 'auth';const r=await fetch(SB+'/rest/v1/'+path,{...o,headers:{apikey:SBK,Authorization:'Bearer '+t,'Content-Type':'application/json',...(o.headers||{})}});if(!r.ok)throw r.status;return r.status===204||o.method==='POST'?null:r.json()};
 function pushSoon(){if(!AU)return;dirty=true;if(syncReady){clearTimeout(pushT);pushT=setTimeout(push,1500)}}
-async function push(){if(!AU||!syncReady)return;try{await api('progress',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:AU.uid,data:S,updated_at:new Date().toISOString()})});dirty=false;lastSync=Date.now();accMsg=''}catch(e){accMsg='Synchronisieren gerade nicht möglich – die Daten bleiben hier gespeichert.'}renderAcc()}
+async function push(){if(!AU||!syncReady)return;try{await api('progress',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:AU.uid,data:S,updated_at:new Date().toISOString()})});dirty=false;lastSync=Date.now();accMsg=''}catch(e){accMsg='Synchronisieren gerade nicht möglich'+syncErr(e)+' – die Daten bleiben hier gespeichert.'}renderAcc()}
 function adopt(d){for(const k of Object.keys(S))delete S[k];Object.assign(S,{done:{},xp:0,streak:0,last:'',saved:[]},d);fixS();try{localStorage.setItem('poyekhali',JSON.stringify(S))}catch(e){}
  renderHome();renderGram();renderSaved();renderDict()}
-// newer side wins: on the first sync of a visit the local state counts as of T0, later as of S._t
-async function pull(first){
+// on login both sides are combined, so progress made on this device before logging in is not lost
+function mergeS(a,b){ // b = newer side
+ const n=JSON.parse(JSON.stringify(b)),o=a,L4=['saved','rnd','known','learn'];
+ n.done={...(o.done||{})};for(const k in b.done||{})n.done[k]=Math.max(n.done[k]||0,b.done[k]);
+ n.xp=Math.max(o.xp||0,b.xp||0);
+ if((o.last||'')>(b.last||'')){n.last=o.last;n.streak=o.streak}
+ const inN=new Set(L4.flatMap(k=>b[k]||[]));
+ for(const k of L4){n[k]=[...(b[k]||[])];for(const w of o[k]||[])if(!inN.has(w)&&!n[k].includes(w))n[k].push(w)} // words only the older side has keep its lists
+ n.err={...(o.err||{}),...(b.err||{})};n.seen={...(o.seen||{}),...(b.seen||{})};n.runs={...(o.runs||{}),...(b.runs||{})};
+ n.errw={...(o.errw||{})};for(const k in b.errw||{}){const x=n.errw[k],y=b.errw[k];n.errw[k]=x?{...y,n:Math.max(x.n||0,y.n||0),r:[...new Set([...(x.r||[]),...(y.r||[])])]}:y}
+ n._t=Date.now();return n;
+}
+const syncErr=e=>e===404||e===406?' (Tabelle „progress“ fehlt in Supabase)':e===401||e===403?' (Zugriff verweigert – Policy „own row“ prüfen)':typeof e==='number'?` (Fehler ${e})`:'';
+// newer side wins: on the first sync of a visit the local state counts as of T0, later as of S._t; right after logging in both sides are merged
+async function pull(first,merge){
  if(!AU)return;
  if(!first&&dirty)return push();
  try{const rows=await api('progress?select=data');const c=rows[0]?.data;
-  if(c&&(c._t||0)>(first?T0:(S._t||0)))adopt(c);
+  if(c&&merge&&S._t){adopt(mergeS(...((c._t||0)>S._t?[S,c]:[c,S])));dirty=true}
+  else if(c&&(c._t||0)>(first?T0:(S._t||0)))adopt(c);
   syncReady=true;lastSync=Date.now();accMsg='';
   if(!c||(c._t||0)<(S._t||0)||dirty)await push()}
- catch(e){if(e!=='auth')accMsg='Keine Verbindung zum Konto – die Daten bleiben hier gespeichert.'}
+ catch(e){if(e!=='auth')accMsg='Keine Verbindung zum Konto'+syncErr(e)+' – die Daten bleiben hier gespeichert.'}
  renderAcc();
 }
 let accView='in',accBusy=false;
@@ -628,13 +642,13 @@ async function authCall(path,body,method='POST',tok){
 }
 async function signUp(name,email,pw){
  const j=await authCall('signup?redirect_to='+RED(),{email,password:pw,data:{name}});
- if(j?.access_token){setSession(j.access_token,j.refresh_token,j.expires_at);accMsg='';syncReady=false;pull(true)}
+ if(j?.access_token){setSession(j.access_token,j.refresh_token,j.expires_at);accMsg='';syncReady=false;pull(true,true)}
  else if(j){accMsg=j.identities&&!j.identities.length?'Diese E-Mail ist schon registriert – melde dich an.':`Fast geschafft! Wir haben dir eine E-Mail an ${email} geschickt. Tipp auf den Link darin, dann bist du angemeldet.`;if(j.identities&&!j.identities.length)accView='in'}
  renderAcc();
 }
 async function signIn(email,pw){
  const j=await authCall('token?grant_type=password',{email,password:pw});
- if(j?.access_token){setSession(j.access_token,j.refresh_token,j.expires_at);accMsg='';syncReady=false;pull(true)}
+ if(j?.access_token){setSession(j.access_token,j.refresh_token,j.expires_at);accMsg='';syncReady=false;pull(true,true)}
  renderAcc();
 }
 async function forgot(email){
@@ -1433,8 +1447,8 @@ function authFromHash(){
  setTimeout(()=>{renderAcc();if(!$('#accd').open)$('#accd').showModal()},300);
  return true;
 }
-window.addEventListener('hashchange',()=>{if(authFromHash()&&AU){syncReady=false;pull(true)}});
-setKBM(KBM);authFromHash();renderAcc();if(AU)pull(true);
+window.addEventListener('hashchange',()=>{if(authFromHash()&&AU){syncReady=false;pull(true,true)}});
+setKBM(KBM);{const link=authFromHash();renderAcc();if(AU)pull(true,link)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AU&&syncReady)pull(false)});
 {const h=location.hash.slice(1),tab=Object.keys(TABS).find(k=>TABS[k]===h);
  if(tab)showTab(tab,true);
