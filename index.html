@@ -474,7 +474,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='6ac133d3';
+const PV='f74f4d42';
 const DV='78387928';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -691,7 +691,7 @@ function fxGet(n){
 let FH=new Set(); // ranks found through a form, for the "Form: …" note
 function search(q){
  const cyr=/[а-яё]/i.test(q),n=q.toLowerCase().replace(/ё/g,'е').replace(/\u0301/g,''),nf=fz(n),res=[];
- FH=new Set(cyr&&/^[а-я][а-я-]+$/.test(n)?fxGet(n):[]);
+ FH=new Set(cyr&&/^[а-я][а-я-]+$/.test(n)?[...fxGet(n),...ppForms(n).map(k=>DK.get(k))].filter(Boolean):[]);
  for(const w of D){
   if(lvl&&w.lv!==lvl)continue;let s=-1;
   if(cyr){if(w.k===n)s=0;else if(FH.has(w.r))s=.5;else if(w.k.startsWith(n))s=1;else if(n.length>2&&w.k.includes(n))s=3}
@@ -730,6 +730,15 @@ const CASE=[['Nominativ','кто? что?'],['Genitiv','кого? чего?'],['
 const stress=w=>(w.match(/[аеёиоуыэюя]/gi)||[]).length>1?w.replace(/'/,'\u0301').replace(/'/g,''):w.replace(/'/g,''); // no mark on one-syllable forms, one mark at most
 const fm=s=>s?`<span data-s="${esc(s.split(',')[0].replace(/'/g,''))}">${esc(s.split(/(,\s*)/).map(stress).join(''))}</span>`:'–';
 const tbl=(head,rows)=>`<div class="scroll"><table class="ft"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+// personal pronouns have no forms in OpenRussian: all cases by hand, plus the н-forms after prepositions
+const PRF={'я':["я","меня'","мне","меня'","мной, мно'ю","мне"],'ты':["ты","тебя'","тебе'","тебя'","тобо'й, тобо'ю","тебе'"],'он':["он","его'","ему'","его'","им","нём"],'оно':["оно'","его'","ему'","его'","им","нём"],
+ 'она':["она'","её","ей","её","ей, е'ю","ней"],'мы':["мы","нас","нам","нас","на'ми","нас"],'вы':["вы","вас","вам","вас","ва'ми","вас"],'они':["они'","их","им","их","и'ми","них"],'себя':["","себя'","себе'","себя'","собо'й","себе'"]};
+const PRP={'я':["у меня'","ко мне","про меня'","со мной","обо мне"],'ты':["у тебя'","к тебе'","про тебя'","с тобо'й","о тебе'"],'он':["у него'","к нему'","про него'","с ним","о нём"],'оно':["у него'","к нему'","про него'","с ним","о нём"],
+ 'она':["у неё","к ней","про неё","с ней","о ней"],'мы':["у нас","к нам","про нас","с на'ми","о нас"],'вы':["у вас","к вам","про вас","с ва'ми","о вас"],'они':["у них","к ним","про них","с ни'ми","о них"],'себя':["у себя'","к себе'","про себя'","с собо'й","о себе'"]};
+let PPF=null; // pronoun form → pronouns, for the search (меня → я)
+const ppForms=n=>{if(!PPF){PPF=new Map();const skip=new Set(['у','к','ко','про','с','со','о','обо']);
+ for(const k in PRF)for(const x of [...PRF[k],...PRP[k]].join(',').split(/[,\s]+/)){const f=nk(x.replace(/'/g,''));if(f&&f!==k&&!skip.has(f)){if(!PPF.has(f))PPF.set(f,[]);if(!PPF.get(f).includes(k))PPF.get(f).push(k)}}}
+ return PPF.get(n)||[]};
 const caseRow=i=>`${CASE[i][0]}<small>${CASE[i][1]}</small>`;
 let fromList=false;
 function openWord(r){fromList=true;location.hash='w'+r}
@@ -766,6 +775,8 @@ async function showWord(r){
   if(f.pres)h+=`<h3 class="wsec">${w.p==='vp'?'Futur':'Präsens'}</h3>`+tbl(['Person','Form'],['я','ты','он / она','мы','вы','они'].map((p,i)=>[p,fm(f.pres[i])]));
   if(f.past)h+=`<h3 class="wsec">Vergangenheit</h3>`+tbl(['Wer','Form'],[['он (m.)',fm(f.past[0])],['она (f.)',fm(f.past[1])],['оно (n.)',fm(f.past[2])],['они (Pl.)',fm(f.past[3])]]);
   if(f.imp)h+=`<h3 class="wsec">Imperativ</h3>`+tbl(['','Form'],[['du',fm(f.imp[0])],['ihr / Sie',fm(f.imp[1])]]);
+ }else if(PRF[w.k]){
+  h+=`<h3 class="wsec">Alle Fälle</h3>`+tbl(['Fall','Form','mit Präposition'],CASE.map((c,i)=>[caseRow(i),fm(PRF[w.k][i]),i?fm(PRP[w.k][i-1]):'–']));
  }else if(f?.t==='a'){
   if(f.decl)h+=`<h3 class="wsec">Deklination</h3>`+tbl(['Fall','m.','f.','n.','Pl.'],CASE.map((c,i)=>[caseRow(i),...f.decl[i].map(fm)]));
   if(f.short)h+=`<h3 class="wsec">Kurzform</h3>`+tbl(['','m.','f.','n.','Pl.'],[['kurz',...f.short.map(fm)]]);
