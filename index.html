@@ -100,7 +100,7 @@ h1{font-size:clamp(32px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .wt{flex:1}
 .wd{font-size:15px;margin-top:2px}
 .lv{display:inline-block;font-size:12px;font-weight:700;line-height:1;padding:3px 6px;border-radius:6px;vertical-align:3px;color:#fff}
-.lv-A1{background:#2f9e68}.lv-A2{background:#1f8f86}.lv-B1{background:#3a7ee0}.lv-B2{background:#5b63e0}.lv-C1{background:#8a5fd8}.lv-C2{background:#a8509f}
+.lv-A1{background:#2f9e68}.lv-A2{background:#1f8f86}.lv-B1{background:#3a7ee0}.lv-B2{background:#5b63e0}.lv-C1{background:#8a5fd8}.lv-C2{background:#a8509f}.lv-Slang{background:#12b886}
 .wr{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none}
 .fq{display:flex;gap:2px;align-items:flex-end;height:14px}
 .fq i{width:4px;background:var(--sep);border-radius:1px}
@@ -471,12 +471,24 @@ const U=[
   ["Я ору́", "ja arú", "Ich lach mich tot", "Jugendsprache: wörtlich „ich schreie“."],
   ["Жи́за", "schísa", "So wahr, kenn ich!", "Von жи́зненно – „aus dem Leben gegriffen“."],
   ["Кринж", "krinsch", "Fremdscham", "Vom englischen cringe."],
-  ["Э́то ба́за", "éta bása", "Genau so ist es", "Zustimmung im Netz: „Das ist die Grundwahrheit.“"]]}
+  ["Э́то ба́за", "éta bása", "Genau so ist es", "Zustimmung im Netz: „Das ist die Grundwahrheit.“"],
+  ["Э́то рофл", "éta rofl", "Das ist nur ein Witz", "Von engl. ROFL – „Ich lach mich am Boden kaputt“."],
+  ["Како́й вайб!", "kakój wajb!", "Was für ein Vibe!", "вайб = Stimmung, Atmosphäre."],
+  ["Го в кино́!", "go w kinó!", "Gehen wir ins Kino!", "го (vom engl. go) = „los, lass uns …“."],
+  ["Он мой краш", "on moj krasch", "Er ist mein Schwarm", "Vom engl. crush."],
+  ["Не душни́!", "nje duschní!", "Sei keine Spaßbremse!", "душни́ла = jemand, der alles besser weiß und die Stimmung killt."],
+  ["Э́то и́мба", "éta ímba", "Das ist mega", "Aus der Gamersprache: von „Imbalance“ – so stark, dass es unfair ist."],
+  ["Пру́фы бу́дут?", "prúfy búdut?", "Hast du Beweise?", "Vom engl. proof – gern als Antwort auf wilde Behauptungen."],
+  ["Не агри́сь", "nje agrís", "Reg dich nicht auf", "Von „aggro“."],
+  ["Мы про́сто чи́лим", "my prósta tschílim", "Wir chillen einfach"],
+  ["Рил?", "ril?", "Echt jetzt?", "Vom engl. real."],
+  ["Спаси́бо, кэп", "spassíba, kep", "Danke, Captain Obvious", "Wenn jemand das Offensichtliche sagt."],
+  ["Хва́тит фле́ксить", "chwátit fléksit", "Hör auf anzugeben", "Vom engl. flex."]]}
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='2ac8166a';
-const DV='78387928';
+const PV='ffb234f0';
+const DV='5291581d';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -625,7 +637,10 @@ const G=[
   ["Э́то по́лный _.", "кринж", ["кри́нжа", "кри́нжу", "кри́нжем"], "Das ist voll cringe.", "Nach э́то: Nominativ."],
   ["Всё _!", "пропа́ло", ["пропа́л", "пропа́ла", "пропа́ли"], "Alles ist verloren!", "всё ist sächlich → -о."],
   ["Я _ с э́того ви́део.", "ору́", ["орёт", "ору́т", "орёшь"], "Ich lach mich tot über dieses Video.", "я → -у: я ору́."],
-  ["Дава́й, до _!", "свида́ния", ["свида́ние", "свида́нию", "свида́нием"], "Und tschüss!", "до + Genitiv."]]
+  ["Дава́й, до _!", "свида́ния", ["свида́ние", "свида́нию", "свида́нием"], "Und tschüss!", "до + Genitiv."],
+  ["Он мой _.", "краш", ["кра́ша", "кра́шу", "кра́шем"], "Er ist mein Schwarm.", "Nach мой: Nominativ."],
+  ["Мы про́сто _.", "чи́лим", ["чи́лю", "чи́лишь", "чи́лит"], "Wir chillen einfach.", "мы → -им."],
+  ["Не _!", "душни́", ["душни́ть", "душни́т", "душню́"], "Sei keine Spaßbremse!", "Verbot: не + Imperativ."]]
 ];
 U.forEach((u,i)=>u.g=G[i]);
 const L=[];
@@ -676,8 +691,8 @@ const fz=s=>s.toLowerCase().replace(/[^a-zäöüß]/g,'').replace(/(.)\1+/g,'$1'
 function loadDict(){
  if(D!==null)return;D=[];
  fetch('dict.tsv?v='+DV).then(r=>{if(!r.ok)throw r.status;return r.text()}).then(t=>{
-  D=t.trim().split('\n').map((l,i)=>{const [a,p,de,pt]=l.split('\t'),bare=a.replace(/'/g,''),dl=de.toLowerCase(),tr=tl(bare);
-   return{acc:a.replace(/'/g,'́'),bare,k:bare.toLowerCase().replace(/ё/g,'е'),tr,f:fz(tr),p,de,dl,dw:dl.split(/[^a-zäöüß]+/).filter(Boolean),pt:pt==='-'?'':pt,r:i+1,lv:LV.find(x=>i+1<=x[0])[1]}});
+  D=t.trim().split('\n').map((l,i)=>{const [a,p,de,pt,fl]=l.split('\t'),bare=a.replace(/'/g,''),dl=de.toLowerCase(),tr=tl(bare);
+   return{acc:a.replace(/'/g,'́'),bare,k:bare.toLowerCase().replace(/ё/g,'е'),tr,f:fz(tr),p,de,dl,dw:dl.split(/[^a-zäöüß]+/).filter(Boolean),pt:pt==='-'?'':pt,r:i+1,lv:fl==='S'?'Slang':LV.find(x=>i+1<=x[0])[1]}}); // S = youth slang from tools/slang.tsv
   DK=new Map(D.map(w=>[w.k,w.r]));renderDict();renderSaved();route()}).catch(()=>{D=false;renderDict()});
 }
 // inflected forms (книги → книга) from fx/<code point>.tsv, one file per first letter, loaded on demand
@@ -703,14 +718,14 @@ function search(q){
 }
 const bars=r=>{const n=r<=500?4:r<=2000?3:r<=6000?2:1;return `<span class="fq" title="Häufigkeit: Platz ${r}" aria-label="Häufigkeit ${n} von 4">${[1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`};
 const prow=p=>`<li><button class="spk" data-s="${esc(p[0])}" aria-label="Anhören">${I.spk}</button><div class="wt"><span class="r">${esc(p[0])}</span><small>${esc(p[2])}</small></div></li>`;
-const wrow=(w,form,rm)=>`<li class="wl" data-w="${w.r}"><button class="spk" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button><button class="wt" data-w="${w.r}"><span class="r">${esc(w.acc)}</span> <span class="lv lv-${w.lv}">${w.lv}</span><small>${[w.p!=='x'&&POSL[w.p],w.pt&&'Aspektpaar: '+esc(w.pt.split(',')[0]),form&&`<b class="fh">Form: ${esc(form)}</b>`,errOf(w)&&`<span class="eb">✗ ${errOf(w)} Fehler</span>`].filter(Boolean).join(' · ')}</small><span class="wd">${esc(w.de)}</span></button><div class="wr">${bars(w.r)}<div class="svs">${rm?`<button class="sv erm" data-erm="${w.r}" aria-label="Aus den Fehlern entfernen">✕</button>`:''}${svb(w.k,'rnd','sv')}${svb(w.k,'saved','sv')}</div></div></li>`;
+const wrow=(w,form,rm)=>`<li class="wl" data-w="${w.r}"><button class="spk" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button><button class="wt" data-w="${w.r}"><span class="r">${esc(w.acc)}</span> <span class="lv lv-${w.lv}">${w.lv}</span><small>${[w.p!=='x'&&POSL[w.p],w.pt&&'Aspektpaar: '+esc(w.pt.split(',')[0]),form&&`<b class="fh">Form: ${esc(form)}</b>`,errOf(w)&&`<span class="eb">✗ ${errOf(w)} Fehler</span>`].filter(Boolean).join(' · ')}</small><span class="wd">${esc(w.de)}</span></button><div class="wr">${w.lv==='Slang'?'':bars(w.r)}<div class="svs">${rm?`<button class="sv erm" data-erm="${w.r}" aria-label="Aus den Fehlern entfernen">✕</button>`:''}${svb(w.k,'rnd','sv')}${svb(w.k,'saved','sv')}</div></div></li>`;
 // star = Wichtig (S.saved), dice = Random (S.rnd); cls 'sv' in lists, 'star' on the word page
 const svb=(k,c,cls)=>{const on=S[c].includes(k),r=c==='rnd';return `<button class="${cls}${r?' rn':''}" data-save="${esc(k)}" data-cat="${c}" aria-pressed="${on}" aria-label="${r?'Random':'Wichtig'}">${r?(on?I.dice:I.diceo):(on?I.star:I.staro)}</button>`};
 function renderDict(){
  const q=$('#q').value.trim(),ql=q.toLowerCase();
  const learned=L.filter(l=>S.done[l.id]).flatMap(l=>l.items);
  $('#dcount').textContent=`${D&&D.length?D.length.toLocaleString('de-AT'):'56.000'} Wörter · ${learned.length} Phrasen gelernt`;
- $('#chips').innerHTML=['','A1','A2','B1','B2','C1','C2'].map(l=>`<button class="chip ${l===lvl?'on':''}" data-lv="${l}">${l||'Alle'}</button>`).join('');
+ $('#chips').innerHTML=['','A1','A2','B1','B2','C1','C2','Slang'].map(l=>`<button class="chip ${l===lvl?'on':''}" data-lv="${l}">${l||'Alle'}</button>`).join('');
  if(D===null&&!$('#t-dict').hidden)loadDict();
  const ph=learned.filter(p=>!ql||p.slice(0,3).join(' ').toLowerCase().replace(/\u0301/g,'').includes(ql));
  let h=ph.length&&!lvl?`<h2 class="sec">Meine Phrasen</h2><ul class="list">${ph.map(prow).join('')}</ul>`:'';
@@ -762,7 +777,7 @@ addEventListener('hashchange',route);
 async function showWord(r){
  const w=D[r-1];if(!w)return;
  wv.hidden=false;document.body.style.overflow='hidden';wv.scrollTop=0;
- const head=`<div class="wh"><div><h2 class="wbig">${esc(w.acc)}</h2></div><div class="wha">${svb(w.k,'rnd','star')}${svb(w.k,'saved','star')}<button class="spk lg" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button></div></div><div class="wmeta"><span class="lv lv-${w.lv}">${w.lv}</span><span>${POSL[w.p]}</span><span class="wf">${bars(w.r)} Platz ${w.r.toLocaleString('de-AT')} von ${D.length.toLocaleString('de-AT')}</span></div>`;
+ const head=`<div class="wh"><div><h2 class="wbig">${esc(w.acc)}</h2></div><div class="wha">${svb(w.k,'rnd','star')}${svb(w.k,'saved','star')}<button class="spk lg" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button></div></div><div class="wmeta"><span class="lv lv-${w.lv}">${w.lv}</span><span>${POSL[w.p]}</span>${w.lv==='Slang'?'':`<span class="wf">${bars(w.r)} Platz ${w.r.toLocaleString('de-AT')} von ${D.length.toLocaleString('de-AT')}</span>`}</div>`;
  wvc.innerHTML=head+'<p class="empty">Lade …</p>';
  let f=null;try{f=(await chunk(Math.floor((r-1)/500)))[(r-1)%500]}catch(e){}
  if(location.hash!=='#w'+r)return;
