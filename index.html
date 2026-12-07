@@ -502,7 +502,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='1c2e928d';
+const PV='996a5976';
 const DV='9078e0ed';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -708,7 +708,7 @@ function cardClick(e){
  if(e.target.closest('[data-fcflip]')){fcFlip=!fcFlip;if(fcFlip){const w=D[DK.get(S.fc.ids[S.fc.i])-1];if(w)say(w.bare,.65)}renderPod();return true}
  const k=e.target.closest('[data-fck]');
  if(k){const key=S.fc.ids[S.fc.i],yes=k.dataset.fck==='1';
-  S.learn=S.learn.filter(x=>x!==key);S.known=S.known.filter(x=>x!==key);
+  S.learn=S.learn.filter(x=>x!==key);S.known=S.known.filter(x=>x!==key);S.saved=S.saved.filter(x=>x!==key);
   if(yes){S.known.unshift(key);S.fc.ok++}else S.learn.unshift(key); // → „Kann ich schon“ / „Möchte ich lernen“
   S.fc.i++;fcFlip=false;save();renderPod();return true}
  if(e.target.closest('[data-fcmore]')){S.fc.ids.push(...pickCards(5,S.fc.ids));save();renderPod();return true}
