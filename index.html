@@ -45,6 +45,7 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .pill.acc i{position:absolute;top:5px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--ok);display:none}
 .pill.acc.on i{display:block}
 .pill.acc .uav{display:none;width:22px;height:22px;place-items:center;font-size:19px;line-height:1;border-radius:50%;overflow:hidden}.pill.acc .uav img,#accd .pic img{width:100%;height:100%;object-fit:cover;display:block}.pill.acc.hasav svg{display:none}.pill.acc.hasav .uav{display:grid}
+.pill.acc.haspic{padding:0;width:37px;height:37px;justify-content:center}.pill.acc.haspic .uav{width:37px;height:37px}
 #accd h2 .pic{display:inline-block;width:34px;height:34px;border-radius:50%;overflow:hidden;vertical-align:-8px;margin-right:6px}
 #accd .avs .up{margin:0;width:44px;height:44px;border-radius:12px;border:2px dashed var(--sep);background:var(--card);box-sizing:border-box}
 #accd .avs .pic,#accd .avs .up{padding:0;overflow:hidden;display:grid;place-items:center;cursor:pointer}#accd .avs .up{font-size:20px}
@@ -531,7 +532,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='d567ce77';
+const PV='ff8606a3';
 const DV='0f99105a';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -849,7 +850,7 @@ function renderAcc(){ // keeps what was typed across re-renders (the password on
 }
 const kbSet=()=>`<hr><label>Tastatur beim Schreiben</label><div class="seg"><button data-kb="site" class="${KBM==='site'?'on':''}">Russisch hier im Bild</button><button data-kb="own" class="${KBM==='own'?'on':''}">Meine eigene</button></div><p class="note">${KBM==='own'?'Du schreibst mit der Tastatur deines Geräts – dafür muss dort Russisch als Sprache hinzugefügt sein.':'Eine russische Tastatur erscheint direkt in der Übung.'} Gilt nur für dieses Gerät.</p>`;
 function renderAcc0(){
- const pb=$('#acc');pb?.classList.toggle('on',!!AU);pb?.classList.toggle('hasav',!!(AU&&(S.pic||AU.av)));if(pb)pb.querySelector('.uav').innerHTML=AU?S.pic?`<img src="${S.pic}" alt="">`:esc(AU.av||''):'';
+ const pb=$('#acc');pb?.classList.toggle('on',!!AU);pb?.classList.toggle('hasav',!!(AU&&(S.pic||AU.av)));pb?.classList.toggle('haspic',!!(AU&&S.pic));if(pb)pb.querySelector('.uav').innerHTML=AU?S.pic?`<img src="${S.pic}" alt="">`:esc(AU.av||''):'';
  const b=$('#accb');if(!b)return;
  const t=lastSync?new Date(lastSync).toLocaleTimeString('de-AT',{hour:'2-digit',minute:'2-digit'}):'';
  const msg=accMsg?`<p class="note">${esc(accMsg)}</p>`:'',dis=accBusy?' disabled':'';
@@ -862,9 +863,9 @@ function renderAcc0(){
   <hr><label for="accn">Name</label><input id="accn" type="text" autocomplete="nickname" maxlength="30" value="${esc(AU.name||'')}" placeholder="Wie sollen wir dich nennen?">
   <label>Bild</label><div class="avs"><label class="up" title="Eigenes Foto" aria-label="Eigenes Foto wählen">📷<input type="file" id="accf" accept="image/*" hidden></label>${pic?`<button data-av="pic" class="pic${selAv==='pic'?' on':''}" aria-label="Eigenes Foto"><img src="${pic}" alt=""></button>`:''}${AVS.map(x=>`<button data-av="${x}" class="${x===selAv?'on':''}" aria-label="Bild ${x}">${x}</button>`).join('')}</div>
   <div class="btns"><button class="main" data-acc="prof"${dis}>Profil speichern</button></div>
+  ${kbSet()}
   <hr><label for="accp">Passwort ändern</label>${pw('accp','Neues Passwort (mind. 6 Zeichen)','new-password')}
   <div class="btns"><button data-acc="setpw"${dis}>Passwort ändern</button></div>
-  ${kbSet()}
   <hr><div class="btns"><button data-acc="sync">Jetzt abgleichen</button><button data-acc="out">Abmelden</button></div><div class="btns"><button data-acc="close">Schließen</button></div>`;return}
  const tabs=`<div class="tabs"><button data-acc="v-in" class="${accView==='in'?'on':''}">Anmelden</button><button data-acc="v-up" class="${accView==='up'?'on':''}">Registrieren</button></div>`;
  const intro=`<p class="note">Mit Konto ist dein Fortschritt auf allen Geräten gleich. Ohne Konto bleibt alles nur auf diesem Gerät.</p>`;
