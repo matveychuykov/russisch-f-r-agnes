@@ -49,7 +49,6 @@ h1{font-size:clamp(32px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .podh small{color:var(--mut);font-weight:500;font-size:14px}
 .podb{display:flex;gap:16px;align-items:center;justify-content:space-between}
 .pru{font-size:clamp(28px,7vw,36px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
-.ptr{color:var(--mut);margin-top:2px}
 .pde{font-size:18px;font-weight:600;margin-top:8px}
 .tip{color:var(--mut);font-size:15px;margin-top:10px}
 .mn{display:flex;gap:10px;align-items:flex-start;margin-top:14px}
@@ -147,7 +146,6 @@ h1{font-size:clamp(32px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 #wvc{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
 .wh{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:8px}
 .wbig{font-size:clamp(36px,9vw,48px);font-weight:800;letter-spacing:-.025em;line-height:1.05;overflow-wrap:anywhere}
-.wtr{color:var(--mut);font-size:17px;margin-top:4px}
 .wmeta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px;color:var(--mut);font-size:14px}
 .wf{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
 .wsec{font-size:18px;font-weight:700;margin:26px 0 10px}
@@ -192,7 +190,6 @@ body.kbo .app{padding-bottom:320px}
 .k{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:6px 0 22px}
 .k em{font-style:normal;font-size:13px;font-weight:700;color:var(--lc);background:color-mix(in srgb,var(--lc) 14%,var(--bg));padding:4px 10px;border-radius:99px;vertical-align:middle;margin-right:8px}
 .ru{font-size:clamp(28px,6vw,36px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
-.tr{color:var(--mut);font-size:17px}
 .de{font-size:24px;font-weight:600;margin-bottom:22px}
 .say{display:flex;gap:16px;align-items:center;margin-bottom:26px}
 .spk.big{width:104px;height:104px;margin:4px auto 28px;background:var(--lc);color:#fff}
@@ -476,7 +473,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='ede0bd05';
+const PV='b5d59a72';
 const DV='78387928';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -656,7 +653,7 @@ function renderHome(){
  $('#sx').textContent=S.xp;$('#ss').textContent=streakNow();
  // phrase of the day: same for the whole local day
  const d=new Date(),{p,u}=ALL[Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%ALL.length];
- $('#pod').innerHTML=`<div class="podh"><span>Phrase des Tages</span><small>${u.name}</small></div><div class="podb"><div><div class="pru">${p[0]}</div><div class="ptr">${p[1]}</div><div class="pde">${p[2]}</div></div><button class="spk lg" data-s="${esc(p[0])}" aria-label="Anhören">${I.spk}</button></div>${p[3]?`<p class="tip">${p[3]}</p>`:''}${mnote(p[0])}`;
+ $('#pod').innerHTML=`<div class="podh"><span>Phrase des Tages</span><small>${u.name}</small></div><div class="podb"><div><div class="pru">${p[0]}</div><div class="pde">${p[2]}</div></div><button class="spk lg" data-s="${esc(p[0])}" aria-label="Anhören">${I.spk}</button></div>${p[3]?`<p class="tip">${p[3]}</p>`:''}${mnote(p[0])}`;
  const ni=L.findIndex(l=>!S.done[l.id]),nx=$('#next');
  if(ni<0){nx.style.setProperty('--c','var(--acc)');nx.innerHTML='<div><small>Alles geschafft</small><h3>Молодец! Alle Lektionen fertig.</h3></div>'}
  else{const l=L[ni],ls=L.filter(x=>x.ui===l.ui),n=ls.filter(x=>S.done[x.id]).length;nx.style.setProperty('--c',l.u.c);
@@ -703,7 +700,7 @@ function search(q){
  return res.sort((a,b)=>a[0]-b[0]||a[1].r-b[1].r).map(x=>x[1]);
 }
 const bars=r=>{const n=r<=500?4:r<=2000?3:r<=6000?2:1;return `<span class="fq" title="Häufigkeit: Platz ${r}" aria-label="Häufigkeit ${n} von 4">${[1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`};
-const prow=p=>`<li><button class="spk" data-s="${esc(p[0])}" aria-label="Anhören">${I.spk}</button><div class="wt"><span class="r">${esc(p[0])}</span><small>${esc(p[1])} · ${esc(p[2])}</small></div></li>`;
+const prow=p=>`<li><button class="spk" data-s="${esc(p[0])}" aria-label="Anhören">${I.spk}</button><div class="wt"><span class="r">${esc(p[0])}</span><small>${esc(p[2])}</small></div></li>`;
 const wrow=(w,form)=>`<li class="wl" data-w="${w.r}"><button class="spk" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button><button class="wt" data-w="${w.r}"><span class="r">${esc(w.acc)}</span> <span class="lv lv-${w.lv}">${w.lv}</span><small>${esc(w.tr)}${POS[w.p]?' · '+POS[w.p]:''}${w.pt?' · Paar: '+esc(w.pt.split(',')[0]):''}${form?` · <b class="fh">Form: ${esc(form)}</b>`:''}</small><span class="wd">${esc(w.de)}</span></button><div class="wr">${bars(w.r)}<div class="svs">${svb(w.k,'rnd','sv')}${svb(w.k,'saved','sv')}</div></div></li>`;
 // star = Wichtig (S.saved), dice = Random (S.rnd); cls 'sv' in lists, 'star' on the word page
 const svb=(k,c,cls)=>{const on=S[c].includes(k),r=c==='rnd';return `<button class="${cls}${r?' rn':''}" data-save="${esc(k)}" data-cat="${c}" aria-pressed="${on}" aria-label="${r?'Random':'Wichtig'}">${r?(on?I.dice:I.diceo):(on?I.star:I.staro)}</button>`};
@@ -754,7 +751,7 @@ addEventListener('hashchange',route);
 async function showWord(r){
  const w=D[r-1];if(!w)return;
  wv.hidden=false;document.body.style.overflow='hidden';wv.scrollTop=0;
- const head=`<div class="wh"><div><h2 class="wbig">${esc(w.acc)}</h2><div class="wtr">${esc(w.tr)}</div></div><div class="wha">${svb(w.k,'rnd','star')}${svb(w.k,'saved','star')}<button class="spk lg" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button></div></div><div class="wmeta"><span class="lv lv-${w.lv}">${w.lv}</span><span>${POSL[w.p]}</span><span class="wf">${bars(w.r)} Platz ${w.r.toLocaleString('de-AT')} von ${D.length.toLocaleString('de-AT')}</span></div>`;
+ const head=`<div class="wh"><div><h2 class="wbig">${esc(w.acc)}</h2></div><div class="wha">${svb(w.k,'rnd','star')}${svb(w.k,'saved','star')}<button class="spk lg" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button></div></div><div class="wmeta"><span class="lv lv-${w.lv}">${w.lv}</span><span>${POSL[w.p]}</span><span class="wf">${bars(w.r)} Platz ${w.r.toLocaleString('de-AT')} von ${D.length.toLocaleString('de-AT')}</span></div>`;
  wvc.innerHTML=head+'<p class="empty">Lade …</p>';
  let f=null;try{f=(await chunk(Math.floor((r-1)/500)))[(r-1)%500]}catch(e){}
  if(location.hash!=='#w'+r)return;
@@ -976,10 +973,10 @@ function show(){
   h=`<p class="k">Schreib es auf Russisch</p><div class="de">${q.p[2]}</div><div class="typed" id="typed"></div>${kbd(true)}`;
  }else{
   q.f=q.t==='de2ru'?0:2;q.o=opts(q.p,q.f);
-  const head=q.t==='ru2de'?`<p class="k">${q.neu?'<em>Neu</em>':''}Was bedeutet das?</p><div class="say"><button class="spk" data-s="${esc(q.p[0])}" aria-label="Anhören">${I.spk}</button><div><div class="ru">${q.p[0]}</div><div class="tr">${q.p[1]}</div></div></div>`
+  const head=q.t==='ru2de'?`<p class="k">${q.neu?'<em>Neu</em>':''}Was bedeutet das?</p><div class="say"><button class="spk" data-s="${esc(q.p[0])}" aria-label="Anhören">${I.spk}</button><div><div class="ru">${q.p[0]}</div></div></div>`
    :q.t==='hear'?`<p class="k">Hör zu – was heißt das?</p><button class="spk big" data-s="${esc(q.p[0])}" aria-label="Nochmal anhören">${I.spk}</button>`
    :`<p class="k">Wie sagt man das auf Russisch?</p><div class="de">${q.p[2]}</div>`;
-  h=head+`<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span>${i+1}</span><div>${q.f===0?`${o[0]}<small>${o[1]}</small>`:o[2]}</div></button>`).join('')}</div>`;
+  h=head+`<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span>${i+1}</span><div>${q.f===0?o[0]:o[2]}</div></button>`).join('')}</div>`;
   if(q.t!=='de2ru')setTimeout(()=>say(q.p[0]),250);
  }
  ex.innerHTML=h;ex.scrollTop=0;
@@ -1055,7 +1052,7 @@ function check(){
  else{ok=q.o[picked][q.f]===q.p[q.f];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');if(q.o[i][q.f]===q.p[q.f])x.classList.add('right');else if(i===picked)x.classList.add('wrong')})}
  if(ok)good++;else{hp--;hpEl.textContent=hp;Q.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt})} // wrong ones come back at the end
  ft.className=ok?'ok':'bad';
- fb.innerHTML=`<b>${typo?'Fast! Kleiner Tippfehler.':ok?pick(['Richtig!','Passt!','Super!','Genau!','Molodez!']):'Nicht ganz.'}</b><div class="sol"><strong>${q.p[0]}</strong>${q.p[1]?` <i>${q.p[1]}</i>`:''} – ${q.p[2]}</div>${q.p[3]?`<p class="note">${q.p[3]}</p>`:''}${rxHtml(q,ok)}${mnote(q.p[0])}`;
+ fb.innerHTML=`<b>${typo?'Fast! Kleiner Tippfehler.':ok?pick(['Richtig!','Passt!','Super!','Genau!','Molodez!']):'Nicht ganz.'}</b><div class="sol"><strong>${q.p[0]}</strong> – ${q.p[2]}</div>${q.p[3]?`<p class="note">${q.p[3]}</p>`:''}${rxHtml(q,ok)}${mnote(q.p[0])}`;
  say(q.p[0]);state='next';go.textContent=hp<=0?'Ergebnis':'Weiter';go.disabled=false;
 }
 function finish(w){
