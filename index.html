@@ -525,7 +525,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='50e9f199';
+const PV='0f8fc5c3';
 const DV='0f99105a';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -573,7 +573,9 @@ const SB='https://kpwncoazmhrzrsuqnodo.supabase.co',SBK='sb_publishable_w2egZiwD
 let AU=null,syncReady=false,dirty=false,pushT=0,lastSync=0,accMsg='';
 try{AU=JSON.parse(localStorage.getItem('poyekhali-auth'))}catch(e){}
 const keepAuth=()=>{try{AU?localStorage.setItem('poyekhali-auth',JSON.stringify(AU)):localStorage.removeItem('poyekhali-auth')}catch(e){}};
-const jwt=t=>{try{return JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))}catch(e){return {}}};
+const jwt=t=>{try{return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))}catch(e){return {}}}; // token payload is UTF-8
+// sessions saved before the UTF-8 fix hold a garbled name (Ã, Ð, Ñ, ð…): re-read it from the token
+if(AU?.at){const m=jwt(AU.at).user_metadata||{},bad=x=>/[ÃÐÑðâ]/.test(x||'');if(bad(AU.name))AU.name=m.name||'';if(bad(AU.av))AU.av=m.av||''}
 const setSession=(at,rt,exp)=>{const p=jwt(at),m=p.user_metadata||{};AU={at,rt,exp:+exp||p.exp,uid:p.sub,email:p.email,name:AU?.uid===p.sub&&AU.name||m.name||'',av:AU?.uid===p.sub&&AU.av||m.av||''};keepAuth()};
 async function token(){
  if(!AU)return null;
