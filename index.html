@@ -473,7 +473,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='740a9398';
+const PV='cbb96708';
 const DV='78387928';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -668,7 +668,6 @@ function renderHome(){
 // ---- dictionary (OpenRussian.org data, built by tools/build_dict.py) ----
 let D=null,DK=new Map(),lvl='',more=0;
 const LV=[[750,'A1'],[1500,'A2'],[3000,'B1'],[6000,'B2'],[10000,'C1'],[Infinity,'C2']]; // shortcut: level estimated from frequency rank, swap for real TORFL lists if available
-const POS={m:'m.',f:'f.',n:'n.',p:'Pl.',N:'Subst.',vi:'Verb, ipf.',vp:'Verb, pf.',v:'Verb',a:'Adj.',x:''};
 const TR={а:'a',б:'b',в:'w',г:'g',д:'d',е:'e',ё:'jo',ж:'sch',з:'s',и:'i',й:'j',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'ch',ц:'z',ч:'tsch',ш:'sch',щ:'schtsch',ъ:'',ы:'y',ь:'',э:'e',ю:'ju',я:'ja'};
 const tl=s=>[...s.toLowerCase()].map((c,i,a)=>c==='е'&&(i===0||/[аеёиоуыэюяъь]/.test(a[i-1]))?'je':TR[c]??c).join('');
 const fz=s=>s.toLowerCase().replace(/[^a-zäöüß]/g,'').replace(/(.)\1+/g,'$1').replace(/[oa]/g,'a').replace(/[eiy]/g,'i').replace(/j/g,'').replace(/w/g,'v'); // loose match for hand-typed transliteration
@@ -701,7 +700,7 @@ function search(q){
 }
 const bars=r=>{const n=r<=500?4:r<=2000?3:r<=6000?2:1;return `<span class="fq" title="Häufigkeit: Platz ${r}" aria-label="Häufigkeit ${n} von 4">${[1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`};
 const prow=p=>`<li><button class="spk" data-s="${esc(p[0])}" aria-label="Anhören">${I.spk}</button><div class="wt"><span class="r">${esc(p[0])}</span><small>${esc(p[2])}</small></div></li>`;
-const wrow=(w,form)=>`<li class="wl" data-w="${w.r}"><button class="spk" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button><button class="wt" data-w="${w.r}"><span class="r">${esc(w.acc)}</span> <span class="lv lv-${w.lv}">${w.lv}</span><small>${[POS[w.p],w.pt&&'Paar: '+esc(w.pt.split(',')[0]),form&&`<b class="fh">Form: ${esc(form)}</b>`].filter(Boolean).join(' · ')}</small><span class="wd">${esc(w.de)}</span></button><div class="wr">${bars(w.r)}<div class="svs">${svb(w.k,'rnd','sv')}${svb(w.k,'saved','sv')}</div></div></li>`;
+const wrow=(w,form)=>`<li class="wl" data-w="${w.r}"><button class="spk" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button><button class="wt" data-w="${w.r}"><span class="r">${esc(w.acc)}</span> <span class="lv lv-${w.lv}">${w.lv}</span><small>${[w.p!=='x'&&POSL[w.p],w.pt&&'Aspektpaar: '+esc(w.pt.split(',')[0]),form&&`<b class="fh">Form: ${esc(form)}</b>`].filter(Boolean).join(' · ')}</small><span class="wd">${esc(w.de)}</span></button><div class="wr">${bars(w.r)}<div class="svs">${svb(w.k,'rnd','sv')}${svb(w.k,'saved','sv')}</div></div></li>`;
 // star = Wichtig (S.saved), dice = Random (S.rnd); cls 'sv' in lists, 'star' on the word page
 const svb=(k,c,cls)=>{const on=S[c].includes(k),r=c==='rnd';return `<button class="${cls}${r?' rn':''}" data-save="${esc(k)}" data-cat="${c}" aria-pressed="${on}" aria-label="${r?'Random':'Wichtig'}">${r?(on?I.dice:I.diceo):(on?I.star:I.staro)}</button>`};
 function renderDict(){
