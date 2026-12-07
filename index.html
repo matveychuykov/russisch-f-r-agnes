@@ -139,9 +139,11 @@ h1{font-size:clamp(32px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .sv{color:#f5b300;display:grid;place-items:center;width:44px;height:44px;border:0;background:none;padding:0;margin:-6px -8px -8px}
 .sv[aria-pressed=false]{color:var(--mut)}
 .sv svg{width:22px;height:22px}
-.svs{display:flex;gap:6px}
+.svs{display:grid;grid-template-columns:repeat(2,auto);gap:2px 6px}
+.sv.kn[aria-pressed=true],.star.kn{color:var(--ok)}.sv.ln[aria-pressed=true],.star.ln{color:#f08c00}
 .sv.rn[aria-pressed=true],.star.rn{color:#7c5cff}
 .wha{display:flex;gap:10px;align-items:center;flex:none}
+.wha .star,.wha .spk.lg{width:50px;height:50px}
 .star{width:58px;height:58px;border-radius:50%;border:0;background:var(--card);color:#f5b300;display:grid;place-items:center;padding:0}
 .star[aria-pressed=false]{color:var(--mut)}
 .prac{background:light-dark(#fff0ee,#2a1817);display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
@@ -155,7 +157,8 @@ h1{font-size:clamp(32px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .wvh{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:8px;z-index:1}
 #wvb{border:0;background:none;color:var(--acc);font-weight:600;font-size:17px;min-height:44px;padding:0}
 #wvc{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
-.wh{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:8px}
+.wh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 16px;margin-top:8px}
+.wh>div:first-child{flex:1 1 100%}
 .wbig{font-size:clamp(36px,9vw,48px);font-weight:800;letter-spacing:-.025em;line-height:1.05;overflow-wrap:anywhere}
 .wmeta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px;color:var(--mut);font-size:14px}
 .wf{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
@@ -499,7 +502,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='36cc554a';
+const PV='ff640104';
 const DV='9078e0ed';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -521,6 +524,10 @@ const say=(t,r=rate)=>{try{const u=new SpeechSynthesisUtterance(t.replace(/<[^>]
 const I={
  dice:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 2.5h10A4.5 4.5 0 0 1 21.5 7v10a4.5 4.5 0 0 1-4.5 4.5H7A4.5 4.5 0 0 1 2.5 17V7A4.5 4.5 0 0 1 7 2.5Zm1.5 4.4a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Zm3.5 3.5a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Zm3.5 3.5a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z"/></svg>',
  diceo:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><g fill="currentColor" stroke="none"><circle cx="8.5" cy="8.5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="15.5" cy="15.5" r="1.6"/></g></svg>',
+ chk:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19Zm4.3 6.3a1 1 0 0 0-1.4 0L10.6 13l-1.5-1.5a1 1 0 1 0-1.4 1.4l2.2 2.2a1 1 0 0 0 1.4 0l5-5a1 1 0 0 0 0-1.3Z"/></svg>',
+ chko:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.3 2.3 4.7-4.8"/></svg>',
+ lrn:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19Zm0 5a1 1 0 0 0-1 1V11H8.5a1 1 0 1 0 0 2H11v2.5a1 1 0 1 0 2 0V13h2.5a1 1 0 1 0 0-2H13V8.5a1 1 0 0 0-1-1Z"/></svg>',
+ lrno:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.5v7M8.5 12h7"/></svg>',
  star:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg>',
  staro:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg>',
  staros:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg>',
@@ -756,9 +763,10 @@ function search(q){
 }
 const bars=r=>{const n=r<=500?4:r<=2000?3:r<=6000?2:1;return `<span class="fq" title="Häufigkeit: Platz ${r}" aria-label="Häufigkeit ${n} von 4">${[1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`};
 const prow=p=>`<li><button class="spk" data-s="${esc(p[0])}" aria-label="Anhören">${I.spk}</button><div class="wt"><span class="r">${esc(p[0])}</span><small>${esc(p[2])}</small></div></li>`;
-const wrow=(w,form,rm)=>`<li class="wl" data-w="${w.r}"><button class="spk" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button><button class="wt" data-w="${w.r}"><span class="r">${esc(w.acc)}</span> <span class="lv lv-${w.lv}">${w.lv}</span><small>${[w.p!=='x'&&POSL[w.p],w.pt&&'Aspektpaar: '+esc(w.pt.split(',')[0]),form&&`<b class="fh">Form: ${esc(form)}</b>`,errOf(w)&&`<span class="eb">${S.errw[w.k]?.neu&&errOf(w)===1?'Neu':`✗ ${errOf(w)} Fehler`}</span>`].filter(Boolean).join(' · ')}</small><span class="wd">${esc(w.de)}</span></button><div class="wr">${w.lv==='Slang'?'':bars(w.r)}<div class="svs">${rm==='err'?`<button class="sv erm" data-erm="${w.r}" aria-label="Aus den Fehlern entfernen">✕</button>`:rm?`<button class="sv erm" data-rml="${rm}" data-k="${esc(w.k)}" aria-label="Aus der Liste entfernen">✕</button>`:''}${svb(w.k,'rnd','sv')}${svb(w.k,'saved','sv')}</div></div></li>`;
+const wrow=(w,form,rm)=>`<li class="wl" data-w="${w.r}"><button class="spk" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button><button class="wt" data-w="${w.r}"><span class="r">${esc(w.acc)}</span> <span class="lv lv-${w.lv}">${w.lv}</span><small>${[w.p!=='x'&&POSL[w.p],w.pt&&'Aspektpaar: '+esc(w.pt.split(',')[0]),form&&`<b class="fh">Form: ${esc(form)}</b>`,errOf(w)&&`<span class="eb">${S.errw[w.k]?.neu&&errOf(w)===1?'Neu':`✗ ${errOf(w)} Fehler`}</span>`].filter(Boolean).join(' · ')}</small><span class="wd">${esc(w.de)}</span></button><div class="wr">${w.lv==='Slang'?'':bars(w.r)}<div class="svs">${svb(w.k,'known','sv')}${svb(w.k,'learn','sv')}${rm==='err'?`<button class="sv erm" data-erm="${w.r}" aria-label="Aus den Fehlern entfernen">✕</button>`:''}${svb(w.k,'rnd','sv')}${svb(w.k,'saved','sv')}</div></div></li>`;
 // star = Wichtig (S.saved), dice = Random (S.rnd); cls 'sv' in lists, 'star' on the word page
-const svb=(k,c,cls)=>{const on=S[c].includes(k),r=c==='rnd';return `<button class="${cls}${r?' rn':''}" data-save="${esc(k)}" data-cat="${c}" aria-pressed="${on}" aria-label="${r?'Random':'Wichtig'}">${r?(on?I.dice:I.diceo):(on?I.star:I.staro)}</button>`};
+const SVB={saved:['Allgemein','star','staro',''],rnd:['Random','dice','diceo',' rn'],known:['Kann ich schon','chk','chko',' kn'],learn:['Möchte ich lernen','lrn','lrno',' ln']};
+const svb=(k,c,cls)=>{const on=S[c].includes(k),[l,a,b,x]=SVB[c];return `<button class="${cls}${x}" data-save="${esc(k)}" data-cat="${c}" aria-pressed="${on}" aria-label="${l}" title="${l}">${on?I[a]:I[b]}</button>`};
 function renderDict(){
  const q=$('#q').value.trim(),ql=q.toLowerCase();
  const learned=L.filter(l=>S.done[l.id]).flatMap(l=>l.items);
@@ -799,8 +807,8 @@ function openWord(r){fromList=true;location.hash='w'+r}
 function closeWord(){if(fromList){fromList=false;history.back()}else location.hash=TABS[curTab]}
 $('#wvb').onclick=closeWord;
 function toggleSave(v){
- const k=v.dataset.save,c=v.dataset.cat,o=c==='rnd'?'saved':'rnd',i=S[c].indexOf(k);
- if(i<0){S[c].unshift(k);const j=S[o].indexOf(k);if(j>=0)S[o].splice(j,1)}else S[c].splice(i,1); // a word sits in one category only
+ const k=v.dataset.save,c=v.dataset.cat,o={saved:'rnd',rnd:'saved',known:'learn',learn:'known'}[c],i=S[c].indexOf(k);
+ if(i<0){S[c].unshift(k);const j=S[o].indexOf(k);if(j>=0)S[o].splice(j,1)}else S[c].splice(i,1); // pairs exclude each other: Allgemein/Random, Kann ich schon/Möchte ich lernen
  save();renderDict();renderSaved();
  wvc.querySelectorAll('.star').forEach(b=>{if(b.dataset.save===k)b.outerHTML=svb(k,b.dataset.cat,'star')});
 }
@@ -815,7 +823,7 @@ addEventListener('hashchange',route);
 async function showWord(r){
  const w=D[r-1];if(!w)return;
  wv.hidden=false;document.body.style.overflow='hidden';wv.scrollTop=0;
- const head=`<div class="wh"><div><h2 class="wbig">${esc(w.acc)}</h2></div><div class="wha">${svb(w.k,'rnd','star')}${svb(w.k,'saved','star')}<button class="spk lg" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button></div></div><div class="wmeta"><span class="lv lv-${w.lv}">${w.lv}</span><span>${POSL[w.p]}</span>${w.lv==='Slang'?'':`<span class="wf">${bars(w.r)} Platz ${w.r.toLocaleString('de-AT')} von ${D.length.toLocaleString('de-AT')}</span>`}</div>`;
+ const head=`<div class="wh"><div><h2 class="wbig">${esc(w.acc)}</h2></div><div class="wha">${svb(w.k,'known','star')}${svb(w.k,'learn','star')}${svb(w.k,'rnd','star')}${svb(w.k,'saved','star')}<button class="spk lg" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button></div></div><div class="wmeta"><span class="lv lv-${w.lv}">${w.lv}</span><span>${POSL[w.p]}</span>${w.lv==='Slang'?'':`<span class="wf">${bars(w.r)} Platz ${w.r.toLocaleString('de-AT')} von ${D.length.toLocaleString('de-AT')}</span>`}</div>`;
  wvc.innerHTML=head+'<p class="empty">Lade …</p>';
  let f=null;try{f=(await chunk(Math.floor((r-1)/500)))[(r-1)%500]}catch(e){}
  if(location.hash!=='#w'+r)return;
@@ -994,9 +1002,9 @@ function renderSaved(){
  if(!n){$('#saved').innerHTML=seg+`<p class="empty">${{saved:'Tipp im Wörterbuch auf den Stern bei einem Wort, um es hier zu sammeln.',rnd:'Tipp im Wörterbuch auf den Würfel bei einem Wort, um es hier zu sammeln.',known:'Wortkarten auf der Startseite, bei denen du „Kenne ich“ tippst, landen hier.',learn:'Wortkarten auf der Startseite, bei denen du „Noch nicht“ tippst, landen hier.'}[c]}</p>`;return}
  if(!D||!D.length){loadDict();$('#saved').innerHTML='<p class="empty">Wird geladen …</p>';return}
  const list=S[c].map(k=>D[DK.get(k)-1]).filter(Boolean);
- $('#saved').innerHTML=seg+(list.length>=3?`<div class="card prac"><div><b>${lab} · üben</b><small>${Math.min(5,list.length)} Wörter: Bedeutung, schreiben, Formen und ein Satz pro Wort</small></div><button id="prac">Üben</button></div>`:`<p class="hint">Ab 3 gemerkten Wörtern kannst du sie hier üben.</p>`)+`<ul class="list">${list.map(w=>wrow(w,'',c==='known'||c==='learn'?c:'')).join('')}</ul>`;
+ $('#saved').innerHTML=seg+(list.length>=3?`<div class="card prac"><div><b>${lab} · üben</b><small>${Math.min(5,list.length)} Wörter: Bedeutung, schreiben, Formen und ein Satz pro Wort</small></div><button id="prac">Üben</button></div>`:`<p class="hint">Ab 3 gemerkten Wörtern kannst du sie hier üben.</p>`)+`<ul class="list">${list.map(w=>wrow(w)).join('')}</ul>`;
 }
-$('#saved').onclick=e=>{const rm=e.target.closest('[data-erm]');if(rm)return removeErrWord(+rm.dataset.erm);const er=e.target.closest('[data-err]');if(er)return practiceErr(er.dataset.err);const rl=e.target.closest('[data-rml]');if(rl){S[rl.dataset.rml]=S[rl.dataset.rml].filter(k=>k!==rl.dataset.k);save();return renderSaved()}const sc=e.target.closest('[data-sc]');if(sc){S.scat=sc.dataset.sc;if(S.scat!=='err')S.wcat=S.scat;save();return renderSaved()}const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const b=e.target.closest('[data-s]');if(b)return say(b.dataset.s);if(e.target.closest('#prac'))return practiceSaved(e.target.closest('#prac'));
+$('#saved').onclick=e=>{const rm=e.target.closest('[data-erm]');if(rm)return removeErrWord(+rm.dataset.erm);const er=e.target.closest('[data-err]');if(er)return practiceErr(er.dataset.err);const sc=e.target.closest('[data-sc]');if(sc){S.scat=sc.dataset.sc;if(S.scat!=='err')S.wcat=S.scat;save();return renderSaved()}const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const b=e.target.closest('[data-s]');if(b)return say(b.dataset.s);if(e.target.closest('#prac'))return practiceSaved(e.target.closest('#prac'));
  const w=e.target.closest('[data-w]');if(w)openWord(+w.dataset.w)};
 $('#chips').onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;lvl=b.dataset.lv;more=0;renderDict()};
 $('#t-learn').onclick=e=>{if(cardClick(e))return;const s=e.target.closest('[data-s]');if(s)return say(s.dataset.s,.65);const b=e.target.closest('button[data-l]');if(b&&!b.disabled)start(+b.dataset.l)};
