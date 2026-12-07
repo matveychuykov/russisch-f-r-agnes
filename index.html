@@ -502,7 +502,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='ff640104';
+const PV='1c2e928d';
 const DV='9078e0ed';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -807,8 +807,8 @@ function openWord(r){fromList=true;location.hash='w'+r}
 function closeWord(){if(fromList){fromList=false;history.back()}else location.hash=TABS[curTab]}
 $('#wvb').onclick=closeWord;
 function toggleSave(v){
- const k=v.dataset.save,c=v.dataset.cat,o={saved:'rnd',rnd:'saved',known:'learn',learn:'known'}[c],i=S[c].indexOf(k);
- if(i<0){S[c].unshift(k);const j=S[o].indexOf(k);if(j>=0)S[o].splice(j,1)}else S[c].splice(i,1); // pairs exclude each other: Allgemein/Random, Kann ich schon/Möchte ich lernen
+ const k=v.dataset.save,c=v.dataset.cat,o={saved:['rnd','known','learn'],rnd:['saved'],known:['learn','saved'],learn:['known','saved']}[c],i=S[c].indexOf(k);
+ if(i<0){S[c].unshift(k);for(const x of o)S[x]=S[x].filter(y=>y!==k)}else S[c].splice(i,1); // Allgemein excludes the other lists; Random/Allgemein and Kann/Möchte pair up
  save();renderDict();renderSaved();
  wvc.querySelectorAll('.star').forEach(b=>{if(b.dataset.save===k)b.outerHTML=svb(k,b.dataset.cat,'star')});
 }
