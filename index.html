@@ -499,7 +499,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='5c0474fb';
+const PV='35939561';
 const DV='9078e0ed';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -944,21 +944,35 @@ const nk=s=>s.toLowerCase().replace(/ё/g,'е').replace(/\u0301/g,'');
 const toks=s=>nk(s).match(/[а-я-]+/g)||[];
 // every form of a word (дом → дома, доме, домом …) from its forms/*.json record, to find it inside sentences
 const formsOf=(w,f)=>{const set=new Set([w.k]);if(f)for(const v of Object.values(f))if(Array.isArray(v))for(const x of v.flat())if(typeof x==='string')for(const y of x.split(','))if(y.trim())set.add(nk(y.replace(/'/g,'').trim()));return set};
+// word training: each saved word is practised on its own – meaning both ways, writing it, two of its forms – plus one sentence
+function formEx(w,f){
+ if(!f)return [];
+ const one=x=>x&&x!=='-'?stress(x.split(',')[0].trim()):'',out=[];
+ const add=(cells,ru,de,rule)=>{const ok=one(cells.pick),wr=[...new Set(cells.all.map(one))].filter(x=>x&&n2(x)!==n2(ok));
+  if(ok&&wr.length)out.push({...gramEx({ru,ok,wr,full:ru.replace('_',ok),de,rule:rule+': '+ok,hint:w.acc}),form:1})};
+ if(f.t==='n'&&f.sg){const all=[...f.sg,...(f.pl||[])];
+  for(const[num,arr]of[['Singular',f.sg],['Plural',f.pl]])(arr||[]).forEach((x,i)=>{if(i||num==='Plural')add({pick:x,all},`${CASE[i][1]} _`,`${w.acc} – ${CASE[i][0]} ${num}`,`${CASE[i][0]} ${num}`)})}
+ else if(f.t==='v'){const all=[...(f.pres||[]),...(f.past||[])],P=['я','ты','он / она','мы','вы','они'],H=['он','она','оно','они'];
+  (f.pres||[]).forEach((x,i)=>add({pick:x,all},`${P[i].split(' ')[0]} _`,`${w.acc} – ${P[i]}-Form`,`${P[i]}-Form ${w.p==='vp'?'(Zukunft)':'(Präsens)'}`));
+  (f.past||[]).forEach((x,i)=>add({pick:x,all},`вчера́ ${H[i]} _`,`${w.acc} – Vergangenheit, ${H[i]}`,'Vergangenheit'))}
+ else if(f.t==='a'&&f.decl){const all=f.decl.flat(),G=['männlich','weiblich','sächlich','Mehrzahl'];
+  f.decl.forEach((row,i)=>row.forEach((x,g)=>{if(i||g)add({pick:x,all},`${CASE[i][1]} _`,`${w.acc} – ${CASE[i][0]} ${G[g]}`,`${CASE[i][0]} ${G[g]}`)}))}
+ return out;
+}
 async function practiceSaved(btn){
  btn.disabled=true;
- const ws=shuf(S[S.scat||'saved'].map(k=>D[DK.get(k)-1]).filter(Boolean)).slice(0,6);
+ const ws=shuf(S[S.scat||'saved'].map(k=>D[DK.get(k)-1]).filter(Boolean)).slice(0,5);
  const [fs]=await Promise.all([
   Promise.all(ws.map(w=>chunk(Math.floor((w.r-1)/500)).then(c=>c[(w.r-1)%500]).catch(()=>null))),
-  SENT?0:fetch('sentences.json?v='+DV).then(r=>r.json()).then(x=>SENT=x).catch(()=>SENT=[]),
-  GR?0:fetch('grammar.json?v='+DV).then(r=>r.json()).then(x=>GR=x).catch(()=>GR=[])]);
+  SENT?0:fetch('sentences.json?v='+DV).then(r=>r.json()).then(x=>SENT=x).catch(()=>SENT=[])]);
  btn.disabled=false;
- const gram=GR.flatMap(t=>t.ex),used=new Set(),extra=[];
- // only sentences that contain one of the saved words: up to 2 everyday sentences (gap, then build) and 2 grammar sentences per word
- ws.forEach((w,i)=>{const F=formsOf(w,fs[i]),has=x=>!used.has(x)&&toks(x.full).some(t=>F.has(t));
-  shuf(SENT.filter(has)).slice(0,2).forEach((x,j)=>{used.add(x);extra.push(sentEx(x,j?'build':'gap'))});
-  shuf(gram.filter(has)).slice(0,2).forEach(x=>{used.add(x);extra.push(sentEx(x,'gap'))})});
- const items=ws.map(w=>[w.acc,w.tr,w.de]);
- start(-1,{id:'saved',u:{name:'Gemerkt',c:'#f0625a',p:items},items,extra});
+ const P=w=>[w.acc,w.tr,w.de],items=ws.map(P),used=new Set(),rest=[];
+ const pad=Array.from({length:30},()=>D[Math.floor(Math.random()*3000)]).filter(x=>!ws.includes(x)).map(P); // other words as wrong options
+ ws.forEach((w,i)=>{const p=items[i];
+  rest.push({t:pick(['de2ru','hear']),p});if(!w.bare.includes(' '))rest.push({t:'type',p});
+  rest.push(...shuf(formEx(w,fs[i])).slice(0,2));
+  const F=formsOf(w,fs[i]),x=shuf(SENT.filter(x=>!used.has(x)&&toks(x.full).some(t=>F.has(t))))[0];if(x){used.add(x);rest.push(sentEx(x,'gap'))}});
+ start(-1,{id:'saved',title:'Wörter üben',u:{name:'Gemerkt',c:'#f0625a',p:[...items,...pad]},items:[],lead:shuf(items.map(p=>({t:'ru2de',p}))),extra:rest}); // meaning first, then the rest mixed
 }
 function renderSaved(){
  if($('#t-saved').hidden)return;
@@ -978,7 +992,7 @@ function renderSaved(){
  if(!n){$('#saved').innerHTML=seg+`<p class="empty">Tipp im Wörterbuch auf ${c==='rnd'?'den Würfel':'den Stern'} bei einem Wort, um es hier zu sammeln.</p>`;return}
  if(!D||!D.length){loadDict();$('#saved').innerHTML='<p class="empty">Wird geladen …</p>';return}
  const list=S[c].map(k=>D[DK.get(k)-1]).filter(Boolean);
- $('#saved').innerHTML=seg+(list.length>=3?`<div class="card prac"><div><b>${c==='rnd'?'Random-':'Wichtige'} Wörter üben</b><small>${Math.min(6,list.length)} Wörter: übersetzen und Sätze, in denen sie vorkommen</small></div><button id="prac">Üben</button></div>`:`<p class="hint">Ab 3 gemerkten Wörtern kannst du sie hier üben.</p>`)+`<ul class="list">${list.map(w=>wrow(w)).join('')}</ul>`;
+ $('#saved').innerHTML=seg+(list.length>=3?`<div class="card prac"><div><b>${c==='rnd'?'Random-':'Wichtige'} Wörter üben</b><small>${Math.min(5,list.length)} Wörter: Bedeutung, schreiben, Formen und ein Satz pro Wort</small></div><button id="prac">Üben</button></div>`:`<p class="hint">Ab 3 gemerkten Wörtern kannst du sie hier üben.</p>`)+`<ul class="list">${list.map(w=>wrow(w)).join('')}</ul>`;
 }
 $('#saved').onclick=e=>{const rm=e.target.closest('[data-erm]');if(rm)return removeErrWord(+rm.dataset.erm);const er=e.target.closest('[data-err]');if(er)return practiceErr(er.dataset.err);const sc=e.target.closest('[data-sc]');if(sc){S.scat=sc.dataset.sc;save();return renderSaved()}const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const b=e.target.closest('[data-s]');if(b)return say(b.dataset.s);if(e.target.closest('#prac'))return practiceSaved(e.target.closest('#prac'));
  const w=e.target.closest('[data-w]');if(w)openWord(+w.dataset.w)};
@@ -1013,7 +1027,7 @@ let lesson,gi0,Q,qi,hp,good,state,picked,win;
 // slow speech for beginners: all Lernen lessons, grammar topics A1–B1, pronouns and the picture prepositions
 const slowFor=l=>(l=l.src?{id:l.src}:l,!/^(g-|w-|saved|err)/.test(l.id)||/^g-(A1|A2|B1)-/.test(l.id)||/^w-p-|^w-h-|^w-r-[012]$/.test(l.id));
 // an unfinished lesson is kept per id (S.runs) and continues where it was left, also after closing the app
-const keepRun=()=>{S.runs[lesson.id]={Q:Q.map(q=>({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,neu:q.neu,src:q.src})),qi,hp,good,at:Date.now()};
+const keepRun=()=>{S.runs[lesson.id]={Q:Q.map(q=>({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,neu:q.neu,src:q.src,form:q.form})),qi,hp,good,at:Date.now()};
  const ids=Object.keys(S.runs).sort((a,b)=>S.runs[b].at-S.runs[a].at);ids.slice(15).forEach(k=>delete S.runs[k]);save()};
 function start(gi,custom){
  gi0=gi;lesson=custom||L[gi];const it=lesson.items;rate=slowFor(lesson)?.65:.85;
@@ -1022,7 +1036,7 @@ function start(gi,custom){
  const first=custom?[]:it.map(p=>({t:'ru2de',p,neu:true}));
  const second=shuf(it).map(p=>({t:pick(lesson.noType?['ru2de','de2ru','hear']:p[0].includes(' ')?['de2ru','hear','build','type']:['de2ru','hear','type','type']),p}));
  const gram=(lesson.g||[]).map(g=>({t:'gap',g,p:[g[0].replace('_',g[1]),'',g[3],g[4]]}));
- Q=[...first,...shuf([...second,...gram,...(lesson.extra||[])])];qi=0;hp=5;good=0;
+ Q=[...first,...(lesson.lead||[]),...shuf([...second,...gram,...(lesson.extra||[])])]; qi=0;hp=5;good=0; // lead: fixed opening questions
  ov.style.setProperty('--lc',lesson.u.c);ov.hidden=false;document.body.style.overflow='hidden';show();
 }
 function close(){rate=.85;ov.hidden=true;document.body.style.overflow='';speechSynthesis?.cancel?.();renderHome();renderGram();renderSaved()}
@@ -1047,7 +1061,7 @@ function show(){
   h=`<p class="k">${q.pic?'Schreib die Präposition':q.end?'Ergänze die Endung':'Schreib das fehlende Wort'}</p>${q.pic?`<div class="pic">${q.pic}</div>`:''}<div class="gs">${esc(q.g[0]).replace('_',`${esc(st)}<span class="blank${q.end?' e':''}">&nbsp;</span>`)}</div><div class="gde">${esc(q.g[3])}</div>${q.g[5]?`<div class="ghint">Wort: ${esc(q.g[5])}</div>`:''}<div class="typed" id="typed"></div>${kbd(true)}`;
  }else if(q.t==='gap'){
   q.o=shuf([q.g[1],...q.g[2]]);
-  h=`<p class="k">Ergänze den Satz</p><div class="gs">${esc(q.g[0]).replace('_','<span class="blank">&nbsp;</span>')}</div><div class="gde">${esc(q.g[3])}</div>${q.g[5]?`<div class="ghint">Wort: ${esc(q.g[5])}</div>`:''}<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span>${i+1}</span><div>${esc(o)}</div></button>`).join('')}</div>`;
+  h=`<p class="k">${q.form?'Welche Form passt?':'Ergänze den Satz'}</p><div class="gs">${esc(q.g[0]).replace('_','<span class="blank">&nbsp;</span>')}</div><div class="gde">${esc(q.g[3])}</div>${q.g[5]?`<div class="ghint">Wort: ${esc(q.g[5])}</div>`:''}<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span>${i+1}</span><div>${esc(o)}</div></button>`).join('')}</div>`;
  }else if(q.t==='type'){
   q.v='';
   h=`<p class="k">Schreib es auf Russisch</p><div class="de">${q.p[2]}</div><div class="typed" id="typed"></div>${kbd(true)}`;
@@ -1161,7 +1175,7 @@ function check(){
  else if(q.t==='gap'){ok=q.o[picked]===q.g[1];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');if(q.o[i]===q.g[1])x.classList.add('right');else if(i===picked)x.classList.add('wrong')});const bl=ex.querySelector('.blank');if(bl){bl.textContent=q.g[1];bl.classList.add('fill')}}
  else{ok=q.o[picked][q.f]===q.p[q.f];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');if(q.o[i][q.f]===q.p[q.f])x.classList.add('right');else if(i===picked)x.classList.add('wrong')})}
  if(ok){if(q.src)clearErr(q)}else recordErr(q,q.src||lesson.src||lesson.id);
- if(ok)good++;else{hp--;hpEl.textContent=hp;Q.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,src:q.src})} // wrong ones come back at the end
+ if(ok)good++;else{hp--;hpEl.textContent=hp;Q.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,src:q.src,form:q.form})} // wrong ones come back at the end
  ft.className=ok?'ok':'bad';
  fb.innerHTML=`<b>${typo?'Fast! Kleiner Tippfehler.':ok?pick(['Richtig!','Passt!','Super!','Genau!','Molodez!']):'Nicht ganz.'}</b><div class="sol"><strong>${q.p[0]}</strong> – ${q.p[2]}</div>${q.p[3]?`<p class="note">${q.p[3]}</p>`:''}${rxHtml(q,ok)}${mnote(q.p[0])}`;
  say(q.p[0]);state='next';go.textContent=hp<=0?'Ergebnis':'Weiter';go.disabled=false;
