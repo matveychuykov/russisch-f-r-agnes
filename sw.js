@@ -23,7 +23,8 @@ self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
-  if (u.searchParams.has('pv')) return;  // the page's own update check goes straight to the network
+  if (u.searchParams.has('pv')) return;
+  if (u.hostname.endsWith('.supabase.co')) return;  // account sync must never come from the cache  // the page's own update check goes straight to the network
   if (r.mode === 'navigate') {
     // the page: network first, past the HTTP cache (GitHub Pages allows 10 min), so a new version shows at once;
     // the cached copy when offline or the network hangs
