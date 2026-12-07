@@ -263,6 +263,9 @@ body.kbo .app{padding-bottom:320px}
 .key.sp{flex:5;max-width:none;font-size:14px;color:var(--mut)}
 .key.bs{flex:1.8;max-width:100px;font-size:16px}
 .kbh{margin:10px 0 0;font-size:14px;color:var(--mut);text-align:center}
+input.typed{display:block;width:100%;box-sizing:border-box;border:2px solid transparent;color:var(--ink);font-family:inherit;outline:0}input.typed:focus{border-color:var(--lc)}
+body.ownkb #kbt{display:none}
+#accd .seg{display:flex;gap:8px;margin:6px 0}#accd .seg button{flex:1;min-height:44px;border-radius:12px;border:2px solid transparent;background:var(--card);color:var(--ink);font-weight:600;font-size:15px}#accd .seg .on{border-color:var(--acc)}
 @media(max-width:700px){.key small,.kbh{display:none}.key{height:46px;font-size:18px}}
 #ft{padding:14px 0 calc(14px + env(safe-area-inset-bottom,0px));transition:background .2s}
 #ft .in{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
@@ -525,7 +528,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='e0bc5621';
+const PV='945661d7';
 const DV='0f99105a';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -541,6 +544,10 @@ const KB=[
  [['KeyA','ф','A'],['KeyS','ы','S'],['KeyD','в','D'],['KeyF','а','F'],['KeyG','п','G'],['KeyH','р','H'],['KeyJ','о','J'],['KeyK','л','K'],['KeyL','д','L'],['Semicolon','ж','Ö'],['Quote','э','Ä']],
  [['Backquote','ё','^'],['KeyZ','я','Y'],['KeyX','ч','X'],['KeyC','с','C'],['KeyV','м','V'],['KeyB','и','B'],['KeyN','т','N'],['KeyM','ь','M'],['Comma','б',','],['Period','ю','.']]];
 const CODE=Object.fromEntries(KB.flat().map(k=>[k[0],k[1]]));
+// keyboard: 'site' = on-screen Russian keyboard, 'own' = the device's own keyboard (per device, not synced)
+let KBM='site';try{KBM=localStorage.getItem('poyekhali-kb')||'site'}catch(e){}
+const setKBM=m=>{KBM=m;try{localStorage.setItem('poyekhali-kb',m)}catch(e){};document.body.classList.toggle('ownkb',m==='own');if(m==='own'&&typeof setKb==='function')setKb(false)};
+const typeBox=()=>KBM==='own'?'<input class="typed" id="tin" lang="ru" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Auf Russisch tippen …" aria-label="Antwort">':'<div class="typed" id="typed"></div>'+kbd(true);
 const kbd=hint=>`<div class="kb">${KB.map(r=>`<div class="kr">${r.map(k=>`<button class="key" data-k="${k[1]}" data-c="${k[0]}"><small>${k[2]}</small>${k[1]}</button>`).join('')}</div>`).join('')}<div class="kr"><button class="key" data-k="-" data-c="Minus" aria-label="Bindestrich">-</button><button class="key sp" data-k=" " data-c="Space">Leerzeichen</button><button class="key bs" data-k="⌫" data-c="Backspace" aria-label="Löschen">⌫</button></div></div>${hint?'<p class="kbh">Deine Tastatur geht auch: Die kleinen Buchstaben zeigen, welche Taste du drückst.</p>':''}`;
 let rate=.85; // .65 in lessons up to B1, see slowFor()
 const say=(t,r=rate)=>{try{const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>|\u0301/g,''));u.lang='ru-RU';u.rate=r;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
@@ -820,6 +827,7 @@ function renderAcc(){ // keeps what was typed across re-renders
  renderAcc0();
  ['#accn','#acce','#accp'].forEach((id,i)=>{const el=$(id);if(el&&typed[i]!=null)el.value=typed[i]});
 }
+const kbSet=()=>`<hr><label>Tastatur beim Schreiben</label><div class="seg"><button data-kb="site" class="${KBM==='site'?'on':''}">Russisch hier im Bild</button><button data-kb="own" class="${KBM==='own'?'on':''}">Meine eigene</button></div><p class="note">${KBM==='own'?'Du schreibst mit der Tastatur deines Geräts – dafür muss dort Russisch als Sprache hinzugefügt sein.':'Eine russische Tastatur erscheint direkt in der Übung.'} Gilt nur für dieses Gerät.</p>`;
 function renderAcc0(){
  const pb=$('#acc');pb?.classList.toggle('on',!!AU);pb?.classList.toggle('hasav',!!AU?.av);if(pb)pb.querySelector('.av').textContent=AU?.av||'';
  const b=$('#accb');if(!b)return;
@@ -836,21 +844,23 @@ function renderAcc0(){
   <div class="btns"><button class="main" data-acc="prof"${dis}>Profil speichern</button></div>
   <hr><label for="accp">Passwort ändern</label>${pw('accp','Neues Passwort (mind. 6 Zeichen)','new-password')}
   <div class="btns"><button data-acc="setpw"${dis}>Passwort ändern</button></div>
+  ${kbSet()}
   <hr><div class="btns"><button data-acc="sync">Jetzt abgleichen</button><button data-acc="out">Abmelden</button></div><div class="btns"><button data-acc="close">Schließen</button></div>`;return}
  const tabs=`<div class="tabs"><button data-acc="v-in" class="${accView==='in'?'on':''}">Anmelden</button><button data-acc="v-up" class="${accView==='up'?'on':''}">Registrieren</button></div>`;
  const intro=`<p class="note">Mit Konto ist dein Fortschritt auf allen Geräten gleich. Ohne Konto bleibt alles nur auf diesem Gerät.</p>`;
  b.innerHTML=accView==='up'?`${tabs}${intro}<label for="accn">Name</label><input id="accn" type="text" autocomplete="nickname" maxlength="30" placeholder="z. B. Agnes">
   <label for="acce">E-Mail</label>${em}<label for="accp">Passwort</label>${pw('accp','Mindestens 6 Zeichen','new-password')}${msg}
-  <div class="btns"><button data-acc="close">Schließen</button><button class="main" data-acc="up"${dis}>Registrieren</button></div>`
+  <div class="btns"><button data-acc="close">Schließen</button><button class="main" data-acc="up"${dis}>Registrieren</button></div>${kbSet()}`
  :accView==='forgot'?`<h2>Passwort vergessen</h2><p class="note">Gib deine E-Mail ein – du bekommst einen Link, mit dem du ein neues Passwort festlegst.</p>${em}${msg}
   <div class="btns"><button data-acc="v-in">Zurück</button><button class="main" data-acc="forgot"${dis}>Link schicken</button></div>`
  :`${tabs}${intro}<label for="acce">E-Mail</label>${em}<label for="accp">Passwort</label>${pw('accp','Passwort','current-password')}
   <button class="lnk" data-acc="v-forgot">Passwort vergessen?</button>${msg}
-  <div class="btns"><button data-acc="close">Schließen</button><button class="main" data-acc="in"${dis}>Anmelden</button></div>`;
+  <div class="btns"><button data-acc="close">Schließen</button><button class="main" data-acc="in"${dis}>Anmelden</button></div>${kbSet()}`;
 }
 $('#acc').onclick=()=>{renderAcc();$('#accd').showModal()};
 $('#accd').onclick=e=>{
  if(e.target===$('#accd'))return $('#accd').close(); // tap outside
+ const kb=e.target.closest('[data-kb]');if(kb){setKBM(kb.dataset.kb);return renderAcc()}
  const av=e.target.closest('[data-av]');if(av){document.querySelectorAll('#accd .avs button').forEach(x=>x.classList.toggle('on',x===av));return}
  const a=e.target.closest('[data-acc]')?.dataset.acc;if(!a||accBusy)return;
  const v=id=>$(id)?.value.trim()||'',bad=m=>{accMsg=m;renderAcc()};
@@ -1245,13 +1255,13 @@ function show(){
  }else if(q.t==='gapt'){
   // type the missing word, or only its ending (q.end = length of the shared stem)
   q.v='';const st=q.end?q.g[1].slice(0,q.end):'';q.ans=q.g[1].slice(q.end||0);
-  h=`<p class="k">${q.pic?'Schreib die Präposition':q.end?'Ergänze die Endung':'Schreib das fehlende Wort'}</p>${q.pic?`<div class="pic">${q.pic}</div>`:''}<div class="gs">${esc(q.g[0]).replace('_',`${esc(st)}<span class="blank${q.end?' e':''}">&nbsp;</span>`)}</div><div class="gde">${esc(q.g[3])}</div>${q.g[5]?`<div class="ghint">Wort: ${esc(q.g[5])}</div>`:''}<div class="typed" id="typed"></div>${kbd(true)}`;
+  h=`<p class="k">${q.pic?'Schreib die Präposition':q.end?'Ergänze die Endung':'Schreib das fehlende Wort'}</p>${q.pic?`<div class="pic">${q.pic}</div>`:''}<div class="gs">${esc(q.g[0]).replace('_',`${esc(st)}<span class="blank${q.end?' e':''}">&nbsp;</span>`)}</div><div class="gde">${esc(q.g[3])}</div>${q.g[5]?`<div class="ghint">Wort: ${esc(q.g[5])}</div>`:''}${typeBox()}`;
  }else if(q.t==='gap'){
   q.o=shuf([q.g[1],...q.g[2]]);
   h=`<p class="k">${q.form?'Welche Form passt?':'Ergänze den Satz'}</p><div class="gs">${esc(q.g[0]).replace('_','<span class="blank">&nbsp;</span>')}</div><div class="gde">${esc(q.g[3])}</div>${q.g[5]?`<div class="ghint">Wort: ${esc(q.g[5])}</div>`:''}<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span>${i+1}</span><div>${esc(o)}</div></button>`).join('')}</div>`;
  }else if(q.t==='type'){
   q.v='';
-  h=`<p class="k">Schreib es auf Russisch</p><div class="de">${q.p[2]}</div><div class="typed" id="typed"></div>${kbd(true)}`;
+  h=`<p class="k">Schreib es auf Russisch</p><div class="de">${q.p[2]}</div>${typeBox()}`;
  }else{
   q.f=q.t==='de2ru'?0:2;q.o=opts(q.p,q.f);
   const head=q.t==='ru2de'?`<p class="k">${q.neu?'<em>Neu</em>':''}${q.p[4]?'Was bedeutet das markierte Wort?':'Was bedeutet das?'}</p><div class="say"><button class="spk" data-s="${esc(q.p[0])}" aria-label="Anhören">${I.spk}</button><div><div class="ru">${q.p[0]}</div></div></div>`
@@ -1262,9 +1272,9 @@ function show(){
  }
  ex.innerHTML=h;ex.scrollTop=0;
  if(q.t==='build')renderBuild();
- if(q.t==='type'||q.t==='gapt')renderTyped();
+ if(q.t==='type'||q.t==='gapt'){renderTyped();const ti=$('#tin');if(ti){ti.oninput=()=>{q.v=ti.value;renderTyped()};ti.focus()}}
 }
-function renderTyped(){const q=Q[qi];$('#typed').innerHTML=esc(q.v)+'<i class="caret"></i>';if(q.t==='gapt'){const bl=ex.querySelector('.blank');if(bl)bl.textContent=q.v||'\u00a0'}go.disabled=!q.v.trim()}
+function renderTyped(){const q=Q[qi];if($('#typed'))$('#typed').innerHTML=esc(q.v)+'<i class="caret"></i>';if(q.t==='gapt'){const bl=ex.querySelector('.blank');if(bl)bl.textContent=q.v||'\u00a0'}go.disabled=!q.v.trim()}
 function typeKey(k){
  const q=Q[qi];if(state!=='ask'||(q.t!=='type'&&q.t!=='gapt'))return;
  q.v=k==='⌫'?q.v.slice(0,-1):q.v+k;renderTyped();
@@ -1355,7 +1365,7 @@ function practiceErr(id){
  start(-1,{id:'err-'+id,src:all?'':id,title:all?'Alle Fehler':'Fehler · '+e.title,u:{name:all?'Fehler':e.name,c:all?'#e03131':e.c,p:l?l.u.p:[]},items:[],extra:shuf([...qs,...fill])});
 }
 function check(){
- const q=Q[qi];let ok,typo=false;
+ const q=Q[qi];let ok,typo=false;if($('#tin'))$('#tin').readOnly=true;
  if(q.t==='type'){const a=n2(q.v),b=n2(q.p[0]);ok=a===b;if(!ok&&b.length>4&&lev(a,b)<=1)ok=typo=true}
  else if(q.t==='gapt'){ok=n2(q.v)===n2(q.ans);const bl=ex.querySelector('.blank');if(bl){bl.textContent=q.ans;bl.classList.add('fill')}} // endings count letter by letter: no typo tolerance
  else if(q.t==='build'){const a=n2(q.sel.map(t=>t.t).join(' '));ok=(q.alt||[q.p[0]]).some(x=>n2(x)===a)}
@@ -1390,7 +1400,7 @@ $('#x').onclick=close;
 document.addEventListener('keydown',e=>{
  if(ov.hidden)return;
  if(e.key==='Escape')return close();
- if(state==='ask'&&(Q[qi].t==='type'||Q[qi].t==='gapt')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+ if(state==='ask'&&KBM==='site'&&(Q[qi].t==='type'||Q[qi].t==='gapt')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
   let k=null;
   if(e.key==='Backspace')k='⌫';else if(e.key===' ')k=' ';else if(e.key==='-')k='-';
   else if(/^[а-яё]$/i.test(e.key))k=e.key.toLowerCase(); // Russian layout already active
@@ -1424,7 +1434,7 @@ function authFromHash(){
  return true;
 }
 window.addEventListener('hashchange',()=>{if(authFromHash()&&AU){syncReady=false;pull(true)}});
-authFromHash();renderAcc();if(AU)pull(true);
+setKBM(KBM);authFromHash();renderAcc();if(AU)pull(true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AU&&syncReady)pull(false)});
 {const h=location.hash.slice(1),tab=Object.keys(TABS).find(k=>TABS[k]===h);
  if(tab)showTab(tab,true);
