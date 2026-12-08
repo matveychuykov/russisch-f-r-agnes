@@ -1,5 +1,5 @@
 // Offline cache and updates. DV is set by tools/stamp.py, so every data build makes a new service worker.
-const DV = 'fb72e70e';
+const DV = 'ea0f362e';
 const C = 'russisch-ok-' + DV;
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'favicon.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'huhn.webp', 'katze.webp',
   ...['dict.tsv', 'grammar.json', 'pronouns.json', 'sentences.json'].map(f => f + '?v=' + DV)];

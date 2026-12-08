@@ -134,9 +134,11 @@ Bei männlichen Personen und Tieren ist der Akkusativ gleich dem Genitiv: я в�
 - Я {не|нет,ни,но} люблю кофе.	Ich mag keinen Kaffee.	не + Verb.
 ## Adjektive im Nominativ
 Adjektive enden auf -ый / -ий / -ой (männlich), -ая / -яя (weiblich), -ое / -ее (sächlich), -ые / -ие (Mehrzahl). Nach г, к, х, ж, ш, ч, щ steht -и statt -ы.
-| | männlich | weiblich | sächlich | Mehrzahl |
-| новый | новый дом | новая книга | новое окно | новые дома́ |
-| хороший | хороший день | хорошая идея | хорошее кафе | хорошие друзья |
+| | новый | хороший |
+| männlich | новый дом | хороший день |
+| weiblich | новая книга | хорошая идея |
+| sächlich | новое окно | хорошее кафе |
+| Mehrzahl | новые дома́ | хорошие друзья |
 - Это {новый|новая,новое,новые} телефон.	Das ist ein neues Handy.	телефон männlich → -ый.
 - У меня {новая|новый,новое,новые} работа.	Ich habe einen neuen Job.	работа weiblich → -ая.
 - Это {красивое|красивый,красивая,красивые} платье.	Das ist ein schönes Kleid.	платье sächlich → -ое.
