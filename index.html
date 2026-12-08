@@ -299,7 +299,6 @@ body.ownkb #kbt{display:none}
 .note{margin:4px 0 0;font-size:15px;color:var(--mut)}
 #fb .mn{margin-top:8px}
 .ru b,.opt b,.sol b{color:var(--lc);text-decoration:underline;text-underline-offset:4px}
-.erm{color:var(--bad);font-size:18px;font-weight:700}
 .eb{color:var(--bad);font-weight:700;white-space:nowrap}
 .why{margin:6px 0 0;font-size:15px}
 .rx{margin-top:10px;background:var(--card);border-radius:12px;padding:10px 12px;max-height:38vh;overflow:auto;font-size:15px}
@@ -548,7 +547,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='beab149d';
+const PV='c275ee51';
 const DV='47c26722';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -597,6 +596,7 @@ function putWord(k,c,on){
  const add=x=>{if(!S[x].includes(k))S[x].unshift(k)},del=x=>{S[x]=S[x].filter(y=>y!==k)};
  if(!on){del(c);if(c==='saved'){del('rnd');del('known')}return}
  add(c);
+ const r=typeof DK!=='undefined'&&DK.get(k);for(const f of Object.keys(S.errw))if(f===k||(r&&S.errw[f].r.includes(r)))delete S.errw[f]; // filed into a list → no longer a „Fehler“ word
  if(c==='learn'){del('saved');del('rnd');del('known')}else{del('learn');if(c!=='saved')add('saved')}
 }
 function normLists(){
@@ -989,7 +989,7 @@ function search(q){
 }
 const bars=r=>{const n=r<=500?4:r<=2000?3:r<=6000?2:1;return `<span class="fq" title="Häufigkeit: Platz ${r}" aria-label="Häufigkeit ${n} von 4">${[1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`};
 const prow=p=>`<li><button class="spk" data-s="${esc(p[0])}" aria-label="Anhören">${I.spk}</button><div class="wt"><span class="r">${esc(p[0])}</span><small>${esc(p[2])}</small></div></li>`;
-const wrow=(w,form,rm)=>`<li class="wl" data-w="${w.r}"><button class="spk" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button><button class="wt" data-w="${w.r}"><span class="r">${esc(w.acc)}</span> <span class="lv lv-${w.lv}">${w.lv}</span><small>${[w.p!=='x'&&POSL[w.p],w.pt&&'Aspektpaar: '+esc(w.pt.split(',')[0]),form&&`<b class="fh">Form: ${esc(form)}</b>`,errOf(w)&&`<span class="eb">${S.errw[w.k]?.neu&&errOf(w)===1?'Neu':`✗ ${errOf(w)} Fehler`}</span>`].filter(Boolean).join(' · ')}</small><span class="wd">${esc(w.de)}</span></button><div class="wr">${w.lv==='Slang'?'':bars(w.r)}<div class="svs">${svb(w.k,'known','sv')}${svb(w.k,'learn','sv')}${rm==='err'?`<button class="sv erm" data-erm="${w.r}" aria-label="Aus den Fehlern entfernen">✕</button>`:''}${svb(w.k,'rnd','sv')}${svb(w.k,'saved','sv')}</div></div></li>`;
+const wrow=(w,form,rm)=>`<li class="wl" data-w="${w.r}"><button class="spk" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button><button class="wt" data-w="${w.r}"><span class="r">${esc(w.acc)}</span> <span class="lv lv-${w.lv}">${w.lv}</span><small>${[w.p!=='x'&&POSL[w.p],w.pt&&'Aspektpaar: '+esc(w.pt.split(',')[0]),form&&`<b class="fh">Form: ${esc(form)}</b>`,errOf(w)&&`<span class="eb">${S.errw[w.k]?.neu&&errOf(w)===1?'Neu':`✗ ${errOf(w)} Fehler`}</span>`].filter(Boolean).join(' · ')}</small><span class="wd">${esc(w.de)}</span></button><div class="wr">${w.lv==='Slang'?'':bars(w.r)}<div class="svs">${svb(w.k,'known','sv')}${svb(w.k,'learn','sv')}${svb(w.k,'rnd','sv')}${svb(w.k,'saved','sv')}</div></div></li>`;
 // star = Wichtig (S.saved), dice = Random (S.rnd); cls 'sv' in lists, 'star' on the word page
 const SVB={saved:['Allgemein','star','staro',''],rnd:['Random','dice','diceo',' rn'],known:['Kann ich schon','chk','chko',' kn'],learn:['Möchte ich lernen','lrn','lrno',' ln']};
 const svb=(k,c,cls)=>{const on=S[c].includes(k),[l,a,b,x]=SVB[c];return `<button class="${cls}${x}" data-save="${esc(k)}" data-cat="${c}" aria-pressed="${on}" aria-label="${l}" title="${l}">${on?I[a]:I[b]}</button>`};
@@ -1304,7 +1304,7 @@ function renderSaved(){
   if(!D)loadDict();
   $('#saved').innerHTML=seg+(ne?`<div class="card prac"><div><b>Alle Fehler üben</b><small>${ne} Aufgaben aus ${ts.length} ${ts.length===1?'Thema':'Themen'}</small></div><button data-err="*">Üben</button></div>`
    +`<h3 class="wsec">Nach Thema</h3><section class="card unit" style="--c:#e03131"><div class="rows">${ts.map(([id,e])=>`<button class="row" data-err="${esc(id)}"><div><b>${esc(e.title)}</b><small><span class="eb">${e.qs.length} Fehler</span>${e.name!==e.title?' · '+esc(e.name):''}</small></div>${chev}</button>`).join('')}</div></section>`:'')
-   +(ws.length?`<h3 class="wsec">Wörter mit Fehlern</h3><p class="hint">Bleiben hier, bis du sie mit ✕ entfernst.</p><ul class="list">${ws.map(w=>wrow(w,'','err')).join('')}</ul>`:'');
+   +(ws.length?`<h3 class="wsec">Wörter mit Fehlern</h3><p class="hint">Bleiben hier, bis du sie in eine deiner Wortlisten legst – dann sind sie aus den Fehlern raus.</p><ul class="list">${ws.map(w=>wrow(w,'','err')).join('')}</ul>`:'');
   return}
  const n=S[c].length,lab=WL.find(x=>x[0]===c)[1];
  if(!n){$('#saved').innerHTML=seg+`<p class="empty">${{saved:'Tipp im Wörterbuch auf den Stern bei einem Wort, um es hier zu sammeln.',rnd:'Tipp im Wörterbuch auf den Würfel bei einem Wort, um es hier zu sammeln.',known:'Wortkarten auf der Startseite, bei denen du „Kenne ich“ tippst, landen hier.',learn:'Wortkarten auf der Startseite, bei denen du „Noch nicht“ tippst, landen hier.'}[c]}</p>`;return}
@@ -1314,7 +1314,7 @@ function renderSaved(){
   if(c==='learn'){$('#saved').innerHTML=seg+`<div class="card prac"><div><b>Möchte ich lernen · üben</b><small>Karten: Wort ansehen, umdrehen, ✓ gewusst oder ✕ noch nicht</small></div><button data-lstart>Üben</button></div><ul class="list">${list.map(w=>wrow(w)).join('')}</ul>`;return}
  $('#saved').innerHTML=seg+(c==='saved'&&list.length?`<div class="card prac"><div><b>Texte lesen</b><small>Kurze Texte, in denen deine Wörter vorkommen</small></div><button data-texts>Lesen</button></div>`:'')+(list.length>=3?`<div class="card prac"><div><b>${lab} · üben</b><small>${Math.min(5,list.length)} Wörter: Bedeutung, schreiben, Formen und ein Satz pro Wort</small></div><button id="prac">Üben</button></div>`:`<p class="hint">Ab 3 gemerkten Wörtern kannst du sie hier üben.</p>`)+`<ul class="list">${list.map(w=>wrow(w)).join('')}</ul>`;
 }
-$('#saved').onclick=e=>{if(learnClick(e))return;if(e.target.closest('[data-texts]'))return openTexts();const rm=e.target.closest('[data-erm]');if(rm)return removeErrWord(+rm.dataset.erm);const er=e.target.closest('[data-err]');if(er)return practiceErr(er.dataset.err);const sc=e.target.closest('[data-sc]');if(sc){lSess=null;S.scat=sc.dataset.sc;if(S.scat!=='err')S.wcat=S.scat;save();return renderSaved()}const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const b=e.target.closest('[data-s]');if(b)return say(b.dataset.s);if(e.target.closest('#prac'))return practiceSaved(e.target.closest('#prac'));
+$('#saved').onclick=e=>{if(learnClick(e))return;if(e.target.closest('[data-texts]'))return openTexts();const er=e.target.closest('[data-err]');if(er)return practiceErr(er.dataset.err);const sc=e.target.closest('[data-sc]');if(sc){lSess=null;S.scat=sc.dataset.sc;if(S.scat!=='err')S.wcat=S.scat;save();return renderSaved()}const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const b=e.target.closest('[data-s]');if(b)return say(b.dataset.s);if(e.target.closest('#prac'))return practiceSaved(e.target.closest('#prac'));
  const w=e.target.closest('[data-w]');if(w)openWord(+w.dataset.w)};
 $('#chips').onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;lvl=b.dataset.lv;more=0;renderDict()};
 $('#t-learn').onclick=e=>{if(cardClick(e))return;const s=e.target.closest('[data-s]');if(s)return say(s.dataset.s,.65);const b=e.target.closest('button[data-l]');if(b&&!b.disabled)start(+b.dataset.l)};
@@ -1475,7 +1475,6 @@ function clearErr(q){
  const e=S.err[q.src];if(e){e.qs=e.qs.filter(x=>qkey(x)!==qkey(q));if(!e.qs.length)delete S.err[q.src]}
  save(); // words stay marked until removed by hand in „Fehler“
 }
-function removeErrWord(r){const w=D[r-1];for(const k of Object.keys(S.errw))if(k===w.k||S.errw[k].r.includes(r))delete S.errw[k];save();renderSaved();renderDict()}
 const errN=id=>S.err[id]?.qs.length||0,errTag=id=>errN(id)?` · <span class="eb">${errN(id)} Fehler</span>`:'';
 const errOf=w=>{let n=S.errw[w.k]?.n||0;for(const x of Object.values(S.errw))if(x.r.includes(w.r))n+=x.n;return n};
 // practise the mistakes of one topic, topped up with more exercises from the same topic; '*' = all mistakes mixed
