@@ -539,7 +539,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='a883a7bb';
+const PV='9929eebe';
 const DV='ea0f362e';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1192,16 +1192,16 @@ async function practiceSaved(btn){
  const cat=S.scat||'saved',lab=WL.find(x=>x[0]===cat)[1];
  start(-1,{id:'saved-'+cat,title:lab+' · üben',u:{name:'Gemerkt',c:'#f0625a',p:[...items,...pad]},items:[],lead:shuf(items.map(p=>({t:'ru2de',p}))),extra:rest}); // meaning first, then the rest mixed
 }
-// „Möchte ich lernen“ trains with cards instead of the normal training: look at the word, flip, then ✓ (knew it → Allgemein) or ✕ (stays, goes to the back)
+// „Möchte ich lernen“ trains with cards instead of the normal training: look at the word, flip, then ✓ (knew it → Kann ich schon) or ✕ (stays, goes to the back)
 let lFlip=false,lSess=null; // lSess: {n: cards in this round, i: answered, ok: knew}
 function learnCard(w){
  const r=lSess;
- if(r.i>=r.n||!w)return `<div class="card pod"><div class="podh"><span>Karten</span></div><p class="pde">Fertig! ${r.ok} von ${r.n} gewusst.</p><p class="note">Gewusste Wörter sind jetzt in Allgemein.</p><div class="fcb"><button class="no" data-lend>Schließen</button>${S.learn.length?'<button class="yes" data-lstart>Nochmal</button>':''}</div></div>`;
+ if(r.i>=r.n||!w)return `<div class="card pod"><div class="podh"><span>Karten</span></div><p class="pde">Fertig! ${r.ok} von ${r.n} gewusst.</p><p class="note">Gewusste Wörter sind jetzt in „Kann ich schon“.</p><div class="fcb"><button class="no" data-lend>Schließen</button>${S.learn.length?'<button class="yes" data-lstart>Nochmal</button>':''}</div></div>`;
  return `<div class="card pod"><div class="podh"><span>Karten</span><small>${r.i+1} von ${r.n}</small></div>
  <button class="fc${lFlip?' flip':''}" data-lflip aria-label="Karte umdrehen"><div class="fci">
   <div class="fcf"><div class="pru">${esc(w.acc)}</div><small>${lFlip?'':'Sag die Übersetzung laut und tipp zum Umdrehen'}</small></div>
   <div class="fcf back"><div class="pde">${esc(w.de)}</div><small>${esc(w.acc)}${w.p==='x'?'':' · '+POSL[w.p]}</small></div></div></button>
- ${lFlip?`<div class="fcb"><button class="no" data-lans="0" aria-label="Falsch – bleibt hier">✕</button><button class="spk" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button><button class="yes" data-lans="1" aria-label="Richtig – nach Allgemein">✓</button></div><p class="note" style="text-align:center">✓ wandert nach Allgemein, ✕ bleibt hier</p>`
+ ${lFlip?`<div class="fcb"><button class="no" data-lans="0" aria-label="Falsch – bleibt hier">✕</button><button class="spk" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button><button class="yes" data-lans="1" aria-label="Richtig – nach Kann ich schon">✓</button></div><p class="note" style="text-align:center">✓ wandert nach Kann ich schon, ✕ bleibt hier</p>`
   :`<div class="fcb"><button class="no" data-lend style="font-size:16px">Beenden</button></div>`}</div>`;
 }
 function learnClick(e){
@@ -1210,7 +1210,7 @@ function learnClick(e){
  if(e.target.closest('[data-lflip]')){lFlip=!lFlip;if(lFlip){const w=D[DK.get(S.learn[0])-1];if(w)say(w.bare,.65)}renderSaved();return true}
  const a=e.target.closest('[data-lans]');if(!a)return false;
  const k=S.learn.shift();
- if(a.dataset.lans==='1'){S.saved=[k,...S.saved.filter(x=>x!==k)];S.known=S.known.filter(x=>x!==k);lSess.ok++}else S.learn.push(k);
+ if(a.dataset.lans==='1'){S.known=[k,...S.known.filter(x=>x!==k)];S.saved=S.saved.filter(x=>x!==k);lSess.ok++}else S.learn.push(k);
  lSess.i++;lFlip=false;save();renderSaved();return true;
 }
 const WL=[['saved','Allgemein'],['rnd','Random'],['known','Kann ich schon'],['learn','Möchte ich lernen']]; // word lists in „Gemerkt“
