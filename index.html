@@ -156,6 +156,12 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 #upd[hidden]{display:none}
 #gv{position:fixed;inset:0;background:var(--bg);z-index:9;overflow:auto}
 #gv[hidden]{display:none}
+#ad{position:fixed;inset:0;z-index:20;background:rgb(0 0 0/.55);display:grid;place-items:center;padding:20px;animation:adin .25s ease-out}#ad[hidden]{display:none}
+@keyframes adin{from{opacity:0;transform:scale(.9)}}
+.adb{position:relative;max-width:min(92vw,420px);background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 12px 40px rgb(0 0 0/.4)}
+.adb img{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain}
+.adl{position:absolute;left:8px;top:8px;background:#fde047;color:#222;font-size:11px;font-weight:800;padding:2px 6px;border-radius:4px;text-transform:uppercase;letter-spacing:.04em}
+#adx{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;border:0;background:rgb(0 0 0/.6);color:#fff;font-size:16px;font-weight:800}
 #rv{position:fixed;inset:0;background:var(--bg);z-index:9;overflow:auto;overflow-x:hidden;--c:var(--acc)}#rv[hidden]{display:none}
 #rvc{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}#rvb{border:0;background:none;color:var(--acc);font-weight:600;font-size:17px;min-height:44px;padding:0}
 .rtx{display:grid;gap:4px;margin-top:6px}.rs{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;margin:0 -10px;border-radius:12px;font-size:19px;line-height:1.55;color:var(--ink)}
@@ -366,6 +372,7 @@ body.ownkb #kbt{display:none}
 <button id="upd" hidden>Neue Version da – tippen zum Aktualisieren</button>
 <div id="dk" class="sheet" hidden><div><div class="sh"><span>Russische Tastatur</span><button id="dkx">Fertig</button></div><div id="dkb"></div></div></div>
 
+<div id="ad" hidden><div class="adb"><span class="adl">Anzeige</span><button id="adx" disabled aria-label="Werbung schließen">3</button><img id="adi" alt="Werbung"></div></div>
 <div id="rv" hidden><div class="in wvh"><button id="rvb">‹ Zurück</button></div><div id="rvc" class="in"></div></div>
 <div id="gv" hidden><div class="in wvh"><button id="gvb">‹ Grammatik</button></div><div id="gvc" class="in"></div></div>
 <div id="wv" hidden><div class="in wvh"><button id="wvb">‹ Zurück</button></div><div id="wvc" class="in"></div></div>
@@ -548,7 +555,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='beab149d';
+const PV='62458a35';
 const DV='47c26722';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1505,6 +1512,12 @@ function check(){
  fb.innerHTML=`<b>${typo?'Fast! Kleiner Tippfehler.':ok?pick(['Richtig!','Passt!','Super!','Genau!','Molodez!']):'Nicht ganz.'}</b><div class="sol"><strong>${q.p[0]}</strong> – ${q.p[2]}</div>${q.p[3]?`<p class="note">${q.p[3]}</p>`:''}${rxHtml(q,ok)}${mnote(q.p[0])}${!ok&&KI?'<button class="aiwhy" data-aiwhy>🤖 Warum ist das falsch?</button><div class="aiw" id="aiw"></div>':''}`;
  say(q.p[0]);state='next';go.textContent=hp<=0&&!noHp()?'Ergebnis':'Weiter';go.disabled=false;
 }
+// lost all hearts in Lernen → a "commercial break", closable after 3 s
+function showAd(){
+ const ad=$('#ad'),x=$('#adx');$('#adi').src='ads/ad'+(1+Math.floor(Math.random()*2))+'.webp';ad.hidden=false;x.disabled=true;
+ let n=3;x.textContent=n;const t=setInterval(()=>{if(--n>0)x.textContent=n;else{clearInterval(t);x.textContent='✕';x.disabled=false}},1000);
+}
+$('#adx').onclick=()=>{$('#ad').hidden=true};
 function finish(w){
  state='end';win=w;delete S.runs[lesson.id];save();pb.style.width='100%';ft.className='';fb.innerHTML='';go.disabled=false;
  if(w){
@@ -1517,6 +1530,7 @@ function finish(w){
  }else{
   ex.innerHTML=`<div class="end"><img class="huhn" src="katze.webp" alt="Zwinkernde Katze" width="200" height="200"><h2>Keine Herzen mehr</h2><p>Kein Stress – beim zweiten Mal sitzt es besser.</p></div>`;
   go.textContent='Nochmal';
+  showAd();
  }
 }
 go.onclick=()=>{
