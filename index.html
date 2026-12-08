@@ -539,7 +539,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='9929eebe';
+const PV='4109cde1';
 const DV='ea0f362e';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -581,7 +581,20 @@ let S={done:{},xp:0,streak:0,last:'',saved:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem('poyekhali')||'{}'))}catch(e){}
 const fixS=()=>{if(!Array.isArray(S.saved))S.saved=[];if(!Array.isArray(S.rnd))S.rnd=[];if(!S.known){S.known=[...(S.fck||[])];S.learn=[...(S.fcn||[])];S.saved=S.saved.filter(k=>!S.known.includes(k)); // cards used to file into Wichtig / Fehler
  for(const k in S.errw||{})if(S.errw[k].neu&&S.errw[k].n<=1){delete S.errw[k];if(!S.learn.includes(k))S.learn.push(k)}delete S.fck;delete S.fcn}if(!S.err)S.err={};if(!S.errw)S.errw={};if(!S.runs)S.runs={};if(!S.seen)S.seen={}; // seen: rule explanations already shown // saved = „Wichtig“, rnd = „Random“
-};fixS();
+ if(!Array.isArray(S.known))S.known=[];if(!Array.isArray(S.learn))S.learn=[];normLists();
+};
+// word lists: Random and „Kann ich schon“ are always also in Allgemein; „Möchte ich lernen“ never is (and never in Kann/Random)
+function putWord(k,c,on){
+ const add=x=>{if(!S[x].includes(k))S[x].unshift(k)},del=x=>{S[x]=S[x].filter(y=>y!==k)};
+ if(!on){del(c);if(c==='saved'){del('rnd');del('known')}return}
+ add(c);
+ if(c==='learn'){del('saved');del('rnd');del('known')}else{del('learn');if(c!=='saved')add('saved')}
+}
+function normLists(){
+ for(const k of [...S.rnd,...S.known]){if(!S.saved.includes(k))S.saved.push(k);S.learn=S.learn.filter(y=>y!==k)}
+ S.saved=S.saved.filter(k=>!S.learn.includes(k));
+}
+fixS();
 const T0=S._t||0; // last local change before this visit: decides local vs. cloud on login
 const save=()=>{S._t=Date.now();try{localStorage.setItem('poyekhali',JSON.stringify(S))}catch(e){};pushSoon()};
 
@@ -842,8 +855,7 @@ function cardClick(e){
  if(e.target.closest('[data-fcflip]')){fcFlip=!fcFlip;if(fcFlip){const w=D[DK.get(S.fc.ids[S.fc.i])-1];if(w)say(w.bare,.65)}renderPod();return true}
  const k=e.target.closest('[data-fck]');
  if(k){const key=S.fc.ids[S.fc.i],yes=k.dataset.fck==='1';
-  S.learn=S.learn.filter(x=>x!==key);S.known=S.known.filter(x=>x!==key);S.saved=S.saved.filter(x=>x!==key);
-  if(yes){S.known.unshift(key);S.fc.ok++}else S.learn.unshift(key); // → „Kann ich schon“ / „Möchte ich lernen“
+  putWord(key,yes?'known':'learn',true);if(yes)S.fc.ok++; // → „Kann ich schon“ (+ Allgemein) / „Möchte ich lernen“
   S.fc.i++;fcFlip=false;save();renderPod();return true}
  if(e.target.closest('[data-fcmore]')){S.fc.ids.push(...pickCards(5,S.fc.ids));save();renderPod();return true}
 }
@@ -1012,8 +1024,8 @@ function openWord(r){fromList=true;location.hash='w'+r}
 function closeWord(){if(fromList){fromList=false;history.back()}else location.hash=TABS[curTab]}
 $('#wvb').onclick=closeWord;
 function toggleSave(v){
- const k=v.dataset.save,c=v.dataset.cat,o={saved:['rnd','known','learn'],rnd:['saved'],known:['learn','saved'],learn:['known','saved']}[c],i=S[c].indexOf(k);
- if(i<0){S[c].unshift(k);for(const x of o)S[x]=S[x].filter(y=>y!==k)}else S[c].splice(i,1); // Allgemein excludes the other lists; Random/Allgemein and Kann/Möchte pair up
+ const k=v.dataset.save,c=v.dataset.cat;
+ putWord(k,c,!S[c].includes(k));
  save();renderDict();renderSaved();
  wvc.querySelectorAll('.star').forEach(b=>{if(b.dataset.save===k)b.outerHTML=svb(k,b.dataset.cat,'star')});
 }
@@ -1210,13 +1222,13 @@ function learnClick(e){
  if(e.target.closest('[data-lflip]')){lFlip=!lFlip;if(lFlip){const w=D[DK.get(S.learn[0])-1];if(w)say(w.bare,.65)}renderSaved();return true}
  const a=e.target.closest('[data-lans]');if(!a)return false;
  const k=S.learn.shift();
- if(a.dataset.lans==='1'){S.known=[k,...S.known.filter(x=>x!==k)];S.saved=S.saved.filter(x=>x!==k);lSess.ok++}else S.learn.push(k);
+ if(a.dataset.lans==='1'){putWord(k,'known',true);lSess.ok++}else S.learn.push(k);
  lSess.i++;lFlip=false;save();renderSaved();return true;
 }
 const WL=[['saved','Allgemein'],['rnd','Random'],['known','Kann ich schon'],['learn','Möchte ich lernen']]; // word lists in „Gemerkt“
 function renderSaved(){
  if($('#t-saved').hidden)return;
- const c=S.scat||'saved',ne=Object.values(S.err).reduce((a,e)=>a+e.qs.length,0),all=WL.reduce((a,[m])=>a+S[m].length,0);
+ const c=S.scat||'saved',ne=Object.values(S.err).reduce((a,e)=>a+e.qs.length,0),all=new Set(WL.flatMap(([m])=>S[m])).size;
  $('#scount').textContent=all?`${all} ${all===1?'Wort':'Wörter'}`:'Noch keine Wörter';
  const seg=`<div class="seg" role="tablist"><button role="tab" aria-selected="${c!=='err'}" data-sc="${S.wcat||'saved'}">Wörter · ${all}</button><button role="tab" aria-selected="${c==='err'}" data-sc="err">Fehler · ${ne+Object.keys(S.errw).length}</button></div>`
   +(c==='err'?'':`<div class="chips" role="group" aria-label="Wortlisten" style="margin:-8px 0 14px;flex-wrap:wrap">${WL.map(([m,l])=>`<button class="chip ${c===m?'on':''}" data-sc="${m}">${l} · ${S[m].length}</button>`).join('')}</div>`);
