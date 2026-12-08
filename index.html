@@ -59,7 +59,7 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 #accd .avs .on{border-color:var(--acc)}
 #accd .emo{display:flex;align-items:center;gap:10px;margin:4px 0 2px}#accd .emo input{width:56px;height:48px;margin:0;padding:0;text-align:center;font-size:26px;border:2px dashed var(--sep);flex:none}#accd .emo input.on{border:2px solid var(--acc)}#accd .emo span{font-size:13px;color:var(--mut)}
 #accd hr{border:0;border-top:1px solid var(--sep);margin:16px 0 4px}
-#accd{border:0;border-radius:20px;padding:22px;max-height:88vh;overflow:auto;width:min(92vw,400px);background:var(--bg);color:var(--ink);box-shadow:0 10px 40px rgb(0 0 0/.25)}
+#accd{border:0;border-radius:20px;padding:22px;max-height:88vh;overflow:auto;overscroll-behavior:contain;width:min(92vw,400px);background:var(--bg);color:var(--ink);box-shadow:0 10px 40px rgb(0 0 0/.25)}
 #accd::backdrop{background:rgb(0 0 0/.35)}
 #accd h2{margin:0 0 6px;font-size:22px}
 #accd input{width:100%;box-sizing:border-box;font-size:17px;padding:12px 14px;border:1px solid var(--sep);border-radius:12px;background:var(--card);color:var(--ink);margin:12px 0 10px}
@@ -538,7 +538,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='97a32ea2';
+const PV='c926654c';
 const DV='ea0f362e';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -886,7 +886,10 @@ function renderAcc0(){
   <div class="btns"><button data-acc="close">Schließen</button><button class="main" data-acc="in"${dis}>Anmelden</button></div>${kbSet()}`;
 }
 // showModal focuses the first field, which pops up the phone keyboard: only open it when a field is tapped
-const openAcc=()=>{selAv=S.pic?'pic':AU?.av||'';pendPic='';renderAcc();$('#accd').showModal();document.activeElement?.blur()};
+let accOv='';
+const openAcc=()=>{selAv=S.pic?'pic':AU?.av||'';pendPic='';renderAcc();$('#accd').showModal();document.activeElement?.blur();
+ accOv=document.body.style.overflow;document.body.style.overflow='hidden';document.documentElement.style.overflow='hidden'}; // only the dialog scrolls
+$('#accd').addEventListener('close',()=>{document.body.style.overflow=accOv;document.documentElement.style.overflow=''});
 $('#acc').onclick=openAcc;
 const firstEmoji=v=>{const g=[...(Intl.Segmenter?new Intl.Segmenter().segment(v):[...v].map(x=>({segment:x})))].map(x=>x.segment).find(x=>/\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(x));return g||''};
 $('#accd').addEventListener('input',e=>{if(e.target.id!=='accemo')return;const ei=e.target,g=firstEmoji(ei.value);ei.value=g;ei.classList.toggle('on',!!g);
