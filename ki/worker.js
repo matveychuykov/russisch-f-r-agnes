@@ -64,9 +64,11 @@ export default {
       const task = str(body.task, 300), given = str(body.given, 200), correct = str(body.correct, 300);
       if (!task || !correct) return json({ error: 'Aufgabe fehlt' }, 400);
       const prompt = `Du bist eine geduldige Russischlehrerin für eine Österreicherin (Muttersprache Deutsch).
-In einer Übung hat sie einen Fehler gemacht. Erkläre auf Deutsch, kurz und freundlich (3 bis 5 Sätze, ohne Einleitung):
+In einer Übung hat sie einen Fehler gemacht. Erkläre auf Deutsch, sachlich und kurz (3 bis 5 Sätze):
 warum ihre Antwort nicht passt und warum die richtige Antwort richtig ist. Nenne die Regel und, wenn hilfreich, ein zweites kurzes russisches Beispiel mit Übersetzung.
 Wenn ihre Antwort auch möglich wäre, sag das ehrlich.
+Beginne direkt mit der Erklärung: keine Begrüßung, keine Anrede, kein Lob, keine Ermutigung und kein Schlusssatz wie „Mach weiter so“.
+Schreibe russische Wörter immer in kyrillischer Schrift, nie in lateinischen Buchstaben.
 Aufgabe: ${task}
 Ihre Antwort: ${given || '(leer)'}
 Richtige Antwort: ${correct}
@@ -77,7 +79,11 @@ Antworte nur mit JSON: {"text": "deine Erklärung"}`;
       const t = await gemini(env, prompt, 0.4, ['gemini-flash-lite-latest', 'gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-2.5-flash']);
       if (t instanceof Response) return t;
       if (!t.text) return json({ error: 'Antwort nicht lesbar – bitte nochmal.' }, 502);
-      return json({ text: String(t.text).slice(0, 1500), model: t.model });
+      // safety net: drop a greeting at the start and pep talk at the end, if the model adds them anyway
+      const text = String(t.text).trim()
+        .replace(/^(liebe grüße|hallo|hi|hey|servus|guten tag|liebe [^,!.]{0,20})[^.!?]*[.!?]\s*/i, '')
+        .replace(/\s*[^.!?]*\b(mach weiter so|weiter so|du machst das (toll|super|gut)|viel erfolg|bleib dran|nur mut)[^.!?]*[.!?]?\s*$/i, '');
+      return json({ text: text.slice(0, 1500), model: t.model });
     }
 
     const words = (Array.isArray(body.words) ? body.words : []).map(String).map(w => w.trim()).filter(w => /^[а-яё -]{1,30}$/i.test(w)).slice(0, 10);
