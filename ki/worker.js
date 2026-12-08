@@ -6,7 +6,7 @@
 const SB = 'https://kpwncoazmhrzrsuqnodo.supabase.co';
 const SBK = 'sb_publishable_w2egZiwDuWc-GY_reKtEoQ_I2Ij-q1P';
 // tried in this order; a model that does not exist (404) is skipped
-const MODELS = ['gemini-flash-latest', 'gemini-3.5-flash', 'gemini-2.5-flash'];
+const MODELS = ['gemini-flash-latest', 'gemini-3.5-flash', 'gemini-flash-lite-latest', 'gemini-2.5-flash'];
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
 
 const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Authorization, Content-Type', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
@@ -37,23 +37,31 @@ Markiere jedes verwendete Wort aus der Liste mit doppelten Sternchen, z. B. **к
 Gib zu jedem Satz eine natürliche deutsche Übersetzung (österreichisches Deutsch ist gut).
 Antworte nur mit JSON: {"title": "kurzer deutscher Titel", "sentences": [{"ru": "...", "de": "..."}]}`;
 
+    // 404 = model unknown, 500/503 = model busy: try the next model (and each busy one a second time)
+    let last = '';
     for (const model of MODELS) {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_KEY },
-        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.9 } }),
-      });
-      if (r.status === 404) continue;
-      if (r.status === 429) return json({ error: 'Gerade zu viele Anfragen – bitte in einer Minute nochmal.' }, 429);
-      if (!r.ok) return json({ error: `Gemini-Fehler ${r.status}` }, 502);
-      const g = await r.json();
-      try {
-        const t = JSON.parse(g.candidates[0].content.parts.map(p => p.text || '').join(''));
-        const s = (t.sentences || []).filter(x => x && x.ru && x.de).slice(0, 10).map(x => [String(x.ru), String(x.de)]);
-        if (s.length < 3) throw 0;
-        return json({ title: String(t.title || 'Dein Text').slice(0, 80), lvl: level, s, model });
-      } catch { return json({ error: 'Antwort nicht lesbar – bitte nochmal.' }, 502); }
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_KEY },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.9 } }),
+        });
+        if (r.status === 404) { last = `${model}: 404`; break; }
+        if (r.status === 500 || r.status === 503) { last = `${model}: ${r.status}`; await new Promise(ok => setTimeout(ok, 800)); continue; }
+        if (r.status === 429) return json({ error: 'Gerade zu viele Anfragen – bitte in einer Minute nochmal.' }, 429);
+        if (!r.ok) {
+          const msg = (await r.json().catch(() => ({})))?.error?.message || '';
+          return json({ error: `Gemini-Fehler ${r.status}${msg ? ': ' + msg.slice(0, 160) : ''}` }, 502);
+        }
+        const g = await r.json();
+        try {
+          const t = JSON.parse(g.candidates[0].content.parts.map(p => p.text || '').join(''));
+          const s = (t.sentences || []).filter(x => x && x.ru && x.de).slice(0, 10).map(x => [String(x.ru), String(x.de)]);
+          if (s.length < 3) throw 0;
+          return json({ title: String(t.title || 'Dein Text').slice(0, 80), lvl: level, s, model });
+        } catch { last = `${model}: Antwort nicht lesbar`; break; }
+      }
     }
-    return json({ error: 'Kein Gemini-Modell gefunden' }, 502);
+    return json({ error: `Gemini gerade nicht erreichbar – bitte gleich nochmal (${last}).` }, 503);
   },
 };
