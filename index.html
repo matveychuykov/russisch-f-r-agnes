@@ -162,7 +162,7 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .rs:active{background:var(--card)}.rs{font-weight:400}.rs .rde{display:none;font-size:15px;font-weight:400;color:var(--mut);margin-top:2px}.rs.open .rde,.rtx.alltr .rs .rde{display:block}
 .rs b{color:var(--acc);font-weight:700;background:color-mix(in srgb,var(--acc) 10%,transparent);border-radius:5px;padding:0 2px}
 .rtools{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}.rtools button{border:0;background:var(--card);color:var(--ink);font-weight:700;font-size:15px;border-radius:12px;padding:10px 14px;min-height:44px}
-.rmine{margin:4px 0 12px;font-size:15px;color:var(--mut)}.rmine b{color:var(--acc)}
+.aic button[disabled]{opacity:.6}.rmine{margin:4px 0 12px;font-size:15px;color:var(--mut)}.rmine b{color:var(--acc)}
 #gvc{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
 #gvb{border:0;background:none;color:var(--c);font-weight:600;font-size:17px;min-height:44px;padding:0}
 .gt{font-size:clamp(28px,7vw,38px);margin:10px 0 14px}
@@ -547,7 +547,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='fabb602f';
+const PV='efa6e31b';
 const DV='47c26722';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1225,7 +1225,18 @@ function learnCard(w){
   :`<div class="fcb"><button class="no" data-lend style="font-size:16px">Beenden</button></div>`}</div>`;
 }
 // ---- reading texts (texts.json, built from tools/texts.txt): texts with the most words from „Allgemein“ first ----
-let TX=null,rvText=null;const rv=$('#rv'),rvc=$('#rvc');
+let TX=null,rvText=null,aiLvl='A2',aiBusy=false,aiErr='';const rv=$('#rv'),rvc=$('#rvc');
+const KI=''; // Cloudflare Worker (ki/worker.js) that asks Gemini for a text; empty = feature hidden
+async function aiText(){
+ if(!AU){aiErr='Für KI-Texte bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.';return renderTexts()}
+ const ks=shuf([...S.saved]).slice(0,8),words=ks.map(k=>{const w=DK&&D[DK.get(k)-1];return w?w.bare:k});
+ aiBusy=true;aiErr='';renderTexts();
+ try{const t=await token();const r=await fetch(KI,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({words,level:aiLvl})});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw j.error||('Fehler '+r.status);
+  rvText={id:'ai',ai:1,lvl:j.lvl,title:j.title,s:j.s,w:{}}}
+ catch(e){aiErr=typeof e==='string'?e:'Keine Verbindung zur KI.'}
+ aiBusy=false;renderTexts();
+}
 const txMine=t=>{const m=new Set();for(const ks of Object.values(t.w))for(const k of ks)if(S.saved.includes(k))m.add(k);return [...m]};
 const LVO=['A1','A2','B1','B2','C1','C2'];
 async function openTexts(){
@@ -1235,27 +1246,30 @@ async function openTexts(){
 }
 function renderTexts(){
  rv.scrollTop=0;
- if(rvText){const t=rvText,mine=txMine(t),slow=/^A/.test(t.lvl)||t.lvl==='B1';
-  const hl=ru=>esc(ru).replace(/[А-Яа-яЁё́]+(?:-[А-Яа-яЁё́]+)?/g,w=>{const ks=t.w[w.replace(/́/g,'').toLowerCase().replace(/ё/g,'е')];return ks&&ks.some(k=>S.saved.includes(k))?`<b>${w}</b>`:w});
-  rvc.innerHTML=`<div class="wmeta" style="margin-top:4px"><span class="lv lv-${t.lvl}">${t.lvl}</span><span>Lesetext</span></div><h2 class="wbig gt">${esc(t.title)}</h2>
+ if(rvText){const t=rvText,mine=t.ai?[...new Set(t.s.flatMap(([ru])=>[...ru.matchAll(/\*\*([^*]+)\*\*/g)].map(m=>m[1])))]:txMine(t),slow=/^A/.test(t.lvl)||t.lvl==='B1';
+  const hl=ru=>t.ai?esc(ru).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>'):esc(ru).replace(/[А-Яа-яЁё́]+(?:-[А-Яа-яЁё́]+)?/g,w=>{const ks=t.w[w.replace(/́/g,'').toLowerCase().replace(/ё/g,'е')];return ks&&ks.some(k=>S.saved.includes(k))?`<b>${w}</b>`:w});
+  rvc.innerHTML=`<div class="wmeta" style="margin-top:4px"><span class="lv lv-${t.lvl}">${t.lvl}</span><span>${t.ai?'KI-Text':'Lesetext'}</span></div><h2 class="wbig gt">${esc(t.title)}</h2>
    ${mine.length?`<p class="rmine">Deine Wörter: <b>${mine.map(esc).join(', ')}</b></p>`:''}
-   <div class="rtools"><button data-rall>▶ Alles vorlesen</button><button data-rtr>Übersetzung ${rvc.querySelector('.alltr')?'aus':'an'}</button></div>
+   <div class="rtools"><button data-rall>▶ Alles vorlesen</button><button data-rtr>Übersetzung ${rvc.querySelector('.alltr')?'aus':'an'}</button>${t.ai?'<button data-ainew>✨ Noch ein Text</button>':''}</div>${t.ai?`<p class="hint">Von einer KI geschrieben – kann kleine Fehler enthalten.</p>`:''}
    <p class="hint">Tipp auf einen Satz für die Übersetzung und zum Anhören.</p>
    <div class="rtx">${t.s.map(([ru,de],i)=>`<button class="rs" data-rs="${i}">${hl(ru)}<span class="rde">${esc(de)}</span></button>`).join('')}</div>`;
   rvc.dataset.slow=slow?1:'';return}
  const rows=TX.map(t=>({t,m:txMine(t)})).sort((a,b)=>b.m.length-a.m.length||LVO.indexOf(a.t.lvl)-LVO.indexOf(b.t.lvl));
  const row=({t,m})=>`<button class="row" data-rt="${t.id}"><span class="lv lv-${t.lvl}" style="margin-right:4px">${t.lvl}</span><div><b>${esc(t.title)}</b><small>${m.length?`${m.length} ${m.length===1?'Wort aus deiner Liste':'Wörter aus deiner Liste'}: ${esc(m.slice(0,4).join(', '))}${m.length>4?' …':''}`:`${t.s.length} Sätze`}</small></div>${chev}</button>`;
  const withW=rows.filter(r=>r.m.length),rest=rows.filter(r=>!r.m.length);
- rvc.innerHTML=`<h2 class="wbig gt">Texte lesen</h2><p class="gp">Kurze Texte von A1 bis B2. Oben stehen die Texte mit den meisten Wörtern aus deiner Liste „Allgemein“ – im Text sind sie markiert.</p>
+ const aiCard=KI?`<div class="card prac aic"><div><b>✨ Neuer Text mit deinen Wörtern</b><small>Eine KI schreibt eine kurze Geschichte mit bis zu 8 Wörtern aus „Allgemein“</small><div class="chips" style="margin:10px 0 0">${['A1','A2','B1','B2'].map(l=>`<button class="chip ${l===aiLvl?'on':''}" data-ailvl="${l}">${l}</button>`).join('')}</div>${aiErr?`<small style="color:var(--bad);margin-top:8px">${esc(aiErr)}</small>`:''}</div><button data-ainew ${aiBusy||!S.saved.length?'disabled':''}>${aiBusy?'Schreibt …':'Schreiben'}</button></div>`:'';
+ rvc.innerHTML=`<h2 class="wbig gt">Texte lesen</h2>${aiCard}<p class="gp">Kurze Texte von A1 bis B2. Oben stehen die Texte mit den meisten Wörtern aus deiner Liste „Allgemein“ – im Text sind sie markiert.</p>
   ${withW.length?`<section class="card unit"><div class="rows">${withW.map(row).join('')}</div></section>`:'<p class="hint">In keinem Text kommt eins deiner Wörter vor – merk dir mehr Wörter oder lies einfach los.</p>'}
   ${rest.length?`<h3 class="wsec">Weitere Texte</h3><section class="card unit"><div class="rows">${rest.map(row).join('')}</div></section>`:''}`;
 }
 $('#rvb').onclick=()=>{if(rvText){rvText=null;renderTexts()}else{rv.hidden=true;document.body.style.overflow='';speechSynthesis?.cancel?.()}};
 rvc.onclick=e=>{
+ const al=e.target.closest('[data-ailvl]');if(al){aiLvl=al.dataset.ailvl;return renderTexts()}
+ if(e.target.closest('[data-ainew]')){if(!aiBusy){if(rvText?.ai)aiLvl=rvText.lvl;aiText()}return}
  const r=e.target.closest('[data-rt]');if(r){rvText=TX.find(t=>t.id===r.dataset.rt);return renderTexts()}
- const sb=e.target.closest('[data-rs]');if(sb){sb.classList.toggle('open');if(sb.classList.contains('open'))say(rvText.s[+sb.dataset.rs][0],rvc.dataset.slow?.65:.85);return}
+ const sb=e.target.closest('[data-rs]');if(sb){sb.classList.toggle('open');if(sb.classList.contains('open'))say(rvText.s[+sb.dataset.rs][0].replace(/\*/g,''),rvc.dataset.slow?.65:.85);return}
  if(e.target.closest('[data-rtr]')){const x=rvc.querySelector('.rtx');x.classList.toggle('alltr');e.target.closest('[data-rtr]').textContent='Übersetzung '+(x.classList.contains('alltr')?'aus':'an');return}
- if(e.target.closest('[data-rall]'))say(rvText.s.map(x=>x[0]).join(' '),rvc.dataset.slow?.65:.85);
+ if(e.target.closest('[data-rall]'))say(rvText.s.map(x=>x[0]).join(' ').replace(/\*/g,''),rvc.dataset.slow?.65:.85);
 };
 function learnClick(e){
  if(e.target.closest('[data-lstart]')){lSess={n:S.learn.length,i:0,ok:0};lFlip=false;renderSaved();return true}
