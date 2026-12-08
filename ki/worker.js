@@ -15,18 +15,25 @@ const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
 const str = (x, n) => String(x ?? '').replace(/<[^>]+>/g, '').slice(0, n);
 
-// asks Gemini for JSON; returns the parsed object or a Response with an error
-async function gemini(env, prompt, temperature) {
+// asks Gemini for JSON; returns the parsed object or a Response with an error.
+// Every attempt gets at most 25 s and the whole call about 70 s, so the site never runs into Cloudflare's timeout (524).
+async function gemini(env, prompt, temperature, models = MODELS) {
   let last = '';
-  for (const model of MODELS) {
-    for (let attempt = 0; attempt < 2; attempt++) {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+  const end = Date.now() + 70000;
+  for (const model of models) {
+    if (Date.now() > end - 5000) break;
+    let r;
+    try {
+      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_KEY },
         body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', temperature } }),
+        signal: AbortSignal.timeout(Math.min(25000, end - Date.now())),
       });
-      if (r.status === 404) { last = `${model}: 404`; break; }
-      if (r.status === 500 || r.status === 503) { last = `${model}: ${r.status}`; await new Promise(ok => setTimeout(ok, 800)); continue; }
+    } catch { last = `${model}: zu langsam`; continue; }
+    {
+      if (r.status === 404) { last = `${model}: 404`; continue; }
+      if (r.status >= 500) { last = `${model}: ${r.status}`; continue; }
       if (r.status === 429) return json({ error: 'Gerade zu viele Anfragen – bitte in einer Minute nochmal.' }, 429);
       if (!r.ok) {
         const msg = (await r.json().catch(() => ({})))?.error?.message || '';
@@ -34,7 +41,7 @@ async function gemini(env, prompt, temperature) {
       }
       const g = await r.json();
       try { return { ...JSON.parse(g.candidates[0].content.parts.map(p => p.text || '').join('')), model }; }
-      catch { last = `${model}: Antwort nicht lesbar`; break; }
+      catch { last = `${model}: Antwort nicht lesbar`; continue; }
     }
   }
   return json({ error: `Gemini gerade nicht erreichbar – bitte gleich nochmal (${last}).` }, 503);
@@ -67,7 +74,7 @@ ${body.full ? 'Ganzer Satz: ' + str(body.full, 300) : ''}
 ${body.de ? 'Deutsch: ' + str(body.de, 300) : ''}
 ${body.rule ? 'Regel aus der App: ' + str(body.rule, 300) : ''}
 Antworte nur mit JSON: {"text": "deine Erklärung"}`;
-      const t = await gemini(env, prompt, 0.4);
+      const t = await gemini(env, prompt, 0.4, ['gemini-flash-lite-latest', 'gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-2.5-flash']);
       if (t instanceof Response) return t;
       if (!t.text) return json({ error: 'Antwort nicht lesbar – bitte nochmal.' }, 502);
       return json({ text: String(t.text).slice(0, 1500), model: t.model });
