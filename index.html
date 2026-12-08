@@ -547,7 +547,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='efa6e31b';
+const PV='2378e9f2';
 const DV='47c26722';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1226,7 +1226,7 @@ function learnCard(w){
 }
 // ---- reading texts (texts.json, built from tools/texts.txt): texts with the most words from „Allgemein“ first ----
 let TX=null,rvText=null,aiLvl='A2',aiBusy=false,aiErr='';const rv=$('#rv'),rvc=$('#rvc');
-const KI=''; // Cloudflare Worker (ki/worker.js) that asks Gemini for a text; empty = feature hidden
+const KI='https://russisch-ki.matveychuykov27102005.workers.dev/'; // Cloudflare Worker (ki/worker.js) that asks Gemini for a text; empty = feature hidden
 async function aiText(){
  if(!AU){aiErr='Für KI-Texte bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.';return renderTexts()}
  const ks=shuf([...S.saved]).slice(0,8),words=ks.map(k=>{const w=DK&&D[DK.get(k)-1];return w?w.bare:k});
