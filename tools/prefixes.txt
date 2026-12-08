@@ -1,0 +1,181 @@
+# Verben mit Vorsilben: ein Stamm, verschiedene Vorsilben. Gleiches Format wie grammar.txt.
+= V
+## идти / ходить – zu Fuß
+Vorsilben geben Bewegungsverben eine Richtung. Aus идти wird dabei -йти (прийти, уйти, войти), das Gegenstück für „immer wieder“ ist -ходить (приходить, уходить).
+Die Verben mit -йти sind perfektiv (einmal, abgeschlossen), die mit -ходить imperfektiv (gerade dabei oder regelmäßig).
+| Vorsilbe | Bedeutung | Beispiel |
+| при- | ankommen | прийти домой |
+| у- | weggehen | уйти с работы |
+| в- | hinein | войти в комнату |
+| вы- | hinaus | выйти из дома |
+| пере- | hinüber | перейти улицу |
+| под- | herangehen | подойти к окну |
+| от- | ein Stück weggehen | отойти от двери |
+| за- | kurz vorbeischauen | зайти к другу |
+| про- | vorbei, durch | пройти мимо музея |
+| до- | bis ans Ziel | дойти до парка |
+- Когда ты {придёшь|уйдёшь,выйдешь,перейдёшь} домой?	Wann kommst du nach Hause?	при- = ankommen.
+- Он уже {ушёл|пришёл,вошёл,подошёл} с работы.	Er ist schon von der Arbeit weggegangen.	у- = weggehen.
+- Можно {войти|выйти,уйти,дойти}?	Darf ich hereinkommen?	в- = hinein.
+- Я {выхожу|вхожу,прихожу,перехожу} из дома в восемь.	Ich gehe um acht aus dem Haus.	вы- = hinaus; -ходить, weil es jeden Tag passiert.
+- Осторожно {переходи|подходи,уходи,заходи} улицу!	Geh vorsichtig über die Straße!	пере- = hinüber.
+- {Подойди|Отойди,Уйди,Выйди} ко мне, пожалуйста.	Komm bitte zu mir her.	под- = herangehen (к + Dativ).
+- {Отойди|Подойди,Зайди,Войди} от двери!	Geh weg von der Tür!	от- = sich ein Stück entfernen (от + Genitiv).
+- {Заходи|Отходи,Переходи,Доходи} к нам в гости!	Komm uns besuchen!	за- = kurz vorbeischauen.
+- Мы {прошли|зашли,перешли,отошли} мимо музея.	Wir sind am Museum vorbeigegangen.	про- = vorbei (мимо + Genitiv).
+- Мы наконец {дошли|вошли,зашли,отошли} до парка.	Wir sind endlich bis zum Park gekommen.	до- = bis ans Ziel (до + Genitiv).
+## ехать / ездить – fahren
+Dieselben Vorsilben gibt es beim Fahren: приехать, уехать, переехать … Der Imperfektiv lautet -езжать (приезжать, уезжать).
+Nach Vorsilben, die auf einen Konsonanten enden, steht vor е ein ъ: въехать, подъехать, объехать, отъехать. переехать heißt oft auch „umziehen“.
+| Vorsilbe | Bedeutung | Beispiel |
+| при- | ankommen | приехать в Вену |
+| у- | wegfahren | уехать в отпуск |
+| пере- | umziehen, hinüberfahren | переехать в Грац |
+| за- | kurz vorbeifahren, abholen | заехать за тобой |
+| подъ- | heranfahren | подъехать к дому |
+| въ- / вы- | hinein- / hinausfahren | въехать в гараж |
+| до- | bis ans Ziel | доехать до центра |
+| про- | vorbei, zu weit | проехать остановку |
+| объ- | herumfahren | объехать пробку |
+- Бабушка {приедет|уедет,переедет,выедет} к нам в субботу.	Oma kommt am Samstag zu uns.	при- = ankommen.
+- Летом мы {уедем|приедем,заедем,доедем} в отпуск.	Im Sommer fahren wir in den Urlaub.	у- = wegfahren.
+- В прошлом году они {переехали|приехали,проехали,заехали} в Грац.	Letztes Jahr sind sie nach Graz umgezogen.	пере- = umziehen (neue Wohnung, neue Stadt).
+- Я {заеду|уеду,перееду,объеду} за тобой в шесть.	Ich hole dich um sechs ab.	за- + за + Instrumental = vorbeifahren und abholen.
+- Такси уже {подъехало|отъехало,переехало,объехало} к дому.	Das Taxi ist schon vors Haus gefahren.	подъ- = heranfahren; vor е steht ъ.
+- Завтра мы {выезжаем|въезжаем,приезжаем,переезжаем} в семь утра.	Morgen fahren wir um sieben Uhr früh los.	вы- = losfahren, hinausfahren.
+- Как {доехать|заехать,уехать,переехать} до центра?	Wie komme ich ins Zentrum?	до- = bis zum Ziel.
+- Ой, мы {проехали|приехали,доехали,заехали} нашу остановку!	Oh, wir sind an unserer Haltestelle vorbeigefahren!	про- = vorbei, zu weit.
+- Давай {объедем|подъедем,въедем,отъедем} пробку.	Lass uns den Stau umfahren.	объ- = herumfahren.
+- Машина медленно {въехала|выехала,уехала,доехала} в гараж.	Das Auto fuhr langsam in die Garage.	въ- = hineinfahren.
+## писать – schreiben
+Mit на- wird писать einfach perfektiv: написать = fertig schreiben. Alle anderen Vorsilben ändern auch die Bedeutung.
+Viele dieser Verben gibt es auch mit -ся: записаться (sich anmelden, einen Termin nehmen), подписаться (abonnieren).
+| Vorsilbe | Bedeutung | Beispiel |
+| на- | fertig schreiben | написать письмо |
+| за- | notieren | записать номер |
+| пере- | neu, noch einmal | переписать текст |
+| под- | unterschreiben | подписать договор |
+| о- | beschreiben | описать комнату |
+| до- | zu Ende schreiben | дописать главу |
+| вы- | ausstellen (Rezept) | выписать лекарство |
+| с- | abschreiben (schummeln) | списать у соседа |
+- Я уже {написал|записал,подписал,описал} письмо маме.	Ich habe Mama schon einen Brief geschrieben.	на- macht писать perfektiv: fertig geschrieben.
+- {Запиши|Перепиши,Подпиши,Опиши} мой номер телефона.	Schreib dir meine Telefonnummer auf.	за- = notieren.
+- {Подпишите|Запишите,Опишите,Спишите} здесь, пожалуйста.	Unterschreiben Sie bitte hier.	под- = unterschreiben.
+- Учитель сказал {переписать|списать,дописать,записать} сочинение.	Der Lehrer sagte, wir sollen den Aufsatz neu schreiben.	пере- = neu, noch einmal.
+- {Опиши|Подпиши,Допиши,Выпиши} свою комнату.	Beschreib dein Zimmer.	о- = beschreiben.
+- Я не успел {дописать|описать,подписать,записать} последнюю главу.	Ich habe das letzte Kapitel nicht fertig geschrieben.	до- = zu Ende schreiben.
+- Врач {выписал|подписал,описал,записал} мне лекарство.	Der Arzt hat mir ein Medikament verschrieben.	вы- = (ein Rezept) ausstellen.
+- Он {списал|переписал,дописал,выписал} контрольную у соседа.	Er hat beim Test vom Nachbarn abgeschrieben.	с- = abschreiben (schummeln).
+- Я {записалась|переписалась,подписалась,выписалась} к врачу на пятницу.	Ich habe für Freitag einen Termin beim Arzt.	записаться = sich eintragen, einen Termin nehmen.
+- Договор уже {подписан|записан,описан,дописан}.	Der Vertrag ist schon unterschrieben.	под- = unterschreiben (Kurzform: подписан).
+## смотреть – schauen
+посмотреть ist einfach der Perfektiv. Die anderen Vorsilben machen aus „schauen“ ganz neue Verben: untersuchen, prüfen, spicken, aufpassen.
+Achtung: просмотреть kann „durchsehen“ heißen, aber auch „übersehen“.
+| Vorsilbe | Bedeutung | Beispiel |
+| по- | einmal anschauen | посмотреть фильм |
+| пере- | noch einmal anschauen | пересмотреть сериал |
+| про- | durchsehen, übersehen | просмотреть почту |
+| о- | untersuchen, besichtigen | осмотреть город |
+| рас- | genau prüfen | рассмотреть заявку |
+| под- | heimlich schauen | подсмотреть ответ |
+| при- (за + Instr.) | aufpassen auf | присмотреть за ребёнком |
+| за- + -ся | sich verschauen | засмотреться на море |
+- Давай {посмотрим|пересмотрим,осмотрим,рассмотрим} новый фильм.	Lass uns den neuen Film anschauen.	по- = einmal anschauen (Perfektiv).
+- Этот фильм я {пересматривал|просматривал,осматривал,рассматривал} пять раз.	Diesen Film habe ich fünfmal wieder angeschaut.	пере- = noch einmal anschauen.
+- Я быстро {просмотрел|пересмотрел,осмотрел,подсмотрел} почту.	Ich habe schnell die Mails durchgesehen.	про- = schnell durchsehen.
+- Врач {осмотрел|рассмотрел,пересмотрел,просмотрел} пациента.	Der Arzt hat den Patienten untersucht.	о- = untersuchen.
+- Вчера мы {осматривали|пересматривали,подсматривали,просматривали} старый город.	Gestern haben wir die Altstadt besichtigt.	о- = besichtigen.
+- Комиссия {рассмотрит|осмотрит,посмотрит,подсмотрит} вашу заявку.	Die Kommission prüft Ihren Antrag.	рас- = genau prüfen.
+- Не {подсматривай|пересматривай,осматривай,рассматривай}, это сюрприз!	Nicht spicken, das ist eine Überraschung!	под- = heimlich schauen.
+- Я {засмотрелась|осмотрелась,присмотрелась,подсмотрела} на море и пропустила автобус.	Ich habe aufs Meer gestarrt und den Bus verpasst.	за- + -ся = sich in etwas verschauen.
+- Я, кажется, {просмотрел|пересмотрел,осмотрел,подсмотрел} ошибку.	Ich habe den Fehler wohl übersehen.	про- kann auch „übersehen“ heißen.
+- {Присмотри|Осмотри,Подсмотри,Рассмотри} за ребёнком, пожалуйста.	Pass bitte auf das Kind auf.	при- + за + Instrumental = aufpassen auf.
+## давать / дать – geben
+Aus дать werden mit Vorsilben viele Alltagsverben: verkaufen, weitergeben, zurückgeben, bestehen. Der Imperfektiv endet auf -давать (продавать, передавать).
+Die Formen gehen wie bei дать: продам, продашь, продаст, продадим, продадите, продадут.
+| Vorsilbe | Bedeutung | Beispiel |
+| пере- | weitergeben | передать привет |
+| про- | verkaufen | продать машину |
+| с- | abgeben, bestehen | сдать экзамен |
+| от- | zurückgeben, hergeben | отдать книгу |
+| за- | (Frage, Aufgabe) stellen | задать вопрос |
+| раз- | verteilen | раздать тесты |
+| из- | herausgeben (Buch) | издать книгу |
+| по- | reichen, einreichen | подать соль |
+| вы- | aushändigen | выдать паспорт |
+- {Передай|Продай,Сдай,Отдай} привет маме!	Grüß deine Mama von mir!	пере- = weitergeben.
+- Мы хотим {продать|передать,отдать,сдать} старую машину.	Wir wollen das alte Auto verkaufen.	про- = verkaufen.
+- Я вчера {сдала|подала,выдала,продала} экзамен!	Ich habe gestern die Prüfung bestanden!	сдать экзамен = eine Prüfung bestehen.
+- {Отдай|Подай,Издай,Задай} мне мою книгу!	Gib mir mein Buch zurück!	от- = zurückgeben.
+- Можно {задать|отдать,подать,раздать} вопрос?	Darf ich eine Frage stellen?	задать вопрос = eine Frage stellen.
+- Учитель {раздал|продал,сдал,издал} тесты.	Der Lehrer hat die Tests ausgeteilt.	раз- = verteilen.
+- Его книгу {издали|сдали,раздали,подали} в Москве.	Sein Buch wurde in Moskau herausgegeben.	из- = herausgeben (Buch, Zeitschrift).
+- {Подай|Издай,Продай,Раздай} мне, пожалуйста, соль.	Reich mir bitte das Salz.	по- = reichen.
+- Я {подал|издал,раздал,выдал} заявление на визу.	Ich habe den Visumantrag eingereicht.	подать заявление = einen Antrag einreichen.
+- Паспорт вам {выдадут|издадут,раздадут,зададут} через две недели.	Den Pass bekommen Sie in zwei Wochen.	вы- = aushändigen.
+## говорить – sprechen
+поговорить heißt „ein Gespräch führen“. Mit anderen Vorsilben und mit -ся entstehen Verben für überreden, vereinbaren, sich versprechen.
+до- hat zwei Bedeutungen: договорить = zu Ende sprechen, договориться = sich einigen.
+| Vorsilbe | Bedeutung | Beispiel |
+| по- | ein Gespräch führen | поговорить с другом |
+| до- / до- + -ся | ausreden / sich einigen | договориться о встрече |
+| у- | überreden | уговорить маму |
+| за- | anfangen zu sprechen | заговорить по-русски |
+| вы- | (schwieriges Wort) aussprechen | выговорить слово |
+| пере- | kurz besprechen | переговорить с шефом |
+| о- + -ся | sich versprechen | оговориться |
+| про- + -ся | sich verplappern | проговориться |
+- Нам надо {поговорить|договориться,уговорить,заговорить}.	Wir müssen reden.	по- = ein Gespräch führen (Perfektiv).
+- Мы {договорились|оговорились,проговорились,заговорились} встретиться в семь.	Wir haben ausgemacht, uns um sieben zu treffen.	до- + -ся = sich einigen, verabreden.
+- Я {уговорила|договорила,заговорила,выговорила} маму купить собаку.	Ich habe Mama überredet, einen Hund zu kaufen.	у- = überreden.
+- Ребёнок {заговорил|уговорил,договорил,выговорил} в год.	Das Kind fing mit einem Jahr an zu sprechen.	за- = anfangen zu sprechen.
+- Я не могу {выговорить|уговорить,договорить,заговорить} это слово.	Ich kann dieses Wort nicht aussprechen.	вы- = (ein schwieriges Wort) aussprechen.
+- Дай мне {договорить|уговорить,выговорить,заговорить}!	Lass mich ausreden!	до- = zu Ende sprechen.
+- Извините, я {оговорился|договорился,уговорился,заговорился}.	Entschuldigung, ich habe mich versprochen.	о- + -ся = sich versprechen.
+- Он случайно {проговорился|оговорился,договорился,заговорился} о сюрпризе.	Er hat sich aus Versehen wegen der Überraschung verplappert.	про- + -ся = sich verplappern.
+- Мы так {заговорились|договорились,проговорились,оговорились}, что забыли про время.	Wir haben uns so verquatscht, dass wir die Zeit vergessen haben.	за- + -ся = sich verquatschen.
+- Мне нужно {переговорить|уговорить,выговорить,заговорить} с начальником.	Ich muss das noch kurz mit dem Chef besprechen.	пере- = kurz besprechen.
+## читать – lesen
+прочитать ist der Perfektiv (ganz gelesen), почитать heißt „ein bisschen lesen“. Mit -ся entstehen Verben wie „sich festlesen“.
+на- + -ся bedeutet „sehr viel, bis es reicht“: начитаться статей = zu viele Artikel lesen.
+| Vorsilbe | Bedeutung | Beispiel |
+| про- | ganz lesen | прочитать книгу |
+| по- | ein bisschen lesen | почитать перед сном |
+| пере- | noch einmal lesen | перечитать письмо |
+| до- | zu Ende lesen | дочитать роман |
+| за- | (offiziell) vorlesen | зачитать приказ |
+| за- + -ся | sich festlesen | зачитаться |
+| на- + -ся | sehr viel lesen | начитаться статей |
+| в- + -ся | sich genau einlesen | вчитаться в текст |
+- Я {прочитала|почитала,зачитала,начиталась} эту книгу за один день.	Ich habe dieses Buch an einem Tag gelesen.	про- = ganz lesen (Perfektiv).
+- Перед сном я люблю немного {почитать|прочитать,перечитать,зачитать}.	Vor dem Schlafen lese ich gern ein bisschen.	по- = ein bisschen lesen.
+- Я {перечитала|почитала,зачитала,дочитала} его письмо три раза.	Ich habe seinen Brief dreimal gelesen.	пере- = noch einmal lesen.
+- Я никак не могу {дочитать|почитать,зачитать,вчитаться} этот роман.	Ich schaffe es einfach nicht, diesen Roman fertig zu lesen.	до- = zu Ende lesen.
+- Директор {зачитал|перечитал,почитал,дочитал} приказ.	Der Direktor hat die Anordnung vorgelesen.	за- = (offiziell, laut) vorlesen.
+- Я так {зачиталась|начиталась,вчиталась,дочиталась}, что проехала свою остановку.	Ich war so ins Lesen vertieft, dass ich meine Haltestelle verpasst habe.	за- + -ся = sich festlesen.
+- Он {начитался|зачитался,дочитался,вчитался} статей и теперь боится летать.	Er hat zu viele Artikel gelesen und hat jetzt Flugangst.	на- + -ся + Genitiv = sehr viel (zu viel) lesen.
+- {Вчитайся|Зачитайся,Начитайся,Дочитайся} в условие задачи!	Lies die Aufgabe ganz genau!	в- + -ся = sich genau einlesen.
+- Ты уже {прочитал|почитал,зачитал,начитал} моё сообщение?	Hast du meine Nachricht schon gelesen?	про- = ganz gelesen.
+- Перед экзаменом я {перечитала|зачитала,начитала,вчитала} все конспекты.	Vor der Prüfung habe ich alle Mitschriften noch einmal gelesen.	пере- = noch einmal lesen (wiederholen).
+## ставить – stellen
+поставить ist der Perfektiv: hinstellen. Mit anderen Vorsilben bekommt ставить ganz neue Bedeutungen: liefern, vorstellen, zwingen.
+представить себе heißt „sich vorstellen, sich ausmalen“, заставить себя „sich zwingen“.
+| Vorsilbe | Bedeutung | Beispiel |
+| по- | hinstellen | поставить цветы |
+| пере- | umstellen | переставить мебель |
+| до- | liefern | доставить заказ |
+| пред- | vorstellen | представить друга |
+| за- | zwingen | заставить убраться |
+| со- | zusammenstellen | составить список |
+| вы- | ausstellen | выставить картины |
+- {Поставь|Переставь,Доставь,Заставь} цветы в воду.	Stell die Blumen ins Wasser.	по- = hinstellen (Perfektiv).
+- Мы {переставили|представили,заставили,составили} мебель в гостиной.	Wir haben die Möbel im Wohnzimmer umgestellt.	пере- = umstellen.
+- Заказ {доставят|представят,заставят,переставят} завтра утром.	Die Bestellung wird morgen früh geliefert.	до- = liefern (bis ans Ziel bringen).
+- Разреши {представить|доставить,заставить,переставить} тебе мою девушку.	Darf ich dir meine Freundin vorstellen?	пред- = vorstellen.
+- Мама {заставила|представила,доставила,составила} меня убрать комнату.	Mama hat mich gezwungen, das Zimmer aufzuräumen.	за- = zwingen.
+- Давай {составим|заставим,доставим,представим} список покупок.	Lass uns eine Einkaufsliste machen.	со- = zusammenstellen.
+- Художник впервые {выставил|заставил,составил,доставил} свои картины в Вене.	Der Maler hat seine Bilder zum ersten Mal in Wien ausgestellt.	вы- = ausstellen.
+- Можешь себе {представить|составить,заставить,доставить}?	Kannst du dir das vorstellen?	представить себе = sich vorstellen.
+- Будильник надо {поставить|составить,заставить,представить} на шесть.	Der Wecker muss auf sechs gestellt werden.	по- = (den Wecker) stellen.
+- Я не могу {заставить|представить,составить,доставить} себя встать рано.	Ich kann mich nicht zwingen, früh aufzustehen.	заставить себя = sich zwingen.

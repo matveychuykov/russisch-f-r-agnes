@@ -1,4 +1,4 @@
-"""Builds <site-dir>/grammar.json from tools/grammar.txt and <site-dir>/pronouns.json from tools/pronouns.txt
+"""Builds <site-dir>/grammar.json from tools/grammar.txt <site-dir>/pronouns.json from tools/pronouns.txt and <site-dir>/prefixes.json from tools/prefixes.txt
 (see the header of grammar.txt for the format).
 Usage: python3 tools/build_grammar.py <site-dir> <path-to-russian-dictionary>   (the dictionary adds stress marks)"""
 import json, os, re, sys
@@ -8,7 +8,7 @@ import stress
 out_dir = sys.argv[1]
 stress.load(sys.argv[2])
 st = stress.text
-LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'P']
+LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'P', 'V']
 
 def build(src, dst):
     topics, problems, lvl = [], [], None
@@ -54,4 +54,5 @@ def build(src, dst):
     print(f'{dst}: {len(topics)} topics, {sum(len(t["ex"]) for t in topics)} exercises', file=sys.stderr)
 
 build('grammar.txt', 'grammar.json')
+build('prefixes.txt', 'prefixes.json')
 build('pronouns.txt', 'pronouns.json')
