@@ -44,11 +44,11 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .hd p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#gcount{white-space:normal}
 .pill.acc i{position:absolute;top:5px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--ok);display:none}
 .pill.acc.on i{display:block}
-.pill.acc .uav{display:none;width:22px;height:22px;place-items:center;font-size:19px;line-height:1;border-radius:50%;overflow:hidden}.pill.acc .uav img,#accd .pic img{width:100%;height:100%;object-fit:cover;display:block}.pill.acc.hasav svg{display:none}.pill.acc.hasav .uav{display:grid}
+.pill.acc .uav{display:none;width:22px;height:22px;place-items:center;font-size:19px;line-height:1;border-radius:50%;overflow:hidden}.pill.acc .uav img,#accd .upic img{width:100%;height:100%;object-fit:cover;display:block}.pill.acc.hasav svg{display:none}.pill.acc.hasav .uav{display:grid}
 .pill.acc.haspic{padding:0;width:37px;height:37px;justify-content:center}.pill.acc.haspic .uav{width:37px;height:37px}
-#accd h2 .pic{display:inline-block;width:34px;height:34px;border-radius:50%;overflow:hidden;vertical-align:-8px;margin-right:6px}
+#accd h2 .upic{display:inline-block;width:34px;height:34px;border-radius:50%;overflow:hidden;vertical-align:-8px;margin-right:6px}
 #accd .avs .up{margin:0;width:44px;height:44px;border-radius:12px;border:2px dashed var(--sep);background:var(--card);box-sizing:border-box}
-#accd .avs .pic,#accd .avs .up{padding:0;overflow:hidden;display:grid;place-items:center;cursor:pointer}#accd .avs .up{font-size:20px}
+#accd .avs .upic,#accd .avs .up{padding:0;overflow:hidden;display:grid;place-items:center;cursor:pointer}#accd .avs .up{font-size:20px}
 #accd .tabs{display:flex;background:var(--card);border-radius:14px;padding:4px;margin:4px 0 6px}
 #accd .tabs button{flex:1;border:0;background:none;color:var(--mut);font-weight:700;font-size:16px;min-height:40px;border-radius:11px}
 #accd .tabs .on{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0/.12)}
@@ -58,7 +58,7 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 #accd .avs button{font-size:24px;width:44px;height:44px;border-radius:12px;border:2px solid transparent;background:var(--card)}
 #accd .avs .on{border-color:var(--acc)}
 #accd input#accemo{width:56px;height:56px;margin:0!important;padding:0!important;text-align:center;font-size:28px!important;border:2px dashed var(--sep)!important;border-radius:14px!important;flex:none}#accd input#accemo.on{border:2px solid var(--acc)!important}
-#accd .avs .up,#accd .avs .pic{width:56px;height:56px;border-radius:14px}#accd .avs .up{font-size:24px}
+#accd .avs .up,#accd .avs .upic{width:56px;height:56px;border-radius:14px}#accd .avs .up{font-size:24px}
 #accd hr{border:0;border-top:1px solid var(--sep);margin:16px 0 4px}
 #accd{border:0;border-radius:20px;padding:22px;max-height:88vh;overflow:auto;overscroll-behavior:contain;width:min(92vw,400px);background:var(--bg);color:var(--ink);box-shadow:0 10px 40px rgb(0 0 0/.25)}
 #accd::backdrop{background:rgb(0 0 0/.35)}
@@ -555,7 +555,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='5702bacb';
+const PV='efe78a95';
 const DV='47c26722';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -892,10 +892,10 @@ function renderAcc0(){
  const em=`<input id="acce" type="email" inputmode="email" autocomplete="email" placeholder="deine@email.at" aria-label="E-Mail-Adresse">`;
  if(AU&&accView==='reset'){b.innerHTML=`<h2>Neues Passwort</h2><p class="note">Du bist angemeldet. Leg jetzt ein neues Passwort fest.</p>${pw('accp','Neues Passwort (mind. 6 Zeichen)','new-password')}${msg}
   <div class="btns"><button data-acc="close">Später</button><button class="main" data-acc="setpw"${dis}>Speichern</button></div>`;return}
- if(AU){const pic=pendPic||S.pic;b.innerHTML=`<h2>${S.pic?`<span class="pic"><img src="${S.pic}" alt=""></span>`:AU.av?AU.av+' ':''}${esc(AU.name||'Konto')}</h2><p class="note">${esc(AU.email||'')}</p>
+ if(AU){const pic=pendPic||S.pic;b.innerHTML=`<h2>${S.pic?`<span class="upic"><img src="${S.pic}" alt=""></span>`:AU.av?AU.av+' ':''}${esc(AU.name||'Konto')}</h2><p class="note">${esc(AU.email||'')}</p>
   <p class="note">${accMsg?esc(accMsg):t?`Fortschritt synchronisiert um ${t}.`:'Wird synchronisiert …'}</p>
   <hr><label for="accn">Name</label><input id="accn" type="text" autocomplete="nickname" maxlength="30" value="${esc(AU.name||'')}" placeholder="Wie sollen wir dich nennen?">
-  <label>Bild – eigenes Foto oder ein Emoji</label><div class="avs"><label class="up" title="Eigenes Foto" aria-label="Eigenes Foto wählen">📷<input type="file" id="accf" accept="image/*" hidden></label>${pic?`<button data-av="pic" class="pic${selAv==='pic'?' on':''}" aria-label="Eigenes Foto"><img src="${pic}" alt=""></button>`:''}<input id="accemo" type="text" maxlength="16" autocomplete="off" placeholder="🙂" value="${selAv&&selAv!=='pic'?selAv:''}" aria-label="Beliebiges Emoji" class="${selAv&&selAv!=='pic'?'on':''}"></div>
+  <label>Bild – eigenes Foto oder ein Emoji</label><div class="avs"><label class="up" title="Eigenes Foto" aria-label="Eigenes Foto wählen">📷<input type="file" id="accf" accept="image/*" hidden></label>${pic?`<button data-av="pic" class="upic${selAv==='pic'?' on':''}" aria-label="Eigenes Foto"><img src="${pic}" alt=""></button>`:''}<input id="accemo" type="text" maxlength="16" autocomplete="off" placeholder="🙂" value="${selAv&&selAv!=='pic'?selAv:''}" aria-label="Beliebiges Emoji" class="${selAv&&selAv!=='pic'?'on':''}"></div>
   <p class="note">📷 für ein Foto, oder tipp ins Feld ein beliebiges Emoji von deiner Tastatur.</p>
   <div class="btns"><button class="main" data-acc="prof"${dis}>Profil speichern</button></div>
   ${kbSet()}
