@@ -156,6 +156,13 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 #upd[hidden]{display:none}
 #gv{position:fixed;inset:0;background:var(--bg);z-index:9;overflow:auto}
 #gv[hidden]{display:none}
+#rv{position:fixed;inset:0;background:var(--bg);z-index:9;overflow:auto;overflow-x:hidden;--c:var(--acc)}#rv[hidden]{display:none}
+#rvc{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}#rvb{border:0;background:none;color:var(--acc);font-weight:600;font-size:17px;min-height:44px;padding:0}
+.rtx{display:grid;gap:4px;margin-top:6px}.rs{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;margin:0 -10px;border-radius:12px;font-size:19px;line-height:1.55;color:var(--ink)}
+.rs:active{background:var(--card)}.rs{font-weight:400}.rs .rde{display:none;font-size:15px;font-weight:400;color:var(--mut);margin-top:2px}.rs.open .rde,.rtx.alltr .rs .rde{display:block}
+.rs b{color:var(--acc);font-weight:700;background:color-mix(in srgb,var(--acc) 10%,transparent);border-radius:5px;padding:0 2px}
+.rtools{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}.rtools button{border:0;background:var(--card);color:var(--ink);font-weight:700;font-size:15px;border-radius:12px;padding:10px 14px;min-height:44px}
+.rmine{margin:4px 0 12px;font-size:15px;color:var(--mut)}.rmine b{color:var(--acc)}
 #gvc{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
 #gvb{border:0;background:none;color:var(--c);font-weight:600;font-size:17px;min-height:44px;padding:0}
 .gt{font-size:clamp(28px,7vw,38px);margin:10px 0 14px}
@@ -358,6 +365,7 @@ body.ownkb #kbt{display:none}
 <button id="upd" hidden>Neue Version da – tippen zum Aktualisieren</button>
 <div id="dk" class="sheet" hidden><div><div class="sh"><span>Russische Tastatur</span><button id="dkx">Fertig</button></div><div id="dkb"></div></div></div>
 
+<div id="rv" hidden><div class="in wvh"><button id="rvb">‹ Zurück</button></div><div id="rvc" class="in"></div></div>
 <div id="gv" hidden><div class="in wvh"><button id="gvb">‹ Grammatik</button></div><div id="gvc" class="in"></div></div>
 <div id="wv" hidden><div class="in wvh"><button id="wvb">‹ Zurück</button></div><div id="wvc" class="in"></div></div>
 
@@ -539,8 +547,8 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='4109cde1';
-const DV='ea0f362e';
+const PV='fabb602f';
+const DV='47c26722';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1216,6 +1224,39 @@ function learnCard(w){
  ${lFlip?`<div class="fcb"><button class="no" data-lans="0" aria-label="Falsch – bleibt hier">✕</button><button class="spk" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button><button class="yes" data-lans="1" aria-label="Richtig – nach Kann ich schon">✓</button></div><p class="note" style="text-align:center">✓ wandert nach Kann ich schon, ✕ bleibt hier</p>`
   :`<div class="fcb"><button class="no" data-lend style="font-size:16px">Beenden</button></div>`}</div>`;
 }
+// ---- reading texts (texts.json, built from tools/texts.txt): texts with the most words from „Allgemein“ first ----
+let TX=null,rvText=null;const rv=$('#rv'),rvc=$('#rvc');
+const txMine=t=>{const m=new Set();for(const ks of Object.values(t.w))for(const k of ks)if(S.saved.includes(k))m.add(k);return [...m]};
+const LVO=['A1','A2','B1','B2','C1','C2'];
+async function openTexts(){
+ rv.hidden=false;document.body.style.overflow='hidden';rvText=null;
+ if(!TX){rvc.innerHTML='<p class="empty">Wird geladen …</p>';try{TX=await (await fetch('texts.json?v='+DV)).json()}catch(e){rvc.innerHTML='<p class="empty">Texte konnten nicht geladen werden.</p>';return}}
+ renderTexts();
+}
+function renderTexts(){
+ rv.scrollTop=0;
+ if(rvText){const t=rvText,mine=txMine(t),slow=/^A/.test(t.lvl)||t.lvl==='B1';
+  const hl=ru=>esc(ru).replace(/[А-Яа-яЁё́]+(?:-[А-Яа-яЁё́]+)?/g,w=>{const ks=t.w[w.replace(/́/g,'').toLowerCase().replace(/ё/g,'е')];return ks&&ks.some(k=>S.saved.includes(k))?`<b>${w}</b>`:w});
+  rvc.innerHTML=`<div class="wmeta" style="margin-top:4px"><span class="lv lv-${t.lvl}">${t.lvl}</span><span>Lesetext</span></div><h2 class="wbig gt">${esc(t.title)}</h2>
+   ${mine.length?`<p class="rmine">Deine Wörter: <b>${mine.map(esc).join(', ')}</b></p>`:''}
+   <div class="rtools"><button data-rall>▶ Alles vorlesen</button><button data-rtr>Übersetzung ${rvc.querySelector('.alltr')?'aus':'an'}</button></div>
+   <p class="hint">Tipp auf einen Satz für die Übersetzung und zum Anhören.</p>
+   <div class="rtx">${t.s.map(([ru,de],i)=>`<button class="rs" data-rs="${i}">${hl(ru)}<span class="rde">${esc(de)}</span></button>`).join('')}</div>`;
+  rvc.dataset.slow=slow?1:'';return}
+ const rows=TX.map(t=>({t,m:txMine(t)})).sort((a,b)=>b.m.length-a.m.length||LVO.indexOf(a.t.lvl)-LVO.indexOf(b.t.lvl));
+ const row=({t,m})=>`<button class="row" data-rt="${t.id}"><span class="lv lv-${t.lvl}" style="margin-right:4px">${t.lvl}</span><div><b>${esc(t.title)}</b><small>${m.length?`${m.length} ${m.length===1?'Wort aus deiner Liste':'Wörter aus deiner Liste'}: ${esc(m.slice(0,4).join(', '))}${m.length>4?' …':''}`:`${t.s.length} Sätze`}</small></div>${chev}</button>`;
+ const withW=rows.filter(r=>r.m.length),rest=rows.filter(r=>!r.m.length);
+ rvc.innerHTML=`<h2 class="wbig gt">Texte lesen</h2><p class="gp">Kurze Texte von A1 bis B2. Oben stehen die Texte mit den meisten Wörtern aus deiner Liste „Allgemein“ – im Text sind sie markiert.</p>
+  ${withW.length?`<section class="card unit"><div class="rows">${withW.map(row).join('')}</div></section>`:'<p class="hint">In keinem Text kommt eins deiner Wörter vor – merk dir mehr Wörter oder lies einfach los.</p>'}
+  ${rest.length?`<h3 class="wsec">Weitere Texte</h3><section class="card unit"><div class="rows">${rest.map(row).join('')}</div></section>`:''}`;
+}
+$('#rvb').onclick=()=>{if(rvText){rvText=null;renderTexts()}else{rv.hidden=true;document.body.style.overflow='';speechSynthesis?.cancel?.()}};
+rvc.onclick=e=>{
+ const r=e.target.closest('[data-rt]');if(r){rvText=TX.find(t=>t.id===r.dataset.rt);return renderTexts()}
+ const sb=e.target.closest('[data-rs]');if(sb){sb.classList.toggle('open');if(sb.classList.contains('open'))say(rvText.s[+sb.dataset.rs][0],rvc.dataset.slow?.65:.85);return}
+ if(e.target.closest('[data-rtr]')){const x=rvc.querySelector('.rtx');x.classList.toggle('alltr');e.target.closest('[data-rtr]').textContent='Übersetzung '+(x.classList.contains('alltr')?'aus':'an');return}
+ if(e.target.closest('[data-rall]'))say(rvText.s.map(x=>x[0]).join(' '),rvc.dataset.slow?.65:.85);
+};
 function learnClick(e){
  if(e.target.closest('[data-lstart]')){lSess={n:S.learn.length,i:0,ok:0};lFlip=false;renderSaved();return true}
  if(e.target.closest('[data-lend]')){lSess=null;lFlip=false;renderSaved();return true}
@@ -1246,10 +1287,10 @@ function renderSaved(){
  if(!D||!D.length){loadDict();$('#saved').innerHTML='<p class="empty">Wird geladen …</p>';return}
  const list=S[c].map(k=>D[DK.get(k)-1]).filter(Boolean);
  if(c==='learn'&&lSess){$('#saved').innerHTML=seg+learnCard(list[0]);return}
- if(c==='learn'){$('#saved').innerHTML=seg+`<div class="card prac"><div><b>Möchte ich lernen · üben</b><small>Karten: Wort ansehen, umdrehen, ✓ gewusst oder ✕ noch nicht</small></div><button data-lstart>Üben</button></div><ul class="list">${list.map(w=>wrow(w)).join('')}</ul>`;return}
- $('#saved').innerHTML=seg+(list.length>=3?`<div class="card prac"><div><b>${lab} · üben</b><small>${Math.min(5,list.length)} Wörter: Bedeutung, schreiben, Formen und ein Satz pro Wort</small></div><button id="prac">Üben</button></div>`:`<p class="hint">Ab 3 gemerkten Wörtern kannst du sie hier üben.</p>`)+`<ul class="list">${list.map(w=>wrow(w)).join('')}</ul>`;
+  if(c==='learn'){$('#saved').innerHTML=seg+`<div class="card prac"><div><b>Möchte ich lernen · üben</b><small>Karten: Wort ansehen, umdrehen, ✓ gewusst oder ✕ noch nicht</small></div><button data-lstart>Üben</button></div><ul class="list">${list.map(w=>wrow(w)).join('')}</ul>`;return}
+ $('#saved').innerHTML=seg+(c==='saved'&&list.length?`<div class="card prac"><div><b>Texte lesen</b><small>Kurze Texte, in denen deine Wörter vorkommen</small></div><button data-texts>Lesen</button></div>`:'')+(list.length>=3?`<div class="card prac"><div><b>${lab} · üben</b><small>${Math.min(5,list.length)} Wörter: Bedeutung, schreiben, Formen und ein Satz pro Wort</small></div><button id="prac">Üben</button></div>`:`<p class="hint">Ab 3 gemerkten Wörtern kannst du sie hier üben.</p>`)+`<ul class="list">${list.map(w=>wrow(w)).join('')}</ul>`;
 }
-$('#saved').onclick=e=>{if(learnClick(e))return;const rm=e.target.closest('[data-erm]');if(rm)return removeErrWord(+rm.dataset.erm);const er=e.target.closest('[data-err]');if(er)return practiceErr(er.dataset.err);const sc=e.target.closest('[data-sc]');if(sc){lSess=null;S.scat=sc.dataset.sc;if(S.scat!=='err')S.wcat=S.scat;save();return renderSaved()}const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const b=e.target.closest('[data-s]');if(b)return say(b.dataset.s);if(e.target.closest('#prac'))return practiceSaved(e.target.closest('#prac'));
+$('#saved').onclick=e=>{if(learnClick(e))return;if(e.target.closest('[data-texts]'))return openTexts();const rm=e.target.closest('[data-erm]');if(rm)return removeErrWord(+rm.dataset.erm);const er=e.target.closest('[data-err]');if(er)return practiceErr(er.dataset.err);const sc=e.target.closest('[data-sc]');if(sc){lSess=null;S.scat=sc.dataset.sc;if(S.scat!=='err')S.wcat=S.scat;save();return renderSaved()}const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const b=e.target.closest('[data-s]');if(b)return say(b.dataset.s);if(e.target.closest('#prac'))return practiceSaved(e.target.closest('#prac'));
  const w=e.target.closest('[data-w]');if(w)openWord(+w.dataset.w)};
 $('#chips').onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;lvl=b.dataset.lv;more=0;renderDict()};
 $('#t-learn').onclick=e=>{if(cardClick(e))return;const s=e.target.closest('[data-s]');if(s)return say(s.dataset.s,.65);const b=e.target.closest('button[data-l]');if(b&&!b.disabled)start(+b.dataset.l)};

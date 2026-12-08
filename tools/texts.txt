@@ -1,0 +1,313 @@
+# Kurze Lesetexte. "## Niveau | Titel" beginnt einen Text, dann je Zeile: russischer Satz<TAB>deutscher Satz.
+## A1 | Meine Familie
+Меня зовут Анна, я живу в Клагенфурте.	Ich heiße Anna und wohne in Klagenfurt.
+У меня большая семья.	Ich habe eine große Familie.
+Мой папа работает врачом, а мама учительница.	Mein Papa arbeitet als Arzt, und Mama ist Lehrerin.
+У меня есть брат и сестра.	Ich habe einen Bruder und eine Schwester.
+Брата зовут Макс, ему десять лет.	Mein Bruder heißt Max, er ist zehn Jahre alt.
+Сестра уже не живёт дома, она учится в Вене.	Meine Schwester wohnt nicht mehr zu Hause, sie studiert in Wien.
+В воскресенье мы все вместе обедаем.	Am Sonntag essen wir alle zusammen zu Mittag.
+## A1 | Mein Morgen
+Я встаю в семь часов.	Ich stehe um sieben Uhr auf.
+Сначала я пью кофе с молоком.	Zuerst trinke ich Kaffee mit Milch.
+Пото́м я ем хлеб с сыром.	Dann esse ich Brot mit Käse.
+В восемь я выхожу из дома.	Um acht gehe ich aus dem Haus.
+На работу я езжу на автобусе.	Zur Arbeit fahre ich mit dem Bus.
+Доро́га занимает двадцать минут.	Der Weg dauert zwanzig Minuten.
+Утром в автобусе я читаю или слушаю музыку.	Morgens im Bus lese ich oder höre Musik.
+## A1 | Im Café
+Сегодня я с подругой в кафе.	Heute bin ich mit einer Freundin im Café.
+Здесь очень уютно и тихо.	Hier ist es sehr gemütlich und ruhig.
+Я заказываю чай и кусок торта.	Ich bestelle einen Tee und ein Stück Torte.
+Подруга хочет кофе без сахара.	Meine Freundin möchte einen Kaffee ohne Zucker.
+Мы долго говорим о работе и о жизни.	Wir reden lange über die Arbeit und über das Leben.
+Пото́м я говорю: «Счёт, пожалуйста!»	Dann sage ich: „Die Rechnung, bitte!“
+Сегодня я плачу́ за нас обеих.	Heute zahle ich für uns beide.
+## A1 | Meine Wohnung
+Моя квартира небольшая, но светлая.	Meine Wohnung ist nicht groß, aber hell.
+В ней есть одна комната, кухня и ванная.	Sie hat ein Zimmer, eine Küche und ein Bad.
+В комнате стоя́т кровать, стол и шкаф.	Im Zimmer stehen ein Bett, ein Tisch und ein Schrank.
+На столе лежат мои книги.	Auf dem Tisch liegen meine Bücher.
+Из окна ви́дно го́ры.	Aus dem Fenster sieht man die Berge.
+Кухня маленькая, но я люблю готовить.	Die Küche ist klein, aber ich koche gern.
+Мне здесь хорошо.	Mir gefällt es hier.
+## A1 | Das Wetter
+Сегодня холодно и идёт снег.	Heute ist es kalt, und es schneit.
+Я надеваю тёплую куртку и шапку.	Ich ziehe eine warme Jacke und eine Mütze an.
+На улице много детей.	Draußen sind viele Kinder.
+Они играют в снегу́ и смеются.	Sie spielen im Schnee und lachen.
+Зимой в Кари́нтии часто солнце.	Im Winter scheint in Kärnten oft die Sonne.
+Летом здесь жарко, и все идут на озеро.	Im Sommer ist es hier heiß, und alle gehen an den See.
+Я больше люблю лето.	Ich mag den Sommer lieber.
+## A1 | Im Supermarkt
+В субботу я иду в магазин.	Am Samstag gehe ich einkaufen.
+Мне нужны молоко, я́йца и хлеб.	Ich brauche Milch, Eier und Brot.
+Ещё я покупаю яблоки и бананы.	Außerdem kaufe ich Äpfel und Bananen.
+Сыр сегодня очень дорогой.	Der Käse ist heute sehr teuer.
+Поэтому я беру только маленький кусок.	Deshalb nehme ich nur ein kleines Stück.
+На кассе я плачу́ картой.	An der Kasse zahle ich mit Karte.
+Всё вместе сто́ит двадцать евро.	Alles zusammen kostet zwanzig Euro.
+## A1 | Mein Freund Tom
+У меня есть хороший друг, его зовут Том.	Ich habe einen guten Freund, er heißt Tom.
+Том живёт рядом со мной.	Tom wohnt neben mir.
+Он высокий и очень весёлый.	Er ist groß und sehr lustig.
+Мы часто играем в футбол в парке.	Wir spielen oft im Park Fußball.
+Вечером мы иногда смотрим фильмы.	Abends schauen wir manchmal Filme.
+Том немного говорит по-русски.	Tom spricht ein bisschen Russisch.
+Я помогаю ему, а он помогает мне с немецким.	Ich helfe ihm, und er hilft mir mit Deutsch.
+## A1 | Am Wochenende
+В выходные я не работаю.	Am Wochenende arbeite ich nicht.
+В субботу я долго сплю.	Am Samstag schlafe ich lange.
+Пото́м я убираю квартиру и готовлю обед.	Dann räume ich die Wohnung auf und koche Mittagessen.
+Вечером ко мне приходят друзья.	Am Abend kommen Freunde zu mir.
+Мы едим пиццу и играем в и́гры.	Wir essen Pizza und spielen Spiele.
+В воскресенье я гуляю у озера.	Am Sonntag gehe ich am See spazieren.
+Это мой любимый день недели.	Das ist mein Lieblingstag der Woche.
+## A1 | Meine Katze
+У меня есть кошка, её зовут Му́рка.	Ich habe eine Katze, sie heißt Murka.
+Она серая и очень пушистая.	Sie ist grau und sehr flauschig.
+Му́рка любит спать на диване.	Murka schläft gern auf dem Sofa.
+Утром она будит меня очень рано.	Morgens weckt sie mich sehr früh.
+Она хочет есть и громко мяукает.	Sie will fressen und miaut laut.
+Когда я читаю, она сидит рядом.	Wenn ich lese, sitzt sie neben mir.
+Я очень люблю мою́ кошку.	Ich liebe meine Katze sehr.
+## A1 | In der Stadt
+Кла́генфурт — небольшой, но красивый город.	Klagenfurt ist eine kleine, aber schöne Stadt.
+В центре есть старая площадь и много кафе.	Im Zentrum gibt es einen alten Platz und viele Cafés.
+На площади стоит дракон.	Auf dem Platz steht ein Drache.
+Туристы любят его фотографировать.	Touristen fotografieren ihn gern.
+Недалеко от центра есть озеро.	Nicht weit vom Zentrum gibt es einen See.
+Туда можно доехать на велосипеде.	Dorthin kann man mit dem Fahrrad fahren.
+Мне нравится мой город.	Mir gefällt meine Stadt.
+## A2 | Ein Ausflug in die Berge
+В прошлую субботу мы поехали в го́ры.	Letzten Samstag sind wir in die Berge gefahren.
+Мы встали рано и взяли с собой бутерброды.	Wir sind früh aufgestanden und haben Brote mitgenommen.
+Доро́га наверх была длинной и трудной.	Der Weg nach oben war lang und anstrengend.
+Наверху было холодно, но вид был прекрасный.	Oben war es kalt, aber die Aussicht war wunderschön.
+Мы сидели на камнях и обедали.	Wir saßen auf den Steinen und aßen zu Mittag.
+Вниз мы спускались быстрее.	Nach unten ging es schneller.
+Вечером у меня болели но́ги, но я был счастлив.	Am Abend taten mir die Beine weh, aber ich war glücklich.
+## A2 | Beim Arzt
+Вчера утром у меня болела голова и горло.	Gestern Morgen hatte ich Kopf- und Halsschmerzen.
+Я позвонил на работу и сказал, что заболел.	Ich habe in der Arbeit angerufen und gesagt, dass ich krank bin.
+Пото́м я пошёл к врачу.	Dann bin ich zum Arzt gegangen.
+Врач посмотрел горло и измерил температуру.	Der Arzt hat in den Hals geschaut und Fieber gemessen.
+Он сказал, что это простуда.	Er sagte, es sei eine Erkältung.
+Мне нужно пить много чая и лежать дома.	Ich muss viel Tee trinken und zu Hause liegen.
+Через три дня мне стало лучше.	Nach drei Tagen ging es mir besser.
+## A2 | Ein Geburtstag
+В пятницу у моей мамы был день рождения.	Am Freitag hatte meine Mama Geburtstag.
+Мы с братом решили сделать ей сюрприз.	Mein Bruder und ich beschlossen, sie zu überraschen.
+Брат испёк торт, а я купила цветы.	Mein Bruder hat eine Torte gebacken, und ich habe Blumen gekauft.
+Когда мама пришла домой, все закричали: «С днём рождения!»	Als Mama nach Hause kam, riefen alle: „Alles Gute zum Geburtstag!“
+Она очень удивилась и даже заплакала от радости.	Sie war sehr überrascht und weinte sogar vor Freude.
+Мы пи́ли чай, ели торт и смотрели старые фотографии.	Wir tranken Tee, aßen Torte und schauten alte Fotos an.
+Это был очень тёплый вечер.	Es war ein sehr schöner Abend.
+## A2 | Mit dem Zug nach Wien
+На прошлой неделе я ездила в Вену на поезде.	Letzte Woche bin ich mit dem Zug nach Wien gefahren.
+Билет я купила заранее, поэтому он был недорогой.	Das Ticket habe ich im Voraus gekauft, deshalb war es günstig.
+Поезд шёл почти четыре часа.	Der Zug fuhr fast vier Stunden.
+Я смотрела в окно и читала книгу.	Ich schaute aus dem Fenster und las ein Buch.
+В Вене меня встретила подруга.	In Wien hat mich eine Freundin abgeholt.
+Мы гуляли по центру и зашли в старое кафе.	Wir spazierten durchs Zentrum und gingen in ein altes Café.
+Вечером я вернулась домой уста́вшая, но довольная.	Am Abend kam ich müde, aber zufrieden nach Hause.
+## A2 | Neue Arbeit
+Месяц назад я на́чал работать в новой фирме.	Vor einem Monat habe ich in einer neuen Firma angefangen.
+Офис находится недалеко от моего дома.	Das Büro ist nicht weit von meiner Wohnung.
+Мои коллеги очень дружелюбные.	Meine Kollegen sind sehr freundlich.
+В первый день я немного волновался.	Am ersten Tag war ich ein bisschen aufgeregt.
+Но начальник мне всё объяснил и показал.	Aber der Chef hat mir alles erklärt und gezeigt.
+Теперь я уже знаю, что и как делать.	Jetzt weiß ich schon, was ich wie machen muss.
+Мне нравится эта работа, хотя она непростая.	Mir gefällt diese Arbeit, obwohl sie nicht einfach ist.
+## A2 | Russisch lernen
+Я учу русский язык уже полгода.	Ich lerne schon seit einem halben Jahr Russisch.
+Сначала мне было трудно читать русские буквы.	Am Anfang fiel es mir schwer, die russischen Buchstaben zu lesen.
+Теперь я читаю медленно, но понимаю много слов.	Jetzt lese ich langsam, aber ich verstehe viele Wörter.
+Каждый день я учу десять новых слов.	Jeden Tag lerne ich zehn neue Wörter.
+Больше всего мне нравится смотреть русские мультфильмы.	Am liebsten schaue ich russische Zeichentrickfilme.
+Иногда я разговариваю с другом по-русски.	Manchmal spreche ich mit einem Freund Russisch.
+Он говорит, что у меня хорошее произношение.	Er sagt, dass ich eine gute Aussprache habe.
+## A2 | Am See
+Летом мы почти каждый день ходили на озеро.	Im Sommer gingen wir fast jeden Tag an den See.
+Вода была тёплая и очень чистая.	Das Wasser war warm und sehr sauber.
+Мы плавали, загорали и играли в волейбол.	Wir schwammen, sonnten uns und spielten Volleyball.
+Иногда мы брали лодку и плы́ли на другой берег.	Manchmal nahmen wir ein Boot und fuhren ans andere Ufer.
+Там было тихо и почти не было людей.	Dort war es ruhig und es gab fast keine Menschen.
+Вечером мы ели мороженое и смотрели на закат.	Am Abend aßen wir Eis und schauten den Sonnenuntergang an.
+Я уже скучаю по лету.	Ich vermisse den Sommer schon.
+## A2 | Ein verlorener Schlüssel
+Вчера вечером я не могла найти ключи.	Gestern Abend konnte ich meine Schlüssel nicht finden.
+Я искала их в сумке, в карманах и в машине.	Ich suchte sie in der Tasche, in den Taschen und im Auto.
+Их нигде не было.	Sie waren nirgends.
+Я позвонила соседке, у неё есть запасной ключ.	Ich rief meine Nachbarin an, sie hat einen Ersatzschlüssel.
+Она открыла дверь, и я наконец вошла домой.	Sie sperrte die Tür auf, und ich kam endlich hinein.
+А утром я нашла ключи — они были в холодильнике!	Und am Morgen fand ich die Schlüssel – sie waren im Kühlschrank!
+Мы долго смеялись над этим.	Wir haben lange darüber gelacht.
+## A2 | Ein Abend im Kino
+В пятницу мы с друзьями пошли в кино.	Am Freitag bin ich mit Freunden ins Kino gegangen.
+Мы долго не могли выбрать фильм.	Wir konnten uns lange nicht für einen Film entscheiden.
+В конце концов мы посмотрели новую комедию.	Schließlich haben wir eine neue Komödie angeschaut.
+Фильм был смешной, весь зал смеялся.	Der Film war lustig, der ganze Saal lachte.
+После кино мы зашли в бар недалеко.	Nach dem Kino gingen wir in eine Bar in der Nähe.
+Там мы обсуждали фильм и пи́ли лимонад.	Dort sprachen wir über den Film und tranken Limonade.
+Домой я вернулся только в полночь.	Nach Hause kam ich erst um Mitternacht.
+## A2 | Kochen mit Oma
+Моя бабушка прекрасно готовит.	Meine Oma kocht wunderbar.
+Вчера она научила меня делать борщ.	Gestern hat sie mir beigebracht, Borschtsch zu machen.
+Сначала мы наре́зали свёклу, морковь и картошку.	Zuerst haben wir Rote Bete, Karotten und Kartoffeln geschnitten.
+Пото́м всё долго варили в большой кастрюле.	Dann haben wir alles lange in einem großen Topf gekocht.
+В конце бабушка добавила чеснок и зелень.	Am Ende gab Oma Knoblauch und Kräuter dazu.
+Борщ мы ели со сметаной и чёрным хлебом.	Den Borschtsch aßen wir mit Sauerrahm und Schwarzbrot.
+Получилось очень вкусно, почти как у бабушки.	Er ist sehr gut geworden, fast wie bei Oma.
+## B1 | Umzug in eine neue Stadt
+Два года назад я переехала из Москвы в Австрию.	Vor zwei Jahren bin ich von Moskau nach Österreich gezogen.
+Первые месяцы были непростыми: я почти никого не знала.	Die ersten Monate waren nicht leicht: Ich kannte fast niemanden.
+Кроме того, мне пришлось быстро учить немецкий.	Außerdem musste ich schnell Deutsch lernen.
+Постепенно я нашла работу и новых друзей.	Nach und nach fand ich Arbeit und neue Freunde.
+Больше всего меня удивило, как здесь спокойно и чисто.	Am meisten hat mich überrascht, wie ruhig und sauber es hier ist.
+Иногда я скучаю по большому городу и по родным.	Manchmal vermisse ich die Großstadt und meine Familie.
+Но теперь я чувствую себя здесь как дома.	Aber jetzt fühle ich mich hier wie zu Hause.
+## B1 | Ein Gespräch über Hobbys
+Недавно коллега спросил меня, чем я занимаюсь в свободное время.	Neulich hat mich ein Kollege gefragt, was ich in meiner Freizeit mache.
+Я рассказала, что люблю фотографировать природу.	Ich erzählte, dass ich gern die Natur fotografiere.
+Оказалось, что он тоже увлекается фотографией.	Es stellte sich heraus, dass er sich auch für Fotografie begeistert.
+Мы договорились в выходные поехать вместе на озеро.	Wir haben vereinbart, am Wochenende zusammen an den See zu fahren.
+Погода была отличная, и мы сделали много красивых снимков.	Das Wetter war ausgezeichnet, und wir haben viele schöne Aufnahmen gemacht.
+Теперь мы иногда показываем друг другу свои фотографии.	Jetzt zeigen wir uns manchmal gegenseitig unsere Fotos.
+Так у меня появился новый друг.	So habe ich einen neuen Freund gefunden.
+## B1 | Online einkaufen
+Раньше я всегда покупала одежду в магазинах.	Früher habe ich Kleidung immer im Geschäft gekauft.
+Теперь я всё чаще заказываю вещи через интернет.	Jetzt bestelle ich immer öfter Sachen im Internet.
+Это удобно: не нужно никуда ехать и стоять в очереди.	Das ist bequem: Man muss nirgendwo hinfahren und nicht anstehen.
+Но есть и минусы.	Aber es gibt auch Nachteile.
+Иногда вещь на фото выглядит лучше, чем в жизни.	Manchmal sieht eine Sache auf dem Foto besser aus als in Wirklichkeit.
+Недавно мне прислали куртку не того размера.	Neulich hat man mir eine Jacke in der falschen Größe geschickt.
+Пришлось отправлять её обратно и ждать ещё неделю.	Ich musste sie zurückschicken und noch eine Woche warten.
+## B1 | Ein Wochenende in Ljubljana
+В мае мы решили провести выходные в Любляне.	Im Mai beschlossen wir, das Wochenende in Ljubljana zu verbringen.
+Из Кла́генфурта туда можно доехать всего за полтора часа.	Von Klagenfurt kommt man in nur eineinhalb Stunden hin.
+Город оказался маленьким, уютным и очень зелёным.	Die Stadt war klein, gemütlich und sehr grün.
+Мы гуляли вдоль реки́ и поднимались к старой крепости.	Wir gingen am Fluss entlang und stiegen zur alten Burg hinauf.
+На рынке мы попробовали местный сыр и мёд.	Auf dem Markt haben wir einheimischen Käse und Honig probiert.
+Вечером на набережной играли уличные музыканты.	Am Abend spielten Straßenmusiker am Ufer.
+Мы обязательно вернёмся туда ещё раз.	Wir fahren auf jeden Fall noch einmal hin.
+## B1 | Gesund leben
+В последнее время я стараюсь вести́ более здоровый образ жизни.	In letzter Zeit versuche ich, gesünder zu leben.
+Я меньше сижу за компьютером и больше хожу пешком.	Ich sitze weniger am Computer und gehe mehr zu Fuß.
+Два раза в неделю я хожу в бассейн.	Zweimal pro Woche gehe ich ins Schwimmbad.
+Я также перестала пить сладкие напитки.	Ich habe auch aufgehört, süße Getränke zu trinken.
+Сначала было тяжело, особенно без шоколада.	Am Anfang war es schwer, besonders ohne Schokolade.
+Зато теперь я лучше сплю и реже устаю.	Dafür schlafe ich jetzt besser und bin seltener müde.
+Главное — не бросать и не ругать себя за ошибки.	Das Wichtigste ist, nicht aufzugeben und sich nicht für Fehler zu beschimpfen.
+## B1 | Ein Missverständnis
+Когда я только начинал учить русский, со мной произошла смешная история.	Als ich gerade anfing, Russisch zu lernen, ist mir eine lustige Geschichte passiert.
+В ресторане я хотел заказать рыбу.	Im Restaurant wollte ich Fisch bestellen.
+Но вместо «рыбу» я сказал «рубль».	Aber statt „Fisch“ sagte ich „Rubel“.
+Официант долго смотрел на меня и не понимал.	Der Kellner schaute mich lange an und verstand nicht.
+Пото́м я показал пальцем на меню, и он засмеялся.	Dann zeigte ich mit dem Finger auf die Speisekarte, und er lachte.
+С тех пор я внима́тельнее произношу новые слова.	Seitdem spreche ich neue Wörter aufmerksamer aus.
+Но рыбу я с тех пор заказываю очень уверенно!	Aber Fisch bestelle ich seitdem sehr selbstbewusst!
+## B1 | Mein Handy
+Без телефона я уже не представляю свою жизнь.	Ohne Handy kann ich mir mein Leben nicht mehr vorstellen.
+Утром меня будит будильник на телефоне.	Morgens weckt mich der Wecker am Handy.
+В автобусе я читаю новости и отвечаю на сообщения.	Im Bus lese ich Nachrichten und beantworte Mitteilungen.
+С его помощью я плачу́, покупаю билеты и учу языки.	Damit zahle ich, kaufe Tickets und lerne Sprachen.
+Но иногда я замечаю, что трачу на него слишком много времени.	Aber manchmal merke ich, dass ich zu viel Zeit damit verbringe.
+Поэтому по воскресеньям я стараюсь его выключать.	Deshalb versuche ich, es sonntags auszuschalten.
+В такие дни я больше гуляю и разговариваю с людьми.	An solchen Tagen gehe ich mehr spazieren und rede mit Menschen.
+## B1 | Ein Abend mit Gästen
+В субботу к нам пришли гости — друзья из университета.	Am Samstag kamen Gäste zu uns – Freunde von der Uni.
+Мы готовились весь день: убирали квартиру и готовили ужин.	Wir haben uns den ganzen Tag vorbereitet: die Wohnung aufgeräumt und Abendessen gekocht.
+Каждый принёс что́-нибудь с собой: салат, вино или десерт.	Jeder hat etwas mitgebracht: Salat, Wein oder Nachtisch.
+Мы вспоминали, как вместе сдавали экзамены.	Wir erinnerten uns daran, wie wir zusammen Prüfungen gemacht haben.
+Оказалось, что многие уже работают по специальности.	Es stellte sich heraus, dass viele schon in ihrem Fach arbeiten.
+Разошлись мы далеко за полночь.	Wir gingen erst weit nach Mitternacht auseinander.
+Решили, что будем встречаться хотя бы раз в месяц.	Wir beschlossen, uns mindestens einmal im Monat zu treffen.
+## B1 | Im Krankenhaus
+Прошлой зимой мой дедушка попал в больницу.	Letzten Winter kam mein Opa ins Krankenhaus.
+Он поскользнулся на льду и сломал руку.	Er rutschte auf dem Eis aus und brach sich den Arm.
+Врачи сделали операцию, и всё прошло хорошо.	Die Ärzte haben ihn operiert, und alles ist gut gegangen.
+Мы навещали его почти каждый день.	Wir haben ihn fast jeden Tag besucht.
+Он жаловался, что в больнице скучно и невкусно кормят.	Er beschwerte sich, dass es im Krankenhaus langweilig sei und das Essen nicht schmecke.
+Поэтому бабушка приносила ему домашние пирожки.	Deshalb brachte ihm Oma selbstgemachte Piroggen.
+Через неделю его выписали, и он сразу пошёл гулять.	Nach einer Woche wurde er entlassen und ging sofort spazieren.
+## B1 | Pläne für den Sommer
+Этим летом я хочу наконец поехать на море.	Diesen Sommer möchte ich endlich ans Meer fahren.
+Я ещё не решила, куда именно: в Хорватию или в Италию.	Ich habe noch nicht entschieden, wohin genau: nach Kroatien oder nach Italien.
+В Хорватии я уже была, там чистое море и вкусная рыба.	In Kroatien war ich schon, dort gibt es sauberes Meer und guten Fisch.
+Зато в Италии можно посмотреть старые города.	Dafür kann man in Italien alte Städte besichtigen.
+Подруга советует мне поехать на поезде, а не на машине.	Meine Freundin rät mir, mit dem Zug und nicht mit dem Auto zu fahren.
+Так дешевле, и не нужно искать парковку.	So ist es billiger, und man muss keinen Parkplatz suchen.
+В любом случае я жду этот отпуск с нетерпением.	Auf jeden Fall freue ich mich sehr auf diesen Urlaub.
+## B2 | Leben auf dem Land oder in der Stadt
+Многие мои друзья мечтают переехать из города в деревню.	Viele meiner Freunde träumen davon, aus der Stadt aufs Land zu ziehen.
+Им кажется, что там жизнь споко́йнее и здорове́е.	Sie glauben, dass das Leben dort ruhiger und gesünder ist.
+Отчасти они правы: свежий воздух, тишина, свой огород.	Zum Teil haben sie recht: frische Luft, Ruhe, ein eigener Gemüsegarten.
+Однако в деревне сложнее найти работу и хорошую школу.	Allerdings ist es auf dem Land schwieriger, Arbeit und eine gute Schule zu finden.
+К тому́ же без машины там практически невозможно обойтись.	Außerdem kommt man dort ohne Auto praktisch nicht aus.
+Я думаю, что идеальный вариант — небольшой город рядом с природой.	Ich glaube, die ideale Lösung ist eine kleine Stadt in der Nähe der Natur.
+Именно поэтому мне так нравится жить в Клагенфурте.	Genau deshalb wohne ich so gern in Klagenfurt.
+## B2 | Die Rolle der sozialen Netzwerke
+Социальные сети давно стали частью нашей повседневной жизни.	Soziale Netzwerke sind längst Teil unseres Alltags geworden.
+С одно́й стороны́, они помогают поддерживать связь с друзьями, живущими далеко.	Einerseits helfen sie, mit weit entfernt lebenden Freunden in Kontakt zu bleiben.
+С другой стороны́, люди всё чаще сравнивают свою жизнь с чужой.	Andererseits vergleichen Menschen ihr Leben immer öfter mit dem anderer.
+Многие забывают, что в интернете показывают лишь лучшие моменты.	Viele vergessen, dass im Internet nur die besten Momente gezeigt werden.
+Психологи советуют ограничивать время, проведённое в телефоне.	Psychologen raten, die Zeit am Handy zu begrenzen.
+Я, например, удалила несколько приложений и стала больше читать.	Ich zum Beispiel habe ein paar Apps gelöscht und lese jetzt mehr.
+Не могу сказать, что это было легко, но результат того сто́ит.	Ich kann nicht sagen, dass es leicht war, aber das Ergebnis lohnt sich.
+## B2 | Ein Vorstellungsgespräch
+На прошлой неделе у меня было собеседование в крупной компании.	Letzte Woche hatte ich ein Vorstellungsgespräch bei einem großen Unternehmen.
+Я долго готовилась и заранее продумала ответы на возможные вопросы.	Ich habe mich lange vorbereitet und mir Antworten auf mögliche Fragen überlegt.
+Тем не менее в начале разговора я ужасно нервничала.	Trotzdem war ich am Anfang des Gesprächs schrecklich nervös.
+Меня спросили, почему я хочу работать именно у них.	Man fragte mich, warum ich gerade bei ihnen arbeiten möchte.
+Я честно ответила, что меня привлекают их проекты и атмосфера в команде.	Ich antwortete ehrlich, dass mich ihre Projekte und die Stimmung im Team anziehen.
+К концу встречи я успокоилась и даже пошутила пару раз.	Gegen Ende des Treffens hatte ich mich beruhigt und sogar ein paar Witze gemacht.
+Через три дня мне позвонили и предложили место.	Nach drei Tagen rief man mich an und bot mir die Stelle an.
+## B2 | Umweltschutz im Alltag
+Защита окружающей среды начинается с мелочей.	Umweltschutz beginnt mit Kleinigkeiten.
+Я, например, всегда беру с собой сумку, когда иду за покупками.	Ich zum Beispiel nehme immer eine Tasche mit, wenn ich einkaufen gehe.
+Мы дома сортируем мусор и стараемся покупать меньше пластика.	Zu Hause trennen wir den Müll und versuchen, weniger Plastik zu kaufen.
+На работу я езжу на велосипеде, если позволяет погода.	Zur Arbeit fahre ich mit dem Fahrrad, wenn das Wetter es zulässt.
+Конечно, один человек не может спасти планету.	Natürlich kann ein einzelner Mensch den Planeten nicht retten.
+Но если так будут поступать миллионы, разница будет заметной.	Aber wenn Millionen so handeln, wird der Unterschied spürbar sein.
+Поэтому я считаю, что каждый должен начать с себя.	Deshalb finde ich, dass jeder bei sich selbst anfangen sollte.
+## B2 | Erinnerungen an die Kindheit
+Каждое лето в детстве я проводила у бабушки в деревне.	Jeden Sommer meiner Kindheit verbrachte ich bei meiner Oma auf dem Land.
+У неё был старый деревянный дом с огромным садом.	Sie hatte ein altes Holzhaus mit einem riesigen Garten.
+Мы с двоюродными братьями целыми днями пропада́ли на речке.	Mit meinen Cousins verschwand ich tagelang am Fluss.
+Вечером бабушка звала нас у́жинать и ругала за мокрую одежду.	Abends rief Oma uns zum Essen und schimpfte wegen der nassen Kleidung.
+Телевизора там не было, зато было много книг.	Einen Fernseher gab es dort nicht, dafür aber viele Bücher.
+Именно тогда я полюбила читать.	Genau damals habe ich das Lesen lieben gelernt.
+Теперь, когда я вспоминаю то время, мне становится тепло на душе́.	Wenn ich mich heute an diese Zeit erinnere, wird mir warm ums Herz.
+## B2 | Arbeiten von zu Hause
+После пандемии многие компании разрешили сотрудникам работать из дома.	Nach der Pandemie haben viele Firmen ihren Mitarbeitern erlaubt, von zu Hause zu arbeiten.
+Сначала мне это очень понравилось: не нужно тратить время на дорогу.	Am Anfang hat mir das sehr gefallen: Man muss keine Zeit für den Weg verlieren.
+Однако со временем я заметила, что мне не хватает общения с коллегами.	Mit der Zeit merkte ich allerdings, dass mir der Austausch mit Kollegen fehlt.
+Кроме того, дома труднее отделить работу от отдыха.	Außerdem ist es zu Hause schwieriger, Arbeit und Freizeit zu trennen.
+Я часто ловила себя на том, что проверяю почту поздно вечером.	Ich ertappte mich oft dabei, spätabends Mails zu checken.
+Теперь я работаю два дня в офисе и три дня дома.	Jetzt arbeite ich zwei Tage im Büro und drei Tage zu Hause.
+По-мо́ему, это самый удачный компромисс.	Meiner Meinung nach ist das der beste Kompromiss.
+## B2 | Ein Buch, das mich verändert hat
+Несколько лет назад друг посоветовал мне прочитать «Ма́стера и Маргари́ту».	Vor ein paar Jahren hat mir ein Freund empfohlen, „Der Meister und Margarita“ zu lesen.
+Сначала роман показался мне странным и запутанным.	Zuerst kam mir der Roman seltsam und verwirrend vor.
+Но постепенно я не могла от него оторваться.	Aber nach und nach konnte ich mich nicht mehr davon losreißen.
+Меня поразило, как автор сочетает юмор, мистику и философию.	Mich hat beeindruckt, wie der Autor Humor, Mystik und Philosophie verbindet.
+После этой книги я начала больше интересоваться русской литературой.	Nach diesem Buch begann ich, mich mehr für russische Literatur zu interessieren.
+Теперь я перечитываю её почти каждый год.	Jetzt lese ich es fast jedes Jahr wieder.
+И каждый раз нахожу в ней что́-то новое.	Und jedes Mal entdecke ich darin etwas Neues.
+## B2 | Reisen ohne Plan
+Обычно я тщательно плани́рую свои поездки.	Normalerweise plane ich meine Reisen sorgfältig.
+Но однажды мы с другом решили отправиться в путь без всякого плана.	Aber einmal beschlossen ein Freund und ich, ganz ohne Plan loszufahren.
+Мы се́ли в первый попа́вшийся поезд и вышли там, где нам понравилось.	Wir stiegen in den erstbesten Zug und stiegen dort aus, wo es uns gefiel.
+Ночевали мы в маленьких гостиницах, которые находили на месте.	Übernachtet haben wir in kleinen Hotels, die wir vor Ort gefunden haben.
+Конечно, не всё шло гладко: однажды нам пришлось спать на вокзале.	Natürlich lief nicht alles glatt: Einmal mussten wir am Bahnhof schlafen.
+Зато мы увидели места́, о которых не пишут в путеводителях.	Dafür haben wir Orte gesehen, über die in keinem Reiseführer etwas steht.
+С тех пор я иногда оставляю в поездке день без всякого плана.	Seitdem lasse ich auf Reisen manchmal einen Tag ganz ohne Plan.
+## B2 | Freundschaft
+Говорят, что настоящего друга узнаю́т в беде.	Man sagt, einen echten Freund erkennt man in der Not.
+Я убедилась в этом, когда потеряла работу.	Davon habe ich mich überzeugt, als ich meine Arbeit verloren habe.
+Многие знакомые перестали звонить, как будто боялись, что я попрошу о помощи.	Viele Bekannte riefen nicht mehr an, als hätten sie Angst, ich würde um Hilfe bitten.
+А моя школьная подруга приехала в тот же вечер.	Aber meine Schulfreundin kam noch am selben Abend.
+Она не давала советов, а просто слушала и поддерживала меня.	Sie gab keine Ratschläge, sondern hörte einfach zu und unterstützte mich.
+Через месяц я нашла новую работу, даже лучше пре́жней.	Nach einem Monat fand ich eine neue Arbeit, sogar besser als die alte.
+Но тот вечер с подругой я не забуду никогда.	Aber diesen Abend mit meiner Freundin werde ich nie vergessen.
