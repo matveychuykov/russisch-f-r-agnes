@@ -162,7 +162,8 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .rs:active{background:var(--card)}.rs{font-weight:400}.rs .rde{display:none;font-size:15px;font-weight:400;color:var(--mut);margin-top:2px}.rs.open .rde,.rtx.alltr .rs .rde{display:block}
 .rs b{color:var(--acc);font-weight:700;background:color-mix(in srgb,var(--acc) 10%,transparent);border-radius:5px;padding:0 2px}
 .rtools{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}.rtools button{border:0;background:var(--card);color:var(--ink);font-weight:700;font-size:15px;border-radius:12px;padding:10px 14px;min-height:44px}
-.aic button[disabled]{opacity:.6}.rmine{margin:4px 0 12px;font-size:15px;color:var(--mut)}.rmine b{color:var(--acc)}
+.aic button[disabled]{opacity:.6}
+.aiwhy{margin-top:10px;border:0;background:color-mix(in srgb,var(--bad) 12%,var(--bg));color:var(--ink);font-weight:700;font-size:15px;border-radius:12px;padding:10px 14px;min-height:44px}.aiwhy[disabled]{opacity:.7}.aiw{font-size:15px;line-height:1.5;margin-top:8px}.aiw:empty{display:none}.rmine{margin:4px 0 12px;font-size:15px;color:var(--mut)}.rmine b{color:var(--acc)}
 #gvc{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
 #gvb{border:0;background:none;color:var(--c);font-weight:600;font-size:17px;min-height:44px;padding:0}
 .gt{font-size:clamp(28px,7vw,38px);margin:10px 0 14px}
@@ -547,7 +548,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='40a8a77a';
+const PV='2cb1889e';
 const DV='47c26722';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1227,6 +1228,15 @@ function learnCard(w){
 // ---- reading texts (texts.json, built from tools/texts.txt): texts with the most words from „Allgemein“ first ----
 let TX=null,rvText=null,aiLvl='A2',aiBusy=false,aiErr='';const rv=$('#rv'),rvc=$('#rvc');
 const KI='https://russisch-ki.matveychuykov27102005.workers.dev/'; // Cloudflare Worker (ki/worker.js) that asks Gemini for a text; empty = feature hidden
+async function aiWhy(btn){
+ const box=$('#aiw');if(!box||!lastWrong)return;
+ if(!AU){box.textContent='Für die KI-Erklärung bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.';return}
+ btn.disabled=true;btn.textContent='🤖 Denkt nach …';
+ try{const t=await token();const r=await fetch(KI,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({mode:'explain',...lastWrong})});
+  const raw=await r.text(),j=(()=>{try{return JSON.parse(raw)}catch(e){return {}}})();if(!r.ok||!j.text)throw j.error||('Fehler '+r.status);
+  box.innerHTML=esc(j.text).replace(/\n+/g,'<br>');btn.remove()}
+ catch(e){box.textContent=typeof e==='string'?e:'Keine Verbindung zur KI.';btn.disabled=false;btn.textContent='🤖 Nochmal versuchen'}
+}
 async function aiText(){
  if(!AU){aiErr='Für KI-Texte bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.';return renderTexts()}
  const ks=shuf([...S.saved]).slice(0,8),words=ks.map(k=>{const w=DK&&D[DK.get(k)-1];return w?w.bare:k});
@@ -1333,7 +1343,7 @@ dk.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.datas
 
 // ---- lesson ----
 const ov=$('#ov'),ex=$('#ex'),ft=$('#ft'),fb=$('#fb'),go=$('#go'),pb=$('#pb'),hpEl=$('#hp');
-let lesson,gi0,Q,qi,hp,good,state,picked,win;
+let lesson,gi0,Q,qi,hp,good,state,picked,win,lastWrong=null;
 const noHp=()=>/^(err-)?g-/.test(lesson.id); // grammar topics: no lives, mistakes only cost stars
 // slow speech for beginners: all Lernen lessons, grammar topics A1–B1, pronouns and the picture prepositions
 const slowFor=l=>(l=l.src?{id:l.src}:l,!/^(g-|w-|saved|err)/.test(l.id)||/^g-(A1|A2|B1)-/.test(l.id)||/^w-p-|^w-h-|^w-r-[012]$/.test(l.id));
@@ -1485,10 +1495,14 @@ function check(){
  else if(q.t==='build'){const a=n2(q.sel.map(t=>t.t).join(' '));ok=(q.alt||[q.p[0]]).some(x=>n2(x)===a)}
  else if(q.t==='gap'){ok=q.o[picked]===q.g[1];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');if(q.o[i]===q.g[1])x.classList.add('right');else if(i===picked)x.classList.add('wrong')});const bl=ex.querySelector('.blank');if(bl){bl.textContent=q.g[1];bl.classList.add('fill')}}
  else{ok=q.o[picked][q.f]===q.p[q.f];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');if(q.o[i][q.f]===q.p[q.f])x.classList.add('right');else if(i===picked)x.classList.add('wrong')})}
+ if(!ok)lastWrong={ // for „Warum?“ (AI explanation)
+  task:q.t==='gap'||q.t==='gapt'?'Lücke füllen: '+q.g[0]:q.t==='type'||q.t==='build'?'Übersetze ins Russische: '+q.p[2]:q.t==='ru2de'?'Was bedeutet: '+q.p[0]:q.t==='hear'?'Hörverstehen, gehört: '+q.p[0]:'Wie sagt man auf Russisch: '+q.p[2],
+  given:q.t==='type'||q.t==='gapt'?q.v:q.t==='build'?q.sel.map(t=>t.t).join(' '):q.t==='gap'?q.o[picked]:q.o[picked]?.[q.f],
+  correct:q.t==='gap'?q.g[1]:q.t==='gapt'?q.ans:q.f===2?q.p[2]:q.p[0],full:q.p[0],de:q.p[2],rule:q.p[3]||q.g?.[4]||''};
  if(ok){if(q.src)clearErr(q)}else recordErr(q,q.src||lesson.src||lesson.id);
  if(ok)good++;else{hp--;hpEl.textContent=hp;Q.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,src:q.src,form:q.form})} // wrong ones come back at the end
  ft.className=ok?'ok':'bad';
- fb.innerHTML=`<b>${typo?'Fast! Kleiner Tippfehler.':ok?pick(['Richtig!','Passt!','Super!','Genau!','Molodez!']):'Nicht ganz.'}</b><div class="sol"><strong>${q.p[0]}</strong> – ${q.p[2]}</div>${q.p[3]?`<p class="note">${q.p[3]}</p>`:''}${rxHtml(q,ok)}${mnote(q.p[0])}`;
+ fb.innerHTML=`<b>${typo?'Fast! Kleiner Tippfehler.':ok?pick(['Richtig!','Passt!','Super!','Genau!','Molodez!']):'Nicht ganz.'}</b><div class="sol"><strong>${q.p[0]}</strong> – ${q.p[2]}</div>${q.p[3]?`<p class="note">${q.p[3]}</p>`:''}${rxHtml(q,ok)}${mnote(q.p[0])}${!ok&&KI?'<button class="aiwhy" data-aiwhy>🤖 Warum ist das falsch?</button><div class="aiw" id="aiw"></div>':''}`;
  say(q.p[0]);state='next';go.textContent=hp<=0&&!noHp()?'Ergebnis':'Weiter';go.disabled=false;
 }
 function finish(w){
@@ -1511,6 +1525,7 @@ go.onclick=()=>{
  if(state==='end'){if(!win)return start(gi0,gi0<0?lesson:null);if(gi0>=0&&gi0+1<L.length&&open(gi0+1)){renderHome();return start(gi0+1)}close()}
 };
 $('#x').onclick=close;
+fb.addEventListener('click',e=>{const b=e.target.closest('[data-aiwhy]');if(b)aiWhy(b)});
 document.addEventListener('keydown',e=>{
  if(ov.hidden)return;
  if(e.key==='Escape')return close();
