@@ -555,7 +555,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='62458a35';
+const PV='5702bacb';
 const DV='47c26722';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1512,9 +1512,9 @@ function check(){
  fb.innerHTML=`<b>${typo?'Fast! Kleiner Tippfehler.':ok?pick(['Richtig!','Passt!','Super!','Genau!','Molodez!']):'Nicht ganz.'}</b><div class="sol"><strong>${q.p[0]}</strong> – ${q.p[2]}</div>${q.p[3]?`<p class="note">${q.p[3]}</p>`:''}${rxHtml(q,ok)}${mnote(q.p[0])}${!ok&&KI?'<button class="aiwhy" data-aiwhy>🤖 Warum ist das falsch?</button><div class="aiw" id="aiw"></div>':''}`;
  say(q.p[0]);state='next';go.textContent=hp<=0&&!noHp()?'Ergebnis':'Weiter';go.disabled=false;
 }
-// lost all hearts in Lernen → a "commercial break", closable after 3 s
-function showAd(){
- const ad=$('#ad'),x=$('#adx');$('#adi').src='ads/ad'+(1+Math.floor(Math.random()*2))+'.webp';ad.hidden=false;x.disabled=true;
+// lost all hearts in Lernen → a "commercial break", closable after 3 s; a passed Lernen lesson shows ads/win1
+function showAd(img){
+ const ad=$('#ad'),x=$('#adx');$('#adi').src=img||'ads/ad'+(1+Math.floor(Math.random()*2))+'.webp';ad.hidden=false;x.disabled=true;
  let n=3;x.textContent=n;const t=setInterval(()=>{if(--n>0)x.textContent=n;else{clearInterval(t);x.textContent='✕';x.disabled=false}},1000);
 }
 $('#adx').onclick=()=>{$('#ad').hidden=true};
@@ -1527,6 +1527,7 @@ function finish(w){
   save();
   ex.innerHTML=`<div class="end"><img class="huhn" src="huhn.webp" alt="Huhn im Handtuch" width="200" height="200"><h2>Geschafft!</h2><p>${title(lesson)}</p><div class="bigstars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div><div class="nums"><div><b>+${gain}</b>XP</div><div><b>${S.streak}</b>Tage Serie</div>${noHp()?`<div><b>${Math.max(0,5-hp)}</b>Fehler</div>`:`<div><b>${hp}</b>Herzen übrig</div>`}</div></div>`;
   go.textContent=gi0>=0&&gi0+1<L.length?'Nächste Lektion':'Fertig';
+  if(!noHp())showAd('ads/win1.webp');
  }else{
   ex.innerHTML=`<div class="end"><img class="huhn" src="katze.webp" alt="Zwinkernde Katze" width="200" height="200"><h2>Keine Herzen mehr</h2><p>Kein Stress – beim zweiten Mal sitzt es besser.</p></div>`;
   go.textContent='Nochmal';
