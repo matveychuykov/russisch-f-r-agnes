@@ -197,6 +197,23 @@ Fragen ohne Fragewort klingen wie Aussagen, nur die Stimme geht hoch. Ein Fragew
 - > Как тебя зовут?	Wie heißt du?	Fragewort как vorne, dann тебя.
 - > У меня есть кошка.	Ich habe eine Katze.	„haben“ = у меня есть + Nominativ.
 - > Сегодня очень холодно. | Очень холодно сегодня.	Heute ist es sehr kalt.	Kein „es“ und kein „ist“.
+## Fälle: Nominativ, Akkusativ, Präpositiv
+Hier mischen sich die drei Fälle von A1. Frag dich bei jedem Satz: Wer tut etwas? (Nominativ) – Was oder wen? (Akkusativ) – Wo oder worüber? (Präpositiv mit в, на, о).
+Im Akkusativ ändern sich vor allem weibliche Wörter auf -а/-я (→ -у/-ю) und belebte männliche Wörter (брат → брата). Unbelebte männliche und sächliche Wörter bleiben gleich.
+| Frage | Fall | Beispiel |
+| Wer? Was? | Nominativ | Мама дома. |
+| Wen? Was? | Akkusativ | Я люблю маму. |
+| Wo? Worüber? | Präpositiv | в Вене, о маме |
+- Я живу в {Вене|Вена,Вену,Веной}.	Ich wohne in Wien.	Wo? в + Präpositiv: Вена → в Вене.
+- Я люблю {музыку|музыка,музыке,музыкой}.	Ich liebe Musik.	Was? Akkusativ: -а → -у.
+- {Мама|Маму,Маме,Мамой} сейчас дома.	Mama ist jetzt zu Hause.	Wer? Das Subjekt steht im Nominativ.
+- Книга лежит на {столе|стол,стола,столу}.	Das Buch liegt auf dem Tisch.	Wo? на + Präpositiv: стол → на столе.
+- Я вижу {брата|брат,брату,брате}.	Ich sehe meinen Bruder.	Wen? Belebt und männlich: Akkusativ = брата.
+- Ты пьёшь {чай|чая,чаю,чае}?	Trinkst du Tee?	Was? Unbelebt und männlich: Akkusativ = Nominativ.
+- Мы говорим о {работе|работа,работу,работой}.	Wir sprechen über die Arbeit.	Worüber? о + Präpositiv: -а → -е.
+- Я знаю {Анну|Анна,Анне,Анной}.	Ich kenne Anna.	Wen? Akkusativ: -а → -у.
+- {Окно|Окна,Окну,Окне} открыто.	Das Fenster ist offen.	Was ist offen? Das Subjekt steht im Nominativ.
+- Я думаю о {маме|мама,маму,мамой}.	Ich denke an Mama.	о + Präpositiv: мама → о маме.
 = A2
 ## Vergangenheit
 Die Vergangenheit ist einfach: Infinitiv ohne -ть + -л. Sie richtet sich nicht nach der Person, sondern nach Geschlecht und Zahl.
@@ -385,6 +402,26 @@ Bei нравиться steht die Person im Dativ, die Sache ist das Subjekt: М�
 - > Сколько сто́ит этот билет? | Сколько этот билет сто́ит?	Wie viel kostet dieses Ticket?	Fragewort vorne.
 - > Я уже был в Москве.	Ich war schon in Moskau.	уже steht vor dem Verb.
 - > Нам было очень весело.	Wir hatten viel Spaß.	Dativ + было + Adverb, wörtlich „uns war lustig“.
+## Alle sechs Fälle
+Jetzt kommen Genitiv, Dativ und Instrumental dazu. Oft entscheidet die Präposition oder das Verb über den Fall.
+Merkhilfe: у, из, от, без, нет → Genitiv; к, по, звонить, давать → Dativ; с (mit), работать кем, Werkzeug → Instrumental.
+| Fall | Frage | typisch | Beispiel |
+| Nominativ | wer? was? | Subjekt | Вена красивая. |
+| Genitiv | wessen? | у, из, нет | из Москвы |
+| Dativ | wem? | к, звонить | звоню маме |
+| Akkusativ | wen? was? | в/на (wohin) | иду в школу |
+| Instrumental | womit? | с, работать | с другом |
+| Präpositiv | wo? worüber? | в, на, о | в Австрии |
+- У меня нет {времени|время,временем,временю}.	Ich habe keine Zeit.	нет + Genitiv: время → времени.
+- Я звоню {маме|мама,маму,мамой}.	Ich rufe Mama an.	звонить кому? → Dativ: -а → -е.
+- Я пишу {ручкой|ручка,ручку,ручке}.	Ich schreibe mit dem Kuli.	Womit? Werkzeug → Instrumental ohne Präposition: -ой.
+- Мы идём в кино с {другом|друг,друга,другу}.	Wir gehen mit einem Freund ins Kino.	с (mit) + Instrumental: -ом.
+- Это машина {брата|брат,брату,братом}.	Das ist das Auto meines Bruders.	Wessen? Genitiv: -а.
+- Я живу в {Австрии|Австрия,Австрию,Австрией}.	Ich wohne in Österreich.	в + Präpositiv: -ия → -ии.
+- Он работает {врачом|врач,врача,врачу}.	Er arbeitet als Arzt.	работать кем? → Instrumental.
+- Я иду к {другу|друг,друга,другом}.	Ich gehe zu einem Freund.	к + Dativ: -у.
+- Я из {Москвы|Москва,Москву,Москве}.	Ich komme aus Moskau.	из + Genitiv: -а → -ы.
+- Мне нравится {Вена|Вену,Вене,Веной}.	Mir gefällt Wien.	Bei нравиться ist das, was gefällt, das Subjekt → Nominativ.
 = B1
 ## Verbalaspekt
 Fast jedes Verb hat zwei Formen. Unvollendet: Vorgang, Dauer, Wiederholung, Gewohnheit. Vollendet: einmaliges, abgeschlossenes Ergebnis.
@@ -577,6 +614,25 @@ Typische Bindewörter: что (dass), потому что (weil), когда (we
 - > Я не знаю, придёт ли он.	Ich weiß nicht, ob er kommt.	„ob“ = ли direkt nach dem Verb.
 - > Мама хочет, чтобы я позвонил.	Mama will, dass ich anrufe.	Anderes Subjekt: чтобы + Vergangenheitsform.
 - > Пока ты спал, я приготовил завтрак.	Während du geschlafen hast, habe ich Frühstück gemacht.	пока = während.
+## Fälle mit Adjektiven
+Adjektive und Wörter wie мой, этот stehen immer im selben Fall wie ihr Nomen. Die Endungen sind für männlich und sächlich gleich – außer im Nominativ und Akkusativ.
+Nach ж, ш, ч, щ und bei weichem Stamm (последний) wird -ого zu -его, -ом zu -ем und -ым zu -им.
+| Fall | männlich / sächlich | weiblich |
+| Genitiv | нового | новой |
+| Dativ | новому | новой |
+| Akkusativ | новый / нового (belebt) | новую |
+| Instrumental | новым | новой |
+| Präpositiv | новом | новой |
+- Я живу в {большом|большой,большого,большим} доме.	Ich wohne in einem großen Haus.	в + Präpositiv, männlich: -ом.
+- У меня нет {свободного|свободное,свободным,свободном} времени.	Ich habe keine freie Zeit.	нет + Genitiv, sächlich: -ого.
+- Я подарил цветы {старшей|старшая,старшую,старшим} сестре.	Ich habe meiner älteren Schwester Blumen geschenkt.	Dativ, weiblich: -ей.
+- Мы гуляли с {новой|новая,новую,новым} подругой.	Wir waren mit einer neuen Freundin spazieren.	с + Instrumental, weiblich: -ой.
+- Я читаю {интересную|интересная,интересной,интересное} книгу.	Ich lese ein interessantes Buch.	Akkusativ, weiblich: -ую.
+- Он позвонил {старому|старый,старого,старым} другу.	Er hat einen alten Freund angerufen.	Dativ, männlich: -ому.
+- Это подарок от {моей|моя,мою,моим} бабушки.	Das ist ein Geschenk von meiner Oma.	от + Genitiv, weiblich: моей.
+- Я знаю {этого|этот,этому,этим} человека.	Ich kenne diesen Menschen.	Akkusativ, belebt und männlich = Genitiv: этого.
+- Мы говорили о {последнем|последний,последнего,последним} фильме.	Wir haben über den letzten Film gesprochen.	о + Präpositiv, weicher Stamm: -ем.
+- Мы отдыхали на {Чёрном|Чёрное,Чёрного,Чёрным} море.	Wir haben am Schwarzen Meer Urlaub gemacht.	на + Präpositiv, sächlich: -ом.
 = B2
 ## Konjunktiv mit бы
 Konjunktiv = Vergangenheitsform + бы. So drückt man Wünsche, höfliche Bitten und irreale Bedingungen aus (если бы …, то …).
@@ -762,6 +818,25 @@ Vergleich: Книгу написал Толстой (wer? – Tolstoi) und То�
 - > Тебе звонила мама. | Мама тебе звонила.	Deine Mama hat dich angerufen.	Was am Ende steht, wird betont.
 - > Сегодня в Вене идёт снег. | В Вене сегодня идёт снег.	Heute schneit es in Wien.	Wetter: идёт снег, das Verb steht vor dem Subjekt.
 - > Мне кажется, ты устал.	Mir scheint, du bist müde.	мне кажется als Einschub, mit Komma.
+## Fälle im Plural
+Im Plural sind Dativ, Instrumental und Präpositiv für alle Geschlechter gleich: -ам/-ям, -ами/-ями, -ах/-ях. Schwierig ist nur der Genitiv Plural.
+Der Akkusativ Plural ist bei Lebewesen gleich dem Genitiv (вижу студентов), bei Dingen gleich dem Nominativ (купили билеты).
+| Fall | Endung | Beispiel |
+| Genitiv | -ов/-ев, -ей, ohne Endung | музеев, детей, денег |
+| Dativ | -ам/-ям | друзьям |
+| Akkusativ | = Nom. oder = Gen. | билеты / студентов |
+| Instrumental | -ами/-ями | родителями |
+| Präpositiv | -ах/-ях | о детях |
+- В городе много {музеев|музеи,музеям,музеях}.	In der Stadt gibt es viele Museen.	много + Genitiv Plural: музей → музеев.
+- Я помогаю {друзьям|друзья,друзей,друзьями}.	Ich helfe meinen Freunden.	помогать + Dativ Plural: -ям.
+- Мы говорили о {детях|дети,детей,детям}.	Wir haben über die Kinder gesprochen.	о + Präpositiv Plural: -ях.
+- Я горжусь {родителями|родители,родителей,родителям}.	Ich bin stolz auf meine Eltern.	гордиться + Instrumental Plural: -ями.
+- У нас нет {денег|деньги,деньгам,деньгах}.	Wir haben kein Geld.	нет + Genitiv Plural: деньги → денег.
+- Я вижу {студентов|студенты,студентам,студентах}.	Ich sehe die Studenten.	Akkusativ Plural, belebt = Genitiv: -ов.
+- Мы уже купили {билеты|билетов,билетам,билетами}.	Wir haben die Tickets schon gekauft.	Akkusativ Plural, unbelebt = Nominativ.
+- Я буду через пять {минут|минуты,минутам,минута}.	Ich bin in fünf Minuten da.	ab 5 → Genitiv Plural: минута → минут.
+- В этом доме много {окон|окна,окнам,окнах}.	Dieses Haus hat viele Fenster.	Genitiv Plural sächlich: окно → окон (mit eingeschobenem о).
+- Она интересуется {языками|языки,языков,языкам}.	Sie interessiert sich für Sprachen.	интересоваться + Instrumental Plural: -ами.
 = C1
 ## Partizip Präsens Aktiv
 Das Partizip Präsens Aktiv heißt „der, der gerade … tut“. Es kommt von der они-Form: -ут/-ют → -ущий/-ющий, -ат/-ят → -ащий/-ящий, und wird wie ein Adjektiv dekliniert. Typisch für Schriftsprache und Nachrichten.
@@ -949,6 +1024,24 @@ Adverbialpartizipien (делая, сделав) haben dasselbe Subjekt wie der H
 - > Слушая музыку, она готовила ужин. | Она готовила ужин, слушая музыку.	Sie kochte das Abendessen und hörte dabei Musik.	Gleichzeitig: unvollendetes Adverbialpartizip.
 - > По словам врача, всё в порядке.	Laut dem Arzt ist alles in Ordnung.	по словам + Genitiv als Einschub.
 - > Честно говоря, мне это не нравится. | Мне это, честно говоря, не нравится.	Ehrlich gesagt gefällt mir das nicht.	честно говоря = „ehrlich gesagt“, mit Komma.
+## Fälle nach Zahlen und Verben
+Auf C1-Niveau entscheiden oft feste Verbindungen über den Fall: бояться und не хватает brauchen den Genitiv, руководить den Instrumental, благодарен den Dativ.
+Bei Zahlen gilt: 2–4 + Genitiv Singular, ab 5 Genitiv Plural. In anderen Fällen wird die Zahl selbst dekliniert (с тремя, около двадцати).
+| Verbindung | Fall | Beispiel |
+| бояться, не хватает, зависеть от | Genitiv | боюсь собак |
+| благодарен, по (wiederholt) | Dativ | благодарен вам |
+| руководить, согласен с | Instrumental | руководит отделом |
+| 2–4 / ab 5 | Gen. Sg. / Gen. Pl. | две сестры / пять сестёр |
+- У меня две {сестры|сестра,сестёр,сестрам}.	Ich habe zwei Schwestern.	2–4 → Genitiv Singular.
+- Он вернулся с {тремя|три,трёх,трём} чемоданами.	Er kam mit drei Koffern zurück.	с + Instrumental: auch die Zahl wird dekliniert → тремя.
+- Я боюсь {собак|собаки,собакам,собаками}.	Ich habe Angst vor Hunden.	бояться + Genitiv: собака → собак.
+- Мы благодарны {вам|вас,вами,вы} за помощь.	Wir sind Ihnen für die Hilfe dankbar.	благодарен + Dativ.
+- Это зависит от {погоды|погода,погоду,погоде}.	Das hängt vom Wetter ab.	зависеть от + Genitiv.
+- Он руководит {отделом|отдел,отдела,отделу}.	Er leitet die Abteilung.	руководить + Instrumental.
+- Мне не хватает {опыта|опыт,опыту,опытом}.	Mir fehlt Erfahrung.	не хватает + Genitiv.
+- По {выходным|выходные,выходных,выходными} я долго сплю.	Am Wochenende schlafe ich lange.	по + Dativ Plural = jedes Mal, regelmäßig.
+- Я согласен с {тобой|тебя,тебе,ты}.	Ich bin mit dir einverstanden.	согласен с + Instrumental.
+- Пришло около {двадцати|двадцать,двадцатью,двадцатым} человек.	Es kamen etwa zwanzig Leute.	около + Genitiv: двадцать → двадцати.
 = C2
 ## Partizip Präteritum Aktiv
 „der, der … hat“: Vergangenheitsstamm + -вший (nach Vokal) oder -ший (nach Konsonant). Sehr typisch für Literatur und Presse.
@@ -1133,3 +1226,21 @@ Unpersönliche Sätze ohne Subjekt sind im Russischen sehr häufig: Мне не 
 - > Его чуть не сбила машина.	Ihn hätte fast ein Auto überfahren.	Objekt vorne, das neue Subjekt (машина) am Ende.
 - > Мне сейчас не до шуток. | Не до шуток мне сейчас.	Mir ist jetzt nicht nach Scherzen.	не до + Genitiv, die Person im Dativ.
 - > Куда ни посмотри, везде снег.	Wohin man auch schaut, überall Schnee.	куда ни + Imperativ = „wohin auch immer“.
+## Feinheiten der Fälle
+Einige männliche Wörter haben nach в/на eine betonte Ortsendung -у: в лесу, в саду, в аэропорту. Nach о bleibt aber -е: о лесе.
+Teilmengen („etwas Brot“) stehen im Genitiv, feste Wendungen bewahren alte Formen (ни разу), und Fremdwörter wie кофе ändern sich nie.
+| Erscheinung | Beispiel | Regel |
+| Ort auf -у | в лесу, в аэропорту | nur nach в / на |
+| aber | о лесе | nach о: -е |
+| Teilmenge | купи хлеба | Genitiv = „etwas“ |
+| unveränderlich | кофе, метро, кино | in allen Fällen gleich |
+- Мы гуляли в {лесу|лесе,лес,леса}.	Wir waren im Wald spazieren.	Ort nach в: einige männliche Wörter enden auf -у (в лесу).
+- Самолёт стоит в {аэропорту|аэропорте,аэропорт,аэропорта}.	Das Flugzeug steht am Flughafen.	Ort nach в: в аэропорту.
+- Мы долго говорили о {лесе|лесу,лес,леса}.	Wir haben lange über den Wald gesprochen.	Nach о bleibt -е: о лесе (aber в лесу).
+- Он ведёт себя как {ребёнок|ребёнка,ребёнком,ребёнку}.	Er benimmt sich wie ein Kind.	Nach как steht derselbe Fall wie beim Verglichenen – hier Nominativ.
+- Я считаю его {другом|друг,друга,другу}.	Ich halte ihn für einen Freund.	считать кого кем → Instrumental.
+- Это стоит тысячу {рублей|рубля,рубли,рублям}.	Das kostet tausend Rubel.	тысяча ist ein Nomen → danach Genitiv Plural.
+- Я ни {разу|раза,раз,разом} не был в Париже.	Ich war kein einziges Mal in Paris.	Feste Wendung ни разу mit alter Genitivform auf -у.
+- Мы ехали по {Невскому|Невский,Невского,Невским} проспекту.	Wir fuhren den Newski-Prospekt entlang.	по + Dativ: entlang.
+- Купи, пожалуйста, {хлеба|хлебом,хлебу,хлебе}.	Kauf bitte etwas Brot.	Teilmenge („etwas“) → Genitiv.
+- Я не пью {кофе|кофея,кофем,кофею}.	Ich trinke keinen Kaffee.	кофе ist unveränderlich – in allen Fällen gleich.

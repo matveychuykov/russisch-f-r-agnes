@@ -44,7 +44,7 @@ def build(src, dst):
     if src == 'grammar.txt':
         for l in LEVELS[:6]:
             n = sum(t['lvl'] == l for t in topics)
-            if n != 11: problems.append(f'level {l}: {n} topics, need 11')
+            if n != 12: problems.append(f'level {l}: {n} topics, need 12')
     for t in topics:
         if len(t['ex']) != 10: problems.append(f'{t["id"]} {t["title"]}: {len(t["ex"])} exercises, need 10')
         if t['table'] and len({len(r) for r in t['table']}) != 1: problems.append(f'{t["id"]} {t["title"]}: table rows differ in length')
