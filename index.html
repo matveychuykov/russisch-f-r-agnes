@@ -54,10 +54,11 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 #accd .tabs .on{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0/.12)}
 #accd input{margin:6px 0}#accd label{display:block;font-size:14px;font-weight:700;color:var(--mut);margin-top:10px}
 #accd .lnk{border:0;background:none;color:var(--acc);font-size:15px;padding:6px 0;font-weight:600}
-#accd .avs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+#accd .avs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0}#accd input#accemo:focus{outline:0}#accd .avs>*{box-sizing:border-box;margin:0;vertical-align:top}
 #accd .avs button{font-size:24px;width:44px;height:44px;border-radius:12px;border:2px solid transparent;background:var(--card)}
 #accd .avs .on{border-color:var(--acc)}
-#accd .emo{display:flex;align-items:center;gap:10px;margin:4px 0 2px}#accd .emo input{width:56px;height:48px;margin:0;padding:0;text-align:center;font-size:26px;border:2px dashed var(--sep);flex:none}#accd .emo input.on{border:2px solid var(--acc)}#accd .emo span{font-size:13px;color:var(--mut)}
+#accd input#accemo{width:56px;height:56px;margin:0!important;padding:0!important;text-align:center;font-size:28px!important;border:2px dashed var(--sep)!important;border-radius:14px!important;flex:none}#accd input#accemo.on{border:2px solid var(--acc)!important}
+#accd .avs .up,#accd .avs .pic{width:56px;height:56px;border-radius:14px}#accd .avs .up{font-size:24px}
 #accd hr{border:0;border-top:1px solid var(--sep);margin:16px 0 4px}
 #accd{border:0;border-radius:20px;padding:22px;max-height:88vh;overflow:auto;overscroll-behavior:contain;width:min(92vw,400px);background:var(--bg);color:var(--ink);box-shadow:0 10px 40px rgb(0 0 0/.25)}
 #accd::backdrop{background:rgb(0 0 0/.35)}
@@ -538,7 +539,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='c926654c';
+const PV='a883a7bb';
 const DV='ea0f362e';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -847,7 +848,6 @@ function cardClick(e){
  if(e.target.closest('[data-fcmore]')){S.fc.ids.push(...pickCards(5,S.fc.ids));save();renderPod();return true}
 }
 let selAv='',pendPic=''; // avatar picked in the dialog, not saved yet ('pic' = own photo)
-const AVS=['🐔','🐣','🐥','🦊','🐻','🐱','🐶','🐸','🦉','🐼','🌻','⭐'];
 let accLast='';
 function renderAcc(){ // keeps what was typed across re-renders (the password only within the same view)
  const typed=['#accn','#acce','#accp'].map(id=>$(id)?.value),view=AU?accView==='reset'?'reset':'acc':accView,same=view===accLast;accLast=view;
@@ -867,8 +867,8 @@ function renderAcc0(){
  if(AU){const pic=pendPic||S.pic;b.innerHTML=`<h2>${S.pic?`<span class="pic"><img src="${S.pic}" alt=""></span>`:AU.av?AU.av+' ':''}${esc(AU.name||'Konto')}</h2><p class="note">${esc(AU.email||'')}</p>
   <p class="note">${accMsg?esc(accMsg):t?`Fortschritt synchronisiert um ${t}.`:'Wird synchronisiert …'}</p>
   <hr><label for="accn">Name</label><input id="accn" type="text" autocomplete="nickname" maxlength="30" value="${esc(AU.name||'')}" placeholder="Wie sollen wir dich nennen?">
-  <label>Bild – eigenes Foto oder ein Emoji</label><div class="avs"><label class="up" title="Eigenes Foto" aria-label="Eigenes Foto wählen">📷<input type="file" id="accf" accept="image/*" hidden></label>${pic?`<button data-av="pic" class="pic${selAv==='pic'?' on':''}" aria-label="Eigenes Foto"><img src="${pic}" alt=""></button>`:''}${AVS.map(x=>`<button data-av="${x}" class="${x===selAv?'on':''}" aria-label="Bild ${x}">${x}</button>`).join('')}</div>
-  <div class="emo"><input id="accemo" type="text" maxlength="16" autocomplete="off" placeholder="🙂" value="${selAv&&selAv!=='pic'&&!AVS.includes(selAv)?selAv:''}" aria-label="Beliebiges Emoji" class="${selAv&&selAv!=='pic'&&!AVS.includes(selAv)?'on':''}"><span>Tipp hier ein beliebiges Emoji von deiner Tastatur ein.</span></div>
+  <label>Bild – eigenes Foto oder ein Emoji</label><div class="avs"><label class="up" title="Eigenes Foto" aria-label="Eigenes Foto wählen">📷<input type="file" id="accf" accept="image/*" hidden></label>${pic?`<button data-av="pic" class="pic${selAv==='pic'?' on':''}" aria-label="Eigenes Foto"><img src="${pic}" alt=""></button>`:''}<input id="accemo" type="text" maxlength="16" autocomplete="off" placeholder="🙂" value="${selAv&&selAv!=='pic'?selAv:''}" aria-label="Beliebiges Emoji" class="${selAv&&selAv!=='pic'?'on':''}"></div>
+  <p class="note">📷 für ein Foto, oder tipp ins Feld ein beliebiges Emoji von deiner Tastatur.</p>
   <div class="btns"><button class="main" data-acc="prof"${dis}>Profil speichern</button></div>
   ${kbSet()}
   <hr><label for="accp">Passwort ändern</label>${pw('accp','Neues Passwort (mind. 6 Zeichen)','new-password')}
@@ -893,7 +893,7 @@ $('#accd').addEventListener('close',()=>{document.body.style.overflow=accOv;docu
 $('#acc').onclick=openAcc;
 const firstEmoji=v=>{const g=[...(Intl.Segmenter?new Intl.Segmenter().segment(v):[...v].map(x=>({segment:x})))].map(x=>x.segment).find(x=>/\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(x));return g||''};
 $('#accd').addEventListener('input',e=>{if(e.target.id!=='accemo')return;const ei=e.target,g=firstEmoji(ei.value);ei.value=g;ei.classList.toggle('on',!!g);
- if(g){selAv=g;document.querySelectorAll('#accd .avs button').forEach(x=>x.classList.remove('on'))}else if(!AVS.includes(selAv)&&selAv!=='pic')selAv=''});
+ if(g){selAv=g;document.querySelectorAll('#accd .avs button').forEach(x=>x.classList.remove('on'))}else if(selAv!=='pic')selAv=''});
 $('#accd').onchange=async e=>{if(e.target.id!=='accf')return;const f=e.target.files[0];if(!f)return;
  try{const im=await createImageBitmap(f),n=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=128;
   c.getContext('2d').drawImage(im,(im.width-n)/2,(im.height-n)/2,n,n,0,0,128,128);pendPic=c.toDataURL('image/jpeg',.82);selAv='pic';accMsg=''}
