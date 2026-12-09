@@ -618,7 +618,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='91c9f9dc';
+const PV='42b17478';
 const DV='be2674d4';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1373,7 +1373,7 @@ function wMap(sel){
  wEl.innerHTML=`<div class="wmap" id="wmap"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
    <ellipse cx="86" cy="12" rx="16" ry="9" fill="light-dark(#8ec9f0,#1c3d57)"/><ellipse cx="8" cy="40" rx="9" ry="14" fill="light-dark(#8ec9f0,#1c3d57)"/>
    <polyline points="${road}" fill="none" stroke="light-dark(#e9dcc0,#4a4436)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 4.2"/></svg>
-  ${WP.map(p=>{const open=WS().open.includes(p.id);return `<button class="wpin${open?'':' lock'}${p.id===here.id?' here':''}" style="left:${p.x}%;top:${p.y}%" data-wp="${p.id}" aria-label="${esc(p.name)}${open?'':' (gesperrt)'}"><i>${p.icon}</i><span>${esc(p.name)}</span>${open?'':`<small>🔒 ${p.cost} ${COIN}</small>`}</button>`}).join('')}
+  ${WP.map(p=>{const open=WS().open.includes(p.id);return `<button class="wpin${open?'':' lock'}${p.id===here.id?' here':''}" style="left:${p.x}%;top:${p.y}%" data-wp="${p.id}" aria-label="${esc(p.name)}${open?'':' (gesperrt)'}"><i>${p.icon}</i><span>${esc(p.name)}</span>${open?'':`<small>🔒 ${p.cost}</small>`}</button>`}).join('')}
   <span class="when" id="when" style="left:${here.x}%;top:${here.y}%">🐔</span></div>
   ${sel?(()=>{const p=wP(sel);return `<div class="card prac"><div><b>${p.icon} ${esc(p.name)} freischalten</b><small>${WS().c>=p.cost?`Kostet ${p.cost} ${COIN} – du hast ${WS().c}.`:`Du brauchst ${p.cost} ${COIN}, hast aber erst ${WS().c}. Spiel Szenen und Minispiele!`}</small></div><button data-wbuy="${p.id}" ${WS().c>=p.cost?'':'disabled'}>Kaufen</button></div>`})():`<p class="hint">Tipp auf einen Ort – die Henne läuft hin. Für Szenen, Minispiele und Gespräche gibt es Münzen ${COIN}, damit schaltest du neue Orte frei.</p>`}`;
 }
