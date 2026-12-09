@@ -125,6 +125,7 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .chev{margin-left:auto;color:var(--mut);flex:none}
 .stars{color:#f5b300;letter-spacing:1px}
 .srch{display:flex;gap:8px;margin-bottom:6px}
+.tok{margin:14px 0 2px;font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
 #q{flex:1;font:16px 'Golos Text',sans-serif;padding:11px 14px;border:0;border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
 .kbt{width:44px;height:44px;flex:none;border:0;border-radius:12px;background:var(--card);display:grid;place-items:center;padding:0}
 .kbt[aria-pressed=true]{background:var(--acc);color:#fff}
@@ -356,7 +357,7 @@ body.ownkb #kbt{display:none}
  </section>
  <section class="tab" id="t-dict" hidden>
   <header class="hd"><div><h1>Wörterbuch</h1><p id="dcount"></p></div></header>
-  <div class="srch"><input id="q" type="search" placeholder="Wort suchen: Haus, дом, dom …" autocomplete="off" aria-label="Wörterbuch durchsuchen"><button id="kbt" class="kbt" aria-pressed="false" aria-label="Russische Tastatur"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M8 15.5h8" stroke-width="2.2"/></svg></button><button id="scb" class="kbt" hidden aria-label="Blatt scannen: Wörter von einem Foto übernehmen"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button><input type="file" id="scf" accept="image/*" hidden></div>
+  <div class="srch"><input id="q" type="search" placeholder="Wörter suchen: дом, кошка, Hund …" autocomplete="off" aria-label="Wörterbuch durchsuchen"><button id="kbt" class="kbt" aria-pressed="false" aria-label="Russische Tastatur"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M8 15.5h8" stroke-width="2.2"/></svg></button><button id="scb" class="kbt" hidden aria-label="Blatt scannen: Wörter von einem Foto übernehmen"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button><input type="file" id="scf" accept="image/*" hidden></div>
   <div class="chips" id="chips" role="group" aria-label="Niveau"></div>
   <div id="dict"></div>
   <p class="src">Wörterbuch: <a href="https://de.openrussian.org" target="_blank" rel="noopener">OpenRussian.org</a>, CC BY-SA 4.0. Niveau und Häufigkeit sind aus der Worthäufigkeit geschätzt.</p>
@@ -558,7 +559,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='9dad25d8';
+const PV='ae397bea';
 const DV='b457279a';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -992,7 +993,7 @@ function search(q){
  for(const w of D){
   if(lvl&&w.lv!==lvl)continue;let s=-1;
   if(cyr){if(w.k===n)s=0;else if(FH.has(w.r))s=.5;else if(w.k.startsWith(n))s=1;else if(n.length>2&&w.k.includes(n))s=3}
-  else{if(w.dw.includes(n)||w.f===nf)s=0;else if(w.dw.some(x=>x.startsWith(n))||(nf.length>2&&w.f.startsWith(nf)))s=1;else if(n.length>3&&w.dl.includes(n))s=3}
+  else{if(w.dw.includes(n))s=0;else if(w.f===nf)s=.2;else if(w.dw.some(x=>x.startsWith(n))||(nf.length>2&&w.f.startsWith(nf)))s=1;else if(n.length>3&&w.dl.includes(n))s=3}
   if(s>=0)res.push([s,w]);
  }
  return res.sort((a,b)=>a[0]-b[0]||a[1].r-b[1].r).map(x=>x[1]);
@@ -1014,6 +1015,14 @@ function renderDict(){
  if(D===false)h+='<p class="empty">Wörterbuch konnte nicht geladen werden.</p>';
  else if(!D||!D.length)h+='<p class="empty">Wörterbuch wird geladen …</p>';
  else{
+  // several words at once: split at commas, otherwise at spaces; best 3 hits per word
+  const toks=q?(/[,;]/.test(q)?q.split(/[,;]+/):q.split(/\s+/)).map(t=>t.trim()).filter(Boolean):[];
+  if(toks.length>1){
+   const seen=new Set(),fh=new Set();let n=0;
+   const parts=toks.map(t=>{const r=search(t).filter(w=>!seen.has(w.r)).slice(0,3);FH.forEach(x=>fh.add(x));r.forEach(w=>seen.add(w.r));n+=r.length;const tk=t.toLowerCase().replace(/ё/g,'е');
+    return `<p class="tok">${esc(t)}</p>`+(r.length?`<ul class="list">${r.map(w=>wrow(w,fh.has(w.r)&&w.k!==tk?t:'')).join('')}</ul>`:'<p class="empty" style="padding:6px 0">Nicht im Wörterbuch.</p>')});
+   FH=fh;$('#dict').innerHTML=h+`<h2 class="sec">Wörter (${n}) · ${toks.length} Suchbegriffe</h2>`+parts.join('');return;
+  }
   const list=q?search(q):lvl?D.filter(w=>w.lv===lvl):D,shown=list.slice(0,50+more);
   h+=`<h2 class="sec">${q?`Wörter (${list.length})`:lvl?`Wortschatz ${lvl}`:'Häufigste Wörter'}</h2>`;
   h+=shown.length?`<ul class="list">${shown.map(w=>wrow(w,q&&FH.has(w.r)&&w.k!==q.toLowerCase().replace(/ё/g,'е')?q:'')).join('')}</ul>${list.length>shown.length?`<button class="more" id="more">Mehr anzeigen (${(list.length-shown.length).toLocaleString('de-AT')})</button>`:''}`:'<p class="empty">Nicht im Wörterbuch.</p>';
