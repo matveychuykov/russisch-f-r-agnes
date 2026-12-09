@@ -559,7 +559,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='ae397bea';
+const PV='04b4850e';
 const DV='b457279a';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1023,9 +1023,9 @@ function renderDict(){
     return `<p class="tok">${esc(t)}</p>`+(r.length?`<ul class="list">${r.map(w=>wrow(w,fh.has(w.r)&&w.k!==tk?t:'')).join('')}</ul>`:'<p class="empty" style="padding:6px 0">Nicht im Wörterbuch.</p>')});
    FH=fh;$('#dict').innerHTML=h+`<h2 class="sec">Wörter (${n}) · ${toks.length} Suchbegriffe</h2>`+parts.join('');return;
   }
-  const list=q?search(q):lvl?D.filter(w=>w.lv===lvl):D,shown=list.slice(0,50+more);
+  const q1=toks[0]||'',list=q?search(q1):lvl?D.filter(w=>w.lv===lvl):D,shown=list.slice(0,50+more); // q1: the one word without a stray comma
   h+=`<h2 class="sec">${q?`Wörter (${list.length})`:lvl?`Wortschatz ${lvl}`:'Häufigste Wörter'}</h2>`;
-  h+=shown.length?`<ul class="list">${shown.map(w=>wrow(w,q&&FH.has(w.r)&&w.k!==q.toLowerCase().replace(/ё/g,'е')?q:'')).join('')}</ul>${list.length>shown.length?`<button class="more" id="more">Mehr anzeigen (${(list.length-shown.length).toLocaleString('de-AT')})</button>`:''}`:'<p class="empty">Nicht im Wörterbuch.</p>';
+  h+=shown.length?`<ul class="list">${shown.map(w=>wrow(w,q&&FH.has(w.r)&&w.k!==q1.toLowerCase().replace(/ё/g,'е')?q1:'')).join('')}</ul>${list.length>shown.length?`<button class="more" id="more">Mehr anzeigen (${(list.length-shown.length).toLocaleString('de-AT')})</button>`:''}`:'<p class="empty">Nicht im Wörterbuch.</p>';
  }
  $('#dict').innerHTML=h;
 }
