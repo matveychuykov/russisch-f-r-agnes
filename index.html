@@ -234,7 +234,7 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:4;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--sep);display:flex;justify-content:center;gap:0;padding:8px max(8px,env(safe-area-inset-right,0px))  calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
 .tabbar button{flex:1;max-width:120px;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--mut);min-width:0;min-height:48px}
 .tabbar button.on{color:var(--acc)}
-.pill.coin{font-weight:800}
+.pill.coin{font-weight:800;display:inline-flex;align-items:center;gap:5px}svg.coin{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
 .wmap{position:relative;aspect-ratio:1/1.05;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,light-dark(#d8f0c8,#1d3320),light-dark(#b9e3a6,#162a19));margin-bottom:14px}
 .wmap svg{position:absolute;inset:0;width:100%;height:100%}
 .wpin{position:absolute;transform:translate(-50%,-50%);border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;color:var(--ink);font-weight:700;font-size:12px;text-shadow:0 1px 0 light-dark(#fff8,#0008)}
@@ -253,6 +253,22 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .wch{display:grid;gap:8px;margin-top:12px}.wch button{border:2px solid var(--sep);background:var(--bg);color:var(--ink);border-radius:16px;padding:12px 14px;font-size:17px;text-align:left;min-height:48px}
 .wch button.bad{border-color:var(--bad);animation:shake .3s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .wfb{font-size:15px;color:var(--bad);margin:8px 2px 0}
+.ytask{padding:14px 16px;margin-bottom:10px}.ytask p{margin:4px 0 0;font-size:15px;line-height:1.4}.yhelp{border:0;background:var(--card);border-radius:12px;padding:8px 12px;font-weight:700;color:var(--ink);font-size:14px}.yhelp.on{background:#e6dcff;color:#5b21b6}
+.ywin{border:1px solid var(--sep);border-radius:18px;overflow:hidden;background:light-dark(#fff,#16161b)}
+.ybar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:light-dark(#f1f1f4,#222229)}.ybar span{width:10px;height:10px;border-radius:50%;background:#ff5f57}.ybar span+span{background:#febc2e}.ybar span+span+span{background:#28c840}.ybar i{font-style:normal;font-size:12px;color:var(--mut);margin-left:10px;background:var(--bg);border-radius:8px;padding:2px 10px;flex:1;text-align:center}
+.yhd{display:flex;gap:8px;align-items:center;padding:10px;background:linear-gradient(90deg,#7b2ff7,#c026d3)}.ylogo{border:0;background:none;color:#fff;font-weight:800;font-size:16px;padding:0;white-space:nowrap}
+.ysrch{flex:1;display:flex;background:#fff;border-radius:10px;overflow:hidden;min-width:0}.ysrch input{flex:1;border:0;padding:8px 10px;font-size:15px;min-width:0;color:#222;background:#fff}.ysrch button{border:0;background:none;padding:0 8px}
+.ycart{border:0;background:rgb(255 255 255/.2);color:#fff;border-radius:10px;padding:6px 8px;font-size:18px;position:relative}.ycart b{position:absolute;top:-4px;right:-4px;background:#ff3b5c;font-size:11px;border-radius:9px;min-width:16px;line-height:16px}.ycart b:empty{display:none}
+.ybody{padding:12px}.ybody h3{margin:6px 0 10px;font-size:17px}.hde{display:block;font-size:11px;font-weight:500;color:#8b5cf6;line-height:1.2}
+.ycats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ycats button,.yopts button{border:1px solid var(--sep);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 6px;font-size:14px;font-weight:600}
+.ygrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.ycard{border:0;background:none;text-align:left;padding:0;color:var(--ink);display:flex;flex-direction:column;gap:2px;font-size:13px}.ycard b{font-size:16px;color:#c026d3}.ycard small{color:var(--mut)}
+.yimg{display:grid;place-items:center;font-size:44px;background:light-dark(#f4f0ff,#221d33);border-radius:14px;aspect-ratio:1/1;min-width:52px}.yimg.big{font-size:64px;width:110px;flex:none}
+.yitem{display:flex;gap:12px;align-items:center;margin:8px 0}.yprice{font-size:22px;font-weight:800;color:#c026d3;margin:6px 0}.ylab{margin:12px 0 6px;font-weight:700;font-size:14px}
+.yopts{display:flex;flex-wrap:wrap;gap:8px}.yopts.col{flex-direction:column}.yopts button.on{border:2px solid #7b2ff7;background:#efe7ff;color:#4c1d95}.yopts.col button{text-align:left}
+.yqty{display:flex;align-items:center;gap:14px}.yqty button{width:40px;height:40px;border-radius:12px;border:1px solid var(--sep);background:var(--card);font-size:20px;color:var(--ink)}
+.ybtn{display:block;width:100%;margin-top:14px;border:0;border-radius:14px;padding:14px;background:#7b2ff7;color:#fff;font-weight:800;font-size:16px}.ybtn .hde{color:#e9d5ff}
+.ylink{border:0;background:none;color:#7b2ff7;font-weight:700;padding:4px 0;font-size:15px}.yrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--sep)}.yrow .yimg{font-size:26px;width:48px}.yrow div{flex:1}.yrow small{display:block;color:var(--mut)}.ydel{border:0;background:none;color:var(--bad);font-size:18px}
+.yerr{text-align:left;font-size:15px;line-height:1.4;padding-left:20px}
 .wst{display:block;width:100%;height:auto;aspect-ratio:360/260;border-radius:22px;background:#eee}.wst.sm{aspect-ratio:360/200}
 .wst .m2{display:none}.wst.talk .m1{animation:mtalk .28s steps(1) infinite}.wst.talk .m2{display:block;animation:mtalk2 .28s steps(1) infinite}
 @keyframes mtalk{50%{opacity:0}}@keyframes mtalk2{0%{opacity:0}50%{opacity:1}}
@@ -394,7 +410,7 @@ body.ownkb #kbt{display:none}
   <div id="saved"></div>
  </section>
  <section class="tab" id="t-welt" hidden>
-  <header class="hd"><div><h1>Welt</h1><p>Spazier durch Russland</p></div><div class="pills"><span class="pill coin" id="wcoins">🪙 0</span></div></header>
+  <header class="hd"><div><h1>Welt</h1><p>Spazier durch Russland</p></div><div class="pills"><span class="pill coin" id="wcoins">0</span></div></header>
   <div id="welt"></div>
  </section>
  <section class="tab" id="t-dict" hidden>
@@ -602,8 +618,8 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='7331b335';
-const DV='19aaff20';
+const PV='91c9f9dc';
+const DV='be2674d4';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1295,7 +1311,8 @@ const CH={
  bahnhof:{skin:'#eec39e',hair:'#4b3a2e',style:'cap',top:'#2f4f7f',glasses:1,stache:1},
  datscha:{skin:'#f3d0b5',hair:'#d9d9d9',style:'bun',top:'#7b4f9e',glasses:1,cheek:1,lip:'#c46a72'},
  apotheke:{skin:'#e9b996',hair:'#1f1f24',style:'bob',top:'#ffffff',coat:1,lip:'#b8505a'},
- taxi:{skin:'#e8b892',hair:'#3a2c24',style:'flat',top:'#6b4428',stubble:1}
+ taxi:{skin:'#e8b892',hair:'#3a2c24',style:'flat',top:'#6b4428',stubble:1},
+ pc:{skin:'#f4cdb2',hair:'#d4a24c',style:'pony',top:'#7b2ff7',headset:1,lip:'#c4545c'}
 };
 function chara(c,ex){ // ex: 'n' normal, 'h' happy, 'w' wrong/confused
  const k=c.skin,hr=c.hair,eyes=ex==='h'?`<path d="M158 118q7-8 14 0M188 118q7-8 14 0" stroke="#2b2b2b" stroke-width="3.2" fill="none" stroke-linecap="round"/>`
@@ -1324,6 +1341,7 @@ function chara(c,ex){ // ex: 'n' normal, 'h' happy, 'w' wrong/confused
   ${c.stubble?`<path d="M140 132q4 44 40 44t40-44q-8 30-40 32t-40-32z" fill="#3a2c24" opacity=".28"/>`:''}
   ${eyes}${brows}<path d="M180 120q-5 12 0 16" stroke="#00000033" stroke-width="2.5" fill="none" stroke-linecap="round"/>
   ${c.stache?`<path d="M164 136q16-10 32 0q-6 6-16 2q-10 4-16-2z" fill="#3b2d24"/>`:''}${mouth}
+  ${c.headset?`<path d="M128 120q0-70 52-70t52 70" stroke="#333" stroke-width="6" fill="none"/><rect x="120" y="108" width="16" height="28" rx="7" fill="#333"/><rect x="224" y="108" width="16" height="28" rx="7" fill="#333"/><path d="M128 134q4 22 34 22" stroke="#333" stroke-width="4" fill="none"/><circle cx="164" cy="156" r="5" fill="#333"/>`:''}
   ${c.glasses?`<g fill="none" stroke="#3a3a3a" stroke-width="2.6"><circle cx="165" cy="118" r="12"/><circle cx="195" cy="118" r="12"/><path d="M177 118h6M153 116l-18-4M207 116l18-4"/></g>`:''}${front}</g>`;
 }
 const BG={
@@ -1332,30 +1350,32 @@ const BG={
  bahnhof:`<rect width="360" height="260" fill="#dfe6ee"/><path d="M0 60L180 0l180 60" fill="none" stroke="#9aa7b6" stroke-width="10"/><circle cx="300" cy="70" r="26" fill="#fff" stroke="#55606d" stroke-width="5"/><path d="M300 70V54M300 70l12 6" stroke="#333" stroke-width="3" stroke-linecap="round"/><rect x="20" y="40" width="110" height="34" rx="6" fill="#1f3355"/><text x="75" y="63" font-size="15" fill="#ffd34d" text-anchor="middle" font-family="sans-serif">КАССА</text><rect y="200" width="360" height="60" fill="#7c8794"/><path d="M0 204h360" stroke="#ffd34d" stroke-width="5" stroke-dasharray="20 12"/>`,
  datscha:`<rect width="360" height="260" fill="#bfe6ff"/><circle cx="310" cy="46" r="24" fill="#ffd34d"/><path d="M20 150l50-46 50 46z" fill="#b5523b"/><rect x="30" y="150" width="80" height="60" fill="#e9c891"/><rect x="58" y="168" width="24" height="24" fill="#bfe3f5"/><rect y="200" width="360" height="60" fill="#6fbf5a"/><g fill="#3e9b44">${[250,280,310,340].map(x=>`<circle cx="${x}" cy="196" r="16"/>`).join('')}</g><g fill="#e74c3c">${[256,286,316].map(x=>`<circle cx="${x}" cy="190" r="4"/>`).join('')}</g>`,
  apotheke:`<rect width="360" height="260" fill="#eaf6f1"/><g>${[40,90,140].map(y=>`<rect x="0" y="${y}" width="360" height="6" fill="#c9ddd5"/>`+[0,1,2,3,4,5,6,7].map(i=>`<rect x="${12+i*44}" y="${y-22}" width="16" height="22" rx="3" fill="${['#ffffff','#9ad0ec','#f5b7b1','#fff3b0'][i%4]}" stroke="#c9ddd5"/>`).join('')).join('')}</g><rect x="290" y="8" width="44" height="44" rx="8" fill="#2f9e6a"/><path d="M312 16v28M298 30h28" stroke="#fff" stroke-width="8"/><rect y="204" width="360" height="56" fill="#cfe3db"/>`,
+ pc:`<rect width="360" height="260" fill="#efe9ff"/><rect x="20" y="30" width="110" height="74" rx="8" fill="#2b2b3a"/><rect x="26" y="36" width="98" height="56" rx="4" fill="#7b2ff7"/><text x="75" y="70" font-size="16" fill="#fff" text-anchor="middle" font-family="sans-serif">Я́годка</text><rect x="68" y="104" width="14" height="16" fill="#2b2b3a"/><path d="M300 150q-14-40 0-70q14 30 0 70z" fill="#3e9b44"/><rect x="290" y="150" width="20" height="24" rx="4" fill="#c97b4a"/><rect y="196" width="360" height="64" fill="#cbbfe8"/>`,
  taxi:`<rect width="360" height="260" fill="#1b2140"/><g fill="#2c3563">${[[0,120,50],[46,90,40],[80,110,46],[130,70,50],[190,100,40],[240,80,56],[300,110,60]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${200-y}"/>`).join('')}</g><g fill="#ffd34d" opacity=".8">${Array.from({length:22},(_,i)=>`<rect x="${(i*53)%350+6}" y="${100+(i*37)%90}" width="5" height="7"/>`).join('')}</g><path d="M150 70l6-30h48l6 30z" fill="#c0392b"/><circle cx="180" cy="30" r="10" fill="#e74c3c"/><rect y="200" width="360" height="60" fill="#2b2b2b"/><path d="M0 200q180-30 360 0" fill="#3a3a3a"/>`
 };
 const stage=(id,ex,small)=>`<svg class="wst${small?' sm':''}" viewBox="0 0 360 260" preserveAspectRatio="${small?'xMidYMin':'xMidYMax'} slice" aria-hidden="true">${BG[id]||''}${chara(CH[id]||CH.cafe,ex)}</svg>`;
+const COIN='<svg class="coin" viewBox="0 0 24 24" aria-label="10 Rubel"><circle cx="12" cy="12" r="11" fill="#d9a441" stroke="#a8761c" stroke-width="1.5"/><circle cx="12" cy="12" r="8.2" fill="none" stroke="#f3cf7a" stroke-width=".9"/><text x="12" y="12.2" font-size="8.5" font-weight="800" fill="#7a520c" text-anchor="middle" font-family="sans-serif">10</text><text x="12" y="18.6" font-size="5" font-weight="800" fill="#7a520c" text-anchor="middle" font-family="sans-serif">₽</text></svg>';
 // mouth moves while the line is spoken
 let talkT=0;function talk(el,text){if(!el)return;el.classList.add('talk');clearTimeout(talkT);talkT=setTimeout(()=>el.classList.remove('talk'),Math.min(7000,400+text.length*75))}
 // ---- „Welt“: a small map of places (welt.json). Each place: a scripted scene, a falling-words mini game, a chat with a local (AI) ----
 let WP=null,wView=null,wTimer=0;const wEl=$('#welt');
 const wP=id=>WP.find(p=>p.id===id),WS=()=>S.world;
 const wStop=()=>{clearTimeout(wTimer);wGame&&(wGame.over=true)};
-const wCoins=n=>{WS().c+=n;save();$('#wcoins').textContent='🪙 '+WS().c};
+const wCoins=n=>{WS().c+=n;save();$('#wcoins').innerHTML=COIN+' '+WS().c};
 async function renderWelt(){
- $('#wcoins').textContent='🪙 '+WS().c;
+ $('#wcoins').innerHTML=COIN+' '+WS().c;
  if(!WP){wEl.innerHTML='<p class="empty">Wird geladen …</p>';try{WP=await (await fetch('welt.json?v='+DV)).json()}catch(e){wEl.innerHTML='<p class="empty">Konnte nicht geladen werden.</p>';return}}
  if(!wView)return wMap();
- ({place:wPlace,scene:wScene,game:wGameView,chat:wChat})[wView.k]();
+ ({place:wPlace,scene:wScene,game:wGameView,chat:wChat,shop:wShop})[wView.k]();
 }
 function wMap(sel){
  const here=wP(WS().at)||WP[0],road=WP.map(p=>`${p.x},${p.y}`).join(' ');
  wEl.innerHTML=`<div class="wmap" id="wmap"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
    <ellipse cx="86" cy="12" rx="16" ry="9" fill="light-dark(#8ec9f0,#1c3d57)"/><ellipse cx="8" cy="40" rx="9" ry="14" fill="light-dark(#8ec9f0,#1c3d57)"/>
    <polyline points="${road}" fill="none" stroke="light-dark(#e9dcc0,#4a4436)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 4.2"/></svg>
-  ${WP.map(p=>{const open=WS().open.includes(p.id);return `<button class="wpin${open?'':' lock'}${p.id===here.id?' here':''}" style="left:${p.x}%;top:${p.y}%" data-wp="${p.id}" aria-label="${esc(p.name)}${open?'':' (gesperrt)'}"><i>${p.icon}</i><span>${esc(p.name)}</span>${open?'':`<small>🔒 ${p.cost} 🪙</small>`}</button>`}).join('')}
+  ${WP.map(p=>{const open=WS().open.includes(p.id);return `<button class="wpin${open?'':' lock'}${p.id===here.id?' here':''}" style="left:${p.x}%;top:${p.y}%" data-wp="${p.id}" aria-label="${esc(p.name)}${open?'':' (gesperrt)'}"><i>${p.icon}</i><span>${esc(p.name)}</span>${open?'':`<small>🔒 ${p.cost} ${COIN}</small>`}</button>`}).join('')}
   <span class="when" id="when" style="left:${here.x}%;top:${here.y}%">🐔</span></div>
-  ${sel?(()=>{const p=wP(sel);return `<div class="card prac"><div><b>${p.icon} ${esc(p.name)} freischalten</b><small>${WS().c>=p.cost?`Kostet ${p.cost} 🪙 – du hast ${WS().c}.`:`Du brauchst ${p.cost} 🪙, hast aber erst ${WS().c}. Spiel Szenen und Minispiele!`}</small></div><button data-wbuy="${p.id}" ${WS().c>=p.cost?'':'disabled'}>Kaufen</button></div>`})():`<p class="hint">Tipp auf einen Ort – die Henne läuft hin. Für Szenen, Minispiele und Gespräche gibt es Münzen 🪙, damit schaltest du neue Orte frei.</p>`}`;
+  ${sel?(()=>{const p=wP(sel);return `<div class="card prac"><div><b>${p.icon} ${esc(p.name)} freischalten</b><small>${WS().c>=p.cost?`Kostet ${p.cost} ${COIN} – du hast ${WS().c}.`:`Du brauchst ${p.cost} ${COIN}, hast aber erst ${WS().c}. Spiel Szenen und Minispiele!`}</small></div><button data-wbuy="${p.id}" ${WS().c>=p.cost?'':'disabled'}>Kaufen</button></div>`})():`<p class="hint">Tipp auf einen Ort – die Henne läuft hin. Für Szenen, Minispiele und Gespräche gibt es Münzen ${COIN}, damit schaltest du neue Orte frei.</p>`}`;
 }
 function wGo(id){
  const p=wP(id),ch=$('#when');if(WS().at===id||!ch){WS().at=id;save();wView={k:'place',id};return renderWelt()}
@@ -1367,9 +1387,10 @@ function wPlace(){
  wEl.innerHTML=`<div class="wtop"><button data-wback="map">‹ Karte</button></div>
   <div class="wbig2"><span class="em">${p.icon}</span><div><h2>${esc(p.name)}</h2><p><span class="lv lv-${p.lvl}">${p.lvl}</span> ${p.who} · ${esc(p.role)}</p></div></div>
   <div class="wact">
-   <button data-wdo="scene"><span class="em">🎭</span><div><b>Szene ${done?'✓':''}</b><small>Ein kurzes Gespräch – such die passende Antwort. ${done?'+2':'+10'} 🪙</small></div></button>
-   <button data-wdo="game"><span class="em">🎯</span><div><b>Minispiel: Wortregen</b><small>Fang das richtige Wort, bevor es landet. ${best?`Rekord: ${best}`:'1 🪙 pro Treffer'}</small></div></button>
-   <button data-wdo="chat" ${KI?'':'disabled'}><span class="em">💬</span><div><b>Plaudern mit ${p.who}</b><small>Frei schreiben auf Russisch – die KI antwortet und verbessert dich. 1 🪙 pro Nachricht</small></div></button>
+   ${p.kind==='shop'?`<button data-wdo="shop"><span class="em">🛒</span><div><b>Aufgabe: online bestellen ${done?'✓':''}</b><small>Ein Online-Shop ganz auf Russisch – bestell genau, was in der Aufgabe steht. +15 ${COIN}</small></div></button>`
+   :`<button data-wdo="scene"><span class="em">🎭</span><div><b>Szene ${done?'✓':''}</b><small>Ein kurzes Gespräch – such die passende Antwort. ${done?'+2':'+10'} ${COIN}</small></div></button>`}
+   <button data-wdo="game"><span class="em">🎯</span><div><b>Minispiel: Wortregen</b><small>Fang das richtige Wort, bevor es landet. ${best?`Rekord: ${best}`:`1 ${COIN} pro Treffer`}</small></div></button>
+   <button data-wdo="chat" ${KI?'':'disabled'}><span class="em">💬</span><div><b>Plaudern mit ${p.who}</b><small>Frei schreiben auf Russisch – die KI antwortet und verbessert dich. 1 ${COIN} pro Nachricht</small></div></button>
   </div>`;
 }
 // scripted scene, visual-novel style: stage with the person, dialogue box, answer choices
@@ -1377,7 +1398,7 @@ function wScene(){
  const p=wP(wView.id),v=wView,st=p.scene[v.i],top=`<div class="wtop"><button data-wback="place">‹ ${esc(p.name)}</button>${st?`<span class="hint" style="margin:0 0 0 auto">${v.i+1} / ${p.scene.length}</span>`:''}</div>`;
  if(v.first===undefined)v.first=!WS().sc[p.id];
  if(!st){if(!v.paid){v.paid=1;WS().sc[p.id]=1;wCoins(v.first?10:2)}
-  wEl.innerHTML=`${top}${stage(p.id,'h')}<div class="vn"><span class="tag">${p.who}</span><div class="t">Молоде́ц! 🎉</div></div><div class="card wrew"><h2>Geschafft!</h2><p>+${v.first?10:2} 🪙</p><div class="btns"><button class="main" data-wback="place">Weiter</button></div></div>`;return}
+  wEl.innerHTML=`${top}${stage(p.id,'h')}<div class="vn"><span class="tag">${p.who}</span><div class="t">Молоде́ц! 🎉</div></div><div class="card wrew"><h2>Geschafft!</h2><p>+${v.first?10:2} ${COIN}</p><div class="btns"><button class="main" data-wback="place">Weiter</button></div></div>`;return}
  const box=v.me?`<div class="vn me"><span class="tag">Du</span><div class="t">${esc(v.me)}</div></div>`
   :`<div class="vn" data-wsay="${esc(st[0])}"><span class="tag">${p.who}</span><div class="t">${esc(st[0])}</div><div class="tr">${esc(st[1])}</div></div>`;
  wEl.innerHTML=`${top}${stage(p.id,v.ex||'n')}${box}
@@ -1392,6 +1413,55 @@ function wPick(i){
   wTimer=setTimeout(()=>{if(wView!==v)return;v.i++;v.me='';v.ex='n';v.shown=0;v.bad=[];wScene()},1300);return}
  v.bad=[...(v.bad||[]),i];v.fb=ch[2];v.ex='w';v.anim='shk';wScene();
 }
+// online shop „Ягодка“ (made-up marketplace): the whole interface in Russian, a task in German, the order is checked at the end
+const nz=t=>t.replace(/́/g,'').toLowerCase().replace(/ё/g,'е');
+function wShop(){
+ const p=wP(wView.id),sh=p.shop,v=wView;
+ if(v.m===undefined){v.m=(Math.random()*sh.missions.length)|0;v.page='home';v.cart=[];v.help=false}
+ const m=sh.missions[v.m],L=(ru,de)=>`${ru}${v.help?`<small class="hde">${esc(de)}</small>`:''}`,it=id=>sh.items.find(i=>i.id===id),n=v.cart.reduce((a,c)=>a+c.qty,0);
+ const card=i=>`<button class="ycard" data-yi="${i.id}"><span class="yimg">${i.icon}</span><b>${i.price.toLocaleString('ru-RU')} ₽</b><span>${i.n}</span><small>★ ${i.r}</small></button>`;
+ let body='';
+ if(v.page==='home')body=`<h3>${L('Категории','Kategorien')}</h3><div class="ycats">${sh.cats.map(([c,de])=>`<button data-ycat="${esc(nz(c))}">${L(c,de)}</button>`).join('')}</div><h3>${L('Популярное','Beliebt')}</h3><div class="ygrid">${sh.items.slice(0,6).map(card).join('')}</div>`;
+ if(v.page==='list'){const q=nz(v.q||''),st=q.slice(0,Math.max(3,q.length-2));const r=sh.items.filter(i=>nz(i.cat)===q||nz(i.n).split(/[\s«»]+/).some(w=>w.startsWith(st)));
+  body=`<h3>${L(`Результаты: «${esc(v.q)}»`,'Suchergebnisse')}</h3>${r.length?`<div class="ygrid">${r.map(card).join('')}</div>`:`<p>${L('Ничего не найдено. Попробуйте другое слово.','Nichts gefunden. Versuch ein anderes Wort.')}</p>`}`}
+ if(v.page==='item'){const i=it(v.item),sel=v.sel;
+  body=`<button class="ylink" data-ypage="home">‹ ${L('Назад','Zurück')}</button><div class="yitem"><span class="yimg big">${i.icon}</span><div><h3 style="margin:0">${i.n}</h3><small>★ ${i.r} · ${L('много отзывов','viele Bewertungen')}</small><p class="yprice">${i.price.toLocaleString('ru-RU')} ₽</p></div></div>
+   ${i.colors.length?`<p class="ylab">${L('Цвет','Farbe')}</p><div class="yopts">${i.colors.map(c=>`<button class="${sel.color===c?'on':''}" data-ycol="${c}">${c}</button>`).join('')}</div>`:''}
+   ${i.sizes.length?`<p class="ylab">${L('Размер','Größe')}</p><div class="yopts">${i.sizes.map(z=>`<button class="${sel.size===z?'on':''}" data-ysz="${z}">${z}</button>`).join('')}</div>`:''}
+   <p class="ylab">${L('Количество','Menge')}</p><div class="yqty"><button data-yq="-1">−</button><b>${sel.qty}</b><button data-yq="1">+</button></div>
+   ${v.warn?`<p class="wfb">${esc(v.warn)}</p>`:''}<button class="ybtn" data-yadd>${L('Добавить в корзину','In den Warenkorb')}</button>`}
+ if(v.page==='cart')body=`<h3>${L('Корзина','Warenkorb')}</h3>${v.cart.length?v.cart.map((c,k)=>{const i=it(c.id);return `<div class="yrow"><span class="yimg">${i.icon}</span><div><b>${i.n}</b><small>${[c.color,c.size&&L('размер','Größe')+' '+c.size].filter(Boolean).join(', ')} · ${c.qty} ${L('шт.','Stk.')}</small></div><button class="ydel" data-ydel="${k}" aria-label="Entfernen">✕</button></div>`}).join('')+
+   `<p class="yprice">${L('Итого','Summe')}: ${v.cart.reduce((a,c)=>a+it(c.id).price*c.qty,0).toLocaleString('ru-RU')} ₽</p><button class="ybtn" data-ypage="checkout">${L('Оформить заказ','Zur Kasse')}</button>`:`<p>${L('В корзине пока пусто.','Der Warenkorb ist leer.')}</p>`}`;
+ if(v.page==='checkout')body=`<button class="ylink" data-ypage="cart">‹ ${L('Корзина','Warenkorb')}</button><h3>${L('Способ доставки','Lieferart')}</h3>
+   <div class="yopts"><button class="${v.deliv==='pvz'?'on':''}" data-ydl="pvz">${L('Пункт выдачи','Abholpunkt')}</button><button class="${v.deliv==='kur'?'on':''}" data-ydl="kur">${L('Курьер до двери','Kurier bis zur Tür')}</button></div>
+   ${v.deliv==='pvz'?`<p class="ylab">${L('Адрес пункта выдачи','Adresse des Abholpunkts')}</p><div class="yopts col">${sh.pvz.map((a,k)=>`<button class="${v.pvz===k?'on':''}" data-ypvz="${k}">📍 ${a}</button>`).join('')}</div>`:''}
+   <h3>${L('Оплата','Bezahlung')}</h3><div class="yopts"><button class="${v.pay==='card'?'on':''}" data-ypay="card">${L('Картой онлайн','Online mit Karte')}</button><button class="${v.pay==='cash'?'on':''}" data-ypay="cash">${L('При получении','Bei Erhalt')}</button></div>
+   ${v.warn?`<p class="wfb">${esc(v.warn)}</p>`:''}<button class="ybtn" data-yorder>${L('Заказать','Bestellen')}</button>`;
+ if(v.page==='done'){const ok=!v.errs.length;
+  if(!v.paid){v.paid=1;if(ok)WS().sc[p.id]=1;wCoins(ok?15:3)}
+  body=`<div class="wrew"><div class="em">${ok?'📦':'🤔'}</div><h3>${L(ok?'Заказ оформлен!':'Заказ оформлен, но…','Bestellung aufgegeben'+(ok?'!':', aber …'))}</h3>
+   ${ok?`<p>Alles genau wie in der Aufgabe. +15 ${COIN}</p>`:`<ul class="yerr">${v.errs.map(e=>`<li>${esc(e)}</li>`).join('')}</ul><p>+3 ${COIN}</p>`}
+   <div class="btns"><button data-wback="place">Fertig</button><button class="main" data-yagain>Neue Aufgabe</button></div></div>`}
+ wEl.innerHTML=`<div class="wtop"><button data-wback="place">‹ ${esc(p.name)}</button><button class="yhelp${v.help?' on':''}" data-yhelp style="margin-left:auto">🇩🇪 Hilfe ${v.help?'an':'aus'}</button></div>
+  <div class="card ytask"><b>Aufgabe</b><p>${esc(m.de)}</p></div>
+  <div class="ywin"><div class="ybar"><span></span><span></span><span></span><i>yagodka.ru</i></div>
+   <div class="yhd"><button class="ylogo" data-ypage="home">🍓 Я́годка</button><form class="ysrch" data-ysearch><input id="yq" placeholder="Иска́ть на Я́годке" value="${esc(v.q||'')}" autocomplete="off" lang="ru"><button aria-label="Suchen">🔍</button></form><button class="ycart" data-ypage="cart">🛒<b>${n||''}</b></button></div>
+   <div class="ybody">${body}</div></div>`;
+ const f=wEl.querySelector('[data-ysearch]');if(f)f.onsubmit=e=>{e.preventDefault();v.q=$('#yq').value.trim();if(v.q){v.page='list';wShop()}};
+}
+function wShopCheck(v,sh){
+ const m=sh.missions[v.m],errs=[],want=[{id:m.item,color:m.color,size:m.size,qty:m.qty}].concat(m.extra?[{id:m.extra,color:'',size:'',qty:1}]:[]),name=id=>sh.items.find(i=>i.id===id).de;
+ for(const w of want){const c=v.cart.find(c=>c.id===w.id);
+  if(!c){errs.push(`Im Warenkorb fehlt: ${name(w.id)}.`);continue}
+  if(w.color&&c.color!==w.color)errs.push(`${name(w.id)}: falsche Farbe (${c.color.replace(/́/g,'')} statt ${w.color.replace(/́/g,'')}).`);
+  if(w.size&&c.size!==w.size)errs.push(`${name(w.id)}: falsche Größe (${c.size} statt ${w.size}).`);
+  if(c.qty!==w.qty)errs.push(`${name(w.id)}: ${c.qty} Stück statt ${w.qty}.`)}
+ const extra=v.cart.filter(c=>!want.some(w=>w.id===c.id));if(extra.length)errs.push('Im Warenkorb ist noch etwas, das nicht in der Aufgabe steht: '+extra.map(c=>name(c.id)).join(', ')+'.');
+ if(v.deliv!==m.deliv)errs.push(m.deliv==='pvz'?'Gewünscht war Abholung am Abholpunkt (пункт выдачи), nicht Kurier.':'Gewünscht war Lieferung mit dem Kurier (курьер), nicht Abholpunkt.');
+ else if(m.deliv==='pvz'&&v.pvz!==m.pvz)errs.push(`Falscher Abholpunkt – gewünscht: ${sh.pvz[m.pvz].replace(/́/g,'')}.`);
+ if(v.pay!==m.pay)errs.push(m.pay==='card'?'Gewünscht war online mit Karte bezahlen (картой онлайн).':'Gewünscht war Bezahlung bei Erhalt (при получении).');
+ return errs;
+}
 // mini game: German word on top, three Russian words fall – tap the right one before it lands
 let wGame=null;
 function wGameView(){
@@ -1399,7 +1469,7 @@ function wGameView(){
  if(!wGame||wGame.over&&!wGame.end){wGame={p,round:0,score:0,lives:3,over:false}}
  const g=wGame;
  if(g.end){const best=Math.max(WS().best[p.id]||0,g.score),rec=g.score>(WS().best[p.id]||0);if(!g.paid){g.paid=1;WS().best[p.id]=best;wCoins(g.score)}
-  wEl.innerHTML=`<div class="wtop"><button data-wback="place">‹ ${esc(p.name)}</button></div><div class="card wrew"><div class="em">${g.score>=8?'🏆':'🎯'}</div><h2>${g.score} Treffer</h2><p>+${g.score} 🪙${rec&&g.score?' · neuer Rekord!':''}</p><div class="btns"><button data-wback="place">Fertig</button><button class="main" data-wdo="game">Nochmal</button></div></div>`;return}
+  wEl.innerHTML=`<div class="wtop"><button data-wback="place">‹ ${esc(p.name)}</button></div><div class="card wrew"><div class="em">${g.score>=8?'🏆':'🎯'}</div><h2>${g.score} Treffer</h2><p>+${g.score} ${COIN}${rec&&g.score?' · neuer Rekord!':''}</p><div class="btns"><button data-wback="place">Fertig</button><button class="main" data-wdo="game">Nochmal</button></div></div>`;return}
  const words=p.words,right=words[(Math.random()*words.length)|0],opts=shuf([right,...shuf(words.filter(w=>w!==right)).slice(0,2)]),dur=Math.max(2.6,6-g.round*.3);
  g.right=right;g.round++;
  wEl.innerHTML=`<div class="wtop"><button data-wback="place">‹ ${esc(p.name)}</button></div><div class="wgame" id="wgame">
@@ -1450,6 +1520,24 @@ wEl.onclick=e=>{
  const sb=t.closest('[data-wsay]');if(sb){sb.classList.toggle('open');if(sb.classList.contains('open')){say(sb.dataset.wsay,.85);talk(wEl.querySelector('.wst'),sb.dataset.wsay)}return}
  const c=t.closest('[data-wc]');if(c&&!wView.me)return wPick(+c.dataset.wc);
  const g=t.closest('[data-wg]');if(g&&wGame&&!wGame.lock)return wHit(+g.dataset.wg===wGame.opts.indexOf(wGame.right),g);
+ if(wView?.k==='shop'){const v=wView,sh=wP(v.id).shop,d=t.closest('button')?.dataset||{};
+  if('yhelp' in d){v.help=!v.help;return wShop()}
+  if(d.ypage){v.page=d.ypage;v.warn='';scrollTo(0,0);return wShop()}
+  if(d.ycat){v.q=sh.cats.find(c=>nz(c[0])===d.ycat)[0].replace(/́/g,'');v.page='list';return wShop()}
+  if(d.yi){const i=sh.items.find(x=>x.id===d.yi);v.item=i.id;v.sel={color:'',size:'',qty:1};v.page='item';v.warn='';scrollTo(0,0);return wShop()}
+  if(d.ycol){v.sel.color=d.ycol;v.warn='';return wShop()}
+  if(d.ysz){v.sel.size=d.ysz;v.warn='';return wShop()}
+  if(d.yq){v.sel.qty=Math.max(1,Math.min(9,v.sel.qty+ +d.yq));return wShop()}
+  if('yadd' in d){const i=sh.items.find(x=>x.id===v.item);
+   if(i.colors.length&&!v.sel.color||i.sizes.length&&!v.sel.size){v.warn=v.help?'Выберите цвет и размер. (Wähle Farbe und Größe.)':'Выберите цвет и размер.';return wShop()}
+   const same=v.cart.find(c=>c.id===i.id&&c.color===v.sel.color&&c.size===v.sel.size);same?same.qty+=v.sel.qty:v.cart.push({id:i.id,...v.sel});v.page='cart';v.warn='';return wShop()}
+  if(d.ydel!==undefined){v.cart.splice(+d.ydel,1);return wShop()}
+  if(d.ydl){v.deliv=d.ydl;return wShop()}
+  if(d.ypvz!==undefined){v.pvz=+d.ypvz;return wShop()}
+  if(d.ypay){v.pay=d.ypay;return wShop()}
+  if('yorder' in d){if(!v.deliv||v.deliv==='pvz'&&v.pvz===undefined||!v.pay){v.warn='Выберите доставку и оплату.';return wShop()}v.errs=wShopCheck(v,sh);v.page='done';return wShop()}
+  if('yagain' in d){wView={k:'shop',id:v.id};return wShop()}
+ }
  if(t.closest('[data-wsend]'))return wSend();
 };
 // ---- reading texts (texts.json, built from tools/texts.txt): texts with the most words from „Allgemein“ first ----

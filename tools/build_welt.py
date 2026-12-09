@@ -156,17 +156,58 @@ P = [
      ['Девятьсот за пять минут?!', 0, 'Ehrlich, aber unhöflich 😄']]]],
   words=[['такси', 'Taxi'], ['водитель', 'Fahrer'], ['улица', 'Straße'], ['площадь', 'Platz'], ['пробка', 'Stau'], ['направо', 'rechts'],
          ['налево', 'links'], ['прямо', 'geradeaus'], ['быстро', 'schnell'], ['медленно', 'langsam'], ['остановиться', 'anhalten'], ['сдача', 'Wechselgeld']]),
+ dict(id='pc', name='Computer', icon='💻', cost=80, lvl='A2', x=86, y=82, kind='shop',
+  who='Али́са', role='Kundenservice des Online-Shops „Ягодка“', persona='Alisa, Mitarbeiterin im Kundenservice des Online-Marktplatzes „Ягодка“. Sie hilft höflich (mit вы) bei Bestellungen, Lieferung, Abholpunkten, Rückgabe, Größen und Zahlungen und fragt nach der Bestellnummer.',
+  scene=[['Здра́вствуйте! Служба поддержки «Ягодки». Чем могу помочь?', 'Guten Tag! Kundenservice von „Ягодка“. Wie kann ich helfen?', []]],
+  words=[['корзина', 'Warenkorb'], ['заказ', 'Bestellung'], ['доставка', 'Lieferung'], ['оплата', 'Bezahlung'], ['цена', 'Preis'], ['скидка', 'Rabatt'],
+         ['размер', 'Größe'], ['цвет', 'Farbe'], ['поиск', 'Suche'], ['отзыв', 'Bewertung'], ['возврат', 'Rückgabe'], ['курьер', 'Kurier']],
+  shop=dict(
+   cats=[['Одежда', 'Kleidung'], ['Обувь', 'Schuhe'], ['Дом', 'Haushalt'], ['Электроника', 'Elektronik'], ['Красота', 'Kosmetik'], ['Детям', 'Für Kinder']],
+   items=[
+    dict(id='shapka', n='Ша́пка тёплая вя́заная', de='warme Strickmütze', cat='Одежда', price=790, r=4.8, icon='🧶', colors=['чёрный', 'серый', 'красный'], sizes=['S', 'M', 'L']),
+    dict(id='sharf', n='Шарф шерстяно́й', de='Wollschal', cat='Одежда', price=990, r=4.7, icon='🧣', colors=['серый', 'си́ний'], sizes=[]),
+    dict(id='kurtka', n='Ку́ртка зи́мняя', de='Winterjacke', cat='Одежда', price=5990, r=4.6, icon='🧥', colors=['чёрный', 'зелёный'], sizes=['S', 'M', 'L', 'XL']),
+    dict(id='krossovki', n='Кроссо́вки для бе́га', de='Laufschuhe', cat='Обувь', price=3490, r=4.5, icon='👟', colors=['бе́лый', 'чёрный'], sizes=['38', '39', '40', '41']),
+    dict(id='valenki', n='Ва́ленки', de='Filzstiefel', cat='Обувь', price=2490, r=4.9, icon='🥾', colors=['серый'], sizes=['37', '38', '39', '40']),
+    dict(id='kruzhka', n='Кру́жка керами́ческая', de='Keramiktasse', cat='Дом', price=350, r=4.8, icon='☕', colors=['бе́лый', 'красный', 'си́ний'], sizes=[]),
+    dict(id='pled', n='Плед мя́гкий', de='weiche Decke', cat='Дом', price=1290, r=4.7, icon='🛋️', colors=['бе́жевый', 'серый'], sizes=[]),
+    dict(id='naushniki', n='Нау́шники беспроводны́е', de='kabellose Kopfhörer', cat='Электроника', price=2990, r=4.6, icon='🎧', colors=['бе́лый', 'чёрный', 'си́ний'], sizes=[]),
+    dict(id='zaryadka', n='Заря́дка для телефо́на', de='Handy-Ladegerät', cat='Электроника', price=690, r=4.4, icon='🔌', colors=['бе́лый'], sizes=[]),
+    dict(id='krem', n='Крем для рук', de='Handcreme', cat='Красота', price=290, r=4.8, icon='🧴', colors=[], sizes=[]),
+    dict(id='shampun', n='Шампу́нь', de='Shampoo', cat='Красота', price=450, r=4.5, icon='🧴', colors=[], sizes=[]),
+    dict(id='medved', n='Мя́гкая игру́шка «Медве́дь»', de='Kuscheltier Bär', cat='Детям', price=890, r=4.9, icon='🧸', colors=['кори́чневый', 'бе́лый'], sizes=[])],
+   pvz=['ул. Ле́нина, 5', 'Не́вский проспе́кт, 28', 'ул. Пу́шкина, 10'],
+   missions=[
+    dict(de='Du brauchst für den Winter eine warme Mütze: schwarz, Größe M. Lieferung an den Abholpunkt in der ул. Ленина, Bezahlung bei Abholung.',
+         item='shapka', color='чёрный', size='M', qty=1, deliv='pvz', pvz=0, pay='cash'),
+    dict(de='Bestell zwei weiße Tassen für die Küche. Lieferung mit dem Kurier, online mit Karte bezahlen.',
+         item='kruzhka', color='бе́лый', size='', qty=2, deliv='kur', pvz=-1, pay='card'),
+    dict(de='Kauf deinem Freund blaue kabellose Kopfhörer. Abholpunkt am Невский проспект, online mit Karte bezahlen.',
+         item='naushniki', color='си́ний', size='', qty=1, deliv='pvz', pvz=1, pay='card'),
+    dict(de='Für die Datscha brauchst du Filzstiefel in Größe 39. Lieferung mit dem Kurier, Bezahlung bei Erhalt.',
+         item='valenki', color='серый', size='39', qty=1, deliv='kur', pvz=-1, pay='cash'),
+    dict(de='Schenk einem Kind einen braunen Kuscheltier-Bären und dazu eine Handcreme für die Mama. Abholpunkt ул. Пушкина, online mit Karte bezahlen.',
+         item='medved', color='кори́чневый', size='', qty=1, extra='krem', deliv='pvz', pvz=2, pay='card')])),
 ]
 
 site = sys.argv[1]
 stress.load(sys.argv[2])
 for p in P:
-    assert len(p['scene']) == 5 and len(p['words']) >= 8, p['id']
+    assert (len(p['scene']) == 5 or p.get('kind') == 'shop') and len(p['words']) >= 8, p['id']
     for st in p['scene']:
         st[0] = stress.text(st[0])
-        assert any(c[1] for c in st[2]) and all(c[1] or c[2] for c in st[2]), st
+        assert p.get('kind') == 'shop' or any(c[1] for c in st[2]) and all(c[1] or c[2] for c in st[2]), st
         for c in st[2]: c[0] = stress.text(c[0])
     p['who'] = stress.text(p['who'])
     for w in p['words']: w[0] = stress.text(w[0])
+    if p.get('shop'):
+        sh = p['shop']
+        for it in sh['items']:
+            it['n'] = stress.text(it['n']); it['colors'] = [stress.text(c) for c in it['colors']]
+        for m in sh['missions']:
+            m['color'] = stress.text(m['color'])
+            it = next(i for i in sh['items'] if i['id'] == m['item'])
+            assert (not it['colors'] or m['color'] in it['colors']) and (not it['sizes'] or m['size'] in it['sizes']), m
+        sh['cats'] = [[stress.text(a), b] for a, b in sh['cats']]
 json.dump(P, open(f'{site}/welt.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(f'welt.json: {len(P)} Orte', file=sys.stderr)
