@@ -30,7 +30,8 @@ P = [
      ['Карта.', 0, 'Womit? → Instrumental: картой.'],
      ['Пятьсот, спасибо!', 0, 'Sie fragt nach der Zahlungsart: картой oder наличными.']]]],
   words=[['кофе', 'Kaffee'], ['чай', 'Tee'], ['молоко', 'Milch'], ['сахар', 'Zucker'], ['торт', 'Torte'], ['счёт', 'Rechnung'],
-         ['чашка', 'Tasse'], ['вода', 'Wasser'], ['сок', 'Saft'], ['меню', 'Speisekarte'], ['вкусный', 'lecker'], ['официантка', 'Kellnerin']]),
+         ['чашка', 'Tasse'], ['вода', 'Wasser'], ['сок', 'Saft'], ['меню', 'Speisekarte'], ['вкусный', 'lecker'], ['официантка', 'Kellnerin'],
+         ['пирожное', 'Törtchen'], ['ложка', 'Löffel'], ['салфетка', 'Serviette'], ['стакан', 'Glas'], ['завтрак', 'Frühstück'], ['обед', 'Mittagessen'], ['булочка', 'Semmel'], ['мороженое', 'Eis'], ['лимон', 'Zitrone'], ['горячий', 'heiß'], ['холодный', 'kalt'], ['сладкий', 'süß']]),
  dict(id='markt', name='Markt', icon='🥕', cost=0, lvl='A1', x=70, y=24,
   who='Тётя Галя', role='Marktfrau', persona='Tante Galja, 60, laute und herzliche Marktfrau, verkauft Gemüse, Obst und Honig vom eigenen Garten. Sie lobt ihre Ware übertrieben und nennt alle „девушка“ oder „дорогая“.',
   scene=[
@@ -55,7 +56,8 @@ P = [
      ['Вот четыреста, сдачи не надо!', 1, ''],
      ['Триста пятьдесят что?', 0, 'Rubel natürlich 😉']]]],
   words=[['рынок', 'Markt'], ['помидор', 'Tomate'], ['огурец', 'Gurke'], ['яблоко', 'Apfel'], ['мёд', 'Honig'], ['картошка', 'Kartoffeln'],
-         ['килограмм', 'Kilo'], ['дорого', 'teuer'], ['дёшево', 'billig'], ['пакет', 'Sackerl'], ['сумка', 'Tasche'], ['свежий', 'frisch']]),
+         ['килограмм', 'Kilo'], ['дорого', 'teuer'], ['дёшево', 'billig'], ['пакет', 'Sackerl'], ['сумка', 'Tasche'], ['свежий', 'frisch'],
+         ['груша', 'Birne'], ['лук', 'Zwiebel'], ['морковь', 'Karotte'], ['капуста', 'Kraut'], ['ягода', 'Beere'], ['клубника', 'Erdbeere'], ['виноград', 'Weintrauben'], ['яйцо', 'Ei'], ['сыр', 'Käse'], ['хлеб', 'Brot'], ['рыба', 'Fisch'], ['продавец', 'Verkäufer']]),
  dict(id='bahnhof', name='Bahnhof', icon='🚉', cost=20, lvl='A2', x=48, y=52,
   who='Кассир', role='Mann an der Bahnhofskassa', persona='Ein etwas müder, aber korrekter Kassier am Leningrader Bahnhof in Moskau. Er verkauft Zugtickets, fragt nach Datum, Platz und Pass und erklärt Abfahrtszeiten.',
   scene=[
@@ -80,7 +82,8 @@ P = [
      ['Вот моя паспорт.', 0, 'паспорт ist männlich → мой паспорт.'],
      ['У меня нет паспорт.', 0, 'Nach нет steht der Genitiv: нет паспорта – und ohne Pass gibt es kein Ticket 😉']]]],
   words=[['вокзал', 'Bahnhof'], ['поезд', 'Zug'], ['билет', 'Ticket'], ['касса', 'Kassa'], ['место', 'Platz'], ['окно', 'Fenster'],
-         ['туда', 'hin'], ['обратно', 'zurück'], ['паспорт', 'Pass'], ['вагон', 'Waggon'], ['платформа', 'Bahnsteig'], ['расписание', 'Fahrplan']]),
+         ['туда', 'hin'], ['обратно', 'zurück'], ['паспорт', 'Pass'], ['вагон', 'Waggon'], ['платформа', 'Bahnsteig'], ['расписание', 'Fahrplan'],
+         ['отправление', 'Abfahrt'], ['прибытие', 'Ankunft'], ['пассажир', 'Fahrgast'], ['чемодан', 'Koffer'], ['опоздание', 'Verspätung'], ['купе́', 'Abteil'], ['проводник', 'Schaffner'], ['остановка', 'Haltestelle'], ['рюкзак', 'Rucksack'], ['туалет', 'Toilette'], ['электричка', 'Regionalzug'], ['по́лка', 'Liegeplatz']]),
  dict(id='datscha', name='Datscha bei Oma', icon='🏡', cost=40, lvl='A2', x=16, y=68,
   who='Бабушка Нина', role='Oma auf der Datscha', persona='Oma Nina, 78, lebt im Sommer auf ihrer Datscha. Sie will alle füttern, fragt neugierig nach Uni, Freund und Hochzeit, erzählt von ihrem Garten und ihren Gurken.',
   scene=[
@@ -105,7 +108,8 @@ P = [
      ['Спасибо, бабушка! Ты лучший!', 0, 'бабушка ist weiblich: ты лучшая.'],
      ['Нет, не надо.', 0, 'Oma lässt dich nicht ohne Marmelade gehen 😄']]]],
   words=[['бабушка', 'Oma'], ['дача', 'Datscha'], ['сад', 'Garten'], ['борщ', 'Borschtsch'], ['пельмени', 'Pelmeni'], ['варенье', 'Marmelade'],
-         ['огород', 'Gemüsegarten'], ['банка', 'Glas'], ['голодный', 'hungrig'], ['вну́чка', 'Enkelin'], ['пирог', 'Kuchen'], ['баня', 'Sauna']]),
+         ['огород', 'Gemüsegarten'], ['банка', 'Glas'], ['голодный', 'hungrig'], ['вну́чка', 'Enkelin'], ['пирог', 'Kuchen'], ['баня', 'Sauna'],
+         ['дрова', 'Brennholz'], ['грядка', 'Beet'], ['лопата', 'Schaufel'], ['ведро', 'Kübel'], ['цветы', 'Blumen'], ['малина', 'Himbeere'], ['самовар', 'Samowar'], ['печка', 'Ofen'], ['колодец', 'Brunnen'], ['комар', 'Gelse'], ['гамак', 'Hängematte'], ['крыльцо', 'Vortreppe']]),
  dict(id='apotheke', name='Apotheke', icon='💊', cost=80, lvl='B1', x=78, y=60,
   who='Фармацевт', role='Apothekerin', persona='Eine ruhige, kompetente Apothekerin in Sankt Petersburg. Sie fragt nach Symptomen, empfiehlt Mittel, erklärt die Einnahme und schickt bei Bedarf zum Arzt.',
   scene=[
@@ -130,7 +134,8 @@ P = [
      ['Спасибо, вам тоже выздоравливайте!', 0, 'Die Apothekerin ist nicht krank 😄 Einfach: Спасибо!'],
      ['Восемьсот? Я дам сто.', 0, 'In der Apotheke wird nicht gehandelt 😉']]]],
   words=[['аптека', 'Apotheke'], ['горло', 'Hals'], ['голова', 'Kopf'], ['таблетка', 'Tablette'], ['лекарство', 'Medikament'], ['температура', 'Fieber'],
-         ['врач', 'Arzt'], ['рецепт', 'Rezept'], ['болеть', 'weh tun'], ['кашель', 'Husten'], ['насморк', 'Schnupfen'], ['здоровый', 'gesund']]),
+         ['врач', 'Arzt'], ['рецепт', 'Rezept'], ['болеть', 'weh tun'], ['кашель', 'Husten'], ['насморк', 'Schnupfen'], ['здоровый', 'gesund'],
+         ['витамины', 'Vitamine'], ['мазь', 'Salbe'], ['капли', 'Tropfen'], ['пластырь', 'Pflaster'], ['градусник', 'Fieberthermometer'], ['аллергия', 'Allergie'], ['живот', 'Bauch'], ['зуб', 'Zahn'], ['спина', 'Rücken'], ['простуда', 'Erkältung'], ['укол', 'Spritze'], ['больница', 'Krankenhaus']]),
  dict(id='taxi', name='Taxi in Moskau', icon='🚕', cost=100, lvl='B1', x=52, y=84,
   who='Гена', role='Taxifahrer in Moskau', persona='Gena, 50, gesprächiger Moskauer Taxifahrer. Er schimpft über Staus, erzählt Anekdoten über Moskau, fragt Fahrgäste aus und gibt ungefragt Tipps für Sehenswürdigkeiten und Essen.',
   scene=[
@@ -155,12 +160,14 @@ P = [
      ['Вот, спасибо! Хорошего вечера!', 1, ''],
      ['Девятьсот за пять минут?!', 0, 'Ehrlich, aber unhöflich 😄']]]],
   words=[['такси', 'Taxi'], ['водитель', 'Fahrer'], ['улица', 'Straße'], ['площадь', 'Platz'], ['пробка', 'Stau'], ['направо', 'rechts'],
-         ['налево', 'links'], ['прямо', 'geradeaus'], ['быстро', 'schnell'], ['медленно', 'langsam'], ['остановиться', 'anhalten'], ['сдача', 'Wechselgeld']]),
+         ['налево', 'links'], ['прямо', 'geradeaus'], ['быстро', 'schnell'], ['медленно', 'langsam'], ['остановиться', 'anhalten'], ['сдача', 'Wechselgeld'],
+         ['светофор', 'Ampel'], ['перекрёсток', 'Kreuzung'], ['мост', 'Brücke'], ['набережная', 'Kai'], ['аэропорт', 'Flughafen'], ['гостиница', 'Hotel'], ['адрес', 'Adresse'], ['ремень', 'Gurt'], ['багажник', 'Kofferraum'], ['поворот', 'Abzweigung'], ['метро', 'U-Bahn'], ['тротуар', 'Gehsteig']]),
  dict(id='pc', name='Computer', icon='💻', cost=60, lvl='A2', x=86, y=82, kind='shop',
   who='Али́са', role='Kundenservice des Online-Shops „Ягодка“', persona='Alisa, Mitarbeiterin im Kundenservice des Online-Marktplatzes „Ягодка“. Sie hilft höflich (mit вы) bei Bestellungen, Lieferung, Abholpunkten, Rückgabe, Größen und Zahlungen und fragt nach der Bestellnummer.',
   scene=[['Здра́вствуйте! Служба поддержки «Ягодки». Чем могу помочь?', 'Guten Tag! Kundenservice von „Ягодка“. Wie kann ich helfen?', []]],
   words=[['корзина', 'Warenkorb'], ['заказ', 'Bestellung'], ['доставка', 'Lieferung'], ['оплата', 'Bezahlung'], ['цена', 'Preis'], ['скидка', 'Rabatt'],
-         ['размер', 'Größe'], ['цвет', 'Farbe'], ['поиск', 'Suche'], ['отзыв', 'Bewertung'], ['возврат', 'Rückgabe'], ['курьер', 'Kurier']],
+         ['размер', 'Größe'], ['цвет', 'Farbe'], ['поиск', 'Suche'], ['о́тзыв', 'Bewertung'], ['возврат', 'Rückgabe'], ['курьер', 'Kurier'],
+         ['товар', 'Ware'], ['покупатель', 'Käufer'], ['пароль', 'Passwort'], ['акка́унт', 'Konto'], ['отменить', 'stornieren'], ['оплатить', 'bezahlen'], ['посылка', 'Paket'], ['акция', 'Aktion'], ['бесплатно', 'gratis'], ['избранное', 'Favoriten'], ['кошелёк', 'Geldbörse'], ['пункт выдачи', 'Abholpunkt']],
   shop=dict(
    cats=[['Одежда', 'Kleidung'], ['Обувь', 'Schuhe'], ['Дом', 'Haushalt'], ['Электроника', 'Elektronik'], ['Красота', 'Kosmetik'], ['Детям', 'Für Kinder']],
    items=[
@@ -193,7 +200,7 @@ P = [
 site = sys.argv[1]
 stress.load(sys.argv[2])
 for p in P:
-    assert (len(p['scene']) == 5 or p.get('kind') == 'shop') and len(p['words']) >= 8, p['id']
+    assert (len(p['scene']) == 5 or p.get('kind') == 'shop') and len(p['words']) >= 20 and len({w[0] for w in p['words']}) == len(p['words']), p['id']
     for st in p['scene']:
         st[0] = stress.text(st[0])
         assert p.get('kind') == 'shop' or any(c[1] for c in st[2]) and all(c[1] or c[2] for c in st[2]), st
