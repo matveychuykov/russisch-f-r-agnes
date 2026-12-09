@@ -558,7 +558,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='5ad9d1e3';
+const PV='dd4dc835';
 const DV='47c26722';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1241,7 +1241,8 @@ const KI='https://russisch-ki.matveychuykov27102005.workers.dev/'; // Cloudflare
 $('#scb').hidden=!KI;
 // ---- scan a sheet: Gemini reads the Russian words from a photo, the user confirms, words go to „Kann ich schon“ ----
 let scWords=[];const scd=$('#scd'),scbx=$('#scbx'),nrm=w=>w.replace(/́/g,'').toLowerCase().replace(/ё/g,'е');
-const scRender=html=>{scbx.innerHTML=html;if(!scd.open){scd.showModal();document.activeElement?.blur()}};
+const scRender=html=>{scbx.innerHTML=html;if(!scd.open){scd.showModal();document.activeElement?.blur();document.body.style.overflow=document.documentElement.style.overflow='hidden'}}; // only the dialog scrolls
+scd.addEventListener('close',()=>{document.body.style.overflow=document.documentElement.style.overflow=''});
 async function scMatch(lemmas){ // word from the photo → dictionary rank (directly, or through an inflected form)
  const out=[],seen=new Set();
  for(const raw of lemmas){const k=nrm(raw);let r=DK.get(k);
