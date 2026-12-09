@@ -1,6 +1,7 @@
 // Cloudflare Worker for „Russisch ok“ (Gemini API):
 //  - default: writes a short reading text with the user's words
 //  - mode "explain": explains a mistake from an exercise
+//  - mode "scan": reads the Russian words from a photo of a sheet (vocabulary list, notes)
 // Setup (Cloudflare dashboard): Workers & Pages → Create → Worker → paste this file → Deploy,
 // then Settings → Variables and Secrets → add a Secret named GEMINI_KEY with the Google AI Studio key.
 // Only logged-in users of the site (Supabase accounts) can use it, so the key cannot be used by strangers.
@@ -18,6 +19,7 @@ const str = (x, n) => String(x ?? '').replace(/<[^>]+>/g, '').slice(0, n);
 // asks Gemini for JSON; returns the parsed object or a Response with an error.
 // Every attempt gets at most 25 s and the whole call about 70 s, so the site never runs into Cloudflare's timeout (524).
 async function gemini(env, prompt, temperature, models = MODELS) {
+  const parts = typeof prompt === 'string' ? [{ text: prompt }] : prompt;
   let last = '';
   const end = Date.now() + 70000;
   for (const model of models) {
@@ -27,7 +29,7 @@ async function gemini(env, prompt, temperature, models = MODELS) {
       r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_KEY },
-        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', temperature } }),
+        body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: 'application/json', temperature } }),
         signal: AbortSignal.timeout(Math.min(25000, end - Date.now())),
       });
     } catch { last = `${model}: zu langsam`; continue; }
@@ -59,6 +61,19 @@ export default {
 
     let body;
     try { body = await req.json(); } catch { return json({ error: 'kein JSON' }, 400); }
+
+    if (body.mode === 'scan') {
+      const img = String(body.image || '');
+      if (img.length < 100 || img.length > 8e6 || !/^[A-Za-z0-9+/=]+$/.test(img)) return json({ error: 'Kein Bild' }, 400);
+      const prompt = `Auf dem Foto ist ein Blatt Papier oder ein Bildschirm mit russischen Wörtern (Vokabelliste, Notizen, Text, Handschrift).
+Finde alle russischen Wörter, die darauf stehen. Gib jedes Wort in seiner Grundform an (Nomen im Nominativ Singular, Verben im Infinitiv, Adjektive männlich Nominativ),
+klein geschrieben, ohne Betonungszeichen, ohne Wiederholungen. Lass Namen von Personen und Orten weg. Deutsche oder andere Wörter ignorierst du.
+Antworte nur mit JSON: {"words": ["...", "..."]}`;
+      const t = await gemini(env, [{ inline_data: { mime_type: 'image/jpeg', data: img } }, { text: prompt }], 0.1);
+      if (t instanceof Response) return t;
+      const words = [...new Set((Array.isArray(t.words) ? t.words : []).map(w => String(w).toLowerCase().trim()).filter(w => /^[а-яё-]{1,30}$/.test(w)))].slice(0, 300);
+      return json({ words, model: t.model });
+    }
 
     if (body.mode === 'explain') {
       const task = str(body.task, 300), given = str(body.given, 200), correct = str(body.correct, 300);

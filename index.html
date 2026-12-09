@@ -49,6 +49,8 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 #accd h2 .upic{display:inline-block;width:34px;height:34px;border-radius:50%;overflow:hidden;vertical-align:-8px;margin-right:6px}
 #accd .avs .up{margin:0;width:44px;height:44px;border-radius:12px;border:2px dashed var(--sep);background:var(--card);box-sizing:border-box}
 #accd .avs .upic,#accd .avs .up{padding:0;overflow:hidden;display:grid;place-items:center;cursor:pointer}#accd .avs .up{font-size:20px}
+#scd::backdrop{background:rgb(0 0 0/.4)}#scd h2{margin:0 0 6px}
+.scl{display:grid;gap:2px;margin:10px 0}.scl label{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--sep);font-size:17px}.scl label small{color:var(--mut);font-size:14px;margin-left:auto;text-align:right}.scl input{width:20px;height:20px;flex:none}.scl .dis{opacity:.55}
 #accd .tabs{display:flex;background:var(--card);border-radius:14px;padding:4px;margin:4px 0 6px}
 #accd .tabs button{flex:1;border:0;background:none;color:var(--mut);font-weight:700;font-size:16px;min-height:40px;border-radius:11px}
 #accd .tabs .on{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0/.12)}
@@ -60,13 +62,13 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 #accd input#accemo{width:56px;height:56px;margin:0!important;padding:0!important;text-align:center;font-size:28px!important;border:2px dashed var(--sep)!important;border-radius:14px!important;flex:none}#accd input#accemo.on{border:2px solid var(--acc)!important}
 #accd .avs .up,#accd .avs .upic{width:56px;height:56px;border-radius:14px}#accd .avs .up{font-size:24px}
 #accd hr{border:0;border-top:1px solid var(--sep);margin:16px 0 4px}
-#accd{border:0;border-radius:20px;padding:22px;max-height:88vh;overflow:auto;overscroll-behavior:contain;width:min(92vw,400px);background:var(--bg);color:var(--ink);box-shadow:0 10px 40px rgb(0 0 0/.25)}
+#scd,#accd{border:0;border-radius:20px;padding:22px;max-height:88vh;overflow:auto;overscroll-behavior:contain;width:min(92vw,400px);background:var(--bg);color:var(--ink);box-shadow:0 10px 40px rgb(0 0 0/.25)}
 #accd::backdrop{background:rgb(0 0 0/.35)}
-#accd h2{margin:0 0 6px;font-size:22px}
+#accd h2,#scd h2{margin:0 0 6px;font-size:22px}
 #accd input{width:100%;box-sizing:border-box;font-size:17px;padding:12px 14px;border:1px solid var(--sep);border-radius:12px;background:var(--card);color:var(--ink);margin:12px 0 10px}
-#accd .btns{display:flex;gap:10px;margin-top:14px}
-#accd .btns button{flex:1;min-height:46px;border:0;border-radius:14px;font-weight:700;font-size:16px;background:var(--card);color:var(--ink)}
-#accd .btns .main{background:var(--acc);color:#fff}
+#scd .btns,#accd .btns{display:flex;gap:10px;margin-top:14px}
+#scd .btns button,#accd .btns button{flex:1;min-height:46px;border:0;border-radius:14px;font-weight:700;font-size:16px;background:var(--card);color:var(--ink)}
+#scd .btns .main,#accd .btns .main{background:var(--acc);color:#fff}
 .pill{display:flex;align-items:center;gap:5px;background:var(--card);border-radius:99px;padding:7px 12px 7px 10px;font-weight:700;font-variant-numeric:tabular-nums}
 .pill svg{width:18px;height:18px}
 .pill.fl svg{color:#ff8a3d}.pill.xp svg{color:#f5b300}
@@ -354,7 +356,7 @@ body.ownkb #kbt{display:none}
  </section>
  <section class="tab" id="t-dict" hidden>
   <header class="hd"><div><h1>Wörterbuch</h1><p id="dcount"></p></div></header>
-  <div class="srch"><input id="q" type="search" placeholder="Wort suchen: Haus, дом, dom …" autocomplete="off" aria-label="Wörterbuch durchsuchen"><button id="kbt" class="kbt" aria-pressed="false" aria-label="Russische Tastatur"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M8 15.5h8" stroke-width="2.2"/></svg></button></div>
+  <div class="srch"><input id="q" type="search" placeholder="Wort suchen: Haus, дом, dom …" autocomplete="off" aria-label="Wörterbuch durchsuchen"><button id="kbt" class="kbt" aria-pressed="false" aria-label="Russische Tastatur"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M8 15.5h8" stroke-width="2.2"/></svg></button><button id="scb" class="kbt" hidden aria-label="Blatt scannen: Wörter von einem Foto übernehmen"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button><input type="file" id="scf" accept="image/*" hidden></div>
   <div class="chips" id="chips" role="group" aria-label="Niveau"></div>
   <div id="dict"></div>
   <p class="src">Wörterbuch: <a href="https://de.openrussian.org" target="_blank" rel="noopener">OpenRussian.org</a>, CC BY-SA 4.0. Niveau und Häufigkeit sind aus der Worthäufigkeit geschätzt.</p>
@@ -373,6 +375,7 @@ body.ownkb #kbt{display:none}
 <div id="dk" class="sheet" hidden><div><div class="sh"><span>Russische Tastatur</span><button id="dkx">Fertig</button></div><div id="dkb"></div></div></div>
 
 <div id="ad" hidden><div class="adb"><span class="adl">Anzeige</span><button id="adx" disabled aria-label="Werbung schließen">3</button><img id="adi" alt="Werbung"></div></div>
+<dialog id="scd" aria-label="Blatt scannen"><div id="scbx"></div></dialog>
 <div id="rv" hidden><div class="in wvh"><button id="rvb">‹ Zurück</button></div><div id="rvc" class="in"></div></div>
 <div id="gv" hidden><div class="in wvh"><button id="gvb">‹ Grammatik</button></div><div id="gvc" class="in"></div></div>
 <div id="wv" hidden><div class="in wvh"><button id="wvb">‹ Zurück</button></div><div id="wvc" class="in"></div></div>
@@ -555,7 +558,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='efe78a95';
+const PV='5ad9d1e3';
 const DV='47c26722';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1235,6 +1238,46 @@ function learnCard(w){
 // ---- reading texts (texts.json, built from tools/texts.txt): texts with the most words from „Allgemein“ first ----
 let TX=null,rvText=null,aiLvl='A2',aiBusy=false,aiErr='';const rv=$('#rv'),rvc=$('#rvc');
 const KI='https://russisch-ki.matveychuykov27102005.workers.dev/'; // Cloudflare Worker (ki/worker.js) that asks Gemini for a text; empty = feature hidden
+$('#scb').hidden=!KI;
+// ---- scan a sheet: Gemini reads the Russian words from a photo, the user confirms, words go to „Kann ich schon“ ----
+let scWords=[];const scd=$('#scd'),scbx=$('#scbx'),nrm=w=>w.replace(/́/g,'').toLowerCase().replace(/ё/g,'е');
+const scRender=html=>{scbx.innerHTML=html;if(!scd.open){scd.showModal();document.activeElement?.blur()}};
+async function scMatch(lemmas){ // word from the photo → dictionary rank (directly, or through an inflected form)
+ const out=[],seen=new Set();
+ for(const raw of lemmas){const k=nrm(raw);let r=DK.get(k);
+  if(!r){const id=k.codePointAt(0);await fxLoad(id);r=FXC[id]?.get(k)?.[0]}
+  if(r&&!seen.has(r)){seen.add(r);out.push({r})}else if(!r)out.push({miss:raw})}
+ return out;
+}
+async function scan(file){
+ if(!AU)return scRender(`<h2>Blatt scannen</h2><p class="note">Zum Scannen bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.</p><div class="btns"><button data-sc="close">OK</button></div>`);
+ scRender(`<h2>Blatt scannen</h2><p class="note">Die KI liest die Wörter … das dauert ein paar Sekunden.</p>`);
+ try{
+  const im=await createImageBitmap(file),f=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*f;c.height=im.height*f;
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);const image=c.toDataURL('image/jpeg',.85).split(',')[1];
+  const t=await token();const r=await fetch(KI,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({mode:'scan',image})});
+  const raw=await r.text(),j=(()=>{try{return JSON.parse(raw)}catch(e){return {}}})();if(!r.ok||!Array.isArray(j.words))throw j.error||('Fehler '+r.status);
+  if(!D||!D.length)loadDict();while(!D||!D.length)await new Promise(ok=>setTimeout(ok,200));
+  scWords=await scMatch(j.words);scShow();
+ }catch(e){scRender(`<h2>Blatt scannen</h2><p class="note">${esc(typeof e==='string'?e:'Das Bild konnte nicht gelesen werden.')}</p><div class="btns"><button data-sc="close">Schließen</button></div>`)}
+}
+function scShow(){
+ const hit=scWords.filter(x=>x.r),miss=scWords.filter(x=>x.miss);
+ if(!hit.length&&!miss.length)return scRender(`<h2>Blatt scannen</h2><p class="note">Auf dem Foto wurden keine russischen Wörter gefunden.</p><div class="btns"><button data-sc="close">Schließen</button></div>`);
+ scRender(`<h2>${hit.length} Wörter gefunden</h2><p class="note">Häkchen weg bei Wörtern, die du noch nicht kannst. Die anderen kommen in „Kann ich schon“.</p>
+  <div class="scl">${hit.map(({r})=>{const w=D[r-1],has=S.known.includes(w.k);return `<label class="${has?'dis':''}"><input type="checkbox" data-scr="${r}" ${has?'disabled':'checked'}><span>${w.acc}</span><small>${has?'schon drin':esc(w.de.split(/[;,]/)[0])}</small></label>`}).join('')}</div>
+  ${miss.length?`<p class="note">Nicht im Wörterbuch: ${miss.map(x=>esc(x.miss)).join(', ')}</p>`:''}
+  <div class="btns"><button data-sc="close">Abbrechen</button><button class="main" data-sc="add">In „Kann ich schon“</button></div>`);
+}
+$('#scb').onclick=()=>$('#scf').click();
+$('#scf').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)scan(f)};
+scd.onclick=e=>{
+ if(e.target===scd)return scd.close();
+ const a=e.target.closest('[data-sc]')?.dataset.sc;if(!a)return;
+ if(a==='add'){const rs=[...scbx.querySelectorAll('[data-scr]:checked:not(:disabled)')].map(x=>+x.dataset.scr);for(const r of rs)putWord(D[r-1].k,'known',true);save();renderDict();renderSaved();
+  return scRender(`<h2>Fertig</h2><p class="note">${rs.length} ${rs.length===1?'Wort ist':'Wörter sind'} jetzt in „Kann ich schon“ (und in „Allgemein“).</p><div class="btns"><button data-sc="close">OK</button></div>`)}
+ if(a==='close')scd.close();
+};
 async function aiWhy(btn){
  const box=$('#aiw');if(!box||!lastWrong)return;
  if(!AU){box.textContent='Für die KI-Erklärung bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.';return}
