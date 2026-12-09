@@ -280,7 +280,7 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .vn .t{font-size:19px;line-height:1.45;cursor:pointer}.vn .tr{display:none;font-size:15px;color:var(--mut);margin-top:6px}.vn.open .tr{display:block}
 .vn.me{border-color:var(--acc)}.vn.me .tag{background:#3a86f0}
 
-.rl{margin-top:16px}.rl h3{margin:0 0 8px}.rl h3 small,.rl .ylab small,.rl button small{font-size:12px;color:var(--mut);font-weight:500}
+.rl{margin-top:4px}.rl h3{margin:0 0 8px}.rl h3 small,.rl .ylab small,.rl button small{font-size:12px;color:var(--mut);font-weight:500}
 .rlw{position:relative;width:200px;height:200px;margin:4px auto 6px}.rlp{position:absolute;top:-6px;left:50%;transform:translateX(-50%);z-index:2;color:#e9b949;font-size:22px;text-shadow:0 1px 2px #0006}
 .rlwh{width:200px;height:200px;border-radius:50%;border:8px solid #8a5a36;box-sizing:border-box;display:grid;place-items:center;box-shadow:0 6px 16px rgb(0 0 0/.2)}
 .rlc{position:absolute;left:65px;top:65px;width:70px;height:70px;border-radius:50%;background:#e9b949;display:grid;place-items:center;font-size:24px;font-weight:800;color:#5a3a12;box-shadow:inset 0 0 0 4px #c8952e}
@@ -628,7 +628,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='77fac1e2';
+const PV='412e47ff';
 const DV='96a67b06';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1403,7 +1403,7 @@ async function renderWelt(){
  $('#wcoins').innerHTML=COIN+' '+WS().c;
  if(!WP){wEl.innerHTML='<p class="empty">Wird geladen …</p>';try{WP=await (await fetch('welt.json?v='+DV)).json()}catch(e){wEl.innerHTML='<p class="empty">Konnte nicht geladen werden.</p>';return}}
  if(!wView)return wMap();
- ({place:wPlace,scene:wScene,game:wGameView,chat:wChat,shop:wShop})[wView.k]();
+ ({place:wPlace,scene:wScene,game:wGameView,chat:wChat,shop:wShop,roulette:wRoulette})[wView.k]();
 }
 function wMap(sel){
  const here=wP(WS().at)||WP[0],road=WP.map(p=>`${p.x},${p.y}`).join(' ');
@@ -1411,12 +1411,13 @@ function wMap(sel){
    <polyline points="${road}" fill="none" stroke="#c9a46a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 3.2"/></svg>
   ${WP.map(p=>{const open=WS().open.includes(p.id);return `<button class="wpin${open?'':' lock'}${p.id===here.id?' here':''}" style="left:${p.x}%;top:${p.y}%" data-wp="${p.id}" aria-label="${esc(p.name)}${open?'':' (gesperrt)'}"><i>${p.icon}</i><span>${esc(p.name)}</span>${open?'':`<small>🔒 ${p.cost}</small>`}</button>`}).join('')}
   <span class="when" id="when" style="left:${here.x}%;top:${here.y}%">🐔</span></div>
-  ${sel?(()=>{const p=wP(sel);return `<div class="card prac"><div><b>${p.icon} ${esc(p.name)} freischalten</b><small>${WS().c>=p.cost?`Kostet ${p.cost} ${COIN} – du hast ${WS().c}.`:`Du brauchst ${p.cost} ${COIN}, hast aber erst ${WS().c}. Spiel Szenen und Minispiele!`}</small></div><button data-wbuy="${p.id}" ${WS().c>=p.cost?'':'disabled'}>Kaufen</button></div>`})():`<p class="hint">Tipp auf einen Ort – die Henne läuft hin. Für Szenen, Minispiele und Gespräche gibt es Münzen ${COIN}, damit schaltest du neue Orte frei.</p>`}`+rlHtml();
+  ${sel?(()=>{const p=wP(sel);return `<div class="card prac"><div><b>${p.icon} ${esc(p.name)} freischalten</b><small>${WS().c>=p.cost?`Kostet ${p.cost} ${COIN} – du hast ${WS().c}.`:`Du brauchst ${p.cost} ${COIN}, hast aber erst ${WS().c}. Spiel Szenen und Minispiele!`}</small></div><button data-wbuy="${p.id}" ${WS().c>=p.cost?'':'disabled'}>Kaufen</button></div>`})():`<p class="hint">Tipp auf einen Ort – die Henne läuft hin. Für Szenen, Minispiele und Gespräche gibt es Münzen ${COIN}, damit schaltest du neue Orte frei.</p>`}`+`<div class="wact" style="margin-top:14px"><button data-wrl><span class="em">🎰</span><div><b>Руле́тка <small style="font-weight:500">Roulette</small></b><small>Setz deine Münzen auf Rot oder Schwarz – richtig geraten verdoppelt den Einsatz.</small></div></button></div>`;
 }
 // roulette for coins: red or black, a hit doubles the bet, 0 (green) loses
 const RLO=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26],RLR=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
 const rlCol=n=>n===0?'green':RLR.has(n)?'red':'black',RL={bet:10,col:'red',spin:false,rot:0,last:null,msg:''};
 const rlWheel=`conic-gradient(${RLO.map((n,i)=>`${{green:'#1e9e5a',red:'#d63031',black:'#222'}[rlCol(n)]} ${i*360/37}deg ${(i+1)*360/37}deg`).join(',')})`;
+function wRoulette(){wEl.innerHTML=`<div class="wtop"><button data-wback="map">‹ Karte</button></div>`+rlHtml()}
 function rlHtml(){
  const c=WS().c,bets=[5,10,25,50].filter(b=>b<=Math.max(c,5));if(RL.bet>c&&c>0)RL.bet=Math.min(...[5,10,25,50].filter(b=>b<=c).concat([c]));
  return `<section class="card rl"><h3>🎰 Руле́тка <small>Roulette</small></h3>
@@ -1432,10 +1433,11 @@ function rlSpin(){
  RL.rot+=360*5+((target-RL.rot%360)+360)%360;
  const wh=$('#rlwh');wMapKeep();if(wh){}
  const el=$('#rlwh');el.style.transition='transform 3.2s cubic-bezier(.15,.85,.2,1)';el.style.transform=`rotate(${RL.rot}deg)`;
- wTimer=setTimeout(()=>{RL.spin=false;RL.last=n;const col=rlCol(n),win=col===RL.col;
+ setTimeout(()=>{RL.spin=false;RL.last=n; // own timer: the result counts even if you leave the roulette meanwhile
+ const col=rlCol(n),win=col===RL.col;
   if(win)wCoins(RL.bet*2);
   RL.msg=win?`🎉 Вы вы́играли! <small>Gewonnen!</small> +${RL.bet*2} ${COIN}`:`${n===0?'Зеро́! ':''}Вы проигра́ли. <small>Verloren${n===0?' – die Null ist grün':''}.</small>`;
-  if(!wView&&curTab==='welt')wMap()},3300);
+  if(wView?.k==='roulette'&&curTab==='welt')wRoulette()},3300);
 }
 const wMapKeep=()=>{const sec=document.querySelector('.rl');if(sec){const b=sec.querySelector('[data-rlspin]');b.disabled=true;b.innerHTML='Кру́тится … <small>dreht sich</small>';sec.querySelector('.rlm')?.remove()}};
 function wGo(id){
@@ -1586,8 +1588,9 @@ async function wSend(){
 }
 wEl.onclick=e=>{
  const t=e.target;
- const rb=t.closest('[data-rlb]');if(rb&&!RL.spin){RL.bet=+rb.dataset.rlb;RL.msg='';return wMap()}
- const rc=t.closest('[data-rlc]');if(rc&&!RL.spin){RL.col=rc.dataset.rlc;RL.msg='';return wMap()}
+ if(t.closest('[data-wrl]')){wView={k:'roulette'};scrollTo(0,0);return wRoulette()}
+ const rb=t.closest('[data-rlb]');if(rb&&!RL.spin){RL.bet=+rb.dataset.rlb;RL.msg='';return wRoulette()}
+ const rc=t.closest('[data-rlc]');if(rc&&!RL.spin){RL.col=rc.dataset.rlc;RL.msg='';return wRoulette()}
  if(t.closest('[data-rlspin]'))return rlSpin();
  const pin=t.closest('[data-wp]');if(pin){const id=pin.dataset.wp;return WS().open.includes(id)?wGo(id):wMap(id)}
  const buy=t.closest('[data-wbuy]');if(buy){const p=wP(buy.dataset.wbuy);if(WS().c>=p.cost){WS().open.push(p.id);wCoins(-p.cost);wGo(p.id)}return}
