@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Russisch ok</title>
 <link rel="icon" type="image/png" href="favicon.png?i=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?i=2">
@@ -281,7 +281,7 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 
 .wrew{text-align:center;padding:24px}.wrew .em{font-size:56px}.wrew h2{margin:8px 0}
 .wchv{position:fixed;z-index:3;top:0;left:0;right:0;bottom:calc(65px + env(safe-area-inset-bottom,0px));max-width:640px;margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column;background:var(--bg);padding:calc(12px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px))}
-.inchat .tabbar{display:none}.inchat .wchv{bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+.inchat .tabbar{display:none}.wchv.kb .wst.sm{height:min(15vh,96px)}.wchv.kb .wtop{margin-bottom:4px}.wchv.kb .wmsgs>.hint{display:none}.inchat .wchv{bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}
 .wchv .wst.sm{flex:none;height:min(26vh,200px);aspect-ratio:auto}.wmsgs{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 0;margin-top:8px;display:flex;flex-direction:column}.wmsgs .bub.npc{align-self:flex-start}.wmsgs .bub.me{align-self:flex-end}
 .wsend{display:flex;gap:8px;background:var(--bg);padding:10px 0}
 .wsend input{flex:1;font-size:17px;border:0;background:var(--card);border-radius:14px;padding:12px 14px;color:var(--ink);min-width:0}.wsend button{border:0;background:var(--acc);color:#fff;font-weight:700;border-radius:14px;padding:0 16px;font-size:16px}
@@ -621,7 +621,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='d9d9c41a';
+const PV='0ddec819';
 const DV='a3b8c96e';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1356,7 +1356,7 @@ const BG={
  pc:`<rect width="360" height="260" fill="#efe9ff"/><rect x="20" y="30" width="110" height="74" rx="8" fill="#2b2b3a"/><rect x="26" y="36" width="98" height="56" rx="4" fill="#7b2ff7"/><text x="75" y="70" font-size="16" fill="#fff" text-anchor="middle" font-family="sans-serif">Я́годка</text><rect x="68" y="104" width="14" height="16" fill="#2b2b3a"/><path d="M300 150q-14-40 0-70q14 30 0 70z" fill="#3e9b44"/><rect x="290" y="150" width="20" height="24" rx="4" fill="#c97b4a"/><rect y="196" width="360" height="64" fill="#cbbfe8"/>`,
  taxi:`<rect width="360" height="260" fill="#1b2140"/><g fill="#2c3563">${[[0,120,50],[46,90,40],[80,110,46],[130,70,50],[190,100,40],[240,80,56],[300,110,60]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${200-y}"/>`).join('')}</g><g fill="#ffd34d" opacity=".8">${Array.from({length:22},(_,i)=>`<rect x="${(i*53)%350+6}" y="${100+(i*37)%90}" width="5" height="7"/>`).join('')}</g><path d="M150 70l6-30h48l6 30z" fill="#c0392b"/><circle cx="180" cy="30" r="10" fill="#e74c3c"/><rect y="200" width="360" height="60" fill="#2b2b2b"/><path d="M0 200q180-30 360 0" fill="#3a3a3a"/>`
 };
-const stage=(id,ex,small)=>`<svg class="wst${small?' sm':''}" viewBox="0 0 360 260" preserveAspectRatio="${small?'xMidYMin':'xMidYMax'} slice" aria-hidden="true">${BG[id]||''}${chara(CH[id]||CH.cafe,ex)}</svg>`;
+const stage=(id,ex,small)=>`<svg class="wst${small?' sm':''}" viewBox="0 0 360 260" preserveAspectRatio="${small?'xMidYMid':'xMidYMax'} slice" aria-hidden="true">${BG[id]||''}${chara(CH[id]||CH.cafe,ex)}</svg>`;
 const MAPBG=`<rect width="100" height="100" fill="#ece8df"/>
 <g fill="#cfe8b8"><path d="M0 60q10-6 22 2t8 18l-30 6z"/><path d="M58 28q10-4 16 4t-4 12q-12 2-14-6z"/><path d="M80 66q12-2 18 6v14q-12 2-18-6z"/><path d="M30 2h22q2 8-8 10t-14-10z"/></g>
 <g stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M0 40h100M0 76h100M34 0v100M64 0v100M0 14l100 10M10 100l30-60 60-30"/></g>
@@ -1526,9 +1526,19 @@ function wChat(){
   ${AU?`<div class="wsend"><input id="wmsg" placeholder="Auf Russisch schreiben …" autocomplete="off" lang="ru" enterkeyhint="send"><button data-wsend ${v.busy?'disabled':''}>Senden</button></div>`:'<p class="hint">Zum Plaudern bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.</p>'}</div>`;
  document.body.style.overflow='hidden';document.body.classList.add('inchat'); // the page stands still, only the messages scroll; no tab bar while chatting
  const sv=wEl.querySelector('.wst');if(v.talk){talk(sv,v.talk);v.talk=''}
- const i=$('#wmsg');if(i){i.value=v.draft||'';i.oninput=()=>v.draft=i.value;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();wSend()}}}
+ wFit();
+ const i=$('#wmsg');if(i){i.value=v.draft||'';i.onfocus=()=>{setTimeout(wFit,60);setTimeout(wFit,350)};i.oninput=()=>v.draft=i.value;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();wSend()}}}
  const ms=$('#wmsgs');ms.scrollTop=ms.scrollHeight;
 }
+// keep the chat inside the part of the screen above the phone keyboard (iOS moves the page instead of resizing it)
+function wFit(){
+ const el=document.querySelector('.wchv'),vv=window.visualViewport;if(!el||!vv)return;
+ const kb=vv.height<innerHeight*.8;el.classList.toggle('kb',kb);
+ el.style.top=vv.offsetTop+'px';el.style.height=vv.height+'px';el.style.bottom='auto';
+ if(kb&&scrollY)scrollTo(0,0);
+ const ms=$('#wmsgs');if(ms)ms.scrollTop=ms.scrollHeight;
+}
+if(window.visualViewport){visualViewport.addEventListener('resize',wFit);visualViewport.addEventListener('scroll',wFit)}
 async function wSend(){
  const p=wP(wView.id),v=wView,t=(v.draft||'').trim();if(!t||v.busy)return;
  v.msgs.push({w:'me',t});v.draft='';v.busy=true;v.err='';v.ex='n';wChat();
