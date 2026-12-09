@@ -253,6 +253,17 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .wch{display:grid;gap:8px;margin-top:12px}.wch button{border:2px solid var(--sep);background:var(--bg);color:var(--ink);border-radius:16px;padding:12px 14px;font-size:17px;text-align:left;min-height:48px}
 .wch button.bad{border-color:var(--bad);animation:shake .3s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .wfb{font-size:15px;color:var(--bad);margin:8px 2px 0}
+.wst{display:block;width:100%;height:auto;aspect-ratio:360/260;border-radius:22px;background:#eee}.wst.sm{aspect-ratio:360/200}
+.wst .m2{display:none}.wst.talk .m1{animation:mtalk .28s steps(1) infinite}.wst.talk .m2{display:block;animation:mtalk2 .28s steps(1) infinite}
+@keyframes mtalk{50%{opacity:0}}@keyframes mtalk2{0%{opacity:0}50%{opacity:1}}
+.wst .eye{transform-origin:180px 118px;animation:blink 4.2s infinite}@keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.wst .who{transform-origin:180px 260px;animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{transform:scale(1.012) translateY(-1px)}}
+.wst.bump .who{animation:bump .45s}@keyframes bump{30%{transform:translateY(-8px)}}.wst.shk .who{animation:shake .35s}
+.vn{position:relative;margin-top:-34px;background:var(--bg);border:2px solid var(--sep);border-radius:20px;padding:22px 16px 14px;box-shadow:0 6px 20px rgb(0 0 0/.08)}
+.vn .tag{position:absolute;top:-16px;left:14px;background:var(--acc);color:#fff;font-weight:800;font-size:14px;padding:5px 12px;border-radius:12px}
+.vn .t{font-size:19px;line-height:1.45;cursor:pointer}.vn .tr{display:none;font-size:15px;color:var(--mut);margin-top:6px}.vn.open .tr{display:block}
+.vn.me{border-color:var(--acc)}.vn.me .tag{background:#3a86f0}
+
 .wrew{text-align:center;padding:24px}.wrew .em{font-size:56px}.wrew h2{margin:8px 0}
 .wchat{display:flex;flex-direction:column;min-height:50vh}.wsend{display:flex;gap:8px;position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px));background:var(--bg);padding:10px 0}
 .wsend input{flex:1;font-size:17px;border:0;background:var(--card);border-radius:14px;padding:12px 14px;color:var(--ink);min-width:0}.wsend button{border:0;background:var(--acc);color:#fff;font-weight:700;border-radius:14px;padding:0 16px;font-size:16px}
@@ -592,7 +603,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='cfadb99b';
+const PV='062a53b2';
 const DV='19aaff20';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1278,6 +1289,55 @@ function learnCard(w){
  ${lFlip?`<div class="fcb"><button class="no" data-lans="0" aria-label="Falsch – bleibt hier">✕</button><button class="spk" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button><button class="yes" data-lans="1" aria-label="Richtig – nach Kann ich schon">✓</button></div><p class="note" style="text-align:center">✓ wandert nach Kann ich schon, ✕ bleibt hier</p>`
   :`<div class="fcb"><button class="no" data-lend style="font-size:16px">Beenden</button></div>`}</div>`;
 }
+// ---- characters and stages for the „Welt“ (own simple SVG drawings) ----
+const CH={
+ cafe:{skin:'#f6d3b8',hair:'#7a4a2a',style:'pony',top:'#9b2c3a',apron:1,lip:'#d0606a'},
+ markt:{skin:'#f2c9a6',hair:'#c0392b',style:'scarf',top:'#4e8a4a',cheek:1,lip:'#c4545c'},
+ bahnhof:{skin:'#eec39e',hair:'#4b3a2e',style:'cap',top:'#2f4f7f',glasses:1,stache:1},
+ datscha:{skin:'#f3d0b5',hair:'#d9d9d9',style:'bun',top:'#7b4f9e',glasses:1,cheek:1,lip:'#c46a72'},
+ apotheke:{skin:'#e9b996',hair:'#1f1f24',style:'bob',top:'#ffffff',coat:1,lip:'#b8505a'},
+ taxi:{skin:'#e8b892',hair:'#3a2c24',style:'flat',top:'#6b4428',stubble:1}
+};
+function chara(c,ex){ // ex: 'n' normal, 'h' happy, 'w' wrong/confused
+ const k=c.skin,hr=c.hair,eyes=ex==='h'?`<path d="M158 118q7-8 14 0M188 118q7-8 14 0" stroke="#2b2b2b" stroke-width="3.2" fill="none" stroke-linecap="round"/>`
+  :`<g class="eye"><ellipse cx="165" cy="118" rx="${ex==='w'?5.5:4.5}" ry="${ex==='w'?6.5:5.5}" fill="#2b2b2b"/><ellipse cx="195" cy="118" rx="${ex==='w'?5.5:4.5}" ry="${ex==='w'?6.5:5.5}" fill="#2b2b2b"/><circle cx="166.5" cy="116" r="1.5" fill="#fff"/><circle cx="196.5" cy="116" r="1.5" fill="#fff"/></g>`;
+ const brows=ex==='w'?`<path d="M156 104l17 4M187 106q8-6 17-2" stroke="${hr==='#d9d9d9'?'#9a9a9a':hr}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`
+  :`<path d="M156 ${ex==='h'?102:105}q8-4 17-1M187 ${ex==='h'?101:104}q9-3 17 1" stroke="${hr==='#d9d9d9'?'#9a9a9a':hr}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+ const mouth=ex==='h'?`<path d="M166 142q14 16 28 0z" fill="#7a2630"/><path d="M168 143q12 5 24 0" fill="#fff"/>`
+  :ex==='w'?`<path d="M168 146q6-5 12 0t12 0" stroke="#7a2630" stroke-width="3" fill="none" stroke-linecap="round"/>`
+  :`<g class="mo"><path class="m1" d="M167 142q13 9 26 0" stroke="${c.lip||'#9a4a42'}" stroke-width="3.2" fill="none" stroke-linecap="round"/><ellipse class="m2" cx="180" cy="145" rx="8" ry="6" fill="#7a2630"/></g>`;
+ const back={pony:`<ellipse cx="226" cy="132" rx="14" ry="30" fill="${hr}" transform="rotate(18 226 132)"/>`,bun:`<circle cx="180" cy="62" r="18" fill="${hr}"/>`,
+  bob:`<path d="M128 112q0-60 52-60t52 60v40h-22v-40h-60v40h-22z" fill="${hr}"/>`,scarf:`<path d="M124 120q0-72 56-72t56 72l8 64h-128z" fill="${hr}"/>`}[c.style]||'';
+ const front={pony:`<path d="M134 112q2-52 46-54t46 54q-14-26-46-28t-46 28z" fill="${hr}"/>`,
+  scarf:`<path d="M128 118q2-64 52-64t52 64q-6-34-52-36t-52 36z" fill="${hr}"/><g fill="#fff" opacity=".8"><circle cx="160" cy="70" r="3"/><circle cx="196" cy="66" r="3"/><circle cx="178" cy="58" r="3"/><circle cx="214" cy="86" r="3"/><circle cx="146" cy="90" r="3"/></g><path d="M170 176l10 12 10-12z" fill="${hr}"/>`,
+  cap:`<path d="M136 104q4-44 44-44t44 44q-20-10-44-10t-44 10z" fill="${hr}"/><path d="M132 92q48-26 96 0v-14q-48-24-96 0z" fill="#1f3355"/><rect x="132" y="88" width="96" height="9" rx="3" fill="#16253f"/><circle cx="180" cy="80" r="5" fill="#e3b341"/>`,
+  bun:`<path d="M134 112q2-54 46-54t46 54q-10-30-46-30t-46 30z" fill="${hr}"/>`,
+  bob:`<path d="M134 110q2-52 46-52t46 52q-6-22-26-26q-20 10-48 6q-12 6-18 20z" fill="${hr}"/>`,
+  flat:`<path d="M132 98q4-40 48-40t48 40q-22-12-48-12t-48 12z" fill="#5a4636"/><path d="M128 98q52-18 104 4l-6 6q-46-16-92-2z" fill="#4a382b"/>`}[c.style]||'';
+ const body=`<path d="M96 260q4-62 84-66q80 4 84 66z" fill="${c.top}"/>`+(c.apron?`<path d="M150 214h60v46h-60z" fill="#fff"/><path d="M150 214q30 14 60 0" stroke="#e8e8e8" stroke-width="3" fill="none"/>`:'')
+  +(c.coat?`<path d="M96 260q4-62 84-66q80 4 84 66z" fill="#fafafa" stroke="#ddd"/><path d="M180 196v64" stroke="#ddd" stroke-width="2"/><path d="M160 196l20 24 20-24" fill="#7fb6a4"/><rect x="214" y="222" width="18" height="18" rx="3" fill="#2f9e6a"/><path d="M223 225v12M217 231h12" stroke="#fff" stroke-width="3"/>`:'')
+  +(c.style==='flat'?`<path d="M150 198l30 22 30-22 10 8-40 54-40-54z" fill="#4a2f1c"/>`:'')
+  +(c.style==='cap'?`<path d="M160 196l20 18 20-18" fill="#f2f2f2"/><path d="M176 214l4 30 4-30z" fill="#a33"/>`:'')
+  +(c.style==='bun'?`<path d="M110 236q70-30 140 0" stroke="#e7d0ef" stroke-width="10" fill="none" stroke-dasharray="2 14" stroke-linecap="round"/>`:'');
+ return `<g class="who">${back}${body}<rect x="166" y="160" width="28" height="40" rx="10" fill="${k}"/><ellipse cx="180" cy="120" rx="46" ry="54" fill="${k}"/>
+  <ellipse cx="134" cy="124" rx="7" ry="11" fill="${k}"/><ellipse cx="226" cy="124" rx="7" ry="11" fill="${k}"/>
+  ${c.cheek?`<circle cx="156" cy="136" r="9" fill="#ff8a8a" opacity=".35"/><circle cx="204" cy="136" r="9" fill="#ff8a8a" opacity=".35"/>`:''}
+  ${c.stubble?`<path d="M140 132q4 44 40 44t40-44q-8 30-40 32t-40-32z" fill="#3a2c24" opacity=".28"/>`:''}
+  ${eyes}${brows}<path d="M180 120q-5 12 0 16" stroke="#00000033" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  ${c.stache?`<path d="M164 136q16-10 32 0q-6 6-16 2q-10 4-16-2z" fill="#3b2d24"/>`:''}${mouth}
+  ${c.glasses?`<g fill="none" stroke="#3a3a3a" stroke-width="2.6"><circle cx="165" cy="118" r="12"/><circle cx="195" cy="118" r="12"/><path d="M177 118h6M153 116l-18-4M207 116l18-4"/></g>`:''}${front}</g>`;
+}
+const BG={
+ cafe:`<rect width="360" height="260" fill="#f3e3cf"/><rect x="24" y="24" width="120" height="96" rx="8" fill="#bfe3f5"/><path d="M84 24v96M24 72h120" stroke="#f3e3cf" stroke-width="6"/><rect x="250" y="40" width="80" height="10" rx="3" fill="#a0724b"/><rect x="262" y="22" width="14" height="18" rx="3" fill="#fff"/><rect x="288" y="26" width="14" height="14" rx="3" fill="#e9b949"/><rect y="200" width="360" height="60" fill="#8a5a36"/><rect y="196" width="360" height="8" fill="#a8744a"/>`,
+ markt:`<rect width="360" height="260" fill="#cfe9ff"/><g>${[0,1,2,3,4,5,6,7,8].map(i=>`<path d="M${i*40} 20h40l-6 40h-28z" fill="${i%2?'#fff':'#e05252'}"/>`).join('')}</g><rect y="190" width="360" height="70" fill="#b8865a"/><g>${['#e74c3c','#f39c12','#27ae60','#e74c3c','#8e44ad','#f39c12'].map((f,i)=>`<circle cx="${30+i*60}" cy="188" r="16" fill="${f}"/><circle cx="${48+i*60}" cy="192" r="13" fill="${f}" opacity=".85"/>`).join('')}</g>`,
+ bahnhof:`<rect width="360" height="260" fill="#dfe6ee"/><path d="M0 60L180 0l180 60" fill="none" stroke="#9aa7b6" stroke-width="10"/><circle cx="300" cy="70" r="26" fill="#fff" stroke="#55606d" stroke-width="5"/><path d="M300 70V54M300 70l12 6" stroke="#333" stroke-width="3" stroke-linecap="round"/><rect x="20" y="40" width="110" height="34" rx="6" fill="#1f3355"/><text x="75" y="63" font-size="15" fill="#ffd34d" text-anchor="middle" font-family="sans-serif">КАССА</text><rect y="200" width="360" height="60" fill="#7c8794"/><path d="M0 204h360" stroke="#ffd34d" stroke-width="5" stroke-dasharray="20 12"/>`,
+ datscha:`<rect width="360" height="260" fill="#bfe6ff"/><circle cx="310" cy="46" r="24" fill="#ffd34d"/><path d="M20 150l50-46 50 46z" fill="#b5523b"/><rect x="30" y="150" width="80" height="60" fill="#e9c891"/><rect x="58" y="168" width="24" height="24" fill="#bfe3f5"/><rect y="200" width="360" height="60" fill="#6fbf5a"/><g fill="#3e9b44">${[250,280,310,340].map(x=>`<circle cx="${x}" cy="196" r="16"/>`).join('')}</g><g fill="#e74c3c">${[256,286,316].map(x=>`<circle cx="${x}" cy="190" r="4"/>`).join('')}</g>`,
+ apotheke:`<rect width="360" height="260" fill="#eaf6f1"/><g>${[40,90,140].map(y=>`<rect x="0" y="${y}" width="360" height="6" fill="#c9ddd5"/>`+[0,1,2,3,4,5,6,7].map(i=>`<rect x="${12+i*44}" y="${y-22}" width="16" height="22" rx="3" fill="${['#ffffff','#9ad0ec','#f5b7b1','#fff3b0'][i%4]}" stroke="#c9ddd5"/>`).join('')).join('')}</g><rect x="290" y="8" width="44" height="44" rx="8" fill="#2f9e6a"/><path d="M312 16v28M298 30h28" stroke="#fff" stroke-width="8"/><rect y="204" width="360" height="56" fill="#cfe3db"/>`,
+ taxi:`<rect width="360" height="260" fill="#1b2140"/><g fill="#2c3563">${[[0,120,50],[46,90,40],[80,110,46],[130,70,50],[190,100,40],[240,80,56],[300,110,60]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${200-y}"/>`).join('')}</g><g fill="#ffd34d" opacity=".8">${Array.from({length:22},(_,i)=>`<rect x="${(i*53)%350+6}" y="${100+(i*37)%90}" width="5" height="7"/>`).join('')}</g><path d="M150 70l6-30h48l6 30z" fill="#c0392b"/><circle cx="180" cy="30" r="10" fill="#e74c3c"/><rect y="200" width="360" height="60" fill="#2b2b2b"/><path d="M0 200q180-30 360 0" fill="#3a3a3a"/>`
+};
+const stage=(id,ex,small)=>`<svg class="wst${small?' sm':''}" viewBox="0 0 360 260" preserveAspectRatio="${small?'xMidYMin':'xMidYMax'} slice" aria-hidden="true">${BG[id]||''}${chara(CH[id]||CH.cafe,ex)}</svg>`;
+// mouth moves while the line is spoken
+let talkT=0;function talk(el,text){if(!el)return;el.classList.add('talk');clearTimeout(talkT);talkT=setTimeout(()=>el.classList.remove('talk'),Math.min(7000,400+text.length*75))}
 // ---- „Welt“: a small map of places (welt.json). Each place: a scripted scene, a falling-words mini game, a chat with a local (AI) ----
 let WP=null,wView=null,wTimer=0;const wEl=$('#welt');
 const wP=id=>WP.find(p=>p.id===id),WS=()=>S.world;
@@ -1313,17 +1373,25 @@ function wPlace(){
    <button data-wdo="chat" ${KI?'':'disabled'}><span class="em">💬</span><div><b>Plaudern mit ${p.who}</b><small>Frei schreiben auf Russisch – die KI antwortet und verbessert dich. 1 🪙 pro Nachricht</small></div></button>
   </div>`;
 }
-// scripted scene
+// scripted scene, visual-novel style: stage with the person, dialogue box, answer choices
 function wScene(){
- const p=wP(wView.id),v=wView,st=p.scene[v.i];
- if(!st){const first=!WS().sc[p.id];if(!v.paid){v.paid=1;WS().sc[p.id]=1;wCoins(first?10:2)}
-  wEl.innerHTML=`<div class="wtop"><button data-wback="place">‹ ${esc(p.name)}</button></div><div class="card wrew"><div class="em">🎉</div><h2>Geschafft!</h2><p>+${first||v.first?10:2} 🪙</p><div class="btns"><button class="main" data-wback="place">Weiter</button></div></div>`;return}
- if(v.i===0&&v.first===undefined)v.first=!WS().sc[p.id];
- const log=v.log.map(([w,t,tr])=>`<div class="bub ${w}${w==='npc'?'':''}"${w==='npc'?` data-wsay="${esc(t)}"`:''}>${esc(t)}${tr?`<div class="tr">${esc(tr)}</div>`:''}</div>`).join('');
- if(!v.shown){v.shown=1;v.log.push(['npc',st[0],st[1]]);say(st[0],.85);return wScene()}
- wEl.innerHTML=`<div class="wtop"><button data-wback="place">‹ ${esc(p.name)}</button><span class="hint" style="margin:0 0 0 auto">${v.i+1} / ${p.scene.length}</span></div>
-  ${log}<div class="wch">${st[2].map((c,i)=>`<button data-wc="${i}" class="${v.bad?.includes(i)?'bad':''}">${esc(c[0])}</button>`).join('')}</div>${v.fb?`<p class="wfb">${esc(v.fb)}</p>`:''}
-  <p class="hint">Tipp auf eine Sprechblase für die Übersetzung.</p>`;
+ const p=wP(wView.id),v=wView,st=p.scene[v.i],top=`<div class="wtop"><button data-wback="place">‹ ${esc(p.name)}</button>${st?`<span class="hint" style="margin:0 0 0 auto">${v.i+1} / ${p.scene.length}</span>`:''}</div>`;
+ if(v.first===undefined)v.first=!WS().sc[p.id];
+ if(!st){if(!v.paid){v.paid=1;WS().sc[p.id]=1;wCoins(v.first?10:2)}
+  wEl.innerHTML=`${top}${stage(p.id,'h')}<div class="vn"><span class="tag">${p.who}</span><div class="t">Молоде́ц! 🎉</div></div><div class="card wrew"><h2>Geschafft!</h2><p>+${v.first?10:2} 🪙</p><div class="btns"><button class="main" data-wback="place">Weiter</button></div></div>`;return}
+ const box=v.me?`<div class="vn me"><span class="tag">Du</span><div class="t">${esc(v.me)}</div></div>`
+  :`<div class="vn" data-wsay="${esc(st[0])}"><span class="tag">${p.who}</span><div class="t">${esc(st[0])}</div><div class="tr">${esc(st[1])}</div></div>`;
+ wEl.innerHTML=`${top}${stage(p.id,v.ex||'n')}${box}
+  ${v.me?'':`<div class="wch">${st[2].map((c,i)=>`<button data-wc="${i}" class="${v.bad?.includes(i)?'bad':''}">${esc(c[0])}</button>`).join('')}</div>${v.fb?`<p class="wfb">${esc(v.fb)}</p>`:''}<p class="hint">Tipp auf den Text für die Übersetzung.</p>`}`;
+ const sv=wEl.querySelector('.wst');
+ if(v.anim){sv.classList.add(v.anim);v.anim=''}
+ if(!v.me&&!v.shown){v.shown=1;say(st[0],.85);talk(sv,st[0])}
+}
+function wPick(i){
+ const v=wView,p=wP(v.id),ch=p.scene[v.i][2][i];
+ if(ch[1]){v.me=ch[0];v.ex='h';v.anim='bump';v.fb='';wScene();say(ch[0],.85);
+  wTimer=setTimeout(()=>{if(wView!==v)return;v.i++;v.me='';v.ex='n';v.shown=0;v.bad=[];wScene()},1300);return}
+ v.bad=[...(v.bad||[]),i];v.fb=ch[2];v.ex='w';v.anim='shk';wScene();
 }
 // mini game: German word on top, three Russian words fall – tap the right one before it lands
 let wGame=null;
@@ -1354,20 +1422,22 @@ function wChat(){
  const p=wP(wView.id),v=wView;
  if(!v.msgs)v.msgs=[{w:'npc',t:p.scene[0][0],de:p.scene[0][1]}];
  wEl.innerHTML=`<div class="wtop"><button data-wback="place">‹ ${esc(p.name)}</button><span class="hint" style="margin:0 0 0 auto">💬 ${p.who}</span></div>
-  <div class="wchat">${v.msgs.map(m=>m.w==='npc'?`<div class="bub npc" data-wsay="${esc(m.t)}">${esc(m.t)}${m.de?`<div class="tr">${esc(m.de)}</div>`:''}</div>`:`<div class="bub me">${esc(m.t)}${m.fix?`<span class="fix">✏️ Besser: ${esc(m.fix)}</span>`:''}</div>`).join('')}
+  ${stage(p.id,v.ex||'n',1)}
+  <div class="wchat" style="margin-top:10px">${v.msgs.map(m=>m.w==='npc'?`<div class="bub npc" data-wsay="${esc(m.t)}">${esc(m.t)}${m.de?`<div class="tr">${esc(m.de)}</div>`:''}</div>`:`<div class="bub me">${esc(m.t)}${m.fix?`<span class="fix">✏️ Besser: ${esc(m.fix)}</span>`:''}</div>`).join('')}
   ${v.busy?'<div class="bub npc">…</div>':''}${v.err?`<p class="wfb">${esc(v.err)}</p>`:''}</div>
   ${AU?`<div class="wsend"><input id="wmsg" placeholder="Auf Russisch schreiben …" autocomplete="off" lang="ru" enterkeyhint="send"><button data-wsend ${v.busy?'disabled':''}>Senden</button></div>`:'<p class="hint">Zum Plaudern bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.</p>'}
   <p class="hint">Tipp auf eine Nachricht für die Übersetzung.</p>`;
+ const sv=wEl.querySelector('.wst');if(v.talk){talk(sv,v.talk);v.talk=''}
  const i=$('#wmsg');if(i){i.value=v.draft||'';i.oninput=()=>v.draft=i.value;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();wSend()}}}
  scrollTo(0,document.body.scrollHeight);
 }
 async function wSend(){
  const p=wP(wView.id),v=wView,t=(v.draft||'').trim();if(!t||v.busy)return;
- v.msgs.push({w:'me',t});v.draft='';v.busy=true;v.err='';wChat();
+ v.msgs.push({w:'me',t});v.draft='';v.busy=true;v.err='';v.ex='n';wChat();
  try{const tk=await token();const r=await fetch(KI,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},
    body:JSON.stringify({mode:'chat',who:p.who.replace(/\u0301/g,''),role:p.role,persona:p.persona,level:p.lvl,history:v.msgs.slice(-14).map(m=>({role:m.w==='me'?'user':'npc',text:m.t}))})});
   const raw=await r.text(),j=(()=>{try{return JSON.parse(raw)}catch(e){return {}}})();if(!r.ok||!j.reply)throw j.error||('Fehler '+r.status);
-  if(j.fix)v.msgs[v.msgs.length-1].fix=j.fix;v.msgs.push({w:'npc',t:j.reply,de:j.de});say(j.reply,.85);
+  if(j.fix)v.msgs[v.msgs.length-1].fix=j.fix;v.msgs.push({w:'npc',t:j.reply,de:j.de});say(j.reply,.85);v.talk=j.reply;v.ex=j.fix?'n':'h';
   v.n=(v.n||0)+1;if(v.n<=15)wCoins(1)}
  catch(e){v.err=typeof e==='string'?e:'Keine Verbindung zur KI.'}
  v.busy=false;if(wView===v)wChat();
@@ -1378,10 +1448,8 @@ wEl.onclick=e=>{
  const buy=t.closest('[data-wbuy]');if(buy){const p=wP(buy.dataset.wbuy);if(WS().c>=p.cost){WS().open.push(p.id);wCoins(-p.cost);wGo(p.id)}return}
  const bk=t.closest('[data-wback]');if(bk){wStop();wGame=null;wView=bk.dataset.wback==='map'?null:{k:'place',id:wView.id};scrollTo(0,0);return renderWelt()}
  const d=t.closest('[data-wdo]');if(d){const k=d.dataset.wdo;wStop();wGame=null;wView={k,id:wView.id,i:0,log:[]};scrollTo(0,0);return renderWelt()}
- const sb=t.closest('[data-wsay]');if(sb){sb.classList.toggle('open');if(sb.classList.contains('open'))say(sb.dataset.wsay,.85);return}
- const c=t.closest('[data-wc]');if(c){const v=wView,p=wP(v.id),st=p.scene[v.i],ch=st[2][+c.dataset.wc];
-  if(ch[1]){v.log.push(['me',ch[0]]);v.i++;v.shown=0;v.bad=[];v.fb='';return wScene()}
-  v.bad=[...(v.bad||[]),+c.dataset.wc];v.fb=ch[2];return wScene()}
+ const sb=t.closest('[data-wsay]');if(sb){sb.classList.toggle('open');if(sb.classList.contains('open')){say(sb.dataset.wsay,.85);talk(wEl.querySelector('.wst'),sb.dataset.wsay)}return}
+ const c=t.closest('[data-wc]');if(c&&!wView.me)return wPick(+c.dataset.wc);
  const g=t.closest('[data-wg]');if(g&&wGame&&!wGame.lock)return wHit(+g.dataset.wg===wGame.opts.indexOf(wGame.right),g);
  if(t.closest('[data-wsend]'))return wSend();
 };
