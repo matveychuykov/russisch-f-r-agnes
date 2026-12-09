@@ -281,6 +281,7 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 
 .wrew{text-align:center;padding:24px}.wrew .em{font-size:56px}.wrew h2{margin:8px 0}
 .wchv{position:fixed;z-index:3;top:0;left:0;right:0;bottom:calc(65px + env(safe-area-inset-bottom,0px));max-width:640px;margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column;background:var(--bg);padding:calc(12px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px))}
+.inchat .tabbar{display:none}.inchat .wchv{bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}
 .wchv .wst.sm{flex:none;height:min(26vh,200px);aspect-ratio:auto}.wmsgs{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 0;margin-top:8px;display:flex;flex-direction:column}.wmsgs .bub.npc{align-self:flex-start}.wmsgs .bub.me{align-self:flex-end}
 .wsend{display:flex;gap:8px;background:var(--bg);padding:10px 0}
 .wsend input{flex:1;font-size:17px;border:0;background:var(--card);border-radius:14px;padding:12px 14px;color:var(--ink);min-width:0}.wsend button{border:0;background:var(--acc);color:#fff;font-weight:700;border-radius:14px;padding:0 16px;font-size:16px}
@@ -620,7 +621,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='2df5f188';
+const PV='d9d9c41a';
 const DV='a3b8c96e';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1388,7 +1389,7 @@ let talkT=0;function talk(el,text){if(!el)return;el.classList.add('talk');clearT
 // ---- „Welt“: a small map of places (welt.json). Each place: a scripted scene, a falling-words mini game, a chat with a local (AI) ----
 let WP=null,wView=null,wTimer=0;const wEl=$('#welt');
 const wP=id=>WP.find(p=>p.id===id),WS=()=>S.world;
-const wStop=()=>{clearTimeout(wTimer);wGame&&(wGame.over=true);document.body.style.overflow=''};
+const wStop=()=>{clearTimeout(wTimer);wGame&&(wGame.over=true);document.body.style.overflow='';document.body.classList.remove('inchat')};
 const wCoins=n=>{WS().c+=n;save();$('#wcoins').innerHTML=COIN+' '+WS().c};
 async function renderWelt(){
  $('#wcoins').innerHTML=COIN+' '+WS().c;
@@ -1523,7 +1524,7 @@ function wChat(){
   <div class="wmsgs" id="wmsgs"><p class="hint" style="text-align:center">Tipp auf eine Nachricht für die Übersetzung.</p>${v.msgs.map(m=>m.w==='npc'?`<div class="bub npc" data-wsay="${esc(m.t)}">${esc(m.t)}${m.de?`<div class="tr">${esc(m.de)}</div>`:''}</div>`:`<div class="bub me">${esc(m.t)}${m.fix?`<span class="fix">✏️ Besser: ${esc(m.fix)}</span>`:''}</div>`).join('')}
   ${v.busy?'<div class="bub npc">…</div>':''}${v.err?`<p class="wfb">${esc(v.err)}</p>`:''}</div>
   ${AU?`<div class="wsend"><input id="wmsg" placeholder="Auf Russisch schreiben …" autocomplete="off" lang="ru" enterkeyhint="send"><button data-wsend ${v.busy?'disabled':''}>Senden</button></div>`:'<p class="hint">Zum Plaudern bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.</p>'}</div>`;
- document.body.style.overflow='hidden'; // the page stands still, only the messages scroll
+ document.body.style.overflow='hidden';document.body.classList.add('inchat'); // the page stands still, only the messages scroll; no tab bar while chatting
  const sv=wEl.querySelector('.wst');if(v.talk){talk(sv,v.talk);v.talk=''}
  const i=$('#wmsg');if(i){i.value=v.draft||'';i.oninput=()=>v.draft=i.value;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();wSend()}}}
  const ms=$('#wmsgs');ms.scrollTop=ms.scrollHeight;
