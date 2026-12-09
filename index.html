@@ -280,7 +280,9 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .vn.me{border-color:var(--acc)}.vn.me .tag{background:#3a86f0}
 
 .wrew{text-align:center;padding:24px}.wrew .em{font-size:56px}.wrew h2{margin:8px 0}
-.wchat{display:flex;flex-direction:column;min-height:50vh}.wsend{display:flex;gap:8px;position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px));background:var(--bg);padding:10px 0}
+.wchv{position:fixed;z-index:3;top:0;left:0;right:0;bottom:calc(65px + env(safe-area-inset-bottom,0px));max-width:640px;margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column;background:var(--bg);padding:calc(12px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px))}
+.wchv .wst.sm{flex:none;height:min(26vh,200px);aspect-ratio:auto}.wmsgs{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 0;margin-top:8px;display:flex;flex-direction:column}.wmsgs .bub.npc{align-self:flex-start}.wmsgs .bub.me{align-self:flex-end}
+.wsend{display:flex;gap:8px;background:var(--bg);padding:10px 0}
 .wsend input{flex:1;font-size:17px;border:0;background:var(--card);border-radius:14px;padding:12px 14px;color:var(--ink);min-width:0}.wsend button{border:0;background:var(--acc);color:#fff;font-weight:700;border-radius:14px;padding:0 16px;font-size:16px}
 .wsend button[disabled]{opacity:.5}
 .wgame{position:relative;height:62vh;min-height:380px;border-radius:24px;overflow:hidden;background:linear-gradient(light-dark(#e7f3ff,#152131),light-dark(#cfe6ff,#101a28))}
@@ -618,7 +620,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='6c515219';
+const PV='5ab8dc91';
 const DV='be2674d4';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1386,7 +1388,7 @@ let talkT=0;function talk(el,text){if(!el)return;el.classList.add('talk');clearT
 // ---- „Welt“: a small map of places (welt.json). Each place: a scripted scene, a falling-words mini game, a chat with a local (AI) ----
 let WP=null,wView=null,wTimer=0;const wEl=$('#welt');
 const wP=id=>WP.find(p=>p.id===id),WS=()=>S.world;
-const wStop=()=>{clearTimeout(wTimer);wGame&&(wGame.over=true)};
+const wStop=()=>{clearTimeout(wTimer);wGame&&(wGame.over=true);document.body.style.overflow=''};
 const wCoins=n=>{WS().c+=n;save();$('#wcoins').innerHTML=COIN+' '+WS().c};
 async function renderWelt(){
  $('#wcoins').innerHTML=COIN+' '+WS().c;
@@ -1516,15 +1518,15 @@ function wHit(ok,el){
 function wChat(){
  const p=wP(wView.id),v=wView;
  if(!v.msgs)v.msgs=[{w:'npc',t:p.scene[0][0],de:p.scene[0][1]}];
- wEl.innerHTML=`<div class="wtop"><button data-wback="place">‹ ${esc(p.name)}</button><span class="hint" style="margin:0 0 0 auto">💬 ${p.who}</span></div>
+ wEl.innerHTML=`<div class="wchv"><div class="wtop"><button data-wback="place">‹ ${esc(p.name)}</button><span class="hint" style="margin:0 0 0 auto">💬 ${p.who}</span></div>
   ${stage(p.id,v.ex||'n',1)}
-  <div class="wchat" style="margin-top:10px">${v.msgs.map(m=>m.w==='npc'?`<div class="bub npc" data-wsay="${esc(m.t)}">${esc(m.t)}${m.de?`<div class="tr">${esc(m.de)}</div>`:''}</div>`:`<div class="bub me">${esc(m.t)}${m.fix?`<span class="fix">✏️ Besser: ${esc(m.fix)}</span>`:''}</div>`).join('')}
+  <div class="wmsgs" id="wmsgs"><p class="hint" style="text-align:center">Tipp auf eine Nachricht für die Übersetzung.</p>${v.msgs.map(m=>m.w==='npc'?`<div class="bub npc" data-wsay="${esc(m.t)}">${esc(m.t)}${m.de?`<div class="tr">${esc(m.de)}</div>`:''}</div>`:`<div class="bub me">${esc(m.t)}${m.fix?`<span class="fix">✏️ Besser: ${esc(m.fix)}</span>`:''}</div>`).join('')}
   ${v.busy?'<div class="bub npc">…</div>':''}${v.err?`<p class="wfb">${esc(v.err)}</p>`:''}</div>
-  ${AU?`<div class="wsend"><input id="wmsg" placeholder="Auf Russisch schreiben …" autocomplete="off" lang="ru" enterkeyhint="send"><button data-wsend ${v.busy?'disabled':''}>Senden</button></div>`:'<p class="hint">Zum Plaudern bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.</p>'}
-  <p class="hint">Tipp auf eine Nachricht für die Übersetzung.</p>`;
+  ${AU?`<div class="wsend"><input id="wmsg" placeholder="Auf Russisch schreiben …" autocomplete="off" lang="ru" enterkeyhint="send"><button data-wsend ${v.busy?'disabled':''}>Senden</button></div>`:'<p class="hint">Zum Plaudern bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.</p>'}</div>`;
+ document.body.style.overflow='hidden'; // the page stands still, only the messages scroll
  const sv=wEl.querySelector('.wst');if(v.talk){talk(sv,v.talk);v.talk=''}
  const i=$('#wmsg');if(i){i.value=v.draft||'';i.oninput=()=>v.draft=i.value;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();wSend()}}}
- scrollTo(0,document.body.scrollHeight);
+ const ms=$('#wmsgs');ms.scrollTop=ms.scrollHeight;
 }
 async function wSend(){
  const p=wP(wView.id),v=wView,t=(v.draft||'').trim();if(!t||v.busy)return;
