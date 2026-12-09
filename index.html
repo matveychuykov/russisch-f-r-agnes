@@ -559,7 +559,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='04b4850e';
+const PV='9c576902';
 const DV='b457279a';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1015,11 +1015,11 @@ function renderDict(){
  if(D===false)h+='<p class="empty">Wörterbuch konnte nicht geladen werden.</p>';
  else if(!D||!D.length)h+='<p class="empty">Wörterbuch wird geladen …</p>';
  else{
-  // several words at once: split at commas, otherwise at spaces; best 3 hits per word
+  // several words at once: split at commas, otherwise at spaces; only the best hit per word (the word itself)
   const toks=q?(/[,;]/.test(q)?q.split(/[,;]+/):q.split(/\s+/)).map(t=>t.trim()).filter(Boolean):[];
   if(toks.length>1){
    const seen=new Set(),fh=new Set();let n=0;
-   const parts=toks.map(t=>{const r=search(t).filter(w=>!seen.has(w.r)).slice(0,3);FH.forEach(x=>fh.add(x));r.forEach(w=>seen.add(w.r));n+=r.length;const tk=t.toLowerCase().replace(/ё/g,'е');
+   const parts=toks.map(t=>{const r=search(t).filter(w=>!seen.has(w.r)).slice(0,1);FH.forEach(x=>fh.add(x));r.forEach(w=>seen.add(w.r));n+=r.length;const tk=t.toLowerCase().replace(/ё/g,'е');
     return `<p class="tok">${esc(t)}</p>`+(r.length?`<ul class="list">${r.map(w=>wrow(w,fh.has(w.r)&&w.k!==tk?t:'')).join('')}</ul>`:'<p class="empty" style="padding:6px 0">Nicht im Wörterbuch.</p>')});
    FH=fh;$('#dict').innerHTML=h+`<h2 class="sec">Wörter (${n}) · ${toks.length} Suchbegriffe</h2>`+parts.join('');return;
   }
