@@ -234,6 +234,34 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:4;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--sep);display:flex;justify-content:center;gap:0;padding:8px max(8px,env(safe-area-inset-right,0px))  calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
 .tabbar button{flex:1;max-width:120px;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--mut);min-width:0;min-height:48px}
 .tabbar button.on{color:var(--acc)}
+.pill.coin{font-weight:800}
+.wmap{position:relative;aspect-ratio:1/1.05;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,light-dark(#d8f0c8,#1d3320),light-dark(#b9e3a6,#162a19));margin-bottom:14px}
+.wmap svg{position:absolute;inset:0;width:100%;height:100%}
+.wpin{position:absolute;transform:translate(-50%,-50%);border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;color:var(--ink);font-weight:700;font-size:12px;text-shadow:0 1px 0 light-dark(#fff8,#0008)}
+.wpin i{font-style:normal;font-size:28px;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:light-dark(#fff,#2a2a31);box-shadow:0 3px 10px rgb(0 0 0/.18)}
+.wpin.lock i{filter:grayscale(1);opacity:.6}.wpin.lock small{font-size:11px;color:var(--mut)}.wpin.here i{outline:3px solid var(--acc)}
+.when{position:absolute;font-size:30px;transform:translate(10%,-125%);transition:left .9s ease-in-out,top .9s ease-in-out;pointer-events:none;z-index:2;filter:drop-shadow(0 2px 2px rgb(0 0 0/.25))}
+.when.walk{animation:hop .3s ease-in-out infinite alternate}@keyframes hop{to{margin-top:-6px}}
+.wact{display:grid;gap:10px}.wact button{display:flex;align-items:center;gap:14px;text-align:left;border:0;background:var(--card);border-radius:20px;padding:16px;color:var(--ink);min-height:72px}
+.wact button b{display:block;font-size:17px}.wact button small{color:var(--mut);font-size:14px}.wact button .em{font-size:30px;width:40px;text-align:center}.wact button[disabled]{opacity:.5}
+.wtop{display:flex;align-items:center;gap:10px;margin:0 0 10px}.wtop button{border:0;background:none;color:var(--acc);font-weight:600;font-size:17px;min-height:44px;padding:0}
+.wbig2{display:flex;align-items:center;gap:14px;margin:4px 0 16px}.wbig2 .em{font-size:44px}.wbig2 h2{margin:0;font-size:24px}.wbig2 p{margin:2px 0 0;color:var(--mut)}
+.bub{max-width:85%;padding:10px 14px;border-radius:18px;margin:6px 0;font-size:17px;line-height:1.45}
+.bub.npc{background:var(--card);border-bottom-left-radius:6px}.bub.me{background:var(--acc);color:#fff;margin-left:auto;border-bottom-right-radius:6px}
+.bub .tr{display:none;font-size:14px;color:var(--mut);margin-top:4px}.bub.open .tr{display:block}.bub.npc{cursor:pointer}
+.bub .fix{display:block;font-size:13px;margin-top:6px;background:rgb(255 255 255/.2);border-radius:8px;padding:4px 8px}
+.wch{display:grid;gap:8px;margin-top:12px}.wch button{border:2px solid var(--sep);background:var(--bg);color:var(--ink);border-radius:16px;padding:12px 14px;font-size:17px;text-align:left;min-height:48px}
+.wch button.bad{border-color:var(--bad);animation:shake .3s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.wfb{font-size:15px;color:var(--bad);margin:8px 2px 0}
+.wrew{text-align:center;padding:24px}.wrew .em{font-size:56px}.wrew h2{margin:8px 0}
+.wchat{display:flex;flex-direction:column;min-height:50vh}.wsend{display:flex;gap:8px;position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px));background:var(--bg);padding:10px 0}
+.wsend input{flex:1;font-size:17px;border:0;background:var(--card);border-radius:14px;padding:12px 14px;color:var(--ink);min-width:0}.wsend button{border:0;background:var(--acc);color:#fff;font-weight:700;border-radius:14px;padding:0 16px;font-size:16px}
+.wsend button[disabled]{opacity:.5}
+.wgame{position:relative;height:62vh;min-height:380px;border-radius:24px;overflow:hidden;background:linear-gradient(light-dark(#e7f3ff,#152131),light-dark(#cfe6ff,#101a28))}
+.wghd{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-weight:700}.wgq{text-align:center;font-size:26px;font-weight:800;padding:4px 10px 0}
+.wlane{position:absolute;top:96px;bottom:46px;width:33.33%;overflow:hidden}.wdrop{position:absolute;left:8%;right:8%;top:-60px;border:0;border-radius:16px;background:light-dark(#fff,#2a2a31);color:var(--ink);font-size:18px;font-weight:700;padding:12px 6px;box-shadow:0 4px 12px rgb(0 0 0/.15);animation:fall linear forwards}
+@keyframes fall{to{top:100%}}.wdrop.ok{background:var(--ok);color:#fff}.wdrop.no{background:var(--bad);color:#fff}
+.wground{position:absolute;left:0;right:0;bottom:0;height:46px;background:light-dark(#9fd38a,#1f3a22);display:flex;align-items:center;justify-content:center;font-size:26px}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:6;--lc:var(--acc);background:var(--bg);border-top:1px solid var(--sep);box-shadow:0 -10px 30px rgb(0 0 0/.08);padding:8px max(12px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px))}
 .sheet[hidden]{display:none}
 .sheet>div{max-width:640px;margin:auto}
@@ -355,6 +383,10 @@ body.ownkb #kbt{display:none}
   <header class="hd"><div><h1>Gemerkt</h1><p id="scount"></p></div></header>
   <div id="saved"></div>
  </section>
+ <section class="tab" id="t-welt" hidden>
+  <header class="hd"><div><h1>Welt</h1><p>Spazier durch Russland</p></div><div class="pills"><span class="pill coin" id="wcoins">🪙 0</span></div></header>
+  <div id="welt"></div>
+ </section>
  <section class="tab" id="t-dict" hidden>
   <header class="hd"><div><h1>Wörterbuch</h1><p id="dcount"></p></div></header>
   <div class="srch"><input id="q" type="search" placeholder="Wörter suchen: дом, кошка, Hund …" autocomplete="off" aria-label="Wörterbuch durchsuchen"><button id="kbt" class="kbt" aria-pressed="false" aria-label="Russische Tastatur"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M8 15.5h8" stroke-width="2.2"/></svg></button><button id="scb" class="kbt" hidden aria-label="Blatt scannen: Wörter von einem Foto übernehmen"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button><input type="file" id="scf" accept="image/*" hidden></div>
@@ -368,6 +400,7 @@ body.ownkb #kbt{display:none}
  <button data-tab="learn" class="on"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 3.2 2.5 10v10.3c0 .7.5 1.2 1.2 1.2H9v-6.2h6v6.2h5.3c.7 0 1.2-.5 1.2-1.2V10z"/></svg>Lernen</button>
  <button data-tab="gram"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 3 1 8.5l11 5.5 9-4.5V16h2V8.5zM5 12.6v3.9c0 1.9 3.1 3.5 7 3.5s7-1.6 7-3.5v-3.9l-7 3.5z"/></svg>Grammatik</button>
  <button data-tab="saved"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg>Gemerkt</button>
+ <button data-tab="welt"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M9 3 3 5.2v15.6l6-2.2 6 2.2 6-2.2V3l-6 2.2zm1 2.3 4 1.5v11.9l-4-1.5z"/></svg>Welt</button>
  <button data-tab="dict"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M6.5 2A2.5 2.5 0 0 0 4 4.5v15A2.5 2.5 0 0 0 6.5 22H20v-2.2H6.6a.8.8 0 0 1 0-1.6H20V2zM9 6h7v2H9z"/></svg>Wörterbuch</button>
 </nav>
 
@@ -559,8 +592,8 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='da51f27f';
-const DV='b457279a';
+const PV='704d7ea5';
+const DV='19aaff20';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -600,7 +633,8 @@ const I={
 let S={done:{},xp:0,streak:0,last:'',saved:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem('poyekhali')||'{}'))}catch(e){}
 const fixS=()=>{if(!Array.isArray(S.saved))S.saved=[];if(!Array.isArray(S.rnd))S.rnd=[];if(!S.known){S.known=[...(S.fck||[])];S.learn=[...(S.fcn||[])];S.saved=S.saved.filter(k=>!S.known.includes(k)); // cards used to file into Wichtig / Fehler
- for(const k in S.errw||{})if(S.errw[k].neu&&S.errw[k].n<=1){delete S.errw[k];if(!S.learn.includes(k))S.learn.push(k)}delete S.fck;delete S.fcn}if(!S.err)S.err={};if(!S.errw)S.errw={};if(!S.runs)S.runs={};if(!S.seen)S.seen={}; // seen: rule explanations already shown // saved = „Wichtig“, rnd = „Random“
+ for(const k in S.errw||{})if(S.errw[k].neu&&S.errw[k].n<=1){delete S.errw[k];if(!S.learn.includes(k))S.learn.push(k)}delete S.fck;delete S.fcn}if(!S.err)S.err={};if(!S.errw)S.errw={};if(!S.runs)S.runs={};if(!S.world)S.world={c:0,at:'cafe',open:['cafe','markt'],sc:{},best:{}}; // „Welt“: coins, where the chicken stands, unlocked places, scenes done, mini game records
+ if(!S.seen)S.seen={}; // seen: rule explanations already shown // saved = „Wichtig“, rnd = „Random“
  if(!Array.isArray(S.known))S.known=[];if(!Array.isArray(S.learn))S.learn=[];normLists();
 };
 // word lists: Random and „Kann ich schon“ are always also in Allgemein; „Möchte ich lernen“ never is (and never in Kann/Random)
@@ -1244,6 +1278,113 @@ function learnCard(w){
  ${lFlip?`<div class="fcb"><button class="no" data-lans="0" aria-label="Falsch – bleibt hier">✕</button><button class="spk" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button><button class="yes" data-lans="1" aria-label="Richtig – nach Kann ich schon">✓</button></div><p class="note" style="text-align:center">✓ wandert nach Kann ich schon, ✕ bleibt hier</p>`
   :`<div class="fcb"><button class="no" data-lend style="font-size:16px">Beenden</button></div>`}</div>`;
 }
+// ---- „Welt“: a small map of places (welt.json). Each place: a scripted scene, a falling-words mini game, a chat with a local (AI) ----
+let WP=null,wView=null,wTimer=0;const wEl=$('#welt');
+const wP=id=>WP.find(p=>p.id===id),WS=()=>S.world;
+const wStop=()=>{clearTimeout(wTimer);wGame&&(wGame.over=true)};
+const wCoins=n=>{WS().c+=n;save();$('#wcoins').textContent='🪙 '+WS().c};
+async function renderWelt(){
+ $('#wcoins').textContent='🪙 '+WS().c;
+ if(!WP){wEl.innerHTML='<p class="empty">Wird geladen …</p>';try{WP=await (await fetch('welt.json?v='+DV)).json()}catch(e){wEl.innerHTML='<p class="empty">Konnte nicht geladen werden.</p>';return}}
+ if(!wView)return wMap();
+ ({place:wPlace,scene:wScene,game:wGameView,chat:wChat})[wView.k]();
+}
+function wMap(sel){
+ const here=wP(WS().at)||WP[0],road=WP.map(p=>`${p.x},${p.y}`).join(' ');
+ wEl.innerHTML=`<div class="wmap" id="wmap"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+   <ellipse cx="86" cy="12" rx="16" ry="9" fill="light-dark(#8ec9f0,#1c3d57)"/><ellipse cx="8" cy="40" rx="9" ry="14" fill="light-dark(#8ec9f0,#1c3d57)"/>
+   <polyline points="${road}" fill="none" stroke="light-dark(#e9dcc0,#4a4436)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 4.2"/></svg>
+  ${WP.map(p=>{const open=WS().open.includes(p.id);return `<button class="wpin${open?'':' lock'}${p.id===here.id?' here':''}" style="left:${p.x}%;top:${p.y}%" data-wp="${p.id}" aria-label="${esc(p.name)}${open?'':' (gesperrt)'}"><i>${p.icon}</i><span>${esc(p.name)}</span>${open?'':`<small>🔒 ${p.cost} 🪙</small>`}</button>`}).join('')}
+  <span class="when" id="when" style="left:${here.x}%;top:${here.y}%">🐔</span></div>
+  ${sel?(()=>{const p=wP(sel);return `<div class="card prac"><div><b>${p.icon} ${esc(p.name)} freischalten</b><small>${WS().c>=p.cost?`Kostet ${p.cost} 🪙 – du hast ${WS().c}.`:`Du brauchst ${p.cost} 🪙, hast aber erst ${WS().c}. Spiel Szenen und Minispiele!`}</small></div><button data-wbuy="${p.id}" ${WS().c>=p.cost?'':'disabled'}>Kaufen</button></div>`})():`<p class="hint">Tipp auf einen Ort – die Henne läuft hin. Für Szenen, Minispiele und Gespräche gibt es Münzen 🪙, damit schaltest du neue Orte frei.</p>`}`;
+}
+function wGo(id){
+ const p=wP(id),ch=$('#when');if(WS().at===id||!ch){WS().at=id;save();wView={k:'place',id};return renderWelt()}
+ WS().at=id;save();ch.classList.add('walk');ch.style.left=p.x+'%';ch.style.top=p.y+'%';
+ wTimer=setTimeout(()=>{wView={k:'place',id};renderWelt()},950);
+}
+function wPlace(){
+ const p=wP(wView.id),done=WS().sc[p.id],best=WS().best[p.id]||0;
+ wEl.innerHTML=`<div class="wtop"><button data-wback="map">‹ Karte</button></div>
+  <div class="wbig2"><span class="em">${p.icon}</span><div><h2>${esc(p.name)}</h2><p><span class="lv lv-${p.lvl}">${p.lvl}</span> ${p.who} · ${esc(p.role)}</p></div></div>
+  <div class="wact">
+   <button data-wdo="scene"><span class="em">🎭</span><div><b>Szene ${done?'✓':''}</b><small>Ein kurzes Gespräch – such die passende Antwort. ${done?'+2':'+10'} 🪙</small></div></button>
+   <button data-wdo="game"><span class="em">🎯</span><div><b>Minispiel: Wortregen</b><small>Fang das richtige Wort, bevor es landet. ${best?`Rekord: ${best}`:'1 🪙 pro Treffer'}</small></div></button>
+   <button data-wdo="chat" ${KI?'':'disabled'}><span class="em">💬</span><div><b>Plaudern mit ${p.who}</b><small>Frei schreiben auf Russisch – die KI antwortet und verbessert dich. 1 🪙 pro Nachricht</small></div></button>
+  </div>`;
+}
+// scripted scene
+function wScene(){
+ const p=wP(wView.id),v=wView,st=p.scene[v.i];
+ if(!st){const first=!WS().sc[p.id];if(!v.paid){v.paid=1;WS().sc[p.id]=1;wCoins(first?10:2)}
+  wEl.innerHTML=`<div class="wtop"><button data-wback="place">‹ ${esc(p.name)}</button></div><div class="card wrew"><div class="em">🎉</div><h2>Geschafft!</h2><p>+${first||v.first?10:2} 🪙</p><div class="btns"><button class="main" data-wback="place">Weiter</button></div></div>`;return}
+ if(v.i===0&&v.first===undefined)v.first=!WS().sc[p.id];
+ const log=v.log.map(([w,t,tr])=>`<div class="bub ${w}${w==='npc'?'':''}"${w==='npc'?` data-wsay="${esc(t)}"`:''}>${esc(t)}${tr?`<div class="tr">${esc(tr)}</div>`:''}</div>`).join('');
+ if(!v.shown){v.shown=1;v.log.push(['npc',st[0],st[1]]);say(st[0],.85);return wScene()}
+ wEl.innerHTML=`<div class="wtop"><button data-wback="place">‹ ${esc(p.name)}</button><span class="hint" style="margin:0 0 0 auto">${v.i+1} / ${p.scene.length}</span></div>
+  ${log}<div class="wch">${st[2].map((c,i)=>`<button data-wc="${i}" class="${v.bad?.includes(i)?'bad':''}">${esc(c[0])}</button>`).join('')}</div>${v.fb?`<p class="wfb">${esc(v.fb)}</p>`:''}
+  <p class="hint">Tipp auf eine Sprechblase für die Übersetzung.</p>`;
+}
+// mini game: German word on top, three Russian words fall – tap the right one before it lands
+let wGame=null;
+function wGameView(){
+ const p=wP(wView.id);
+ if(!wGame||wGame.over&&!wGame.end){wGame={p,round:0,score:0,lives:3,over:false}}
+ const g=wGame;
+ if(g.end){const best=Math.max(WS().best[p.id]||0,g.score),rec=g.score>(WS().best[p.id]||0);if(!g.paid){g.paid=1;WS().best[p.id]=best;wCoins(g.score)}
+  wEl.innerHTML=`<div class="wtop"><button data-wback="place">‹ ${esc(p.name)}</button></div><div class="card wrew"><div class="em">${g.score>=8?'🏆':'🎯'}</div><h2>${g.score} Treffer</h2><p>+${g.score} 🪙${rec&&g.score?' · neuer Rekord!':''}</p><div class="btns"><button data-wback="place">Fertig</button><button class="main" data-wdo="game">Nochmal</button></div></div>`;return}
+ const words=p.words,right=words[(Math.random()*words.length)|0],opts=shuf([right,...shuf(words.filter(w=>w!==right)).slice(0,2)]),dur=Math.max(2.6,6-g.round*.3);
+ g.right=right;g.round++;
+ wEl.innerHTML=`<div class="wtop"><button data-wback="place">‹ ${esc(p.name)}</button></div><div class="wgame" id="wgame">
+   <div class="wghd"><span>${'❤️'.repeat(g.lives)}${'🤍'.repeat(3-g.lives)}</span><span>${g.round} / 12 · 🎯 ${g.score}</span></div>
+   <div class="wgq">${esc(right[1])}</div>
+   ${opts.map((o,i)=>`<div class="wlane" style="left:${i*33.33}%"><button class="wdrop" data-wg="${opts.indexOf(o)}" style="animation-duration:${dur}s;animation-delay:${i*.15}s">${esc(o[0])}</button></div>`).join('')}
+   <div class="wground">🐔</div></div>`;
+ g.opts=opts;g.lock=false;
+ $('#wgame').addEventListener('animationend',e=>{if(e.target.classList.contains('wdrop')&&e.target.dataset.wg==opts.indexOf(right)&&!g.lock)wHit(false,e.target)},{once:false});
+}
+function wHit(ok,el){
+ const g=wGame;if(g.lock||g.over)return;g.lock=true;
+ document.querySelectorAll('.wdrop').forEach(b=>{b.style.animationPlayState='paused';if(b.dataset.wg==g.opts.indexOf(g.right))b.classList.add('ok')});
+ if(ok){g.score++;say(g.right[0],.85)}else{g.lives--;if(el&&!el.classList.contains('ok'))el.classList.add('no')}
+ wTimer=setTimeout(()=>{if(g.over)return;if(g.lives<=0||g.round>=12)g.end=true;wGameView()},ok?500:1100);
+}
+// chat with the local (AI, worker mode „chat“)
+function wChat(){
+ const p=wP(wView.id),v=wView;
+ if(!v.msgs)v.msgs=[{w:'npc',t:p.scene[0][0],de:p.scene[0][1]}];
+ wEl.innerHTML=`<div class="wtop"><button data-wback="place">‹ ${esc(p.name)}</button><span class="hint" style="margin:0 0 0 auto">💬 ${p.who}</span></div>
+  <div class="wchat">${v.msgs.map(m=>m.w==='npc'?`<div class="bub npc" data-wsay="${esc(m.t)}">${esc(m.t)}${m.de?`<div class="tr">${esc(m.de)}</div>`:''}</div>`:`<div class="bub me">${esc(m.t)}${m.fix?`<span class="fix">✏️ Besser: ${esc(m.fix)}</span>`:''}</div>`).join('')}
+  ${v.busy?'<div class="bub npc">…</div>':''}${v.err?`<p class="wfb">${esc(v.err)}</p>`:''}</div>
+  ${AU?`<div class="wsend"><input id="wmsg" placeholder="Auf Russisch schreiben …" autocomplete="off" lang="ru" enterkeyhint="send"><button data-wsend ${v.busy?'disabled':''}>Senden</button></div>`:'<p class="hint">Zum Plaudern bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.</p>'}
+  <p class="hint">Tipp auf eine Nachricht für die Übersetzung.</p>`;
+ const i=$('#wmsg');if(i){i.value=v.draft||'';i.oninput=()=>v.draft=i.value;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();wSend()}}}
+ scrollTo(0,document.body.scrollHeight);
+}
+async function wSend(){
+ const p=wP(wView.id),v=wView,t=(v.draft||'').trim();if(!t||v.busy)return;
+ v.msgs.push({w:'me',t});v.draft='';v.busy=true;v.err='';wChat();
+ try{const tk=await token();const r=await fetch(KI,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},
+   body:JSON.stringify({mode:'chat',who:p.who.replace(/\u0301/g,''),role:p.role,persona:p.persona,level:p.lvl,history:v.msgs.slice(-14).map(m=>({role:m.w==='me'?'user':'npc',text:m.t}))})});
+  const raw=await r.text(),j=(()=>{try{return JSON.parse(raw)}catch(e){return {}}})();if(!r.ok||!j.reply)throw j.error||('Fehler '+r.status);
+  if(j.fix)v.msgs[v.msgs.length-1].fix=j.fix;v.msgs.push({w:'npc',t:j.reply,de:j.de});say(j.reply,.85);
+  v.n=(v.n||0)+1;if(v.n<=15)wCoins(1)}
+ catch(e){v.err=typeof e==='string'?e:'Keine Verbindung zur KI.'}
+ v.busy=false;if(wView===v)wChat();
+}
+wEl.onclick=e=>{
+ const t=e.target;
+ const pin=t.closest('[data-wp]');if(pin){const id=pin.dataset.wp;return WS().open.includes(id)?wGo(id):wMap(id)}
+ const buy=t.closest('[data-wbuy]');if(buy){const p=wP(buy.dataset.wbuy);if(WS().c>=p.cost){WS().open.push(p.id);wCoins(-p.cost);wGo(p.id)}return}
+ const bk=t.closest('[data-wback]');if(bk){wStop();wGame=null;wView=bk.dataset.wback==='map'?null:{k:'place',id:wView.id};scrollTo(0,0);return renderWelt()}
+ const d=t.closest('[data-wdo]');if(d){const k=d.dataset.wdo;wStop();wGame=null;wView={k,id:wView.id,i:0,log:[]};scrollTo(0,0);return renderWelt()}
+ const sb=t.closest('[data-wsay]');if(sb){sb.classList.toggle('open');if(sb.classList.contains('open'))say(sb.dataset.wsay,.85);return}
+ const c=t.closest('[data-wc]');if(c){const v=wView,p=wP(v.id),st=p.scene[v.i],ch=st[2][+c.dataset.wc];
+  if(ch[1]){v.log.push(['me',ch[0]]);v.i++;v.shown=0;v.bad=[];v.fb='';return wScene()}
+  v.bad=[...(v.bad||[]),+c.dataset.wc];v.fb=ch[2];return wScene()}
+ const g=t.closest('[data-wg]');if(g&&wGame&&!wGame.lock)return wHit(+g.dataset.wg===wGame.opts.indexOf(wGame.right),g);
+ if(t.closest('[data-wsend]'))return wSend();
+};
 // ---- reading texts (texts.json, built from tools/texts.txt): texts with the most words from „Allgemein“ first ----
 let TX=null,rvText=null,aiLvl='A2',aiBusy=false,aiErr='';const rv=$('#rv'),rvc=$('#rvc');
 const KI='https://russisch-ki.matveychuykov27102005.workers.dev/'; // Cloudflare Worker (ki/worker.js) that asks Gemini for a text; empty = feature hidden
@@ -1391,14 +1532,14 @@ $('#t-learn').onclick=e=>{if(cardClick(e))return;const s=e.target.closest('[data
 $('#dict').onclick=e=>{const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const b=e.target.closest('[data-s]');if(b)return say(b.dataset.s);if(e.target.closest('#more')){more+=50;return renderDict()}const w=e.target.closest('[data-w]');if(w)openWord(+w.dataset.w)};
 $('#q').oninput=()=>{more=0;renderDict()};
 // the open tab / grammar topic lives in the URL hash, so a reload lands on the same page
-const TABS={learn:'lernen',gram:'grammatik',saved:'gemerkt',dict:'woerterbuch'};
+const TABS={learn:'lernen',gram:'grammatik',saved:'gemerkt',welt:'welt',dict:'woerterbuch'};
 let curTab='learn',wantTopic=null;
 function showTab(tab,keepHash){
  curTab=tab;
  document.querySelectorAll('.tabbar button').forEach(x=>x.classList.toggle('on',x.dataset.tab===tab));
  for(const t of Object.keys(TABS))$('#t-'+t).hidden=tab!==t;
  if(tab==='gram')renderGram();
- if(tab!=='dict')setKb(false);if(tab==='dict')renderDict();if(tab==='saved')renderSaved();
+ if(tab!=='dict')setKb(false);if(tab==='dict')renderDict();if(tab==='saved')renderSaved();if(tab==='welt')renderWelt();if(tab!=='welt')wStop();
  if(!keepHash)history.replaceState(null,'','#'+TABS[tab]);
 }
 document.querySelector('.tabbar').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){showTab(b.dataset.tab);scrollTo(0,0)}};

@@ -2,6 +2,7 @@
 //  - default: writes a short reading text with the user's words
 //  - mode "explain": explains a mistake from an exercise
 //  - mode "scan": reads the Russian words from a photo of a sheet (vocabulary list, notes)
+//  - mode "chat": role-play with a person from the „Welt“ tab (café waitress, taxi driver …)
 // Setup (Cloudflare dashboard): Workers & Pages → Create → Worker → paste this file → Deploy,
 // then Settings → Variables and Secrets → add a Secret named GEMINI_KEY with the Google AI Studio key.
 // Only logged-in users of the site (Supabase accounts) can use it, so the key cannot be used by strangers.
@@ -61,6 +62,28 @@ export default {
 
     let body;
     try { body = await req.json(); } catch { return json({ error: 'kein JSON' }, 400); }
+
+    if (body.mode === 'chat') {
+      const level = LEVELS.includes(body.level) ? body.level : 'A2';
+      const hist = (Array.isArray(body.history) ? body.history : []).slice(-14)
+        .map(m => `${m.role === 'user' ? 'Agnes' : str(body.who, 40)}: ${str(m.text, 300)}`).join('\n');
+      if (!hist) return json({ error: 'keine Nachricht' }, 400);
+      const prompt = `Du spielst eine Figur in einem Sprachlernspiel: ${str(body.who, 40)} (${str(body.role, 80)}). ${str(body.persona, 400)}
+Du sprichst mit Agnes, einer Österreicherin, die Russisch lernt (Niveau ${level}).
+Regeln:
+- Antworte nur auf Russisch, in 1 bis 3 kurzen Sätzen, mit Wortschatz und Grammatik passend zu ${level}. Bleib immer in deiner Rolle und in der Situation.
+- Halte das Gespräch am Laufen: reagiere auf das, was sie schreibt, und stell oft eine einfache Gegenfrage.
+- Wenn Agnes auf Deutsch oder Englisch schreibt, antworte trotzdem einfach auf Russisch und hilf ihr, es auf Russisch zu sagen.
+- Prüfe Agnes' letzte Nachricht: Wenn sie Fehler enthält, schreibe in "fix" ihre Nachricht korrekt auf Russisch (nur den korrigierten Satz). Wenn sie korrekt ist, lass "fix" leer.
+- "de" ist die deutsche Übersetzung deiner Antwort.
+Bisheriges Gespräch:
+${hist}
+Antworte nur mit JSON: {"reply": "...", "de": "...", "fix": ""}`;
+      const t = await gemini(env, prompt, 0.8, ['gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3.5-flash', 'gemini-2.5-flash']);
+      if (t instanceof Response) return t;
+      if (!t.reply) return json({ error: 'Antwort nicht lesbar – bitte nochmal.' }, 502);
+      return json({ reply: String(t.reply).slice(0, 600), de: String(t.de || '').slice(0, 600), fix: String(t.fix || '').slice(0, 300), model: t.model });
+    }
 
     if (body.mode === 'scan') {
       const img = String(body.image || '');
