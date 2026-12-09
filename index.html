@@ -620,8 +620,8 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='5ab8dc91';
-const DV='be2674d4';
+const PV='2df5f188';
+const DV='a3b8c96e';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1414,18 +1414,18 @@ function wPlace(){
  wEl.innerHTML=`<div class="wtop"><button data-wback="map">‹ Karte</button></div>
   <div class="wbig2"><span class="em">${p.icon}</span><div><h2>${esc(p.name)}</h2><p><span class="lv lv-${p.lvl}">${p.lvl}</span> ${p.who} · ${esc(p.role)}</p></div></div>
   <div class="wact">
-   ${p.kind==='shop'?`<button data-wdo="shop"><span class="em">🛒</span><div><b>Aufgabe: online bestellen ${done?'✓':''}</b><small>Ein Online-Shop ganz auf Russisch – bestell genau, was in der Aufgabe steht. +15 ${COIN}</small></div></button>`
-   :`<button data-wdo="scene"><span class="em">🎭</span><div><b>Szene ${done?'✓':''}</b><small>Ein kurzes Gespräch – such die passende Antwort. ${done?'+2':'+10'} ${COIN}</small></div></button>`}
-   <button data-wdo="game"><span class="em">🎯</span><div><b>Minispiel: Wortregen</b><small>Fang das richtige Wort, bevor es landet. ${best?`Rekord: ${best}`:`1 ${COIN} pro Treffer`}</small></div></button>
-   <button data-wdo="chat" ${KI?'':'disabled'}><span class="em">💬</span><div><b>Plaudern mit ${p.who}</b><small>Frei schreiben auf Russisch – die KI antwortet und verbessert dich. 1 ${COIN} pro Nachricht</small></div></button>
+   ${p.kind==='shop'?`<button data-wdo="shop"><span class="em">🛒</span><div><b>Aufgabe: online bestellen ${done?'✓':''}</b><small>Ein Online-Shop ganz auf Russisch – bestell genau, was in der Aufgabe steht. +25 ${COIN}</small></div></button>`
+   :`<button data-wdo="scene"><span class="em">🎭</span><div><b>Szene ${done?'✓':''}</b><small>Ein kurzes Gespräch – such die passende Antwort. ${done?'+5':'+20'} ${COIN}</small></div></button>`}
+   <button data-wdo="game"><span class="em">🎯</span><div><b>Minispiel: Wortregen</b><small>Fang das richtige Wort, bevor es landet. 1 ${COIN} pro Treffer, ab 10 Treffern +5 Bonus.${best?` Rekord: ${best}`:''}</small></div></button>
+   <button data-wdo="chat" ${KI?'':'disabled'}><span class="em">💬</span><div><b>Plaudern mit ${p.who}</b><small>Frei schreiben auf Russisch – die KI antwortet und verbessert dich. 2 ${COIN} pro Nachricht</small></div></button>
   </div>`;
 }
 // scripted scene, visual-novel style: stage with the person, dialogue box, answer choices
 function wScene(){
  const p=wP(wView.id),v=wView,st=p.scene[v.i],top=`<div class="wtop"><button data-wback="place">‹ ${esc(p.name)}</button>${st?`<span class="hint" style="margin:0 0 0 auto">${v.i+1} / ${p.scene.length}</span>`:''}</div>`;
  if(v.first===undefined)v.first=!WS().sc[p.id];
- if(!st){if(!v.paid){v.paid=1;WS().sc[p.id]=1;wCoins(v.first?10:2)}
-  wEl.innerHTML=`${top}${stage(p.id,'h')}<div class="vn"><span class="tag">${p.who}</span><div class="t">Молоде́ц! 🎉</div></div><div class="card wrew"><h2>Geschafft!</h2><p>+${v.first?10:2} ${COIN}</p><div class="btns"><button class="main" data-wback="place">Weiter</button></div></div>`;return}
+ if(!st){if(!v.paid){v.paid=1;WS().sc[p.id]=1;wCoins(v.first?20:5)}
+  wEl.innerHTML=`${top}${stage(p.id,'h')}<div class="vn"><span class="tag">${p.who}</span><div class="t">Молоде́ц! 🎉</div></div><div class="card wrew"><h2>Geschafft!</h2><p>+${v.first?20:5} ${COIN}</p><div class="btns"><button class="main" data-wback="place">Weiter</button></div></div>`;return}
  if(v.ordFor!==v.i){v.ordFor=v.i;v.ord=shuf(st[2].map((c,i)=>i))} // answers in random order, fixed while this line is shown
  const box=v.me?`<div class="vn me"><span class="tag">Du</span><div class="t">${esc(v.me)}</div></div>`
   :`<div class="vn" data-wsay="${esc(st[0])}"><span class="tag">${p.who}</span><div class="t">${esc(st[0])}</div><div class="tr">${esc(st[1])}</div></div>`;
@@ -1466,9 +1466,9 @@ function wShop(){
    <h3>${L('Оплата','Bezahlung')}</h3><div class="yopts"><button class="${v.pay==='card'?'on':''}" data-ypay="card">${L('Картой онлайн','Online mit Karte')}</button><button class="${v.pay==='cash'?'on':''}" data-ypay="cash">${L('При получении','Bei Erhalt')}</button></div>
    ${v.warn?`<p class="wfb">${esc(v.warn)}</p>`:''}<button class="ybtn" data-yorder>${L('Заказать','Bestellen')}</button>`;
  if(v.page==='done'){const ok=!v.errs.length;
-  if(!v.paid){v.paid=1;if(ok)WS().sc[p.id]=1;wCoins(ok?15:3)}
+  if(!v.paid){v.paid=1;if(ok)WS().sc[p.id]=1;wCoins(ok?25:5)}
   body=`<div class="wrew"><div class="em">${ok?'📦':'🤔'}</div><h3>${L(ok?'Заказ оформлен!':'Заказ оформлен, но…','Bestellung aufgegeben'+(ok?'!':', aber …'))}</h3>
-   ${ok?`<p>Alles genau wie in der Aufgabe. +15 ${COIN}</p>`:`<ul class="yerr">${v.errs.map(e=>`<li>${esc(e)}</li>`).join('')}</ul><p>+3 ${COIN}</p>`}
+   ${ok?`<p>Alles genau wie in der Aufgabe. +25 ${COIN}</p>`:`<ul class="yerr">${v.errs.map(e=>`<li>${esc(e)}</li>`).join('')}</ul><p>+5 ${COIN}</p>`}
    <div class="btns"><button data-wback="place">Fertig</button><button class="main" data-yagain>Neue Aufgabe</button></div></div>`}
  wEl.innerHTML=`<div class="wtop"><button data-wback="place">‹ ${esc(p.name)}</button><button class="yhelp${v.help?' on':''}" data-yhelp style="margin-left:auto">🇩🇪 Hilfe ${v.help?'an':'aus'}</button></div>
   <div class="card ytask"><b>Aufgabe</b><p>${esc(m.de)}</p></div>
@@ -1496,8 +1496,8 @@ function wGameView(){
  const p=wP(wView.id);
  if(!wGame||wGame.over&&!wGame.end){wGame={p,round:0,score:0,lives:3,over:false}}
  const g=wGame;
- if(g.end){const best=Math.max(WS().best[p.id]||0,g.score),rec=g.score>(WS().best[p.id]||0);if(!g.paid){g.paid=1;WS().best[p.id]=best;wCoins(g.score)}
-  wEl.innerHTML=`<div class="wtop"><button data-wback="place">‹ ${esc(p.name)}</button></div><div class="card wrew"><div class="em">${g.score>=8?'🏆':'🎯'}</div><h2>${g.score} Treffer</h2><p>+${g.score} ${COIN}${rec&&g.score?' · neuer Rekord!':''}</p><div class="btns"><button data-wback="place">Fertig</button><button class="main" data-wdo="game">Nochmal</button></div></div>`;return}
+ if(g.end){const best=Math.max(WS().best[p.id]||0,g.score),rec=g.score>(WS().best[p.id]||0);if(!g.paid){g.paid=1;WS().best[p.id]=best;wCoins(g.score+(g.score>=10?5:0))}
+  wEl.innerHTML=`<div class="wtop"><button data-wback="place">‹ ${esc(p.name)}</button></div><div class="card wrew"><div class="em">${g.score>=8?'🏆':'🎯'}</div><h2>${g.score} Treffer</h2><p>+${g.score+(g.score>=10?5:0)} ${COIN}${g.score>=10?' (mit Bonus)':''}${rec&&g.score?' · neuer Rekord!':''}</p><div class="btns"><button data-wback="place">Fertig</button><button class="main" data-wdo="game">Nochmal</button></div></div>`;return}
  const words=p.words,right=words[(Math.random()*words.length)|0],opts=shuf([right,...shuf(words.filter(w=>w!==right)).slice(0,2)]),dur=Math.max(2.6,6-g.round*.3);
  g.right=right;g.round++;
  wEl.innerHTML=`<div class="wtop"><button data-wback="place">‹ ${esc(p.name)}</button></div><div class="wgame" id="wgame">
@@ -1535,7 +1535,7 @@ async function wSend(){
    body:JSON.stringify({mode:'chat',who:p.who.replace(/\u0301/g,''),role:p.role,persona:p.persona,level:p.lvl,history:v.msgs.slice(-14).map(m=>({role:m.w==='me'?'user':'npc',text:m.t}))})});
   const raw=await r.text(),j=(()=>{try{return JSON.parse(raw)}catch(e){return {}}})();if(!r.ok||!j.reply)throw j.error||('Fehler '+r.status);
   if(j.fix)v.msgs[v.msgs.length-1].fix=j.fix;v.msgs.push({w:'npc',t:j.reply,de:j.de});say(j.reply,.85);v.talk=j.reply;v.ex=j.fix?'n':'h';
-  v.n=(v.n||0)+1;if(v.n<=15)wCoins(1)}
+  v.n=(v.n||0)+1;if(v.n<=10)wCoins(2)}
  catch(e){v.err=typeof e==='string'?e:'Keine Verbindung zur KI.'}
  v.busy=false;if(wView===v)wChat();
 }

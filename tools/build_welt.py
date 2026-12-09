@@ -56,7 +56,7 @@ P = [
      ['Триста пятьдесят что?', 0, 'Rubel natürlich 😉']]]],
   words=[['рынок', 'Markt'], ['помидор', 'Tomate'], ['огурец', 'Gurke'], ['яблоко', 'Apfel'], ['мёд', 'Honig'], ['картошка', 'Kartoffeln'],
          ['килограмм', 'Kilo'], ['дорого', 'teuer'], ['дёшево', 'billig'], ['пакет', 'Sackerl'], ['сумка', 'Tasche'], ['свежий', 'frisch']]),
- dict(id='bahnhof', name='Bahnhof', icon='🚉', cost=30, lvl='A2', x=48, y=52,
+ dict(id='bahnhof', name='Bahnhof', icon='🚉', cost=20, lvl='A2', x=48, y=52,
   who='Кассир', role='Mann an der Bahnhofskassa', persona='Ein etwas müder, aber korrekter Kassier am Leningrader Bahnhof in Moskau. Er verkauft Zugtickets, fragt nach Datum, Platz und Pass und erklärt Abfahrtszeiten.',
   scene=[
    ['Следующий! Куда едете?', 'Der Nächste! Wohin fahren Sie?', [
@@ -81,7 +81,7 @@ P = [
      ['У меня нет паспорт.', 0, 'Nach нет steht der Genitiv: нет паспорта – und ohne Pass gibt es kein Ticket 😉']]]],
   words=[['вокзал', 'Bahnhof'], ['поезд', 'Zug'], ['билет', 'Ticket'], ['касса', 'Kassa'], ['место', 'Platz'], ['окно', 'Fenster'],
          ['туда', 'hin'], ['обратно', 'zurück'], ['паспорт', 'Pass'], ['вагон', 'Waggon'], ['платформа', 'Bahnsteig'], ['расписание', 'Fahrplan']]),
- dict(id='datscha', name='Datscha bei Oma', icon='🏡', cost=60, lvl='A2', x=16, y=68,
+ dict(id='datscha', name='Datscha bei Oma', icon='🏡', cost=40, lvl='A2', x=16, y=68,
   who='Бабушка Нина', role='Oma auf der Datscha', persona='Oma Nina, 78, lebt im Sommer auf ihrer Datscha. Sie will alle füttern, fragt neugierig nach Uni, Freund und Hochzeit, erzählt von ihrem Garten und ihren Gurken.',
   scene=[
    ['Ой, вну́ченька приехала! Проходи, проходи! Голодная?', 'Oh, mein Enkelkind ist da! Komm rein! Hast du Hunger?', [
@@ -106,7 +106,7 @@ P = [
      ['Нет, не надо.', 0, 'Oma lässt dich nicht ohne Marmelade gehen 😄']]]],
   words=[['бабушка', 'Oma'], ['дача', 'Datscha'], ['сад', 'Garten'], ['борщ', 'Borschtsch'], ['пельмени', 'Pelmeni'], ['варенье', 'Marmelade'],
          ['огород', 'Gemüsegarten'], ['банка', 'Glas'], ['голодный', 'hungrig'], ['вну́чка', 'Enkelin'], ['пирог', 'Kuchen'], ['баня', 'Sauna']]),
- dict(id='apotheke', name='Apotheke', icon='💊', cost=100, lvl='B1', x=78, y=60,
+ dict(id='apotheke', name='Apotheke', icon='💊', cost=80, lvl='B1', x=78, y=60,
   who='Фармацевт', role='Apothekerin', persona='Eine ruhige, kompetente Apothekerin in Sankt Petersburg. Sie fragt nach Symptomen, empfiehlt Mittel, erklärt die Einnahme und schickt bei Bedarf zum Arzt.',
   scene=[
    ['Добрый день. Чем могу помочь?', 'Guten Tag. Wie kann ich helfen?', [
@@ -131,7 +131,7 @@ P = [
      ['Восемьсот? Я дам сто.', 0, 'In der Apotheke wird nicht gehandelt 😉']]]],
   words=[['аптека', 'Apotheke'], ['горло', 'Hals'], ['голова', 'Kopf'], ['таблетка', 'Tablette'], ['лекарство', 'Medikament'], ['температура', 'Fieber'],
          ['врач', 'Arzt'], ['рецепт', 'Rezept'], ['болеть', 'weh tun'], ['кашель', 'Husten'], ['насморк', 'Schnupfen'], ['здоровый', 'gesund']]),
- dict(id='taxi', name='Taxi in Moskau', icon='🚕', cost=150, lvl='B1', x=52, y=84,
+ dict(id='taxi', name='Taxi in Moskau', icon='🚕', cost=100, lvl='B1', x=52, y=84,
   who='Гена', role='Taxifahrer in Moskau', persona='Gena, 50, gesprächiger Moskauer Taxifahrer. Er schimpft über Staus, erzählt Anekdoten über Moskau, fragt Fahrgäste aus und gibt ungefragt Tipps für Sehenswürdigkeiten und Essen.',
   scene=[
    ['Добрый вечер! Куда едем?', 'Guten Abend! Wohin fahren wir?', [
@@ -156,7 +156,7 @@ P = [
      ['Девятьсот за пять минут?!', 0, 'Ehrlich, aber unhöflich 😄']]]],
   words=[['такси', 'Taxi'], ['водитель', 'Fahrer'], ['улица', 'Straße'], ['площадь', 'Platz'], ['пробка', 'Stau'], ['направо', 'rechts'],
          ['налево', 'links'], ['прямо', 'geradeaus'], ['быстро', 'schnell'], ['медленно', 'langsam'], ['остановиться', 'anhalten'], ['сдача', 'Wechselgeld']]),
- dict(id='pc', name='Computer', icon='💻', cost=80, lvl='A2', x=86, y=82, kind='shop',
+ dict(id='pc', name='Computer', icon='💻', cost=60, lvl='A2', x=86, y=82, kind='shop',
   who='Али́са', role='Kundenservice des Online-Shops „Ягодка“', persona='Alisa, Mitarbeiterin im Kundenservice des Online-Marktplatzes „Ягодка“. Sie hilft höflich (mit вы) bei Bestellungen, Lieferung, Abholpunkten, Rückgabe, Größen und Zahlungen und fragt nach der Bestellnummer.',
   scene=[['Здра́вствуйте! Служба поддержки «Ягодки». Чем могу помочь?', 'Guten Tag! Kundenservice von „Ягодка“. Wie kann ich helfen?', []]],
   words=[['корзина', 'Warenkorb'], ['заказ', 'Bestellung'], ['доставка', 'Lieferung'], ['оплата', 'Bezahlung'], ['цена', 'Preis'], ['скидка', 'Rabatt'],
