@@ -270,7 +270,8 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .ylink{border:0;background:none;color:#7b2ff7;font-weight:700;padding:4px 0;font-size:15px}.yrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--sep)}.yrow .yimg{font-size:26px;width:48px}.yrow div{flex:1}.yrow small{display:block;color:var(--mut)}.ydel{border:0;background:none;color:var(--bad);font-size:18px}
 .yerr{text-align:left;font-size:15px;line-height:1.4;padding-left:20px}
 .wst{display:block;width:100%;height:auto;aspect-ratio:360/260;border-radius:22px;background:#eee}.wst.sm{aspect-ratio:360/200}
-.wst .m2{display:none}.wst.talk .m1{animation:mtalk .28s steps(1) infinite}.wst.talk .m2{display:block;animation:mtalk2 .28s steps(1) infinite}
+.wst .m2,.wava .m2{display:none}.wst.talk .m1,.wava.talk .m1{animation:mtalk .28s steps(1) infinite}.wst.talk .m2,.wava.talk .m2{display:block;animation:mtalk2 .28s steps(1) infinite}
+.mrow{display:flex;align-items:flex-end;gap:8px;align-self:flex-start;max-width:92%}.mrow .bub{max-width:none}.wava{width:40px;height:40px;flex:none;border-radius:50%;background:var(--card);margin-bottom:6px}
 @keyframes mtalk{50%{opacity:0}}@keyframes mtalk2{0%{opacity:0}50%{opacity:1}}
 .wst .who{transform-origin:180px 260px;animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{transform:scale(1.012) translateY(-1px)}}
 .wst.bump .who{animation:bump .45s}@keyframes bump{30%{transform:translateY(-8px)}}.wst.shk .who{animation:shake .35s}
@@ -621,7 +622,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='0ddec819';
+const PV='ff744fbb';
 const DV='a3b8c96e';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1384,6 +1385,7 @@ const MAPBG=`<rect width="100" height="100" fill="#ece8df"/>
 <!-- boats -->
 <g fill="#fff" stroke="#7aa9c9" stroke-width=".3"><rect x="33" y="33" width="4" height="1.4" rx=".6" transform="rotate(30 35 34)"/><rect x="73" y="69" width="4" height="1.4" rx=".6" transform="rotate(40 75 70)"/></g>`; // own drawing of a Moscow-like city: river, parks, Kremlin, churches, towers
 const COIN='<svg class="coin" viewBox="0 0 24 24" aria-label="10 Rubel"><circle cx="12" cy="12" r="11" fill="#d9a441" stroke="#a8761c" stroke-width="1.5"/><circle cx="12" cy="12" r="8.2" fill="none" stroke="#f3cf7a" stroke-width=".9"/><text x="12" y="12.2" font-size="8.5" font-weight="800" fill="#7a520c" text-anchor="middle" font-family="sans-serif">10</text><text x="12" y="18.6" font-size="5" font-weight="800" fill="#7a520c" text-anchor="middle" font-family="sans-serif">₽</text></svg>';
+const ava=(id,ex)=>`<svg class="wava" viewBox="116 46 128 128" aria-hidden="true">${chara(CH[id]||CH.cafe,ex)}</svg>`; // small face next to chat messages
 // mouth moves while the line is spoken
 let talkT=0;function talk(el,text){if(!el)return;el.classList.add('talk');clearTimeout(talkT);talkT=setTimeout(()=>el.classList.remove('talk'),Math.min(7000,400+text.length*75))}
 // ---- „Welt“: a small map of places (welt.json). Each place: a scripted scene, a falling-words mini game, a chat with a local (AI) ----
@@ -1520,12 +1522,11 @@ function wChat(){
  const p=wP(wView.id),v=wView;
  if(!v.msgs)v.msgs=[{w:'npc',t:p.scene[0][0],de:p.scene[0][1]}];
  wEl.innerHTML=`<div class="wchv"><div class="wtop"><button data-wback="place">‹ ${esc(p.name)}</button><span class="hint" style="margin:0 0 0 auto">💬 ${p.who}</span></div>
-  ${stage(p.id,v.ex||'n',1)}
-  <div class="wmsgs" id="wmsgs"><p class="hint" style="text-align:center">Tipp auf eine Nachricht für die Übersetzung.</p>${v.msgs.map(m=>m.w==='npc'?`<div class="bub npc" data-wsay="${esc(m.t)}">${esc(m.t)}${m.de?`<div class="tr">${esc(m.de)}</div>`:''}</div>`:`<div class="bub me">${esc(m.t)}${m.fix?`<span class="fix">✏️ Besser: ${esc(m.fix)}</span>`:''}</div>`).join('')}
-  ${v.busy?'<div class="bub npc">…</div>':''}${v.err?`<p class="wfb">${esc(v.err)}</p>`:''}</div>
+  <div class="wmsgs" id="wmsgs"><p class="hint" style="text-align:center">Tipp auf eine Nachricht für die Übersetzung.</p>${v.msgs.map((m,k)=>m.w==='npc'?`<div class="mrow">${ava(p.id,k===v.msgs.length-1?v.ex||'n':'n')}<div class="bub npc" data-wsay="${esc(m.t)}">${esc(m.t)}${m.de?`<div class="tr">${esc(m.de)}</div>`:''}</div></div>`:`<div class="bub me">${esc(m.t)}${m.fix?`<span class="fix">✏️ Besser: ${esc(m.fix)}</span>`:''}</div>`).join('')}
+  ${v.busy?`<div class="mrow">${ava(p.id,'n')}<div class="bub npc">…</div></div>`:''}${v.err?`<p class="wfb">${esc(v.err)}</p>`:''}</div>
   ${AU?`<div class="wsend"><input id="wmsg" placeholder="Auf Russisch schreiben …" autocomplete="off" lang="ru" enterkeyhint="send"><button data-wsend ${v.busy?'disabled':''}>Senden</button></div>`:'<p class="hint">Zum Plaudern bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.</p>'}</div>`;
  document.body.style.overflow='hidden';document.body.classList.add('inchat'); // the page stands still, only the messages scroll; no tab bar while chatting
- const sv=wEl.querySelector('.wst');if(v.talk){talk(sv,v.talk);v.talk=''}
+ const avs=wEl.querySelectorAll('.wava'),sv=avs[avs.length-1];if(v.talk){talk(sv,v.talk);v.talk=''}
  wFit();
  const i=$('#wmsg');if(i){i.value=v.draft||'';i.onfocus=()=>{setTimeout(wFit,60);setTimeout(wFit,350)};i.oninput=()=>v.draft=i.value;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();wSend()}}}
  const ms=$('#wmsgs');ms.scrollTop=ms.scrollHeight;
