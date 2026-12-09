@@ -36,7 +36,7 @@ async function gemini(env, prompt, temperature, models = MODELS) {
     {
       if (r.status === 404) { last = `${model}: 404`; continue; }
       if (r.status >= 500) { last = `${model}: ${r.status}`; continue; }
-      if (r.status === 429) return json({ error: 'Gerade zu viele Anfragen – bitte in einer Minute nochmal.' }, 429);
+      if (r.status === 429) { if (model !== models[models.length - 1]) { last = `${model}: 429`; continue; } return json({ error: 'Gerade zu viele Anfragen – bitte in einer Minute nochmal.' }, 429); }
       if (!r.ok) {
         const msg = (await r.json().catch(() => ({})))?.error?.message || '';
         return json({ error: `Gemini-Fehler ${r.status}${msg ? ': ' + msg.slice(0, 160) : ''}` }, 502);
@@ -64,15 +64,23 @@ export default {
 
     if (body.mode === 'scan') {
       const img = String(body.image || '');
-      if (img.length < 100 || img.length > 8e6 || !/^[A-Za-z0-9+/=]+$/.test(img)) return json({ error: 'Kein Bild' }, 400);
-      const prompt = `Auf dem Foto ist ein Blatt Papier oder ein Bildschirm mit russischen Wörtern (Vokabelliste, Notizen, Text, Handschrift).
-Finde alle russischen Wörter, die darauf stehen. Gib jedes Wort in seiner Grundform an (Nomen im Nominativ Singular, Verben im Infinitiv, Adjektive männlich Nominativ),
-klein geschrieben, ohne Betonungszeichen, ohne Wiederholungen. Lass Namen von Personen und Orten weg. Deutsche oder andere Wörter ignorierst du.
-Antworte nur mit JSON: {"words": ["...", "..."]}`;
-      const t = await gemini(env, [{ inline_data: { mime_type: 'image/jpeg', data: img } }, { text: prompt }], 0.1);
+      if (img.length < 100 || img.length > 12e6 || !/^[A-Za-z0-9+/=]+$/.test(img)) return json({ error: 'Kein Bild' }, 400);
+      const prompt = `Auf dem Foto ist ein Blatt Papier oder ein Bildschirm mit russischen Wörtern: eine Vokabelliste, Notizen oder ein Text, oft handgeschrieben in russischer Schreibschrift.
+Gehe so vor:
+1. Lies das Blatt Zeile für Zeile und schreibe jede Zeile genau ab ("lines"). Achte bei Handschrift auf die typischen Formen der russischen Schreibschrift:
+   т sieht aus wie ein lateinisches m, и wie u, д kann eine Schleife nach unten haben wie g, л und м beginnen mit einem kleinen Haken, ш hat drei Bögen (щ zusätzlich einen Haken unten),
+   п und и sowie н sind leicht zu verwechseln, ь/ъ/ы genau unterscheiden, й hat ein Häkchen, ё zwei Punkte (oft weggelassen).
+   Wenn ein Wort unklar ist, wähle das russische Wort, das von der Form her und im Zusammenhang (z. B. neben einer deutschen Übersetzung) am besten passt – erfinde keine Wörter.
+2. Nimm daraus alle russischen Wörter ("words") in ihrer Grundform (Nomen im Nominativ Singular, Verben im Infinitiv, Adjektive männlich Nominativ Singular),
+   klein geschrieben, ohne Betonungszeichen, ohne Wiederholungen. Lass Namen von Personen und Orten weg. Deutsche, englische oder andere Wörter gehören nicht dazu.
+Antworte nur mit JSON: {"lines": ["...", "..."], "words": ["...", "..."]}`;
+      // a stronger model first for handwriting; if it is not available or out of free quota, the Flash models take over
+      const t = await gemini(env, [{ inline_data: { mime_type: 'image/jpeg', data: img } }, { text: prompt }], 0.1,
+        ['gemini-pro-latest', 'gemini-flash-latest', 'gemini-3.5-flash', 'gemini-2.5-flash']);
       if (t instanceof Response) return t;
       const words = [...new Set((Array.isArray(t.words) ? t.words : []).map(w => String(w).toLowerCase().trim()).filter(w => /^[а-яё-]{1,30}$/.test(w)))].slice(0, 300);
-      return json({ words, model: t.model });
+      const lines = (Array.isArray(t.lines) ? t.lines : []).map(l => String(l).slice(0, 200)).slice(0, 80);
+      return json({ words, lines, model: t.model });
     }
 
     if (body.mode === 'explain') {

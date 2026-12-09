@@ -559,7 +559,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='9c576902';
+const PV='da51f27f';
 const DV='b457279a';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1259,16 +1259,25 @@ async function scMatch(lemmas){ // word from the photo → dictionary rank (dire
   if(r&&!seen.has(r)){seen.add(r);out.push({r})}else if(!r)out.push({miss:raw})}
  return out;
 }
+// grey + stretch contrast (darkest 1 % → black, brightest 1 % → white): faint pencil and photos in bad light get easier to read
+function scBoost(g,w,h){
+ const d=g.getImageData(0,0,w,h),p=d.data,hist=new Uint32Array(256);
+ for(let i=0;i<p.length;i+=4){const y=(p[i]*.3+p[i+1]*.59+p[i+2]*.11)|0;p[i]=y;hist[y]++}
+ let lo=0,hi=255,n=0;const cut=w*h*.01;while(lo<254&&(n+=hist[lo])<cut)lo++;n=0;while(hi>lo+1&&(n+=hist[hi])<cut)hi--;
+ const k=255/Math.max(1,hi-lo);for(let i=0;i<p.length;i+=4){const v=Math.max(0,Math.min(255,(p[i]-lo)*k));p[i]=p[i+1]=p[i+2]=v}
+ g.putImageData(d,0,0);
+}
+let scLines=[];
 async function scan(file){
  if(!AU)return scRender(`<h2>Blatt scannen</h2><p class="note">Zum Scannen bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.</p><div class="btns"><button data-sc="close">OK</button></div>`);
  scRender(`<h2>Blatt scannen</h2><p class="note">Die KI liest die Wörter … das dauert ein paar Sekunden.</p>`);
  try{
-  const im=await createImageBitmap(file),f=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*f;c.height=im.height*f;
-  c.getContext('2d').drawImage(im,0,0,c.width,c.height);const image=c.toDataURL('image/jpeg',.85).split(',')[1];
+  const im=await createImageBitmap(file),f=Math.min(1,2400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*f;c.height=im.height*f;
+  const g=c.getContext('2d');g.drawImage(im,0,0,c.width,c.height);scBoost(g,c.width,c.height);const image=c.toDataURL('image/jpeg',.9).split(',')[1];
   const t=await token();const r=await fetch(KI,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({mode:'scan',image})});
   const raw=await r.text(),j=(()=>{try{return JSON.parse(raw)}catch(e){return {}}})();if(!r.ok||!Array.isArray(j.words))throw j.error||('Fehler '+r.status);
   if(!D||!D.length)loadDict();while(!D||!D.length)await new Promise(ok=>setTimeout(ok,200));
-  scWords=await scMatch(j.words);scShow();
+  scLines=Array.isArray(j.lines)?j.lines:[];scWords=await scMatch(j.words);scShow();
  }catch(e){scRender(`<h2>Blatt scannen</h2><p class="note">${esc(typeof e==='string'?e:'Das Bild konnte nicht gelesen werden.')}</p><div class="btns"><button data-sc="close">Schließen</button></div>`)}
 }
 function scShow(){
@@ -1277,6 +1286,7 @@ function scShow(){
  scRender(`<h2>${hit.length} Wörter gefunden</h2><p class="note">Häkchen weg bei Wörtern, die du noch nicht kannst. Die anderen kommen in „Kann ich schon“.</p>
   <div class="scl">${hit.map(({r})=>{const w=D[r-1],has=S.known.includes(w.k);return `<label class="${has?'dis':''}"><input type="checkbox" data-scr="${r}" ${has?'disabled':'checked'}><span>${w.acc}</span><small>${has?'schon drin':esc(w.de.split(/[;,]/)[0])}</small></label>`}).join('')}</div>
   ${miss.length?`<p class="note">Nicht im Wörterbuch: ${miss.map(x=>esc(x.miss)).join(', ')}</p>`:''}
+  ${scLines.length?`<details class="note"><summary>So hat die KI das Blatt gelesen</summary><p style="white-space:pre-line;margin:6px 0 0">${esc(scLines.join('\n'))}</p></details>`:''}
   <div class="btns"><button data-sc="close">Abbrechen</button><button class="main" data-sc="add">In „Kann ich schon“</button></div>`);
 }
 $('#scb').onclick=()=>$('#scf').click();
