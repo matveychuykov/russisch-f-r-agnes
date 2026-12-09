@@ -618,7 +618,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='42b17478';
+const PV='68e7bfdb';
 const DV='be2674d4';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1399,10 +1399,11 @@ function wScene(){
  if(v.first===undefined)v.first=!WS().sc[p.id];
  if(!st){if(!v.paid){v.paid=1;WS().sc[p.id]=1;wCoins(v.first?10:2)}
   wEl.innerHTML=`${top}${stage(p.id,'h')}<div class="vn"><span class="tag">${p.who}</span><div class="t">Молоде́ц! 🎉</div></div><div class="card wrew"><h2>Geschafft!</h2><p>+${v.first?10:2} ${COIN}</p><div class="btns"><button class="main" data-wback="place">Weiter</button></div></div>`;return}
+ if(v.ordFor!==v.i){v.ordFor=v.i;v.ord=shuf(st[2].map((c,i)=>i))} // answers in random order, fixed while this line is shown
  const box=v.me?`<div class="vn me"><span class="tag">Du</span><div class="t">${esc(v.me)}</div></div>`
   :`<div class="vn" data-wsay="${esc(st[0])}"><span class="tag">${p.who}</span><div class="t">${esc(st[0])}</div><div class="tr">${esc(st[1])}</div></div>`;
  wEl.innerHTML=`${top}${stage(p.id,v.ex||'n')}${box}
-  ${v.me?'':`<div class="wch">${st[2].map((c,i)=>`<button data-wc="${i}" class="${v.bad?.includes(i)?'bad':''}">${esc(c[0])}</button>`).join('')}</div>${v.fb?`<p class="wfb">${esc(v.fb)}</p>`:''}<p class="hint">Tipp auf den Text für die Übersetzung.</p>`}`;
+  ${v.me?'':`<div class="wch">${v.ord.map(i=>`<button data-wc="${i}" class="${v.bad?.includes(i)?'bad':''}">${esc(st[2][i][0])}</button>`).join('')}</div>${v.fb?`<p class="wfb">${esc(v.fb)}</p>`:''}<p class="hint">Tipp auf den Text für die Übersetzung.</p>`}`;
  const sv=wEl.querySelector('.wst');
  if(v.anim){sv.classList.add(v.anim);v.anim=''}
  if(!v.me&&!v.shown){v.shown=1;say(st[0],.85);talk(sv,st[0])}
