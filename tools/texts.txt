@@ -327,8 +327,8 @@
 Мне тут хорошо.	Mir geht es hier gut.
 ## A0 | Meine Katze
 У меня есть кошка.	Ich habe eine Katze.
-Её зовут Му́рка.	Sie heißt Murka.
-Му́рка маленькая и чёрная.	Murka ist klein und schwarz.
+Её зовут Фа́йне.	Sie heißt Feine.
+Фа́йне маленькая и чёрная.	Feine ist klein und schwarz.
 Она любит молоко.	Sie mag Milch.
 Днём она спит.	Am Tag schläft sie.
 Ночью она играет.	In der Nacht spielt sie.
@@ -361,9 +361,9 @@
 Я пью чай.	Ich trinke Tee.
 Завтра будет солнце.	Morgen scheint die Sonne.
 ## A0 | Mein Freund
-Это мой друг.	Das ist mein Freund.
-Его зовут Ива́н.	Er heißt Iwan.
-Ива́н из Москвы.	Iwan kommt aus Moskau.
+Это мой парень.	Das ist mein Freund.
+Его зовут Матве́й.	Er heißt Matvey.
+Матве́й из Москвы.	Matvey kommt aus Moskau.
 Он говорит по-русски.	Er spricht Russisch.
 Я говорю по-немецки.	Ich spreche Deutsch.
 Мы говорим медленно.	Wir sprechen langsam.
