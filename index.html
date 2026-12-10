@@ -244,6 +244,11 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .wpin.lock i{filter:grayscale(1) brightness(1.08);background:#f4f4f4}.wpin.lock small{font-size:11px;color:var(--mut)}.wpin.here i{outline:3px solid var(--acc)}
 .when{position:absolute;font-size:30px;transform:translate(10%,-125%);transition:left .9s ease-in-out,top .9s ease-in-out;pointer-events:none;z-index:2;filter:drop-shadow(0 2px 2px rgb(0 0 0/.25))}
 .when.walk{animation:hop .3s ease-in-out infinite alternate}@keyframes hop{to{margin-top:-6px}}
+.ach{padding:0;overflow:hidden}.achh{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;font:inherit;font-size:17px;padding:18px 20px;color:inherit;cursor:pointer}.achh span{color:var(--mut);font-size:15px}
+.achg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;padding:0 16px 16px}.achi{background:var(--bg);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:3px;opacity:.5;filter:grayscale(1)}.achi.on{opacity:1;filter:none;background:color-mix(in srgb,#f5b301 14%,var(--bg))}.achi i{font-style:normal;font-size:28px}.achi b{font-size:14px}.achi small{font-size:12px;color:var(--mut);line-height:1.3}.achi em{font-style:normal;font-size:12px;font-weight:700;display:flex;align-items:center;gap:4px;margin-top:auto}.achi .coin{width:14px;height:14px}
+.toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);background:#222;color:#fff;padding:12px 18px;border-radius:16px;font-weight:600;font-size:15px;z-index:99;transition:transform .35s;max-width:90vw;text-align:center;pointer-events:none}.toast.on{transform:translate(-50%,0)}
+.wbon{margin-top:14px;align-items:center}.wbon .wchest{font-size:38px;line-height:1;flex:none}.wchest.open{animation:chest .7s ease}.wbon.got .wchest{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes chest{0%{transform:scale(1)}30%{transform:scale(1.25) rotate(-12deg)}60%{transform:scale(1.25) rotate(12deg)}100%{transform:scale(0) rotate(0)}}
 .wact{display:grid;gap:10px}.wact button{display:flex;align-items:center;gap:14px;text-align:left;border:0;background:var(--card);border-radius:20px;padding:16px;color:var(--ink);min-height:72px}
 .wact button b{display:block;font-size:17px}.wact button small{color:var(--mut);font-size:14px}.wact button .em{font-size:30px;width:40px;text-align:center}.wact button[disabled]{opacity:.5}
 .wtop{display:flex;align-items:center;gap:10px;margin:0 0 10px}.wtop button{border:0;background:none;color:var(--acc);font-weight:600;font-size:17px;min-height:44px;padding:0}
@@ -408,11 +413,12 @@ body.ownkb #kbt{display:none}
   <header class="hd"><div><h1>Russisch ok</h1><p>Russisch für Agnesь</p></div>
    <div class="pills"><span class="pill fl" title="Tage in Folge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5 5.5 5.6 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.3 1.1-3.9 2.3-5 0 2.2 1 3.3 2.2 3.3 0-3.2-1-5.2 1-8.8z"/></svg><b id="ss">0</b></span><span class="pill xp" title="XP"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><b id="sx">0</b></span><button class="pill acc" id="acc" aria-label="Konto"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg><span class="uav"></span><i></i></button></div>
   </header>
-  <article class="card pod rev" id="rev" hidden></article>
+  <article class="card pod rev" id="rev" hidden></article><div class="toast" id="toast" role="status"></div>
   <article class="card pod" id="pod"></article>
   <article class="card next" id="next"></article>
   <h2 class="sec">Alle Themen</h2>
   <div class="units" id="units"></div>
+  <section class="card ach" id="ach"></section>
  </section>
  <section class="tab" id="t-gram" hidden>
   <header class="hd"><div><h1>Grammatik</h1><p id="gcount">Von A1 bis C2</p></div></header>
@@ -631,7 +637,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='1d16a423';
+const PV='150b2d56';
 const DV='96a67b06';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -672,7 +678,7 @@ const I={
 let S={done:{},xp:0,streak:0,last:'',saved:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem('poyekhali')||'{}'))}catch(e){}
 const fixS=()=>{if(!Array.isArray(S.saved))S.saved=[];if(!Array.isArray(S.rnd))S.rnd=[];if(!S.known){S.known=[...(S.fck||[])];S.learn=[...(S.fcn||[])];S.saved=S.saved.filter(k=>!S.known.includes(k)); // cards used to file into Wichtig / Fehler
- for(const k in S.errw||{})if(S.errw[k].neu&&S.errw[k].n<=1){delete S.errw[k];if(!S.learn.includes(k))S.learn.push(k)}delete S.fck;delete S.fcn}if(!S.err)S.err={};if(!S.errw)S.errw={};if(!S.runs)S.runs={};if(!S.world)S.world={c:0,at:'cafe',open:['cafe','markt'],sc:{},best:{}}; // „Welt“: coins, where the chicken stands, unlocked places, scenes done, mini game records
+ for(const k in S.errw||{})if(S.errw[k].neu&&S.errw[k].n<=1){delete S.errw[k];if(!S.learn.includes(k))S.learn.push(k)}delete S.fck;delete S.fcn}if(!S.err)S.err={};if(!S.errw)S.errw={};if(!S.runs)S.runs={};if(!S.ach)S.ach=[];if(!S.cnt)S.cnt={};if(!S.world)S.world={c:0,at:'cafe',open:['cafe','markt'],sc:{},best:{}}; // „Welt“: coins, where the chicken stands, unlocked places, scenes done, mini game records
  if(!S.srs)S.srs={}; // spaced repetition: word key → [due day, step]
  if(!S.seen)S.seen={}; // seen: rule explanations already shown // saved = „Wichtig“, rnd = „Random“
  if(!Array.isArray(S.known))S.known=[];if(!Array.isArray(S.learn))S.learn=[];normLists();
@@ -690,7 +696,7 @@ function normLists(){
 }
 fixS();
 const T0=S._t||0; // last local change before this visit: decides local vs. cloud on login
-const save=()=>{S._t=Date.now();try{localStorage.setItem('poyekhali',JSON.stringify(S))}catch(e){};pushSoon()};
+const save=()=>{S._t=Date.now();try{localStorage.setItem('poyekhali',JSON.stringify(S))}catch(e){};pushSoon();clearTimeout(save.a);save.a=setTimeout(()=>window.achCheck?.(),50)};
 
 // ---- accounts (Supabase): login link by e-mail, progress = one JSON row per person in table „progress“ ----
 // The publishable key is meant to be public; the row-level policy lets everyone read and write only their own row.
@@ -726,6 +732,7 @@ function mergeS(a,b){ // b = newer side
  n.err={...(o.err||{}),...(b.err||{})};n.seen={...(o.seen||{}),...(b.seen||{})};n.runs={...(o.runs||{}),...(b.runs||{})};
  n.errw={...(o.errw||{})};for(const k in b.errw||{}){const x=n.errw[k],y=b.errw[k];n.errw[k]=x?{...y,n:Math.max(x.n||0,y.n||0),r:[...new Set([...(x.r||[]),...(y.r||[])])]}:y}
  if(!n.pic&&o.pic)n.pic=o.pic;
+ n.ach=[...new Set([...(o.ach||[]),...(b.ach||[])])];n.srs={...(o.srs||{}),...(b.srs||{})};
  n._t=Date.now();return n;
 }
 const syncErr=e=>e===404||e===406?' (Tabelle „progress“ fehlt in Supabase)':e===401||e===403?' (Zugriff verweigert – Policy „own row“ prüfen)':typeof e==='number'?` (Fehler ${e})`:'';
@@ -1063,9 +1070,53 @@ $('#accd').onclick=e=>{
  if(a==='out'){AU=null;syncReady=false;dirty=false;keepAuth();accView='in';accMsg='Abgemeldet. Deine Daten bleiben auf diesem Gerät.';renderAcc()}
  if(a==='sync'){accMsg='';dirty?push():pull(false)}
 };
+// ---- achievements („Erfolge“): checked after every save, each pays coins once ----
+const gDone=()=>Object.keys(S.done).filter(k=>k.startsWith('g-')).length,lDone=()=>L.filter(l=>S.done[l.id]).length,wc=()=>S.world,cnt=k=>S.cnt[k]||0;
+const ACH=[
+ ['l1','🐣','Erster Schritt','Schließe deine erste Lektion ab',()=>lDone()>=1,10],
+ ['l10','📗','Fleißig','Schließe 10 Lektionen ab',()=>lDone()>=10,25],
+ ['l30','📚','Bücherwurm','Schließe 30 Lektionen ab',()=>lDone()>=30,50],
+ ['s3','🔥','Dranbleiben','Lerne 3 Tage hintereinander',()=>streakNow()>=3,15],
+ ['s7','🔥','Eine Woche','Lerne 7 Tage hintereinander',()=>streakNow()>=7,30],
+ ['s30','🌋','Unaufhaltsam','Lerne 30 Tage hintereinander',()=>streakNow()>=30,100],
+ ['x100','⭐','100 XP','Sammle 100 XP',()=>S.xp>=100,10],
+ ['x1k','🌟','1000 XP','Sammle 1000 XP',()=>S.xp>=1000,40],
+ ['k10','🧠','Kenne ich!','10 Wörter in „Kann ich schon“',()=>S.known.length>=10,10],
+ ['k100','🎓','Wortschatz','100 Wörter in „Kann ich schon“',()=>S.known.length>=100,40],
+ ['k500','🏛️','Lexikon','500 Wörter in „Kann ich schon“',()=>S.known.length>=500,100],
+ ['rv10','🔁','Sitzt fest','10 Wörter mindestens dreimal richtig wiederholt',()=>Object.values(S.srs||{}).filter(x=>x[1]>=3).length>=10,30],
+ ['g1','📐','Grammatik-Start','Schließe ein Grammatik-Thema ab',()=>gDone()>=1,10],
+ ['g10','🧩','Regelkenner','Schließe 10 Grammatik-Themen ab',()=>gDone()>=10,40],
+ ['ef','🩹','Aus Fehlern lernen','Übe deine Fehler einmal durch',()=>cnt('ef')>=1,15],
+ ['w1','🎭','Bühne frei','Spiel deine erste Szene in der Welt',()=>Object.keys(wc().sc).length>=1,10],
+ ['w5','🎬','Schauspielerin','Spiel Szenen an 5 Orten',()=>Object.keys(wc().sc).length>=5,30],
+ ['o4','🗺️','Entdeckerin','Schalte 4 Orte frei',()=>wc().open.length>=4,20],
+ ['oA','🏙️','Ganz Russland','Schalte alle Orte frei',()=>WP&&wc().open.length>=WP.length,100],
+ ['m10','🌧️','Wortregen','Fang 10 Wörter in einem Minispiel',()=>Object.values(wc().best).some(b=>b>=10),15],
+ ['m20','⛈️','Wolkenbruch','Fang 20 Wörter in einem Minispiel',()=>Object.values(wc().best).some(b=>b>=20),30],
+ ['ch','💬','Plaudertasche','Schreib 20 Nachrichten in Gesprächen',()=>cnt('msg')>=20,20],
+ ['rl','🎰','Glückspilz','Gewinne beim Roulette',()=>cnt('rl')>=1,10],
+ ['c200','🐷','Sparschwein','Hab 200 Münzen auf einmal',()=>wc().c>=200,20],
+ ['d7','🎁','Treue Henne','Hol dir den Tagesbonus 7 Tage hintereinander',()=>(wc().bn||0)>=7,30],
+ ['sh1','🧢','Schick!','Kauf deiner Henne das erste Kleidungsstück',()=>(wc().own||[]).length>=1,10],
+ ['q1','📜','Auftrag erledigt','Erledige deinen ersten Auftrag',()=>(wc().qd||[]).length>=1,20],
+];
+let achOpen=false;
+window.achCheck=()=>{
+ const neu=ACH.filter(a=>!S.ach.includes(a[0])&&a[4]());if(!neu.length)return;
+ for(const a of neu){S.ach.push(a[0]);S.world.c+=a[5]}
+ save();toast(neu.length===1?`🏆 Erfolg: ${neu[0][1]} ${neu[0][2]} · +${neu[0][5]} Münzen`:`🏆 ${neu.length} Erfolge freigeschaltet · +${neu.reduce((s,a)=>s+a[5],0)} Münzen`);
+ renderAch();if($('#wcoins'))$('#wcoins').innerHTML=COIN+' '+S.world.c;
+};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),3500)}
+function renderAch(){
+ const n=S.ach.length;
+ $('#ach').innerHTML=`<button class="achh" data-ach><b>🏆 Erfolge</b><span>${n} von ${ACH.length}</span></button>`+(achOpen?`<div class="achg">${ACH.map(a=>{const on=S.ach.includes(a[0]);return `<div class="achi${on?' on':''}"><i>${a[1]}</i><b>${a[2]}</b><small>${a[3]}</small><em>${COIN} ${a[5]}</em></div>`}).join('')}</div>`:'');
+}
+$('#ach').onclick=e=>{if(e.target.closest('[data-ach]')){achOpen=!achOpen;renderAch()}};
 function renderHome(){
  $('#sx').textContent=S.xp;$('#ss').textContent=streakNow();
- renderRev();renderPod();
+ renderRev();renderPod();renderAch();
  const ni=L.findIndex(l=>!S.done[l.id]),nx=$('#next');
  if(ni<0){nx.style.setProperty('--c','var(--acc)');nx.innerHTML='<div><small>Alles geschafft</small><h3>Молодец! Alle Lektionen fertig.</h3></div>'}
  else{const l=L[ni],ls=L.filter(x=>x.ui===l.ui),n=ls.filter(x=>S.done[x.id]).length;nx.style.setProperty('--c',l.u.c);
@@ -1471,13 +1522,26 @@ async function renderWelt(){
  if(!wView)return wMap();
  ({place:wPlace,scene:wScene,game:wGameView,chat:wChat,shop:wShop,roulette:wRoulette})[wView.k]();
 }
+// daily bonus: 5 coins, 25 on every 7th day in a row
+let wBonusMsg='';
+function wBonus(){
+ const w=WS(),t=dayN();
+ if(w.bday===t)return wBonusMsg?`<div class="card prac wbon got"><span class="wchest">💰</span><div><b>${wBonusMsg}</b><small>Morgen gibt’s den nächsten Bonus.</small></div></div>`:'';
+ const n=w.bday===t-1?(w.bn||0)+1:1;
+ return `<div class="card prac wbon"><span class="wchest">🎁</span><div><b>Tagesbonus</b><small>Tag ${n} in Folge${n%7===0?' – heute 25 Münzen!':` · am 7. Tag gibt’s 25 Münzen`}</small></div><button data-wbonus>Öffnen</button></div>`;
+}
+function wBonusTake(){
+ const w=WS(),t=dayN();if(w.bday===t)return;
+ w.bn=w.bday===t-1?(w.bn||0)+1:1;w.bday=t;const g=w.bn%7===0?25:5;wBonusMsg=`+${g} Münzen – Tag ${w.bn} in Folge!`;wCoins(g);
+ const c=wEl.querySelector('.wbon');if(c){c.querySelector('.wchest').classList.add('open');setTimeout(()=>wView||wMap(),700)}
+}
 function wMap(sel){
  const here=wP(WS().at)||WP[0],road=WP.map(p=>`${p.x},${p.y}`).join(' ');
  wEl.innerHTML=`<div class="wmap" id="wmap"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${MAPBG}
    <polyline points="${road}" fill="none" stroke="#c9a46a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 3.2"/></svg>
   ${WP.map(p=>{const open=WS().open.includes(p.id);return `<button class="wpin${open?'':' lock'}${p.id===here.id?' here':''}" style="left:${p.x}%;top:${p.y}%" data-wp="${p.id}" aria-label="${esc(p.name)}${open?'':' (gesperrt)'}"><i>${p.icon}</i><span>${esc(p.name)}</span>${open?'':`<small>🔒 ${p.cost}</small>`}</button>`}).join('')}
   <span class="when" id="when" style="left:${here.x}%;top:${here.y}%">🐔</span></div>
-  ${sel?(()=>{const p=wP(sel);return `<div class="card prac"><div><b>${p.icon} ${esc(p.name)} freischalten</b><small>${WS().c>=p.cost?`Kostet ${p.cost} ${COIN} – du hast ${WS().c}.`:`Du brauchst ${p.cost} ${COIN}, hast aber erst ${WS().c}. Spiel Szenen und Minispiele!`}</small></div><button data-wbuy="${p.id}" ${WS().c>=p.cost?'':'disabled'}>Kaufen</button></div>`})():`<p class="hint">Tipp auf einen Ort – die Henne läuft hin. Für Szenen, Minispiele und Gespräche gibt es Münzen ${COIN}, damit schaltest du neue Orte frei.</p>`}`+`<div class="wact" style="margin-top:14px"><button data-wrl><span class="em">🎰</span><div><b>Руле́тка <small style="font-weight:500">Roulette</small></b><small>Setz deine Münzen auf Rot oder Schwarz – richtig geraten verdoppelt den Einsatz.</small></div></button></div>`;
+  ${sel?(()=>{const p=wP(sel);return `<div class="card prac"><div><b>${p.icon} ${esc(p.name)} freischalten</b><small>${WS().c>=p.cost?`Kostet ${p.cost} ${COIN} – du hast ${WS().c}.`:`Du brauchst ${p.cost} ${COIN}, hast aber erst ${WS().c}. Spiel Szenen und Minispiele!`}</small></div><button data-wbuy="${p.id}" ${WS().c>=p.cost?'':'disabled'}>Kaufen</button></div>`})():`<p class="hint">Tipp auf einen Ort – die Henne läuft hin. Für Szenen, Minispiele und Gespräche gibt es Münzen ${COIN}, damit schaltest du neue Orte frei.</p>`}`+wBonus()+`<div class="wact" style="margin-top:14px"><button data-wrl><span class="em">🎰</span><div><b>Руле́тка <small style="font-weight:500">Roulette</small></b><small>Setz deine Münzen auf Rot oder Schwarz – richtig geraten verdoppelt den Einsatz.</small></div></button></div>`;
 }
 // roulette for coins: red or black, a hit doubles the bet, 0 (green) loses
 const RLO=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26],RLR=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
@@ -1501,7 +1565,7 @@ function rlSpin(){
  const el=$('#rlwh');el.style.transition='transform 3.2s cubic-bezier(.15,.85,.2,1)';el.style.transform=`rotate(${RL.rot}deg)`;
  setTimeout(()=>{RL.spin=false;RL.last=n; // own timer: the result counts even if you leave the roulette meanwhile
  const col=rlCol(n),win=col===RL.col;
-  if(win)wCoins(RL.bet*2);
+  if(win){S.cnt.rl=cnt('rl')+1;wCoins(RL.bet*2)}
   RL.msg=win?`🎉 Вы вы́играли! <small>Gewonnen!</small> +${RL.bet*2} ${COIN}`:`${n===0?'Зеро́! ':''}Вы проигра́ли. <small>Verloren${n===0?' – die Null ist grün':''}.</small>`;
   if(wView?.k==='roulette'&&curTab==='welt')wRoulette()},3300);
 }
@@ -1648,12 +1712,13 @@ async function wSend(){
    body:JSON.stringify({mode:'chat',who:p.who.replace(/\u0301/g,''),role:p.role,persona:p.persona,level:p.lvl,history:v.msgs.slice(-14).map(m=>({role:m.w==='me'?'user':'npc',text:m.t}))})});
   const raw=await r.text(),j=(()=>{try{return JSON.parse(raw)}catch(e){return {}}})();if(!r.ok||!j.reply)throw j.error||('Fehler '+r.status);
   if(j.fix)v.msgs[v.msgs.length-1].fix=j.fix;v.msgs.push({w:'npc',t:j.reply,de:j.de});say(j.reply,.85);v.talk=j.reply;v.ex=j.fix?'n':'h';
-  v.n=(v.n||0)+1;if(v.n<=10)wCoins(2)}
+  v.n=(v.n||0)+1;S.cnt.msg=cnt('msg')+1;if(v.n<=10)wCoins(2);else save()}
  catch(e){v.err=typeof e==='string'?e:'Keine Verbindung zur KI.'}
  v.busy=false;if(wView===v)wChat();
 }
 wEl.onclick=e=>{
  const t=e.target;
+ if(t.closest('[data-wbonus]'))return wBonusTake();
  if(t.closest('[data-wrl]')){wView={k:'roulette'};scrollTo(0,0);return wRoulette()}
  const rb=t.closest('[data-rlb]');if(rb&&!RL.spin){RL.bet=+rb.dataset.rlb;RL.msg='';return wRoulette()}
  const rc=t.closest('[data-rlc]');if(rc&&!RL.spin){RL.col=rc.dataset.rlc;RL.msg='';return wRoulette()}
@@ -2040,7 +2105,7 @@ function finish(w){
  state='end';win=w;delete S.runs[lesson.id];save();pb.style.width='100%';ft.className='';fb.innerHTML='';go.disabled=false;
  if(w){
   const stars=hp>=5?3:hp>=3?2:1,gain=10+good*2,t=ymd(new Date());
-  S.done[lesson.id]=Math.max(S.done[lesson.id]||0,stars);S.xp+=gain;
+  S.done[lesson.id]=Math.max(S.done[lesson.id]||0,stars);S.xp+=gain;if(lesson.id.startsWith('err-'))S.cnt.ef=cnt('ef')+1;
   if(S.last!==t){S.streak=streakNow()+1;S.last=t}
   save();
   ex.innerHTML=`<div class="end"><img class="huhn" src="huhn.webp" alt="Huhn im Handtuch" width="200" height="200"><h2>Geschafft!</h2><p>${title(lesson)}</p><div class="bigstars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div><div class="nums"><div><b>+${gain}</b>XP</div><div><b>${S.streak}</b>Tage Serie</div>${noHp()?`<div><b>${Math.max(0,5-hp)}</b>Fehler</div>`:`<div><b>${hp}</b>Herzen übrig</div>`}</div></div>`;
