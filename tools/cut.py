@@ -109,10 +109,10 @@ def cells(img, cols, rows, n, grid_lines=False):
     return out, bg
 
 
-def sheet(src, names, size, alpha=True, inset=0, merge=25, skip=(), grid=None):
+def sheet(src, names, size, alpha=True, inset=0, merge=25, skip=(), grid=None, lines=False):
     img = load(src)
     if grid:
-        boxes, bg = cells(img, grid[0], grid[1], len(names) + len(skip), src == 'lernen-2')
+        boxes, bg = cells(img, grid[0], grid[1], len(names) + len(skip), lines or src == 'lernen-2')  # lines: sheet drawn with black grid lines
         boxes = [b for i, b in enumerate(boxes) if i not in skip]
         for b, n in zip(boxes, names):
             if n: save(img, bg, b, n, size, alpha, inset)
@@ -224,6 +224,7 @@ def scenes(src, prefix, cols, rows, n):
 if __name__ == '__main__':
     if len(sys.argv) > 3:  # only some parts: python3 tools/cut.py <src> <site> hens praep
         if 'hens' in sys.argv: hens()
+        if 'buecher' in sys.argv: sheet('buecher', ['ui/shelf', 'books/kids', 'books/galka', 'books/murav', 'books/kost', 'books/ded', 'books/lev', 'books/open', 'books/stack'], 240, grid=(3, 3))
         if 'praep' in sys.argv:
             scenes('praep-wo', 'praep/wo', 4, 2, 8)
             if os.path.exists(os.path.join(SRC, 'praep-wohin.jpg')): scenes('praep-wohin', 'praep/wohin', 3, 3, 9)
@@ -231,6 +232,7 @@ if __name__ == '__main__':
     img = load('henne'); b, bg = grabcut(img); save(img, bg, b, 'henne', 400)
     img = load('karte'); h = img.shape[0]; img = img[round(h * 20 / 140):round(h * 124 / 140)]  # only the city, without the empty space above and below
     cv2.imwrite(os.path.join(OUT, 'karte.webp'), cv2.resize(img, (720, round(720 * img.shape[0] / img.shape[1])), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_WEBP_QUALITY, 82])
+    sheet('buecher', ['ui/shelf', 'books/kids', 'books/galka', 'books/murav', 'books/kost', 'books/ded', 'books/lev', 'books/open', 'books/stack'], 240, grid=(3, 3))
     sheet('orte-1', [f'bg/{p}' for p in PL[0:4]], 760, alpha=False, grid=(2, 2))
     sheet('orte-2', [f'bg/{p}' for p in PL[4:8]], 760, alpha=False, inset=10, grid=(2, 2))
     sheet('orte-3', [f'bg/{p}' for p in PL[8:11]], 760, alpha=False, inset=10, grid=(2, 2))
