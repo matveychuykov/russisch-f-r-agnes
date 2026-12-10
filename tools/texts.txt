@@ -328,7 +328,7 @@
 ## A0 | Mein Kater
 У меня есть кот.	Ich habe einen Kater.
 Его зовут Фа́йне.	Er heißt Feine.
-Фа́йне маленький и чёрный.	Feine ist klein und schwarz.
+Фа́йне маленький и рыжий.	Feine ist klein und rot (getigert).
 Он любит молоко.	Er mag Milch.
 Днём он спит.	Am Tag schläft er.
 Ночью он играет.	In der Nacht spielt er.
