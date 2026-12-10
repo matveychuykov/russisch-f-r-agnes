@@ -441,12 +441,12 @@ body.ownkb #kbt{display:none}
   <header class="hd"><div><h1>Russisch ok</h1><p>Russisch für Agnesь</p></div>
    <div class="pills"><span class="pill fl" title="Tage in Folge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5 5.5 5.6 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.3 1.1-3.9 2.3-5 0 2.2 1 3.3 2.2 3.3 0-3.2-1-5.2 1-8.8z"/></svg><b id="ss">0</b></span><span class="pill xp" title="XP"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><b id="sx">0</b></span><button class="pill acc" id="acc" aria-label="Konto"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg><span class="uav"></span><i></i></button></div>
   </header>
-  <section class="card msgc" id="msg" hidden></section><article class="card pod rev" id="rev" hidden></article><section class="card wk" id="wk"></section><div class="toast" id="toast" role="status"></div>
+  <section class="card ach" id="ach"></section><article class="card pod rev" id="rev" hidden></article><section class="card wk" id="wk"></section><div class="toast" id="toast" role="status"></div>
   <article class="card pod" id="pod"></article>
   <article class="card next" id="next"></article>
   <h2 class="sec">Alle Themen</h2>
   <div class="units" id="units"></div>
-  <section class="card ach" id="ach"></section>
+  <section class="card msgc" id="msg" hidden></section>
  </section>
  <section class="tab" id="t-gram" hidden>
   <header class="hd"><div><h1>Grammatik</h1><p id="gcount">Von A1 bis C2</p></div></header>
@@ -665,7 +665,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='9d561ee3';
+const PV='03772a1d';
 const DV='5bcb2c8d';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
