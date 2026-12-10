@@ -253,7 +253,7 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .hw-head{top:-14%;font-size:.46em;width:1.15em;text-align:center}.hw-eyes{top:17%;font-size:.34em}.hw-neck{top:38%;font-size:.34em}.hw-feet{top:80%;font-size:.42em;width:1.2em}
 .wdec svg{width:30px;height:30px;display:block}.wdec{position:absolute;font-size:26px;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 2px 2px rgb(0 0 0/.25));z-index:3}
 .hsh h3{margin:6px 0 4px}.hsprev{font-size:84px;text-align:center;padding:30px 0 14px;background:light-dark(#eaf6e3,#1f3a22);border-radius:20px}
-.hsg{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:12px}.hsi{border:2px solid transparent;background:var(--bg);border-radius:16px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;color:inherit;cursor:pointer}
+.hsg{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:8px}.hsi{border:2px solid transparent;background:var(--bg);border-radius:16px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;color:inherit;cursor:pointer}
 .hsi i{font-style:normal;font-size:34px;height:40px;width:44px;display:flex;align-items:center;justify-content:center}.hsi i svg{width:44px;height:auto}.hsi b{font-size:15px}.hsi small{font-size:12px;color:var(--mut)}.hsi em{font-style:normal;font-size:12px;font-weight:700;display:flex;align-items:center;gap:3px;margin-top:4px}.hsi em .coin{width:14px;height:14px}
 .hsi.has em{color:var(--mut)}.hsi.on{border-color:var(--acc)}.hsi.on em{color:var(--acc)}
 .qb{position:absolute;top:-8px;right:-8px;font-size:16px;z-index:1;animation:hop .5s ease-in-out infinite alternate}.wqa{border:0;background:var(--acc);color:#fff;font:inherit;font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px;flex:none;cursor:pointer}.wqa.on{background:none;color:var(--acc);padding:0 4px}.wqs .row{cursor:default}.wqbtn{outline:2px solid #c9a46a}
@@ -645,7 +645,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='c54e2055';
+const PV='43eb8504';
 const DV='c5046879';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1592,8 +1592,8 @@ function wHshop(){
  const w=WS(),own=w.own||[],wear=hsW();
  wEl.innerHTML=`<div class="wtop"><button data-wback="map">‹ Karte</button></div>
  <section class="card hsh"><div class="hsprev">${hen()}</div><h3>🧺 Магази́н для ку́рицы <small>Hühner-Shop</small></h3><p class="hint">Kauf deiner Henne etwas zum Anziehen – tipp auf Gekauftes, um es an- oder auszuziehen. Deko steht dann auf der Karte.</p>
- ${hsMsg?`<p class="wfb">${hsMsg}</p>`:''}<div class="hsg">${HS.map(h=>{const has=own.includes(h[0]),on=h[5]==='decor'?has&&!(w.hide||[]).includes(h[0]):wear[h[5]]===h[0];
-  return `<button class="hsi${has?' has':''}${on?' on':''}" data-hs="${h[0]}"><i>${h[1]}</i><b>${h[2]}</b><small>${h[3]}</small><em>${has?(h[5]==='decor'?(on?'✓ steht':'aufstellen'):(on?'✓ an':'anziehen')):`${COIN} ${h[4]}`}</em></button>`}).join('')}</div></section>`;
+ ${hsMsg?`<p class="wfb">${hsMsg}</p>`:''}${[['Для ку́рицы','Für die Henne',h=>h[5]!=='decor'],['Для ка́рты','Für die Karte',h=>h[5]==='decor']].map(([ru,de,f])=>`<h3 class="wsec">${ru} <small style="font-weight:500;color:var(--mut)">${de}</small></h3><div class="hsg">${HS.filter(f).map(h=>{const has=own.includes(h[0]),on=h[5]==='decor'?has&&!(w.hide||[]).includes(h[0]):wear[h[5]]===h[0];
+  return `<button class="hsi${has?' has':''}${on?' on':''}" data-hs="${h[0]}"><i>${h[1]}</i><b>${h[2]}</b><small>${h[3]}</small><em>${has?(h[5]==='decor'?(on?'✓ steht':'aufstellen'):(on?'✓ an':'anziehen')):`${COIN} ${h[4]}`}</em></button>`}).join('')}</div>`).join('')}</section>`;
 }
 function hsTap(id){
  const w=WS(),h=hsI(id);w.own||=[];hsMsg='';
