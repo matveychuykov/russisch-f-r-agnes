@@ -258,12 +258,9 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);background:#222;color:#fff;padding:12px 18px;border-radius:16px;font-weight:600;font-size:15px;z-index:99;transition:transform .35s,opacity .35s,visibility .35s;max-width:90vw;text-align:center;pointer-events:none;opacity:0;visibility:hidden}.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
 .wbon{margin-top:14px;align-items:center}.wbon .wchest{font-size:38px;line-height:1;flex:none}.wchest.open{animation:chest .7s ease}.wbon.got .wchest{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes chest{0%{transform:scale(1)}30%{transform:scale(1.25) rotate(-12deg)}60%{transform:scale(1.25) rotate(12deg)}100%{transform:scale(0) rotate(0)}}
-.hen{position:relative;display:inline-block;line-height:1;width:1em;height:1.37em;vertical-align:middle}.hsvg{width:100%;height:100%;display:block}
-.hw{position:absolute;font-style:normal;line-height:1;pointer-events:none;transform:translate(-50%,-50%)}.hw img{width:100%;height:auto;display:block;filter:drop-shadow(0 .02em .02em rgba(0,0,0,.28))}
-.hw-head{left:43%;top:14%;width:58%}.hw-korona{width:42%;top:9%}.hw-shlyapa{width:50%;top:7%}.hw-kokoshnik{width:56%;top:10%}.hw-alpenhut{width:62%;top:10%}.hw-eyes{left:43%;top:24.5%;width:50%;z-index:2}
-.hw-neck{left:44%;top:55%;width:56%}.hw-dirndl{top:66%;width:70%}.hw-feet{left:49%;top:85%;width:52%}
+.hen{position:relative;display:inline-block;line-height:1;width:1em;height:1.66em;vertical-align:middle}.hsvg{width:100%;height:100%;display:block;object-fit:contain}
 .wdec svg{width:30px;height:30px;display:block}.wdec{position:absolute;font-size:26px;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 2px 2px rgb(0 0 0/.25));z-index:3}
-.hsh h3{margin:6px 0 4px}.hsprev{font-size:120px;text-align:center;padding:30px 0 14px;background:light-dark(#eaf6e3,#1f3a22);border-radius:20px}
+.hsh h3{margin:6px 0 4px}.hsprev{font-size:110px;text-align:center;padding:30px 0 14px;background:light-dark(#eaf6e3,#1f3a22);border-radius:20px}
 .hsg{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:8px}.hsi{border:2px solid transparent;background:var(--bg);border-radius:16px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;color:inherit;cursor:pointer}
 .hsi i{font-style:normal;font-size:34px;height:40px;width:44px;display:flex;align-items:center;justify-content:center}.hsi i svg{width:44px;height:auto}.hsi b{font-size:15px}.hsi small{font-size:12px;color:var(--mut)}.hsi em{font-style:normal;font-size:12px;font-weight:700;display:flex;align-items:center;gap:3px;margin-top:4px}.hsi em .coin{width:14px;height:14px}
 .hsi.has em{color:var(--mut)}.hsi.on{border-color:var(--acc)}.hsi.on em{color:var(--acc)}
@@ -381,7 +378,7 @@ body.kbo .app{padding-bottom:320px}
 .seg button{white-space:normal;line-height:1.2;flex:1;border:0;background:none;border-radius:9px;min-height:40px;font-weight:600;font-size:15px;color:var(--mut)}
 .seg button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
 .pic{background:var(--card);border-radius:18px;padding:8px;margin:-6px 0 16px}
-.pic svg{display:block;width:100%;max-height:34vh}
+.pic svg,.pic .ppic{display:block;width:100%;max-height:34vh;object-fit:contain;border-radius:12px}
 .gde{color:var(--mut);font-size:17px;margin-bottom:22px}
 .typed{min-height:62px;background:var(--card);border-radius:16px;padding:14px 16px;font-size:26px;font-weight:700;margin-bottom:16px;overflow-wrap:anywhere}
 .caret{display:inline-block;width:2px;height:1.1em;background:var(--lc);vertical-align:-.15em;margin-left:2px;animation:blink 1s steps(1) infinite}
@@ -668,8 +665,8 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='a8145782';
-const DV='a123e658';
+const PV='4bc85d9c';
+const DV='8e0ae296';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1452,7 +1449,8 @@ const SCENES=[
  ['Мяч ка́тится _ коро́бки.','вокру́г','Der Ball rollt um die Kiste herum.','вокру́г + Genitiv = um … herum',BOX(110)+BALL(52,150)+AR('M60 128A100 60 0 1 1 72 170')],
  ['Мяч ка́тится _ стол.','под','Der Ball rollt unter den Tisch.','под + Akkusativ = wohin? (darunter)',TBL+BALL(32,168)+AR('M56 168H150')],
 ];
-const picEx=([ru,ok,de,rule,pic])=>({t:'gapt',g:[ru,ok,[],'',rule],p:[ru.replace('_',ok),'',de,rule],end:0,pic:svg(pic)});
+SCENES.slice(0,8).forEach((r,i)=>r[5]=`img/praep/wo-${i}.webp`); // Gemini pictures for „wo?“ (same order as tools/cut.py: на в под над за перед рядом с между)
+const picEx=([ru,ok,de,rule,pic,img])=>({t:'gapt',g:[ru,ok,[],'',rule],p:[ru.replace('_',ok),'',de,rule],end:0,pic:img?`<img class="ppic" src="${img}" alt="Bild">`:svg(pic)});
 let PRON=null,VF=null; // VF: verbs with prefixes (prefixes.json), shown like grammar topics
 const topicById=id=>(GR||[]).concat(VF||[]).find(x=>x.id===id);
 const tLvC=t=>LVC[t.lvl]||'#3a86f0',tLvN=t=>LVN[t.lvl]||'Verben mit Vorsilben';
@@ -1583,10 +1581,9 @@ const HS=[ // id, picture, Russian, German, price, slot
 ];
 for(const h of HS)h[1]=`<img src="img/hs/${h[0]}.webp" alt="">`;
 const hsI=id=>HS.find(h=>h[0]===id),hsW=()=>WS().wear||={};
-const HEN='<img class="hsvg" src="img/henne.webp" alt="Henne">';
-function hen(){
+function hen(){ // one picture per outfit (img/hen/<hat>-<glasses>-<neck>-<feet>.webp, tools/cut.py)
  const w={...hsW()};if(wWx().k==='snow'&&!w.neck)w.neck='sharf'; // in snow the hen wears a scarf anyway
-return `<span class="hen">${HEN}${['head','eyes','neck','feet'].map(k=>w[k]?`<i class="hw hw-${k} hw-${w[k]}">${hsI(w[k])[1]}</i>`:'').join('')}</span>`;
+ return `<span class="hen"><img class="hsvg" src="img/hen/${w.head||0}-${w.eyes||0}-${w.neck||0}-${w.feet||0}.webp" alt="Henne"></span>`;
 }
 function wDecor(){return (WS().own||[]).map(hsI).filter(h=>h&&h[5]==='decor'&&!(WS().hide||[]).includes(h[0])).map(h=>h[6].map(([x,y])=>`<span class="wdec" style="left:${x}%;top:${my(y)}%">${h[1]}</span>`).join('')).join('')}
 let hsMsg='';

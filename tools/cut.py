@@ -145,13 +145,61 @@ def grabcut(img):
     cv2.grabCut(img, m, None, np.zeros((1, 65)), np.zeros((1, 65)), 6, cv2.GC_INIT_WITH_MASK)
     fg = np.isin(m, (cv2.GC_FGD, cv2.GC_PR_FGD)).astype(np.uint8)
     n, lab, st, _ = cv2.connectedComponentsWithStats(fg, 8)
-    k = 1 + np.argmax(st[1:, 4]); fg = (lab == k).astype(np.uint8)
+    big = st[1:, 4].max(); fg = np.isin(lab, [k for k in range(1, n) if st[k, 4] > 0.02 * big]).astype(np.uint8)  # keep a crown or a feather that GrabCut split off
     fg = cv2.morphologyEx(fg, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
     ys, xs = np.where(fg > 0)
     return (xs.min(), ys.min(), xs.max() - xs.min(), ys.max() - ys.min()), fg == 0
 
 
+def cell_mask(cell):
+    """Hen in one grid cell (light grey background, sometimes a slightly different grey per cell): GrabCut inside the cell."""
+    return ~grabcut(cell)[1]
+
+
+def hens():
+    """henne-<hat>.jpg: 12 hens per sheet (4×3) = the same hen in every outfit; cut with one common frame so the hen does not jump when clothes change."""
+    hats = ['0', 'ushanka', 'shlyapa', 'kokoshnik', 'korona', 'alpenhut']
+    combos = [(e, n, f) for e in ('0', 'ochki') for n in ('0', 'sharf', 'dirndl') for f in ('0', 'valenki')]
+    cells = []
+    for h in hats:
+        img = load(f'henne-{h}')
+        H, W = img.shape[:2]
+        for i, (e, n, f) in enumerate(combos):
+            r, c = divmod(i, 4)
+            cell = img[r * H // 3:(r + 1) * H // 3, c * W // 4:(c + 1) * W // 4]
+            cells.append((f'hen/{h}-{e}-{n}-{f}', cell, cell_mask(cell)))
+    ys = [np.where(m)[0] for _, _, m in cells]; xs = [np.where(m)[1] for _, _, m in cells]
+    y0, y1 = min(y.min() for y in ys), max(y.max() for y in ys)
+    # each cell centred on its own hen horizontally, common height window
+    for (name, cell, m), x in zip(cells, xs):
+        cx = (x.min() + x.max()) // 2; half = max(int(x.max() - x.min()) for x in xs) // 2 + 4
+        x0, x1 = max(0, cx - half), min(cell.shape[1], cx + half)
+        crop = np.dstack([cell, np.where(m, 255, 0).astype(np.uint8)])[max(0, y0 - 4):y1 + 4, x0:x1]
+        crop[..., 3] = cv2.GaussianBlur(cv2.erode(crop[..., 3], np.ones((3, 3), np.uint8)), (3, 3), 0)
+        s = 300 / crop.shape[0]
+        crop = cv2.resize(crop, (round(crop.shape[1] * s), 300), interpolation=cv2.INTER_AREA)
+        p = os.path.join(OUT, name + '.webp'); os.makedirs(os.path.dirname(p), exist_ok=True)
+        cv2.imwrite(p, crop, [cv2.IMWRITE_WEBP_QUALITY, 86])
+
+
+def scenes(src, prefix, cols, rows, n):
+    """Picture scenes (prepositions): just the grid cells, background kept."""
+    img = load(src); H, W = img.shape[:2]
+    for i in range(n):
+        r, c = divmod(i, cols)
+        cell = img[r * H // rows + 6:(r + 1) * H // rows - 6, c * W // cols + 6:(c + 1) * W // cols - 6]
+        cell = cv2.resize(cell, (360, round(360 * cell.shape[0] / cell.shape[1])), interpolation=cv2.INTER_AREA)
+        p = os.path.join(OUT, f'{prefix}-{i}.webp'); os.makedirs(os.path.dirname(p), exist_ok=True)
+        cv2.imwrite(p, cell, [cv2.IMWRITE_WEBP_QUALITY, 84])
+
+
 if __name__ == '__main__':
+    if len(sys.argv) > 3:  # only some parts: python3 tools/cut.py <src> <site> hens praep
+        if 'hens' in sys.argv: hens()
+        if 'praep' in sys.argv:
+            scenes('praep-wo', 'praep/wo', 4, 2, 8)
+            if os.path.exists(os.path.join(SRC, 'praep-wohin.jpg')): scenes('praep-wohin', 'praep/wohin', 3, 3, 9)
+        sys.exit()
     img = load('henne'); b, bg = grabcut(img); save(img, bg, b, 'henne', 400)
     img = load('karte'); h = img.shape[0]; img = img[round(h * 20 / 140):round(h * 124 / 140)]  # only the city, without the empty space above and below
     cv2.imwrite(os.path.join(OUT, 'karte.webp'), cv2.resize(img, (720, round(720 * img.shape[0] / img.shape[1])), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_WEBP_QUALITY, 82])
