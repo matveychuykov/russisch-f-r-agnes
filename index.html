@@ -658,7 +658,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='f6640baf';
+const PV='e609cd8a';
 const DV='c5046879';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1686,11 +1686,10 @@ function hsTap(id){
 }
 // ---- time of day (real clock) and weather (same all day, by season) on the map ----
 function wWx(){
- const d=new Date(),m=d.getMonth(),h=d.getHours(),seed=dayN(),r=((seed*9301+49297)%233280)/233280,r2=((seed*7+3)*2654435761%1000)/1000;
+ const d=new Date(),m=d.getMonth(),h=d.getHours(),seed=dayN(),r=((seed*9301+49297)%233280)/233280;
  const season=[0,1,11].includes(m)?'w':m<5?'sp':m<8?'su':'au';
  const k=season==='w'?(r<.7?'snow':r<.85?'fog':'clear'):r<.2?'rain':r<.3?'fog':'clear';
- const t=Math.round({w:[-10,1],sp:[4,18],su:[18,31],au:[2,15]}[season].reduce((a,b)=>a+(b-a)*r2));
- return {k,t,tod:h>=5&&h<10?'morning':h<17&&h>=10?'day':h>=17&&h<21?'evening':'night',season};
+ return {k,tod:h>=5&&h<10?'morning':h<17&&h>=10?'day':h>=17&&h<21?'evening':'night',season};
 }
 function wSky(){
  const x=wWx(),night=x.tod==='night';
@@ -1702,7 +1701,7 @@ function wSky(){
  const fx=`<div class="wfx ${x.k}" aria-hidden="true">${fl}</div>`;
  const ru={snow:['❄️','Сего́дня снег','Heute schneit es'],rain:['🌧️','Сего́дня дождь','Heute regnet es'],fog:['🌫️','Сего́дня тума́н','Heute ist es neblig'],clear:[night?'🌙':'☀️',night?'Я́сная ночь':'Сего́дня со́лнечно',night?'Klare Nacht':'Heute ist es sonnig']}[x.k];
  const tod={morning:['До́брое у́тро','Guten Morgen'],day:['До́брый день','Guten Tag'],evening:['До́брый ве́чер','Guten Abend'],night:['До́брой но́чи','Gute Nacht']}[x.tod];
- const line=`<button class="wwx" data-wsay="${esc(tod[0]+'! '+ru[1]+', '+x.t+' '+(Math.abs(x.t)%10===1&&Math.abs(x.t)%100!==11?'гра́дус':[2,3,4].includes(Math.abs(x.t)%10)&&![12,13,14].includes(Math.abs(x.t)%100)?'гра́дуса':'гра́дусов'))}">${ru[0]} <b>${tod[0]}! ${ru[1]}, ${x.t>0?'+':''}${x.t}°</b><span class="tr">${tod[1]}! ${ru[2]}, ${x.t}°</span></button>`;
+ const line=`<button class="wwx" data-wwx>${ru[0]} <b>${tod[0]}! ${ru[1]}.</b><span class="tr">${tod[1]}! ${ru[2]}.</span></button>`;
  return {tint,fx,line};
 }
 function wMap(sel){
@@ -1907,6 +1906,7 @@ async function wSend(){
 }
 wEl.onclick=e=>{
  const t=e.target;
+ const wx=t.closest('[data-wwx]');if(wx){wx.classList.toggle('open');return}
  if(t.closest('[data-wbonus]'))return wBonusTake();
  const qa=t.closest('[data-wqa]');if(qa&&!WS().qa){WS().qa={id:qa.dataset.wqa,i:0};save();const s=wQnow();toast(`📜 Auftrag angenommen – geh zu ${wP(s[0]).icon} ${wP(s[0]).name}`);return wMap()}
  if(t.closest('[data-wq]')){wStop();wView={k:'scene',id:wView.id,q:WS().qa.id,qi:WS().qa.i,i:0,log:[]};scrollTo(0,0);return renderWelt()}
