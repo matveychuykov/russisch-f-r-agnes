@@ -246,7 +246,7 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .when.walk{animation:hop .3s ease-in-out infinite alternate}@keyframes hop{to{margin-top:-6px}}
 .ach{padding:0;overflow:hidden}.achh{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;font:inherit;font-size:17px;padding:18px 20px;color:inherit;cursor:pointer}.achh span{color:var(--mut);font-size:15px}
 .achg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;padding:0 16px 16px}.achi{background:var(--bg);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:3px;opacity:.5;filter:grayscale(1)}.achi.on{opacity:1;filter:none;background:color-mix(in srgb,#f5b301 14%,var(--bg))}.achi i{font-style:normal;font-size:28px}.achi b{font-size:14px}.achi small{font-size:12px;color:var(--mut);line-height:1.3}.achi em{font-style:normal;font-size:12px;font-weight:700;display:flex;align-items:center;gap:4px;margin-top:auto}.achi .coin{width:14px;height:14px}
-.toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);background:#222;color:#fff;padding:12px 18px;border-radius:16px;font-weight:600;font-size:15px;z-index:99;transition:transform .35s;max-width:90vw;text-align:center;pointer-events:none}.toast.on{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);background:#222;color:#fff;padding:12px 18px;border-radius:16px;font-weight:600;font-size:15px;z-index:99;transition:transform .35s,opacity .35s,visibility .35s;max-width:90vw;text-align:center;pointer-events:none;opacity:0;visibility:hidden}.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
 .wbon{margin-top:14px;align-items:center}.wbon .wchest{font-size:38px;line-height:1;flex:none}.wchest.open{animation:chest .7s ease}.wbon.got .wchest{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes chest{0%{transform:scale(1)}30%{transform:scale(1.25) rotate(-12deg)}60%{transform:scale(1.25) rotate(12deg)}100%{transform:scale(0) rotate(0)}}
 .hen{position:relative;display:inline-block;line-height:1;width:1em;height:1.1em;vertical-align:middle}.hsvg{width:100%;height:100%;display:block}.hw{position:absolute;font-style:normal;left:50%;transform:translateX(-50%);line-height:1;pointer-events:none}.hw svg{width:100%;height:auto;display:block}
@@ -645,7 +645,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='43eb8504';
+const PV='09def83a';
 const DV='c5046879';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
