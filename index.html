@@ -45,6 +45,7 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .pill.acc i{position:absolute;top:5px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--ok);display:none}
 .pill.acc.on i{display:block}
 .pill.acc .uav{display:none;width:22px;height:22px;place-items:center;font-size:19px;line-height:1;border-radius:50%;overflow:hidden}.pill.acc .uav img,#accd .upic img{width:100%;height:100%;object-fit:cover;display:block}.pill.acc.hasav svg{display:none}.pill.acc.hasav .uav{display:grid}
+.abadge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#e03131;color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--bg)}#accd .msgc{margin:6px -6px 0}#accd .msgc .achh{padding:14px 10px}
 .pill.acc.haspic{padding:0;width:37px;height:37px;justify-content:center}.pill.acc.haspic .uav{width:37px;height:37px}
 #accd h2 .upic{display:inline-block;width:34px;height:34px;border-radius:50%;overflow:hidden;vertical-align:-8px;margin-right:6px}
 #accd .avs .up{margin:0;width:44px;height:44px;border-radius:12px;border:2px dashed var(--sep);background:var(--card);box-sizing:border-box}
@@ -277,6 +278,9 @@ img.coin{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;object-fit:co
 .wst{position:relative;overflow:hidden;background:#f6f2ec center/cover no-repeat}.wst .who{position:absolute;left:0;right:0;bottom:0;margin:0 auto;height:84%;width:auto;transform-origin:50% 100%;animation:breathe 3.6s ease-in-out infinite}.wst.sm .who{height:90%}
 .wst.talk .who{animation:wtalk .32s ease-in-out infinite alternate}@keyframes wtalk{to{transform:translateY(-3px) scale(1.012)}}
 .wava{display:block;overflow:hidden}.wava img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;display:block}.wava.talk{animation:hop .3s ease-in-out infinite alternate}
+.when.hop2{animation:hen2 .7s ease}@keyframes hen2{25%{margin-top:-10px;rotate:-8deg}50%{margin-top:0;rotate:6deg}75%{margin-top:-5px;rotate:-3deg}}
+.hsay{position:absolute;z-index:5;transform:translate(-50%,calc(-100% - 46px));background:#fff;color:#222;border:0;border-radius:14px;padding:6px 10px;font:inherit;font-weight:700;font-size:13px;white-space:nowrap;box-shadow:0 3px 10px rgb(0 0 0/.2);animation:hsayIn .3s ease both;cursor:pointer}@keyframes hsayIn{from{opacity:0;scale:.6}}
+.hsay::after{content:'';position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fff}.hsay small{display:none;font-weight:500;color:#666}.hsay.open small{display:block}
 .wact{display:grid;gap:10px}.wact button{display:flex;align-items:center;gap:14px;text-align:left;border:0;background:var(--card);border-radius:20px;padding:16px;color:var(--ink);min-height:72px}
 .wact button b{display:block;font-size:17px}.wact button small{color:var(--mut);font-size:14px}.wact button .em{font-size:30px;width:48px;flex:none;text-align:center}.wact button[disabled]{opacity:.5}
 .wtop{display:flex;align-items:center;gap:10px;margin:0 0 10px}.wtop button{border:0;background:none;color:var(--acc);font-weight:600;font-size:17px;min-height:44px;padding:0}
@@ -439,14 +443,13 @@ body.ownkb #kbt{display:none}
 <div class="app">
  <section class="tab" id="t-learn">
   <header class="hd"><div><h1>Russisch ok</h1><p>Russisch für Agnesь</p></div>
-   <div class="pills"><span class="pill fl" title="Tage in Folge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5 5.5 5.6 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.3 1.1-3.9 2.3-5 0 2.2 1 3.3 2.2 3.3 0-3.2-1-5.2 1-8.8z"/></svg><b id="ss">0</b></span><span class="pill xp" title="XP"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><b id="sx">0</b></span><button class="pill acc" id="acc" aria-label="Konto"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg><span class="uav"></span><i></i></button></div>
+   <div class="pills"><span class="pill fl" title="Tage in Folge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5 5.5 5.6 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.3 1.1-3.9 2.3-5 0 2.2 1 3.3 2.2 3.3 0-3.2-1-5.2 1-8.8z"/></svg><b id="ss">0</b></span><span class="pill xp" title="XP"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><b id="sx">0</b></span><button class="pill acc" id="acc" aria-label="Konto"><b class="abadge" id="abadge" hidden></b><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg><span class="uav"></span><i></i></button></div>
   </header>
   <section class="card wk" id="wk"></section><section class="card ach" id="ach"></section><article class="card pod rev" id="rev" hidden></article><div class="toast" id="toast" role="status"></div>
   <article class="card pod" id="pod"></article>
   <article class="card next" id="next"></article>
   <h2 class="sec">Alle Themen</h2>
   <div class="units" id="units"></div>
-  <section class="card msgc" id="msg" hidden></section>
  </section>
  <section class="tab" id="t-gram" hidden>
   <header class="hd"><div><h1>Grammatik</h1><p id="gcount">Von A1 bis C2</p></div></header>
@@ -665,7 +668,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='87635841';
+const PV='5216e885';
 const DV='9e9b8d6b';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1037,7 +1040,7 @@ let selAv='',pendPic=''; // avatar picked in the dialog, not saved yet ('pic' = 
 let accLast='';
 function renderAcc(){ // keeps what was typed across re-renders (the password only within the same view)
  const typed=['#accn','#acce','#accp'].map(id=>$(id)?.value),view=AU?accView==='reset'?'reset':'acc':accView,same=view===accLast;accLast=view;
- renderAcc0();
+ renderAcc0();renderMsg();
  ['#accn','#acce','#accp'].forEach((id,i)=>{const el=$(id);if(el&&typed[i]!=null&&(same||i===1))el.value=typed[i]});
 }
 const kbSet=()=>`<hr><label>Tastatur beim Schreiben</label><div class="seg"><button data-kb="site" class="${KBM==='site'?'on':''}">Russisch hier im Bild</button><button data-kb="own" class="${KBM==='own'?'on':''}">Meine eigene</button></div><p class="note">${KBM==='own'?'Du schreibst mit der Tastatur deines Geräts – dafür muss dort Russisch als Sprache hinzugefügt sein.':'Eine russische Tastatur erscheint direkt in der Übung.'} Gilt nur für dieses Gerät.</p>`;
@@ -1050,7 +1053,7 @@ function renderAcc0(){
  const em=`<input id="acce" type="email" inputmode="email" autocomplete="email" placeholder="deine@email.at" aria-label="E-Mail-Adresse">`;
  if(AU&&accView==='reset'){b.innerHTML=`<h2>Neues Passwort</h2><p class="note">Du bist angemeldet. Leg jetzt ein neues Passwort fest.</p>${pw('accp','Neues Passwort (mind. 6 Zeichen)','new-password')}${msg}
   <div class="btns"><button data-acc="close">Später</button><button class="main" data-acc="setpw"${dis}>Speichern</button></div>`;return}
- if(AU){const pic=pendPic||S.pic;b.innerHTML=`<h2>${S.pic?`<span class="upic"><img src="${S.pic}" alt=""></span>`:AU.av?AU.av+' ':''}${esc(AU.name||'Konto')}</h2><p class="note">${esc(AU.email||'')}</p>
+ if(AU){const pic=pendPic||S.pic;b.innerHTML=`<h2>${S.pic?`<span class="upic"><img src="${S.pic}" alt=""></span>`:AU.av?AU.av+' ':''}${esc(AU.name||'Konto')}</h2><p class="note">${esc(AU.email||'')}</p><div class="msgc" id="msg"></div>
   <p class="note">${accMsg?esc(accMsg):t?`Fortschritt synchronisiert um ${t}.`:'Wird synchronisiert …'}</p>
   <hr><label for="accn">Name</label><input id="accn" type="text" autocomplete="nickname" maxlength="30" value="${esc(AU.name||'')}" placeholder="Wie sollen wir dich nennen?">
   <label>Bild – eigenes Foto oder ein Emoji</label><div class="avs"><label class="up" title="Eigenes Foto" aria-label="Eigenes Foto wählen">📷<input type="file" id="accf" accept="image/*" hidden></label>${pic?`<button data-av="pic" class="upic${selAv==='pic'?' on':''}" aria-label="Eigenes Foto"><img src="${pic}" alt=""></button>`:''}<input id="accemo" type="text" maxlength="16" autocomplete="off" placeholder="🙂" value="${selAv&&selAv!=='pic'?selAv:''}" aria-label="Beliebiges Emoji" class="${selAv&&selAv!=='pic'?'on':''}"></div>
@@ -1142,7 +1145,7 @@ window.achCheck=()=>{
  save();toast(neu.length===1?`🏆 Erfolg: ${neu[0][1]} ${neu[0][2]} · +${neu[0][5]} Münzen`:`🏆 ${neu.length} Erfolge freigeschaltet · +${neu.reduce((s,a)=>s+a[5],0)} Münzen`);
  renderAch();if($('#wcoins'))$('#wcoins').innerHTML=COIN+' '+S.world.c;
 };
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),3500)}
+function toast(t){const e=$('#toast'),dl=$('#accd');(dl.open?dl:document.body).appendChild(e);e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),3500)}
 let wkOpen=false;
 function renderWeek(){
  const now=new Date(),mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));
@@ -1160,7 +1163,8 @@ $('#wk').onclick=e=>{if(e.target.closest('[data-wk]')){wkOpen=!wkOpen;renderWeek
 // ---- messages between accounts (Supabase table „messages“, see tools/messages.sql): to someone's e-mail, visible only to them ----
 // contacts: S.msgTo = [{e: e-mail, n: name}] (older versions kept plain e-mails)
 const msC=()=>(S.msgTo||[]).map(x=>typeof x==='string'?{e:x,n:x.split('@')[0]}:x);
-let msTo='',msDraft={},msNamed=false;
+let msTo='',msDraft={},msNamed=false,msNoted=false;
+const msAdd=(e,n)=>{e=(e||'').toLowerCase();if(!e||msC().some(c=>c.e===e))return false;S.msgTo=[...msC(),{e,n:n||e.split('@')[0]}].slice(-8);save();return true};
 // the contact's name = the name in their account (Supabase function display_name, tools/contact-name.sql); null if unknown
 const msName=async e=>{try{const n=await api('rpc/display_name?e='+encodeURIComponent(e));return typeof n==='string'&&n.trim()?n.trim().slice(0,40):null}catch(x){return null}};
 async function msNames(){ // once per visit: names of all contacts, in case someone renamed their account
@@ -1171,16 +1175,18 @@ async function msNames(){ // once per visit: names of all contacts, in case some
 let MS=[],msAt=0,msOpen='',msErr='',msBusy=false,msArch=false,msTr={};
 async function msLoad(force){
  if(!AU||!AU.email||msBusy)return;if(!force&&Date.now()-msAt<60000)return;msAt=Date.now();
- try{MS=await api(`messages?select=*&to_email=eq.${encodeURIComponent(AU.email.toLowerCase())}&order=created_at.desc&limit=40`);msErr=''}
+ try{MS=await api(`messages?select=*&to_email=eq.${encodeURIComponent(AU.email.toLowerCase())}&order=created_at.desc&limit=40`);msErr='';for(const m of MS)msAdd(m.from_email,m.from_name); // whoever wrote to you is a contact
+  const un=MS.filter(m=>!m.read_at);if(un.length&&!msNoted){msNoted=true;try{if(!sessionStorage.getItem('poyekhali-msnote')){sessionStorage.setItem('poyekhali-msnote','1');toast(`✉️ ${un.length===1?'Neue Nachricht von '+(un[0].from_name||'jemandem'):un.length+' neue Nachrichten'} – tipp oben auf dein Konto`)}}catch(x){}}}
  catch(e){msErr=e===404||e===400?'In Supabase fehlt noch die Tabelle „messages“ (SQL aus tools/messages.sql ausführen).':''}
  renderMsg();
 }
 function renderMsg(){
- const el=$('#msg');if(!el)return;if(!AU){el.hidden=true;return}el.hidden=false;
- const un=MS.filter(m=>!m.read_at),old=MS.filter(m=>m.read_at),cs=msC(),sel=cs.some(c=>c.e===msTo)?msTo:cs.length&&msTo!=='new'?cs[0].e:'new';
+ const un=MS.filter(m=>!m.read_at),bd=$('#abadge');if(bd){bd.hidden=!AU||!un.length;bd.textContent=un.length}
+ const el=$('#msg');if(!el||!AU)return;
+ const old=MS.filter(m=>m.read_at),cs=msC(),sel=cs.some(c=>c.e===msTo)?msTo:cs.length&&msTo!=='new'?cs[0].e:'new';
  const card=m=>{const tr=m.de||msTr[m.id];return `<div class="msgi${m.read_at?' rd':''}"><div class="msgh"><b>✉️ Nachricht von ${esc(m.from_name||'jemandem')}</b><small>${new Date(m.created_at).toLocaleDateString('de-AT',{day:'numeric',month:'short'})}</small></div>
   <button class="msgt" data-mstr="${m.id}">${esc(m.body)}</button>${msOpen===m.id?`<p class="msgde">${tr?esc(tr):KI?'<button class="aiwhy" data-msai="'+m.id+'">🤖 Übersetzen lassen</button>':''}</p>`:''}
-  <div class="msgb"><button class="spk" data-s="${esc(m.body)}" aria-label="Anhören">${I.spk}</button><button data-mswords="${m.id}">Wörter merken</button>${m.read_at?'':`<button class="main" data-msread="${m.id}">Gelesen ✓</button>`}</div></div>`};
+  <div class="msgb"><button class="spk" data-s="${esc(m.body)}" aria-label="Anhören">${I.spk}</button><button data-mswords="${m.id}">Wörter merken</button>${m.from_email?`<button data-msre="${m.id}">↩︎ Antworten</button>`:''}${m.read_at?'':`<button class="main" data-msread="${m.id}">Gelesen ✓</button>`}</div></div>`};
  el.innerHTML=(un.length?un.map(card).join(''):'')+`<button class="achh" data-msw><b>✉️ Nachricht schreiben</b><span>${old.length?`${old.length} gelesen`:''}</span></button>`
   +(msOpen==='w'?`<form class="msgf" data-msform><label>An</label>${cs.length?`<div class="chips mscs">${cs.map(c=>`<button type="button" class="chip ${c.e===sel?'on':''}" data-msto="${esc(c.e)}">${esc(c.n)}<span class="msx" data-msdel="${esc(c.e)}" aria-label="Kontakt löschen">✕</span></button>`).join('')}<button type="button" class="chip ${sel==='new'?'on':''}" data-msto="new">＋ Neu</button></div>`:''}
    ${sel==='new'?`<input id="msto" type="email" placeholder="E-Mail, mit der sie/er angemeldet ist" autocomplete="email">`:''}
@@ -1194,19 +1200,22 @@ async function msSend(){
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)){msErr='Bitte eine gültige E-Mail-Adresse eingeben.';return renderMsg()}
  if(!body){msErr='Die Nachricht ist leer.';return renderMsg()}
  msBusy=true;msErr='';renderMsg();
- try{await api('messages',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({from_id:AU.uid,from_name:AU.name||AU.email.split('@')[0],to_email:to,body:body.slice(0,1000),de:de.slice(0,1000)||null})});
+ try{const row={from_id:AU.uid,from_name:AU.name||AU.email.split('@')[0],to_email:to,body:body.slice(0,1000),de:de.slice(0,1000)||null},post=r=>api('messages',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(r)});
+  try{await post({...row,from_email:AU.email.toLowerCase()})}catch(x){if(x===400)await post(row);else throw x} // table without from_email (tools/messages-reply.sql not run yet)
   const name=await msName(to),old=msC().find(c=>c.e===to);S.msgTo=[{e:to,n:name||old?.n||to.split('@')[0]},...msC().filter(c=>c.e!==to)].slice(0,8);msTo=to;msDraft={};save();msOpen='';toast('✉️ Nachricht gesendet')}
  catch(e){msErr=e===404||e===400?'In Supabase fehlt noch die Tabelle „messages“ (SQL aus tools/messages.sql ausführen).':e===401||e===403?'Keine Berechtigung – Regeln der Tabelle „messages“ prüfen.':'Senden hat nicht geklappt – bitte nochmal.'}
  msBusy=false;renderMsg();
 }
-$('#msg').addEventListener('submit',e=>{e.preventDefault();msSend()});
-$('#msg').onclick=async e=>{
+$('#accd').addEventListener('submit',e=>{if(!e.target.closest('[data-msform]'))return;e.preventDefault();msSend()});
+$('#accd').addEventListener('click',async e=>{
+ if(!e.target.closest('#msg'))return;
  const t=e.target,d=t.closest('button')?.dataset||{};
  const keep=()=>{if($('#msbody'))msDraft={b:$('#msbody').value,d:$('#msde').value}}; // choosing a contact must not lose the text
  const del=t.closest('[data-msdel]');if(del){keep();S.msgTo=msC().filter(c=>c.e!==del.dataset.msdel);save();if(msTo===del.dataset.msdel)msTo='';return renderMsg()}
  if(d.msto){keep();msTo=d.msto;renderMsg();(msTo==='new'?$('#msto'):$('#msbody'))?.focus();return}
  if('msw' in d){msOpen=msOpen==='w'?'':'w';msErr='';renderMsg();if(msOpen==='w')setTimeout(()=>$('#msbody')?.focus(),50);return}
  if('msarch' in d){msArch=!msArch;return renderMsg()}
+ if(d.msre){const m=MS.find(x=>x.id===d.msre);msAdd(m.from_email,m.from_name);msTo=m.from_email;msOpen='w';msErr='';renderMsg();setTimeout(()=>{const b=$('#msbody');b?.scrollIntoView({block:'center'});b?.focus()},50);return}
  if(d.mstr){msOpen=msOpen===d.mstr?'':d.mstr;return renderMsg()}
  if(d.s!==undefined)return say(d.s,.75);
  if(d.msread){const m=MS.find(x=>x.id===d.msread);m.read_at=new Date().toISOString();renderMsg();try{await api('messages?id=eq.'+m.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({read_at:m.read_at})})}catch(e){}return}
@@ -1217,7 +1226,7 @@ $('#msg').onclick=async e=>{
   try{const tk=await token();const r=await fetch(KI,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify({mode:'translate',text:m.body})});const j=await r.json();if(!r.ok||!j.de)throw 0;msTr[m.id]=j.de}
   catch(e){msTr[m.id]='Übersetzung hat nicht geklappt.'}
   return renderMsg()}
-};
+});
 function renderAch(){
  const n=S.ach.length;
  $('#ach').innerHTML=`<button class="achh" data-ach><b>🏆 Erfolge</b><span>${n} von ${ACH.length}</span></button>`+(achOpen?`<div class="achg">${ACH.map(a=>{const on=S.ach.includes(a[0]);return `<div class="achi${on?' on':''}"><i><img src="img/ach/${a[0]}.webp" alt=""></i><b>${a[2]}</b><small>${a[3]}</small><em>${COIN} ${a[5]}</em></div>`}).join('')}</div>`:'');
@@ -1555,6 +1564,7 @@ const wP=id=>WP.find(p=>p.id===id),WS=()=>S.world;
 const wStop=()=>{clearTimeout(wTimer);wGame&&(wGame.over=true);document.body.style.overflow='';document.body.classList.remove('inchat')};
 const wCoins=n=>{WS().c+=n;save();$('#wcoins').innerHTML=COIN+' '+WS().c};
 async function renderWelt(){
+ if(!henT)henT=setInterval(henLife,7000);
  $('#wcoins').innerHTML=COIN+' '+WS().c;
  if(!WP){wEl.innerHTML='<p class="empty">Wird geladen …</p>';try{const j=await (await fetch('welt.json?v='+DV)).json();WP=j.places||j;WQ=j.quests||[];for(const p of WP){p.icon=`<img class="ico" src="img/pin/${p.id}.webp" alt="">`;for(const i of p.shop?.items||[])i.icon=`<img src="img/ya/${i.id}.webp" alt="">`}}catch(e){wEl.innerHTML='<p class="empty">Konnte nicht geladen werden.</p>';return}}
  if(!wView)return wMap();
@@ -1637,6 +1647,18 @@ function wSky(){
  const tod={morning:['До́брое у́тро','Guten Morgen'],day:['До́брый день','Guten Tag'],evening:['До́брый ве́чер','Guten Abend'],night:['До́брой но́чи','Gute Nacht']}[x.tod];
  const line=`<button class="wwx" data-wwx>${ru[0]} <b>${tod[0]}! ${ru[1]}.</b><span class="tr">${tod[1]}! ${ru[2]}.</span></button>`;
  return {tint,fx,line};
+}
+// the hen on the map comes alive: hops now and then and sometimes says something (tap the bubble for German)
+const HSAY=[['Пойдём гуля́ть!','Gehen wir spazieren!'],['Я хочу́ есть!','Ich habe Hunger!'],['Куда́ пойдём?','Wohin gehen wir?'],['Мне ску́чно…','Mir ist langweilig …'],['Ко-ко-ко!','Gack-gack!'],['Как дела́?','Wie geht’s?'],['Ты молоде́ц!','Du bist super!'],['Пойдём в кафе́?','Gehen wir ins Café?'],['Я люблю́ Москву́!','Ich liebe Moskau!'],['Дава́й учи́ть слова́!','Lernen wir Wörter!'],['Кру́то!','Cool!'],['Хочу́ но́вую ша́пку!','Ich will eine neue Mütze!']];
+const HSAYW={snow:[['Брр, хо́лодно!','Brr, ist das kalt!'],['Сего́дня снег!','Heute schneit es!']],rain:[['Где мой зо́нтик?','Wo ist mein Regenschirm?']],night:[['Я хочу́ спать…','Ich will schlafen …'],['Споко́йной но́чи!','Gute Nacht!']]};
+let henT=0;
+function henLife(){
+ const h=$('#when');if(!h||wView||curTab!=='welt'||document.hidden||h.classList.contains('walk'))return;
+ if(Math.random()<.55){h.classList.remove('hop2');void h.offsetWidth;h.classList.add('hop2');return}
+ const x=wWx(),pool=[...HSAY,...(HSAYW[x.k]||[]),...(x.tod==='night'?HSAYW.night:[])],[ru,de]=pool[Math.floor(Math.random()*pool.length)];
+ $('#wmap').querySelector('.hsay')?.remove();
+ const b=document.createElement('button');b.className='hsay';b.style.left=`clamp(80px,${h.style.left},calc(100% - 80px))`;b.style.top=h.style.top;b.innerHTML=`${esc(ru)}<small>${esc(de)}</small>`;
+ b.onclick=()=>{b.classList.toggle('open');say(ru,.8)};$('#wmap').appendChild(b);setTimeout(()=>b.isConnected&&!b.classList.contains('open')&&b.remove(),5000);
 }
 function wMap(sel){
  const here=wP(WS().at)||WP[0];
