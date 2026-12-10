@@ -69,7 +69,15 @@ u.unk{text-decoration:underline dotted color-mix(in srgb,var(--acc) 70%,transpar
 .msempty{text-align:center;padding:20px 8px}.msde summary{color:var(--mut);cursor:pointer;font-size:14px;padding:2px 0}.msde input{margin-top:6px;width:100%}
 .msgf{padding:12px 14px 16px}
 .pill[hidden]{display:none!important}.hd>div:first-child{min-width:0}@media (max-width:430px){.pills{gap:4px}.pill{padding:6px 8px}#t-learn .hd h1{font-size:clamp(20px,6.2vw,32px)}}.msgp{font-size:18px}
-#msgd{padding:0;width:min(94vw,440px)}#msgd input,#msgd textarea{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--sep);border-radius:12px;background:var(--card);color:var(--ink)}#accd .msgc .achh{padding:14px 10px}
+#msgd{padding:0;width:min(94vw,440px)}#msgd.chat{width:min(100vw,520px);max-width:100vw;height:min(var(--vvh,100dvh),760px);max-height:var(--vvh,100dvh);margin:auto}
+@media (max-width:600px){#msgd.chat{width:100vw;height:var(--vvh,100dvh);max-height:var(--vvh,100dvh);margin:0;top:var(--vvt,0);border-radius:0;position:fixed}}
+#msgd.chat #msg,.mschv{height:100%}.mschv{display:flex;flex-direction:column;min-height:0}#msgd.chat .msbox{flex:1;max-height:none;min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.msav.sm{width:32px;height:32px;font-size:15px}.mschd{padding:8px 6px}
+.msgf{padding:8px 10px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--sep);display:grid;gap:8px}.msgf .wfb{margin:0}
+.msin{display:flex;align-items:flex-end;gap:6px}.msin textarea{flex:1;resize:none;min-height:44px;max-height:120px;border-radius:22px!important;padding:11px 16px!important;line-height:1.3}
+.mssend{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:18px;cursor:pointer}.mssend[disabled]{opacity:.5}
+.msdet{flex:none;width:40px;height:44px;border:0;background:none;font-size:20px;cursor:pointer;opacity:.45}.msdet.on{opacity:1}
+#msgd input,#msgd textarea{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--sep);border-radius:12px;background:var(--card);color:var(--ink)}#accd .msgc .achh{padding:14px 10px}
 .pill.acc.haspic{padding:0;width:37px;height:37px;justify-content:center}.pill.acc.haspic .uav{width:37px;height:37px}
 #accd h2 .upic{display:inline-block;width:34px;height:34px;border-radius:50%;overflow:hidden;vertical-align:-8px;margin-right:6px}
 #accd .avs .up{margin:0;width:44px;height:44px;border-radius:12px;border:2px dashed var(--sep);background:var(--card);box-sizing:border-box}
@@ -695,7 +703,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='486c2561';
+const PV='7b852583';
 const DV='ddb77e82';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1206,13 +1214,13 @@ async function msNames(){ // once per visit: names of all contacts, in case some
 }
 // chats: every message from or to me of the last MSDAYS days, grouped by the other person's e-mail
 const MSDAYS=3;
-let MS=[],msAt=0,msChat='',msErr='',msBusy=false,msTr={},msTap='',msGone=false,msDr={};
+let MS=[],msAt=0,msChat='',msErr='',msBusy=false,msTr={},msTap='',msGone=false,msDr={},msSig='',msTmp=[];
 try{msDr=JSON.parse(localStorage.getItem('poyekhali-msdraft')||'{}')}catch(x){}
 const msDrSave=()=>{try{localStorage.setItem('poyekhali-msdraft',JSON.stringify(msDr))}catch(x){}}; // drafts survive re-renders and reloads
 const msMine=m=>AU&&m.from_id===AU.uid,msWho=m=>msMine(m)?(m.to_email||'').toLowerCase():(m.from_email||'').toLowerCase()||'id:'+m.from_id;
-const msOf=e=>MS.filter(m=>msWho(m)===e),msUn=()=>MS.filter(m=>!msMine(m)&&!m.read_at);
+const msOf=e=>[...MS,...msTmp].filter(m=>msWho(m)===e),msUn=()=>MS.filter(m=>!msMine(m)&&!m.read_at);
 async function msLoad(force){
- if(!AU||!AU.email||msBusy)return;if(!force&&Date.now()-msAt<60000)return;msAt=Date.now();
+ if(!AU||!AU.email||msBusy)return;if(!force&&Date.now()-msAt<60000)return;msAt=Date.now();const user=force===true;
  const me=encodeURIComponent(AU.email.toLowerCase()),since=new Date(Date.now()-MSDAYS*864e5).toISOString();
  if(!msGone){msGone=true;api('messages?created_at=lt.'+since,{method:'DELETE',headers:{Prefer:'return=minimal'}}).catch(()=>{})} // older ones are deleted (allowed by tools/messages-chat.sql)
  try{MS=await api(`messages?select=*&or=(to_email.eq.${me},from_id.eq.${AU.uid})&created_at=gte.${since}&order=created_at.asc&limit=300`);msErr='';
@@ -1220,67 +1228,82 @@ async function msLoad(force){
   const un=msUn();if(un.length&&!msNoted){msNoted=true;try{if(!sessionStorage.getItem('poyekhali-msnote')){sessionStorage.setItem('poyekhali-msnote','1');toast(`✉️ ${un.length===1?'Neue Nachricht von '+(un[0].from_name||'jemandem'):un.length+' neue Nachrichten'} – tipp oben auf ✉️`)}}catch(x){}}}
  catch(e){msErr=e===404||e===400?'In Supabase fehlt noch die Tabelle „messages“ (SQL aus tools/messages.sql ausführen).':''}
  if(msChat&&msChat!=='new')msRead(msChat);
- renderMsg();
+ const sig=MS.map(m=>m.id+(m.read_at?'r':'')).join()+msErr;if(sig===msSig&&!user)return;msSig=sig;
+ renderMsg(true);
 }
 async function msRead(e){ // opening a chat marks its messages as read
  const un=msOf(e).filter(m=>!msMine(m)&&!m.read_at);if(!un.length)return;const at=new Date().toISOString();un.forEach(m=>m.read_at=at);
  try{await api(`messages?id=in.(${un.map(m=>m.id).join(',')})`,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({read_at:at})})}catch(x){}
 }
-setInterval(()=>{if(AU&&msChat&&$('#msgd').open&&document.visibilityState==='visible')msLoad(true)},15000); // an open chat refreshes itself
+setInterval(()=>{if(AU&&msChat&&$('#msgd').open&&document.visibilityState==='visible')msPoll()},10000); // an open chat refreshes itself
+const msPoll=()=>msLoad('poll'); // re-renders only when something changed
 const msTime=d=>{d=new Date(d);const t=d.toLocaleTimeString('de-AT',{hour:'2-digit',minute:'2-digit'});return ymd(d)===ymd(new Date())?t:d.toLocaleDateString('de-AT',{weekday:'short'})+' '+t};
 const msNameOf=e=>msC().find(c=>c.e===e)?.n||MS.find(m=>msWho(m)===e&&!msMine(m))?.from_name||e.replace(/^id:/,'').split('@')[0];
 function msBubbles(e){
  const ms=msOf(e);if(!ms.length)return `<p class="hint msempty">Noch keine Nachrichten. Nachrichten bleiben ${MSDAYS} Tage gespeichert.</p>`;
  return ms.map(m=>{const me=msMine(m),tr=m.de||msTr[m.id],open=msTap===m.id;
-  return `<div class="mb ${me?'me':'they'}"><button class="mbt" data-mstap="${m.id}" lang="ru">${esc(m.body)}</button>${open?`<div class="mbx">${tr?`<p>${esc(tr)}</p>`:KI&&!me?`<button class="aiwhy" data-msai="${m.id}">🤖 Übersetzen lassen</button>`:''}<div class="msgb"><button class="spk" data-s="${esc(m.body)}" aria-label="Anhören">${I.spk}</button><button data-mswords="${m.id}">Wörter merken</button></div></div>`:''}<small>${msTime(m.created_at)}${me?(m.read_at?' · ✓✓ gelesen':' · ✓ gesendet'):''}</small></div>`}).join('');
+  return `<div class="mb ${me?'me':'they'}"><button class="mbt" data-mstap="${m.id}" lang="ru">${esc(m.body)}</button>${open?`<div class="mbx">${tr?`<p>${esc(tr)}</p>`:KI&&!me?`<button class="aiwhy" data-msai="${m.id}">🤖 Übersetzen lassen</button>`:''}<div class="msgb"><button class="spk" data-s="${esc(m.body)}" aria-label="Anhören">${I.spk}</button><button data-mswords="${m.id}">Wörter merken</button></div></div>`:''}<small>${m.fail?'⚠️ nicht gesendet':m.tmp?'⏳ wird gesendet …':msTime(m.created_at)+(me?(m.read_at?' · ✓✓ gelesen':' · ✓ gesendet'):'')}</small></div>`}).join('');
 }
+const msBox=(down)=>{const box=$('#msbox');if(!box)return false;const end=down||box.scrollHeight-box.scrollTop-box.clientHeight<60,y=box.scrollTop;box.innerHTML=msBubbles(msChat);box.scrollTop=end?box.scrollHeight:y;return true}; // only the bubbles, scroll stays where it was
 function renderMsg(){
  const un=msUn(),bd=$('#abadge');$('#msgb').hidden=!AU;if(bd){bd.hidden=!AU||!un.length;bd.textContent=un.length}
  const el=$('#msg');if(!el||!AU)return;
- const box=$('#msbox'),typing=document.activeElement?.closest?.('#msg form');
- if(typing&&box){const end=box.scrollHeight-box.scrollTop-box.clientHeight<40;box.innerHTML=msBubbles(msChat);if(end)box.scrollTop=box.scrollHeight;return} // never rebuild the form while someone types in it
+ $('#msgd').classList.toggle('chat',!!msChat);
+ if(msChat&&msChat!=='new'&&el.dataset.chat===msChat&&$('#msbody')&&msBox())return; // same chat open: never rebuild the form (keyboard stays, no flicker)
+ el.dataset.chat=msChat;
  if(!msChat){
   const cs=msC().map(c=>({...c,last:msOf(c.e).at(-1)}));for(const m of MS){const w=msWho(m);if(!cs.some(c=>c.e===w))cs.push({e:w,n:msNameOf(w),last:msOf(w).at(-1)})}
   cs.sort((a,b)=>(b.last?.created_at||'').localeCompare(a.last?.created_at||''));
-  el.innerHTML=`<div class="msh"><b>✉️ Nachrichten</b><small>bleiben ${MSDAYS} Tage</small><button class="msbk" data-msclose aria-label="Schließen">✕</button></div>`+cs.map(c=>{const n=msOf(c.e).filter(m=>!msMine(m)&&!m.read_at).length,d=msDr[c.e]?.b;
+  el.dataset.chat='';el.innerHTML=`<div class="msh"><b>✉️ Nachrichten</b><small>bleiben ${MSDAYS} Tage</small><button class="msbk" data-msclose aria-label="Schließen">✕</button></div>`+cs.map(c=>{const n=msOf(c.e).filter(m=>!msMine(m)&&!m.read_at).length,d=msDr[c.e]?.b;
    return `<button class="msrow" data-mschat="${esc(c.e)}"><span class="msav">${esc((c.n||'?')[0].toUpperCase())}</span><span class="msrt"><b>${esc(c.n)}</b><small>${d?'✏️ Entwurf: '+esc(d):c.last?(msMine(c.last)?'Du: ':'')+esc(c.last.body):'Noch keine Nachricht'}</small></span>${n?`<em class="msun">${n}</em>`:''}</button>`}).join('')
    +`<button class="msrow msnew" data-mschat="new"><span class="msav">＋</span><span class="msrt"><b>Neuer Chat</b><small>mit der E-Mail ihres/seines Kontos</small></span></button>`+(msErr?`<p class="hint" style="padding:0 18px 12px">${esc(msErr)}</p>`:'');
   return}
  const nw=msChat==='new',dr=msDr[msChat]||{},a=document.activeElement?.id;
- el.innerHTML=`<div class="mschd"><button class="msbk" data-msback aria-label="Zurück">←</button><b>${nw?'Neuer Chat':esc(msNameOf(msChat))}</b>${nw||msChat.startsWith('id:')?'':`<button class="msbk" data-msdel="${esc(msChat)}" aria-label="Kontakt löschen">🗑</button>`}</div>`
-  +(nw?'':`<div class="msbox" id="msbox">${msBubbles(msChat)}</div>`)
-  +(msChat.startsWith('id:')?`<p class="hint" style="padding:0 18px 12px">Auf diese ältere Nachricht kann man nicht antworten.</p>`:`<form class="msgf" data-msform>${nw?`<input id="msto" type="email" placeholder="E-Mail, mit der sie/er angemeldet ist" autocomplete="email" value="${esc(msDr.newTo||'')}">`:''}
-   <textarea id="msbody" rows="2" lang="ru" placeholder="Напиши́ по-ру́сски… 💛">${esc(dr.b||'')}</textarea>
-   <details class="msde"${dr.d?' open':''}><summary>＋ Übersetzung dazuschreiben</summary><input id="msde" placeholder="Du bist super!" value="${esc(dr.d||'')}"></details>
-   ${msErr?`<p class="wfb">${esc(msErr)}</p>`:''}<button class="dkgo" ${msBusy?'disabled':''}>${msBusy?'…':'Senden'}</button></form>`);
- const b=$('#msbox');if(b)b.scrollTop=b.scrollHeight;if(a&&$('#'+a))$('#'+a).focus();
+ el.innerHTML=`<div class="mschv"><div class="mschd"><button class="msbk" data-msback aria-label="Zurück">←</button><span class="msav sm">${nw?'＋':esc((msNameOf(msChat)||'?')[0].toUpperCase())}</span><b>${nw?'Neuer Chat':esc(msNameOf(msChat))}</b>${nw||msChat.startsWith('id:')?'':`<button class="msbk" data-msdel="${esc(msChat)}" aria-label="Kontakt löschen">🗑</button>`}</div>`
+  +(nw?`<div class="msbox"><p class="hint msempty">Schreib die E-Mail, mit der sie/er sich bei „Russisch ok“ angemeldet hat.</p></div>`:`<div class="msbox" id="msbox">${msBubbles(msChat)}</div>`)
+  +(msChat.startsWith('id:')?`<p class="hint" style="padding:0 18px 12px">Auf diese ältere Nachricht kann man nicht antworten.</p>`:`<form class="msgf" data-msform>${msErr?`<p class="wfb">${esc(msErr)}</p>`:''}${nw?`<input id="msto" type="email" placeholder="E-Mail" autocomplete="email" value="${esc(msDr.newTo||'')}">`:''}
+   <div class="msderow"${dr.d||msDeOpen?'':' hidden'}><input id="msde" placeholder="Übersetzung (freiwillig), z. B. Du bist super!" value="${esc(dr.d||'')}"></div>
+   <div class="msin"><button type="button" class="msdet${dr.d||msDeOpen?' on':''}" data-msdet aria-label="Übersetzung dazuschreiben" title="Übersetzung dazuschreiben">🇦🇹</button><textarea id="msbody" rows="1" lang="ru" placeholder="Напиши́ по-ру́сски…" enterkeyhint="send">${esc(dr.b||'')}</textarea><button class="mssend" aria-label="Senden" ${msBusy?'disabled':''}>➤</button></div></form>`)+'</div>';
+ msGrow();const b=$('#msbox');if(b)b.scrollTop=b.scrollHeight;if(a&&$('#'+a))$('#'+a).focus();msFit();
 }
+let msDeOpen=false;
+const msGrow=()=>{const t=$('#msbody');if(!t)return;t.style.height='auto';t.style.height=Math.min(t.scrollHeight,120)+'px'}; // grows up to ~5 lines
+const msFit=()=>{const d=$('#msgd'),vv=window.visualViewport;if(!d?.open||!vv)return;d.style.setProperty('--vvh',vv.height+'px');d.style.setProperty('--vvt',vv.offsetTop+'px');const b=$('#msbox');if(b&&document.activeElement?.id==='msbody')b.scrollTop=b.scrollHeight}; // the chat sits above the phone keyboard
+if(window.visualViewport){visualViewport.addEventListener('resize',msFit);visualViewport.addEventListener('scroll',msFit)}
 async function msSend(){
  const nw=msChat==='new',to=nw?$('#msto').value.trim().toLowerCase():msChat,body=$('#msbody').value.trim(),de=$('#msde').value.trim();
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)){msErr='Bitte eine gültige E-Mail-Adresse eingeben.';return renderMsg()}
- if(!body){msErr='Die Nachricht ist leer.';return renderMsg()}
- msBusy=true;msErr='';document.activeElement?.blur();renderMsg();
+ if(!body)return;
+ const tmp={id:'tmp'+Date.now(),tmp:1,from_id:AU.uid,to_email:to,body,de:de||null,created_at:new Date().toISOString()};
+ if(!nw){msTmp.push(tmp);msDr[to]={};delete msDr[to];msDrSave();$('#msbody').value='';$('#msde').value='';msDeOpen=false;$('.msderow').hidden=true;$('.msdet')?.classList.remove('on');msGrow();msBox(true)} // shows at once, keyboard stays open
+ else{msBusy=true;renderMsg()}
+ msErr='';
  try{const row={from_id:AU.uid,from_name:AU.name||AU.email.split('@')[0],to_email:to,body:body.slice(0,1000),de:de.slice(0,1000)||null},post=r=>api('messages',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(r)});
   try{await post({...row,from_email:AU.email.toLowerCase()})}catch(x){if(x===400)await post(row);else throw x} // table without from_email (tools/messages-reply.sql not run yet)
   const name=await msName(to),old=msC().find(c=>c.e===to);S.msgTo=[{e:to,n:name||old?.n||to.split('@')[0]},...msC().filter(c=>c.e!==to)].slice(0,8);save();
-  delete msDr[nw?'new':to];if(nw)delete msDr.newTo;msDrSave();msChat=to;msBusy=false;await msLoad(true);return}
- catch(e){msErr=e===404||e===400?'In Supabase fehlt noch die Tabelle „messages“ (SQL aus tools/messages.sql ausführen).':e===401||e===403?'Keine Berechtigung – Regeln der Tabelle „messages“ prüfen.':'Senden hat nicht geklappt – bitte nochmal. Dein Text bleibt gespeichert.'}
- msBusy=false;renderMsg();
+  delete msDr[nw?'new':to];if(nw)delete msDr.newTo;msDrSave();msBusy=false;if(nw)msChat=to;
+  await msLoad(true);msTmp=msTmp.filter(m=>m!==tmp);msBox(true);if(nw)renderMsg();return}
+ catch(e){msErr=e===404||e===400?'In Supabase fehlt noch die Tabelle „messages“ (SQL aus tools/messages.sql ausführen).':e===401||e===403?'Keine Berechtigung – Regeln der Tabelle „messages“ prüfen.':'Senden hat nicht geklappt – Text steht wieder im Feld.'}
+ msBusy=false;msTmp=msTmp.filter(m=>m!==tmp);
+ if(!nw&&$('#msbody')&&!$('#msbody').value){$('#msbody').value=body;$('#msde').value=de;msDr[to]={b:body,d:de};msDrSave();msGrow()} // nothing typed is lost
+ const el=$('#msg');if(el)el.dataset.chat='';renderMsg();
 }
 $('#msgd').addEventListener('submit',e=>{if(!e.target.closest('[data-msform]'))return;e.preventDefault();msSend()});
-$('#msgd').addEventListener('input',e=>{const id=e.target.id;if(!['msbody','msde','msto'].includes(id))return;
+$('#msgd').addEventListener('keydown',e=>{if(e.target.id==='msbody'&&e.key==='Enter'&&!e.shiftKey&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();msSend()}}); // computer: Enter sends, Shift+Enter = new line
+$('#msgd').addEventListener('input',e=>{const id=e.target.id;if(id==='msbody')msGrow();if(!['msbody','msde','msto'].includes(id))return;
  if(id==='msto')msDr.newTo=e.target.value;else{const k=msChat==='new'?'new':msChat;msDr[k]={b:$('#msbody').value,d:$('#msde').value};if(!msDr[k].b&&!msDr[k].d)delete msDr[k]}msDrSave()});
 let msOv='';
-$('#msgb').onclick=()=>{msChat='';msErr='';renderMsg();$('#msgd').showModal();document.activeElement?.blur();msOv=document.body.style.overflow;document.body.style.overflow=document.documentElement.style.overflow='hidden';msLoad(true)};
+$('#msgb').onclick=()=>{msChat='';msErr='';$('#msg').dataset.chat='';renderMsg();$('#msgd').showModal();document.activeElement?.blur();msOv=document.body.style.overflow;document.body.style.overflow=document.documentElement.style.overflow='hidden';msFit();msLoad(true)};
 $('#msgd').addEventListener('close',()=>{document.body.style.overflow=msOv;document.documentElement.style.overflow='';msChat='';renderMsg()});
 $('#msgd').addEventListener('click',async e=>{
  if(e.target===$('#msgd'))return $('#msgd').close(); // tap on the backdrop
  const t=e.target,d=t.closest('button')?.dataset||{};
  if('msclose' in d)return $('#msgd').close();
- if(d.mschat){msChat=d.mschat;msErr='';msTap='';if(msChat!=='new')msRead(msChat);renderMsg();msLoad(true);return}
+ if(d.mschat){msChat=d.mschat;msErr='';msTap='';msDeOpen=false;if(msChat!=='new')msRead(msChat).then(()=>{const s=msUn().length,bd=$('#abadge');if(bd){bd.hidden=!s;bd.textContent=s}});renderMsg();msLoad('poll');return}
  if('msback' in d){msChat='';msErr='';return renderMsg()}
+ if('msdet' in d){msDeOpen=!msDeOpen;$('.msderow').hidden=!msDeOpen;t.closest('button').classList.toggle('on',msDeOpen);if(msDeOpen)$('#msde').focus();return}
  if(d.msdel){S.msgTo=msC().filter(c=>c.e!==d.msdel);save();msChat='';return renderMsg()}
- if(d.mstap){msTap=msTap===d.mstap?'':d.mstap;return renderMsg()}
+ if(d.mstap){msTap=msTap===d.mstap?'':d.mstap;return msBox()}
  if(d.s!==undefined)return say(d.s,.75);
  if(d.mswords){const m=MS.find(x=>x.id===d.mswords);if(!D||!D.length){loadDict();return toast('Wörterbuch lädt – gleich nochmal tippen')}let n=0;
   for(const {r} of await scMatch(m.body.match(/[А-Яа-яЁё-]+/g)||[]))if(r&&!S.saved.includes(D[r-1].k)&&!S.learn.includes(D[r-1].k)){putWord(D[r-1].k,'saved',true);n++}
@@ -1288,7 +1311,7 @@ $('#msgd').addEventListener('click',async e=>{
  if(d.msai){t.closest('button').disabled=true;const m=MS.find(x=>x.id===d.msai);
   try{const tk=await token();const r=await fetch(KI,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify({mode:'translate',text:m.body})});const j=await r.json();if(!r.ok||!j.de)throw 0;msTr[m.id]=j.de}
   catch(e){msTr[m.id]='Übersetzung hat nicht geklappt.'}
-  return renderMsg()}
+  return msBox()}
 });
 function renderAch(){
  const n=S.ach.length;
