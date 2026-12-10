@@ -665,8 +665,8 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='bbf89e62';
-const DV='5bcb2c8d';
+const PV='87635841';
+const DV='9e9b8d6b';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1464,6 +1464,7 @@ const SCENES=[
  ['Мяч ка́тится _ стол.','под','Der Ball rollt unter den Tisch.','под + Akkusativ = wohin? (darunter)',TBL+BALL(32,168)+AR('M56 168H150')],
 ];
 SCENES.slice(0,8).forEach((r,i)=>r[5]=`img/praep/wo-${i}.webp`); // Gemini pictures for „wo?“ (same order as tools/cut.py: на в под над за перед рядом с между)
+SCENES.slice(8,17).forEach((r,i)=>r[5]=`img/praep/wohin-${i}.webp`); // „wohin?“: в из на с к от через вокруг под
 const picEx=([ru,ok,de,rule,pic,img])=>({t:'gapt',g:[ru,ok,[],'',rule],p:[ru.replace('_',ok),'',de,rule],end:0,pic:img?`<img class="ppic" src="${img}" alt="Bild">`:svg(pic)});
 let PRON=null,VF=null; // VF: verbs with prefixes (prefixes.json), shown like grammar topics
 const topicById=id=>(GR||[]).concat(VF||[]).find(x=>x.id===id);
