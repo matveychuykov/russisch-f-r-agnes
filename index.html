@@ -247,7 +247,7 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .wpin{position:absolute;transform:translate(-50%,-50%);border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;color:#1c1c1e;font-weight:700;font-size:12px;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
 .wpin i{font-style:normal;font-size:28px;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:light-dark(#fff,#2a2a31);box-shadow:0 3px 10px rgb(0 0 0/.18)}
 .wpin.lock i{filter:grayscale(1) brightness(1.08);background:#f4f4f4}.wpin.lock small{font-size:11px;color:var(--mut)}.wpin.here i{outline:3px solid var(--acc)}
-.when{position:absolute;font-size:30px;transform:translate(10%,-125%);transition:left .9s ease-in-out,top .9s ease-in-out;pointer-events:none;z-index:2;filter:drop-shadow(0 2px 2px rgb(0 0 0/.25))}
+.when{position:absolute;font-size:40px;transform:translate(10%,-125%);transition:left .9s ease-in-out,top .9s ease-in-out;pointer-events:none;z-index:2;filter:drop-shadow(0 2px 2px rgb(0 0 0/.25))}
 .when.walk{animation:hop .3s ease-in-out infinite alternate}@keyframes hop{to{margin-top:-6px}}
 .ach,.wk,.msgc{padding:0;overflow:hidden}.msgi{margin:12px 12px 0;background:color-mix(in srgb,#f5b301 12%,var(--bg));border-radius:18px;padding:14px 16px}.msgi.rd{background:var(--bg)}.msgc>.msgi:last-child{margin-bottom:12px}.msgh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.msgh small{color:var(--mut)}
 .msgt{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;font-size:20px;line-height:1.4;padding:8px 0;color:inherit;cursor:pointer}.msgde{margin:0 0 8px;color:var(--mut)}.msgb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.msgb button:not(.spk){border:0;border-radius:12px;padding:9px 12px;font:inherit;font-weight:600;font-size:14px;background:var(--card,#fff);color:inherit;cursor:pointer}.msgb button.main{background:var(--acc);color:#fff;margin-left:auto}
@@ -279,8 +279,9 @@ img.coin{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;object-fit:co
 .wst.talk .who{animation:wtalk .32s ease-in-out infinite alternate}@keyframes wtalk{to{transform:translateY(-3px) scale(1.012)}}
 .wava{display:block;overflow:hidden}.wava img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;display:block}.wava.talk{animation:hop .3s ease-in-out infinite alternate}
 .when.hop2{animation:hen2 .7s ease}@keyframes hen2{25%{margin-top:-10px;rotate:-8deg}50%{margin-top:0;rotate:6deg}75%{margin-top:-5px;rotate:-3deg}}
-.hsay{position:absolute;z-index:5;transform:translate(-50%,calc(-100% - 46px));background:#fff;color:#222;border:0;border-radius:14px;padding:6px 10px;font:inherit;font-weight:700;font-size:13px;white-space:nowrap;box-shadow:0 3px 10px rgb(0 0 0/.2);animation:hsayIn .3s ease both;cursor:pointer}@keyframes hsayIn{from{opacity:0;scale:.6}}
-.hsay::after{content:'';position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fff}.hsay small{display:none;font-weight:500;color:#666}.hsay.open small{display:block}
+.hsay{position:absolute;z-index:5;transform:translate(-50%,calc(-100% - 62px));background:#fff;color:#222;border:0;border-radius:14px;padding:6px 10px;font:inherit;font-weight:700;font-size:13px;white-space:nowrap;box-shadow:0 3px 10px rgb(0 0 0/.2);animation:hsayIn .3s ease both;cursor:pointer}@keyframes hsayIn{from{opacity:0;scale:.6}}
+.hsay::after{content:'';position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fff}.hsay.sr{transform:translate(50px,-110%)}.hsay.sl{transform:translate(calc(-100% + 2px),-110%)}.hsay.sr::after,.hsay.sl::after{display:none}
+.hsay small{display:none;font-weight:500;color:#666}.hsay.open small{display:block}
 .wact{display:grid;gap:10px}.wact button{display:flex;align-items:center;gap:14px;text-align:left;border:0;background:var(--card);border-radius:20px;padding:16px;color:var(--ink);min-height:72px}
 .wact button b{display:block;font-size:17px}.wact button small{color:var(--mut);font-size:14px}.wact button .em{font-size:30px;width:48px;flex:none;text-align:center}.wact button[disabled]{opacity:.5}
 .wtop{display:flex;align-items:center;gap:10px;margin:0 0 10px}.wtop button{border:0;background:none;color:var(--acc);font-weight:600;font-size:17px;min-height:44px;padding:0}
@@ -336,7 +337,7 @@ img.coin{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;object-fit:co
 .wghd{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-weight:700}.wgq{text-align:center;font-size:26px;font-weight:800;padding:4px 10px 0}
 .wlane{position:absolute;top:96px;bottom:46px;width:33.33%;overflow:hidden}.wdrop{position:absolute;left:5%;right:5%;top:-80px;border:0;border-radius:16px;background:light-dark(#fff,#2a2a31);color:var(--ink);font-size:17px;line-height:1.2;font-weight:700;padding:10px 4px;overflow-wrap:break-word;box-shadow:0 4px 12px rgb(0 0 0/.15);animation:fall linear forwards}
 @keyframes fall{to{top:100%}}.wdrop span{white-space:nowrap;display:inline-block}.wdrop.ok{background:var(--ok);color:#fff}.wdrop.no{background:var(--bad);color:#fff}
-.wground{position:absolute;left:0;right:0;bottom:0;height:46px;background:light-dark(#9fd38a,#1f3a22);display:flex;align-items:center;justify-content:center;font-size:26px}
+.wground{position:absolute;left:0;right:0;bottom:0;height:46px;background:light-dark(#9fd38a,#1f3a22);display:flex;align-items:center;justify-content:center;font-size:32px}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:6;--lc:var(--acc);background:var(--bg);border-top:1px solid var(--sep);box-shadow:0 -10px 30px rgb(0 0 0/.08);padding:8px max(12px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px))}
 .sheet[hidden]{display:none}
 .sheet>div{max-width:640px;margin:auto}
@@ -668,7 +669,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='5216e885';
+const PV='b4782aa3';
 const DV='9e9b8d6b';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1657,7 +1658,7 @@ function henLife(){
  if(Math.random()<.55){h.classList.remove('hop2');void h.offsetWidth;h.classList.add('hop2');return}
  const x=wWx(),pool=[...HSAY,...(HSAYW[x.k]||[]),...(x.tod==='night'?HSAYW.night:[])],[ru,de]=pool[Math.floor(Math.random()*pool.length)];
  $('#wmap').querySelector('.hsay')?.remove();
- const b=document.createElement('button');b.className='hsay';b.style.left=`clamp(80px,${h.style.left},calc(100% - 80px))`;b.style.top=h.style.top;b.innerHTML=`${esc(ru)}<small>${esc(de)}</small>`;
+ const b=document.createElement('button');b.className='hsay';const top=parseFloat(h.style.top)<35,right=parseFloat(h.style.left)<55;b.style.left=top?h.style.left:`clamp(80px,${h.style.left},calc(100% - 80px))`;if(top)b.classList.add(right?'sr':'sl');b.style.top=h.style.top;b.innerHTML=`${esc(ru)}<small>${esc(de)}</small>`;
  b.onclick=()=>{b.classList.toggle('open');say(ru,.8)};$('#wmap').appendChild(b);setTimeout(()=>b.isConnected&&!b.classList.contains('open')&&b.remove(),5000);
 }
 function wMap(sel){
