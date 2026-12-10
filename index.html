@@ -703,7 +703,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='7b852583';
+const PV='e9ab9ac8';
 const DV='ddb77e82';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1259,7 +1259,7 @@ function renderMsg(){
    +`<button class="msrow msnew" data-mschat="new"><span class="msav">＋</span><span class="msrt"><b>Neuer Chat</b><small>mit der E-Mail ihres/seines Kontos</small></span></button>`+(msErr?`<p class="hint" style="padding:0 18px 12px">${esc(msErr)}</p>`:'');
   return}
  const nw=msChat==='new',dr=msDr[msChat]||{},a=document.activeElement?.id;
- el.innerHTML=`<div class="mschv"><div class="mschd"><button class="msbk" data-msback aria-label="Zurück">←</button><span class="msav sm">${nw?'＋':esc((msNameOf(msChat)||'?')[0].toUpperCase())}</span><b>${nw?'Neuer Chat':esc(msNameOf(msChat))}</b>${nw||msChat.startsWith('id:')?'':`<button class="msbk" data-msdel="${esc(msChat)}" aria-label="Kontakt löschen">🗑</button>`}</div>`
+ el.innerHTML=`<div class="mschv"><div class="mschd"><button class="msbk" data-msback aria-label="Zurück">←</button><span class="msav sm">${nw?'＋':esc((msNameOf(msChat)||'?')[0].toUpperCase())}</span><b>${nw?'Neuer Chat':esc(msNameOf(msChat))}</b></div>`
   +(nw?`<div class="msbox"><p class="hint msempty">Schreib die E-Mail, mit der sie/er sich bei „Russisch ok“ angemeldet hat.</p></div>`:`<div class="msbox" id="msbox">${msBubbles(msChat)}</div>`)
   +(msChat.startsWith('id:')?`<p class="hint" style="padding:0 18px 12px">Auf diese ältere Nachricht kann man nicht antworten.</p>`:`<form class="msgf" data-msform>${msErr?`<p class="wfb">${esc(msErr)}</p>`:''}${nw?`<input id="msto" type="email" placeholder="E-Mail" autocomplete="email" value="${esc(msDr.newTo||'')}">`:''}
    <div class="msderow"${dr.d||msDeOpen?'':' hidden'}><input id="msde" placeholder="Übersetzung (freiwillig), z. B. Du bist super!" value="${esc(dr.d||'')}"></div>
@@ -1302,7 +1302,6 @@ $('#msgd').addEventListener('click',async e=>{
  if(d.mschat){msChat=d.mschat;msErr='';msTap='';msDeOpen=false;if(msChat!=='new')msRead(msChat).then(()=>{const s=msUn().length,bd=$('#abadge');if(bd){bd.hidden=!s;bd.textContent=s}});renderMsg();msLoad('poll');return}
  if('msback' in d){msChat='';msErr='';return renderMsg()}
  if('msdet' in d){msDeOpen=!msDeOpen;$('.msderow').hidden=!msDeOpen;t.closest('button').classList.toggle('on',msDeOpen);if(msDeOpen)$('#msde').focus();return}
- if(d.msdel){S.msgTo=msC().filter(c=>c.e!==d.msdel);save();msChat='';return renderMsg()}
  if(d.mstap){msTap=msTap===d.mstap?'':d.mstap;return msBox()}
  if(d.s!==undefined)return say(d.s,.75);
  if(d.mswords){const m=MS.find(x=>x.id===d.mswords);if(!D||!D.length){loadDict();return toast('Wörterbuch lädt – gleich nochmal tippen')}let n=0;
