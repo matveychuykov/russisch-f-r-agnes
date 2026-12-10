@@ -87,6 +87,7 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .fcf.back{transform:rotateY(180deg)}
 .fcf small{color:var(--mut);font-size:14px}
 .fcb{display:flex;gap:10px;margin-top:12px}
+.rev{margin-bottom:14px}.tabbar button{position:relative}.tbadge{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:#fff;font-size:11px;font-weight:800;font-style:normal;line-height:18px;text-align:center;padding:0 4px;box-sizing:border-box}.tbadge:empty{display:none}
 .fcb button{flex:1;min-height:48px;border:0;border-radius:14px;font-weight:700;font-size:16px;color:#fff}
 .fcb .spk{flex:0 0 48px;color:var(--ink);background:var(--card)}
 .fcb .no{background:var(--bad)}.fcb .no,.fcb .yes{font-size:22px}.fcb .yes{background:var(--ok)}
@@ -406,6 +407,7 @@ body.ownkb #kbt{display:none}
   <header class="hd"><div><h1>Russisch ok</h1><p>Russisch für Agnesь</p></div>
    <div class="pills"><span class="pill fl" title="Tage in Folge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5 5.5 5.6 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.3 1.1-3.9 2.3-5 0 2.2 1 3.3 2.2 3.3 0-3.2-1-5.2 1-8.8z"/></svg><b id="ss">0</b></span><span class="pill xp" title="XP"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><b id="sx">0</b></span><button class="pill acc" id="acc" aria-label="Konto"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg><span class="uav"></span><i></i></button></div>
   </header>
+  <article class="card pod rev" id="rev" hidden></article>
   <article class="card pod" id="pod"></article>
   <article class="card next" id="next"></article>
   <h2 class="sec">Alle Themen</h2>
@@ -628,7 +630,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='412e47ff';
+const PV='b0815d2f';
 const DV='96a67b06';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -670,6 +672,7 @@ let S={done:{},xp:0,streak:0,last:'',saved:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem('poyekhali')||'{}'))}catch(e){}
 const fixS=()=>{if(!Array.isArray(S.saved))S.saved=[];if(!Array.isArray(S.rnd))S.rnd=[];if(!S.known){S.known=[...(S.fck||[])];S.learn=[...(S.fcn||[])];S.saved=S.saved.filter(k=>!S.known.includes(k)); // cards used to file into Wichtig / Fehler
  for(const k in S.errw||{})if(S.errw[k].neu&&S.errw[k].n<=1){delete S.errw[k];if(!S.learn.includes(k))S.learn.push(k)}delete S.fck;delete S.fcn}if(!S.err)S.err={};if(!S.errw)S.errw={};if(!S.runs)S.runs={};if(!S.world)S.world={c:0,at:'cafe',open:['cafe','markt'],sc:{},best:{}}; // „Welt“: coins, where the chicken stands, unlocked places, scenes done, mini game records
+ if(!S.srs)S.srs={}; // spaced repetition: word key → [due day, step]
  if(!S.seen)S.seen={}; // seen: rule explanations already shown // saved = „Wichtig“, rnd = „Random“
  if(!Array.isArray(S.known))S.known=[];if(!Array.isArray(S.learn))S.learn=[];normLists();
 };
@@ -941,7 +944,46 @@ function renderPod(){
   ${fcFlip?`<div class="fcb"><button class="no" data-fck="0">Noch nicht</button><button class="spk" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button><button class="yes" data-fck="1">Kenne ich</button></div>`
    :`<div class="fcd">${c.ids.map((x,i)=>`<i class="${i<c.i?'on':''}"></i>`).join('')}</div>`}`;
 }
+// ---- spaced repetition: words from all lists come back after 1, 3, 7, 16, 35, 80 days; at most 20 a day (10 new) ----
+const SRI=[1,3,7,16,35,80],dayN=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+let rvFlip=false,rvOpen=false;
+function rvPool(){ // all words from the lists and the mistakes
+ const ks=new Set([...S.saved,...S.known,...S.learn,...S.rnd]);
+ for(const f in S.errw)for(const r of S.errw[f].r||[]){const w=D[r-1];if(w)ks.add(w.k)}
+ return [...ks].filter(k=>DK.has(k));
+}
+function rvQueue(){
+ const t=dayN(),pool=rvPool(),due=pool.filter(k=>S.srs[k]&&S.srs[k][0]<=t).sort((a,b)=>S.srs[a][0]-S.srs[b][0]),neu=pool.filter(k=>!S.srs[k]);
+ return due.concat(neu.slice(0,10)).slice(0,20);
+}
+function renderRev(){
+ const el=$('#rev');if(!el)return;
+ if(!D||!D.length){el.hidden=true;return}
+ const t=dayN();if(S.rv?.day!==t){S.rv={day:t,ids:rvQueue(),i:0,ok:0};save()}
+ const c=S.rv,n=c.ids.length,left=n-c.i;
+ const b=document.querySelector('.tabbar [data-tab=learn]');if(b){let x=b.querySelector('.tbadge');if(!x){x=document.createElement('i');x.className='tbadge';b.append(x)}x.textContent=left>0?left:'';}
+ if(!n){el.hidden=true;return}
+ el.hidden=false;const h=`<div class="podh"><span>🔁 Wiederholen</span>`;
+ if(c.i>=n){const tom=rvPool().filter(k=>S.srs[k]&&S.srs[k][0]<=t+1).length;
+  el.innerHTML=h+`<small>${n} Wörter</small></div><p class="pde">Für heute fertig ✓ ${c.ok} von ${n} gewusst.</p><p class="note">Morgen fällig: ${tom}. Gewusste Wörter kommen immer seltener, vergessene schon morgen wieder.</p>`;return}
+ if(!rvOpen){el.innerHTML=h+`<small>Heute fällig</small></div><p class="pde" style="margin:6px 0 2px">${left} ${left===1?'Wort':'Wörter'} zu wiederholen</p><p class="note">Aus deinen Listen und Fehlern – im richtigen Abstand, damit sie hängen bleiben.</p><div class="fcb"><button class="yes" data-rvgo style="font-size:16px">Wiederholen</button></div>`;return}
+ const w=D[DK.get(c.ids[c.i])-1];if(!w){c.i++;save();return renderRev()}
+ const rev=c.i%3===2,front=rev?`<div class="pde">${esc(w.de)}</div><small>${rvFlip?'':'Wie heißt das auf Russisch? Tippen zum Umdrehen'}</small>`:`<div class="pru">${esc(w.acc)}</div><small>${rvFlip?'':'Tippen zum Umdrehen'}</small>`,
+  back=rev?`<div class="pru">${esc(w.acc)}</div><small>${esc(w.de)}</small>`:`<div class="pde">${esc(w.de)}</div><small>${esc(w.acc)}${w.p==='x'?'':' · '+POSL[w.p]}</small>`;
+ el.innerHTML=h+`<small>${c.i+1} von ${n}</small></div>
+  <button class="fc${rvFlip?' flip':''}" data-rvflip aria-label="Karte umdrehen"><div class="fci"><div class="fcf">${front}</div><div class="fcf back">${back}</div></div></button>
+  ${rvFlip?`<div class="fcb"><button class="no" data-rvk="0" style="font-size:16px">Weiß nicht</button><button class="spk" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button><button class="yes" data-rvk="1" style="font-size:16px">Wusste ich</button></div>`
+   :`<div class="fcd">${c.ids.map((x,i)=>`<i class="${i<c.i?'on':''}"></i>`).join('')}</div>`}`;
+}
+function rvClick(e){
+ if(e.target.closest('[data-rvgo]')){rvOpen=true;renderRev();return true}
+ if(e.target.closest('[data-rvflip]')){rvFlip=!rvFlip;const c=S.rv,w=D[DK.get(c.ids[c.i])-1];if(rvFlip&&w)say(w.bare,.65);renderRev();return true}
+ const k=e.target.closest('[data-rvk]');
+ if(k){const c=S.rv,key=c.ids[c.i],yes=k.dataset.rvk==="1",st=S.srs[key]?.[1]??0,ns=yes?Math.min(st+1,SRI.length-1):0;
+  S.srs[key]=[dayN()+(yes?SRI[ns]:1),yes?ns:0];if(yes)c.ok++;c.i++;rvFlip=false;save();renderRev();return true}
+}
 function cardClick(e){
+ if(rvClick(e))return true;
  if(e.target.closest('[data-fcflip]')){fcFlip=!fcFlip;if(fcFlip){const w=D[DK.get(S.fc.ids[S.fc.i])-1];if(w)say(w.bare,.65)}renderPod();return true}
  const k=e.target.closest('[data-fck]');
  if(k){const key=S.fc.ids[S.fc.i],yes=k.dataset.fck==='1';
@@ -1022,7 +1064,7 @@ $('#accd').onclick=e=>{
 };
 function renderHome(){
  $('#sx').textContent=S.xp;$('#ss').textContent=streakNow();
- renderPod();
+ renderRev();renderPod();
  const ni=L.findIndex(l=>!S.done[l.id]),nx=$('#next');
  if(ni<0){nx.style.setProperty('--c','var(--acc)');nx.innerHTML='<div><small>Alles geschafft</small><h3>Молодец! Alle Lektionen fertig.</h3></div>'}
  else{const l=L[ni],ls=L.filter(x=>x.ui===l.ui),n=ls.filter(x=>S.done[x.id]).length;nx.style.setProperty('--c',l.u.c);
@@ -1045,7 +1087,7 @@ function loadDict(){
  fetch('dict.tsv?v='+DV).then(r=>{if(!r.ok)throw r.status;return r.text()}).then(t=>{
   D=t.trim().split('\n').map((l,i)=>{const [a,p,de,pt,fl]=l.split('\t'),bare=a.replace(/'/g,''),dl=de.toLowerCase(),tr=tl(bare);
    return{acc:a.replace(/'/g,'́'),bare,k:bare.toLowerCase().replace(/ё/g,'е'),tr,f:fz(tr),p,de,dl,dw:dl.split(/[^a-zäöüß]+/).filter(Boolean),pt:pt==='-'?'':pt,r:i+1,lv:fl==='S'?'Slang':LV.find(x=>i+1<=x[0])[1]}}); // S = youth slang from tools/slang.tsv
-  DK=new Map(D.map(w=>[w.k,w.r]));renderDict();renderSaved();renderPod();route()}).catch(()=>{D=false;renderDict()});
+  DK=new Map(D.map(w=>[w.k,w.r]));renderDict();renderSaved();renderRev();renderPod();route()}).catch(()=>{D=false;renderDict()});
 }
 // inflected forms (книги → книга) from fx/<code point>.tsv, one file per first letter, loaded on demand
 const FXC={};
