@@ -460,7 +460,7 @@ body.ownkb #kbt{display:none}
 .nums div{background:var(--card);border-radius:18px;padding:14px 18px;min-width:120px;color:var(--mut);font-size:14px}
 .nums b{display:block;font-size:26px;font-weight:800;color:var(--ink)}
 @keyframes blink{50%{opacity:0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*:not(.wdrop){animation:none!important;transition:none!important}} /* the word-rain game needs its falling words */
 @media(max-width:600px){.k{font-size:19px}.opt{font-size:17px}#go{width:100%}.next button{width:100%}}
 .fh{color:var(--acc);font-weight:600}
 </style>
@@ -695,7 +695,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='cc58588f';
+const PV='486c2561';
 const DV='ddb77e82';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
