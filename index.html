@@ -251,7 +251,7 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 @keyframes chest{0%{transform:scale(1)}30%{transform:scale(1.25) rotate(-12deg)}60%{transform:scale(1.25) rotate(12deg)}100%{transform:scale(0) rotate(0)}}
 .hen{position:relative;display:inline-block;line-height:1;width:1em;height:1.1em;vertical-align:middle}.hsvg{width:100%;height:100%;display:block}.hw{position:absolute;font-style:normal;left:50%;transform:translateX(-50%);line-height:1;pointer-events:none}.hw svg{width:100%;height:auto;display:block}
 .hw-head{top:-14%;font-size:.46em;width:1.15em;text-align:center}.hw-eyes{top:17%;font-size:.34em}.hw-neck{top:38%;font-size:.34em}.hw-feet{top:80%;font-size:.42em;width:1.2em}
-.wdec{position:absolute;font-size:26px;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 2px 2px rgb(0 0 0/.25));z-index:3}
+.wdec svg{width:30px;height:30px;display:block}.wdec{position:absolute;font-size:26px;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 2px 2px rgb(0 0 0/.25));z-index:3}
 .hsh h3{margin:6px 0 4px}.hsprev{font-size:84px;text-align:center;padding:30px 0 14px;background:light-dark(#eaf6e3,#1f3a22);border-radius:20px}
 .hsg{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:12px}.hsi{border:2px solid transparent;background:var(--bg);border-radius:16px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;color:inherit;cursor:pointer}
 .hsi i{font-style:normal;font-size:34px;height:40px;width:44px;display:flex;align-items:center;justify-content:center}.hsi i svg{width:44px;height:auto}.hsi b{font-size:15px}.hsi small{font-size:12px;color:var(--mut)}.hsi em{font-style:normal;font-size:12px;font-weight:700;display:flex;align-items:center;gap:3px;margin-top:4px}.hsi em .coin{width:14px;height:14px}
@@ -645,7 +645,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='f31ce062';
+const PV='96c84da6';
 const DV='c5046879';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1573,6 +1573,13 @@ const HS=[ // id, picture, Russian, German, price, slot
  ['snegovik','☃️','снегови́к','Schneemann',35,'decor',80,46],
  ['yolka','🎄','ёлка','Tannenbaum',45,'decor',30,46],
  ['chaynik','🫖','ча́йник','Teekanne',30,'decor',44,104],
+ // aus Kärnten und Österreich
+ ['alpenhut',SV('0 0 40 26','<path d="M2 21q18 6 36 0l-3-4H5z" fill="#2f5d3a"/><path d="M8 18q1-15 12-15t12 15z" fill="#3d7a4b"/><rect x="8" y="14" width="24" height="4" fill="#8b5a2b"/><path d="M28 15q8-12 4-15q-2 8-6 14z" fill="#f2f2f2" stroke="#999" stroke-width=".6"/>'),'альпи́йская шля́па','Tirolerhut',70,'head'],
+ ['dirndl',SV('0 0 40 34','<path d="M8 4h24l4 28H4z" fill="#2e6b4f"/><path d="M12 4h16v12H12z" fill="#fff"/><path d="M14 10h12M14 6l12 8M26 6L14 14" stroke="#c62828" stroke-width="1.4"/><path d="M14 16h12l3 16H11z" fill="#f48fb1"/><path d="M14 17q6 3 12 0" stroke="#c2185b" stroke-width="1.5" fill="none"/>'),'дирндль','Dirndl',80,'neck'],
+ ['edelweiss',SV('0 0 40 40','<path d="M20 22v16" stroke="#6b8e5a" stroke-width="2.5"/>'+[0,45,90,135,180,225,270,315].map(a=>`<ellipse cx="20" cy="9" rx="4" ry="9" fill="#f7f7f2" stroke="#c9c9c0" stroke-width=".8" transform="rotate(${a} 20 18)"/>`).join('')+'<circle cx="20" cy="18" r="4" fill="#e8d36a"/>'),'эдельве́йс','Edelweiß',30,'decor',93,58],
+ ['flagge',SV('0 0 40 40','<path d="M6 2v37" stroke="#7a5a3a" stroke-width="2.4"/><rect x="7" y="3" width="28" height="7" fill="#f6d02f"/><rect x="7" y="10" width="28" height="7" fill="#d62828"/><rect x="7" y="17" width="28" height="7" fill="#fff" stroke="#ddd" stroke-width=".5"/>'),'флаг Кари́нтии','Kärntner Fahne',25,'decor',90,40],
+ ['kasnudeln','🥟','каринти́йские варе́ники','Kärntner Kasnudeln',40,'decor',8,134],
+ ['lindwurm','🐉','линдву́рм','Lindwurm (Klagenfurt)',100,'decor',63,112],
 ];
 const hsI=id=>HS.find(h=>h[0]===id),hsW=()=>WS().wear||={};
 const HEN=`<svg class="hsvg" viewBox="0 0 40 44" aria-label="Henne"><path d="M15 37v5M13 42h4M25 37v5M23 42h4" stroke="#e8902b" stroke-width="1.8" stroke-linecap="round"/><path d="M33 22c5-2 6 4 3 7" fill="#eee" stroke="#ccc" stroke-width=".8"/><ellipse cx="20" cy="28" rx="13" ry="11" fill="#fafafa" stroke="#d8d8d8" stroke-width=".8"/><path d="M11 27c3 5 9 6 13 3" fill="none" stroke="#ddd" stroke-width="1.2"/><circle cx="20" cy="13" r="9" fill="#fafafa" stroke="#d8d8d8" stroke-width=".8"/><path d="M15 5c1-3 3-3 3 0 1-3 3-3 3 0 1-3 4-2 3 1-2 1-7 1-9-1z" fill="#e53935"/><path d="M18 14l2 4 2-4z" fill="#f6a623"/><path d="M19 18.5c0 2.5 2 2.5 2 0z" fill="#e53935"/><circle cx="16.5" cy="12" r="1.4" fill="#222"/><circle cx="23.5" cy="12" r="1.4" fill="#222"/></svg>`;
