@@ -259,7 +259,7 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);background:#222;color:#fff;padding:12px 18px;border-radius:16px;font-weight:600;font-size:15px;z-index:99;transition:transform .35s,opacity .35s,visibility .35s;max-width:90vw;text-align:center;pointer-events:none;opacity:0;visibility:hidden}.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
 .wbon{margin-top:14px;align-items:center}.wbon .wchest{font-size:38px;line-height:1;flex:none}.wchest.open{animation:chest .7s ease}.wbon.got .wchest{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes chest{0%{transform:scale(1)}30%{transform:scale(1.25) rotate(-12deg)}60%{transform:scale(1.25) rotate(12deg)}100%{transform:scale(0) rotate(0)}}
-.hen{position:relative;display:inline-block;line-height:1;width:1em;height:1.66em;vertical-align:middle}.hsvg{width:100%;height:100%;display:block;background:url(img/hen.webp) 0 0/1200% 600% no-repeat}
+.hen{position:relative;display:inline-block;line-height:1;width:1em;height:1.56em;vertical-align:middle}.hsvg{width:100%;height:100%;display:block;background:url(img/hen.webp?v=3) 0 0/1200% 600% no-repeat}
 .wdec svg{width:30px;height:30px;display:block}.wdec{position:absolute;font-size:26px;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 2px 2px rgb(0 0 0/.25));z-index:3}
 .hsh h3{margin:6px 0 4px}.hsprev{font-size:110px;text-align:center;padding:30px 0 14px;background:light-dark(#eaf6e3,#1f3a22);border-radius:20px}
 .hsg{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:8px}.hsi{border:2px solid transparent;background:var(--bg);border-radius:16px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;color:inherit;cursor:pointer}
@@ -670,8 +670,8 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='ab9126a4';
-const DV='7bbee801';
+const PV='f3e2ece6';
+const DV='6b17c76f';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1609,7 +1609,7 @@ const HS=[ // id, picture, Russian, German, price, slot
 for(const h of HS)h[1]=`<img src="img/hs/${h[0]}.webp" alt="">`;
 const hsI=id=>HS.find(h=>h[0]===id),hsW=()=>WS().wear||={};
 function hen(){ // one picture per outfit, all in img/hen.webp (rows: hats, columns: glasses × neck × boots – tools/cut.py)
- const w={...hsW()};if(wWx().k==='snow'&&!w.neck)w.neck='sharf'; // in snow the hen wears a scarf anyway
+ const w=hsW();
  const row=['','ushanka','shlyapa','kokoshnik','korona','alpenhut'].indexOf(w.head||''),col=(w.eyes?6:0)+({sharf:2,dirndl:4}[w.neck]||0)+(w.feet?1:0);
  return `<span class="hen" role="img" aria-label="Henne"><i class="hsvg" style="background-position:${col/11*100}% ${Math.max(0,row)/5*100}%"></i></span>`;
 }

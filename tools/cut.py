@@ -161,26 +161,21 @@ def bgfit(c):
         coef,*_=np.linalg.lstsq(X[m.ravel()],c[...,k].ravel()[m.ravel()].astype(float),rcond=None);out[...,k]=(X@coef).reshape(H,W)
     return out
 def cell_mask(c):
-    """Hen in one grid cell: white hen on light grey, so GrabCut alone eats the head. Seed = difference to a fitted background + edges + warm tint, holes filled; the floor shadow under the feet is forced to background."""
-    g=cv2.cvtColor(c,cv2.COLOR_BGR2GRAY)
-    d=np.abs(c.astype(float)-bgfit(c)).max(2)
-    warm=(c[...,2].astype(int)-c[...,0].astype(int))
-    e=cv2.Canny(cv2.GaussianBlur(g,(3,3),0),12,30)>0
-    s=(d>14)|e|(warm>7)
-    s=cv2.morphologyEx(s.astype(np.uint8),cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))
-    f=ndi.binary_fill_holes(s)
-    f=cv2.morphologyEx(f.astype(np.uint8),cv2.MORPH_OPEN,np.ones((5,5),np.uint8))
-    n,lab,st,_=cv2.connectedComponentsWithStats(f,8);big=st[1:,4].max()
-    f=np.isin(lab,[k for k in range(1,n) if st[k,4]>0.01*big]).astype(np.uint8)
-    m=np.full(f.shape,cv2.GC_PR_BGD,np.uint8);m[cv2.dilate(f,np.ones((15,15)))==0]=cv2.GC_BGD
-    m[f>0]=cv2.GC_PR_FGD;m[cv2.erode(f,np.ones((15,15)))>0]=cv2.GC_FGD
-    ys=np.where(f.any(1))[0];y0=ys[0]+int(.86*(ys[-1]-ys[0]));bgm=bgfit(c).mean(2)
-    sat=c.max(2).astype(int)-c.min(2).astype(int);shadow=(sat<12)&(c.min(2)>140)&(c.mean(2)<bgm-4);shadow[:y0]=False
-    m[shadow]=cv2.GC_BGD
-    cv2.grabCut(c,m,None,np.zeros((1,65)),np.zeros((1,65)),4,cv2.GC_INIT_WITH_MASK)
-    r=np.isin(m,(1,3)).astype(np.uint8)
-    r=ndi.binary_fill_holes(r)
-    n,lab,st,_=cv2.connectedComponentsWithStats(r.astype(np.uint8),8);big=st[1:,4].max()
+    """Hen in one grid cell (white hen on light grey): against a fitted background the hen is darker and warmer; floor shadow below the feet is dropped."""
+    bg=bgfit(c);lum=cv2.medianBlur(np.clip(c.astype(float)-bg,-127,127).mean(2).astype(np.float32),5)
+    warm=cv2.medianBlur((c[...,2].astype(np.int16)-c[...,0].astype(np.int16)).clip(-50,100).astype(np.uint8)+0,5).astype(int)
+    sat=c.max(2).astype(int)-c.min(2).astype(int)
+    m=(warm>3)|(lum<-12)|(sat>40)
+    m=cv2.morphologyEx(m.astype(np.uint8),cv2.MORPH_OPEN,np.ones((3,3),np.uint8))
+    n,lab,st,_=cv2.connectedComponentsWithStats(m,8);big=st[1:,4].max()
+    m=np.isin(lab,[k for k in range(1,n) if st[k,4]>0.01*big])
+    ys=np.where(m.any(1))[0];y0=ys[0]+int(.84*(ys[-1]-ys[0]))
+    keep=(warm>12)|(lum<-60)|(sat>45);shadow=~keep;shadow[:y0]=False
+    m&=~shadow
+    m=cv2.morphologyEx(m.astype(np.uint8),cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))
+    m=ndi.binary_fill_holes(m)&~shadow  # filling would bring back the floor between the feet
+    m=cv2.morphologyEx(m.astype(np.uint8),cv2.MORPH_OPEN,np.ones((5,5),np.uint8))
+    n,lab,st,_=cv2.connectedComponentsWithStats(m,8);big=st[1:,4].max()
     return np.isin(lab,[k for k in range(1,n) if st[k,4]>0.01*big])
 
 def hens():
@@ -212,7 +207,7 @@ def hens():
         c = cv2.resize(c, (cw, ch), interpolation=cv2.INTER_AREA)
         r, k = divmod(i, 12); sheet_img[r * ch:(r + 1) * ch, k * cw:(k + 1) * cw] = c
     cv2.imwrite(os.path.join(OUT, 'hen.webp'), sheet_img, [cv2.IMWRITE_WEBP_QUALITY, 82])
-    print('hen.webp', cw, ch, file=sys.stderr)
+    print('hen.webp', cw, ch, '– raise ?v= of img/hen.webp in index.html (phones keep the old picture otherwise) and set .hen height to ch/cw em', file=sys.stderr)
 
 
 def scenes(src, prefix, cols, rows, n):
