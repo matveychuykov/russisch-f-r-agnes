@@ -262,6 +262,11 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .hsi i{font-style:normal;font-size:34px;height:40px;width:44px;display:flex;align-items:center;justify-content:center}.hsi i svg{width:44px;height:auto}.hsi b{font-size:15px}.hsi small{font-size:12px;color:var(--mut)}.hsi em{font-style:normal;font-size:12px;font-weight:700;display:flex;align-items:center;gap:3px;margin-top:4px}.hsi em .coin{width:14px;height:14px}
 .hsi.has em{color:var(--mut)}.hsi.on{border-color:var(--acc)}.hsi.on em{color:var(--acc)}
 .qb{position:absolute;top:-8px;right:-8px;font-size:16px;z-index:1;animation:hop .5s ease-in-out infinite alternate}.wqa{border:0;background:var(--acc);color:#fff;font:inherit;font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px;flex:none;cursor:pointer}.wqa.on{background:none;color:var(--acc);padding:0 4px}.wqs .row{cursor:default}.wqbtn{outline:2px solid #c9a46a}
+.wfx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}.wfx i{position:absolute;top:-20px;color:#fff;font-style:normal;text-shadow:0 0 2px #7aa;animation:wsnow linear infinite}.wfx b{position:absolute;top:-30px;width:1.5px;height:18px;background:linear-gradient(transparent,#5b8fc7);animation:wrain linear infinite}
+.wfx.fog{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.25) 50%,rgba(255,255,255,.5));animation:wfog 8s ease-in-out infinite alternate}
+@keyframes wsnow{to{transform:translate(18px,110vh) rotate(200deg)}}@keyframes wrain{to{transform:translate(-30px,110vh)}}@keyframes wfog{to{opacity:.6}}
+@media (prefers-reduced-motion:reduce){.wfx i,.wfx b{display:none}.wfx.fog{animation:none}}
+.wwx{display:block;width:100%;text-align:left;border:0;background:var(--bg);border-radius:14px;padding:10px 14px;margin:-4px 0 12px;font:inherit;font-size:15px;color:inherit;cursor:pointer}.wwx .tr{display:none;color:var(--mut);font-size:13px;margin-top:2px}.wwx.open .tr{display:block}
 .wact{display:grid;gap:10px}.wact button{display:flex;align-items:center;gap:14px;text-align:left;border:0;background:var(--card);border-radius:20px;padding:16px;color:var(--ink);min-height:72px}
 .wact button b{display:block;font-size:17px}.wact button small{color:var(--mut);font-size:14px}.wact button .em{font-size:30px;width:40px;text-align:center}.wact button[disabled]{opacity:.5}
 .wtop{display:flex;align-items:center;gap:10px;margin:0 0 10px}.wtop button{border:0;background:none;color:var(--acc);font-weight:600;font-size:17px;min-height:44px;padding:0}
@@ -650,7 +655,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='0e7b0075';
+const PV='cb482426';
 const DV='c5046879';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1609,7 +1614,8 @@ const HS=[ // id, picture, Russian, German, price, slot
 const hsI=id=>HS.find(h=>h[0]===id),hsW=()=>WS().wear||={};
 const HEN=`<svg class="hsvg" viewBox="0 0 40 44" aria-label="Henne"><path d="M15 37v5M13 42h4M25 37v5M23 42h4" stroke="#e8902b" stroke-width="1.8" stroke-linecap="round"/><path d="M33 22c5-2 6 4 3 7" fill="#eee" stroke="#ccc" stroke-width=".8"/><ellipse cx="20" cy="28" rx="13" ry="11" fill="#fafafa" stroke="#d8d8d8" stroke-width=".8"/><path d="M11 27c3 5 9 6 13 3" fill="none" stroke="#ddd" stroke-width="1.2"/><circle cx="20" cy="13" r="9" fill="#fafafa" stroke="#d8d8d8" stroke-width=".8"/><path d="M15 5c1-3 3-3 3 0 1-3 3-3 3 0 1-3 4-2 3 1-2 1-7 1-9-1z" fill="#e53935"/><path d="M18 14l2 4 2-4z" fill="#f6a623"/><path d="M19 18.5c0 2.5 2 2.5 2 0z" fill="#e53935"/><circle cx="16.5" cy="12" r="1.4" fill="#222"/><circle cx="23.5" cy="12" r="1.4" fill="#222"/></svg>`;
 function hen(){
- const w=hsW();return `<span class="hen">${HEN}${['head','eyes','neck','feet'].map(k=>w[k]?`<i class="hw hw-${k}">${hsI(w[k])[1]}</i>`:'').join('')}</span>`;
+ const w={...hsW()};if(wWx().k==='snow'&&!w.neck)w.neck='sharf'; // in snow the hen wears a scarf anyway
+return `<span class="hen">${HEN}${['head','eyes','neck','feet'].map(k=>w[k]?`<i class="hw hw-${k}">${hsI(w[k])[1]}</i>`:'').join('')}</span>`;
 }
 function wDecor(){return (WS().own||[]).map(hsI).filter(h=>h&&h[5]==='decor'&&!(WS().hide||[]).includes(h[0])).map(h=>h[6].map(([x,y])=>`<span class="wdec" style="left:${x}%;top:${my(y)}%">${h[1]}</span>`).join('')).join('')}
 let hsMsg='';
@@ -1628,12 +1634,33 @@ function hsTap(id){
  else{const wr=hsW();wr[h[5]]=wr[h[5]]===id?'':id}
  save();wHshop();
 }
+// ---- time of day (real clock) and weather (same all day, by season) on the map ----
+function wWx(){
+ const d=new Date(),m=d.getMonth(),h=d.getHours(),seed=dayN(),r=((seed*9301+49297)%233280)/233280,r2=((seed*7+3)*2654435761%1000)/1000;
+ const season=[0,1,11].includes(m)?'w':m<5?'sp':m<8?'su':'au';
+ const k=season==='w'?(r<.7?'snow':r<.85?'fog':'clear'):r<.2?'rain':r<.3?'fog':'clear';
+ const t=Math.round({w:[-10,1],sp:[4,18],su:[18,31],au:[2,15]}[season].reduce((a,b)=>a+(b-a)*r2));
+ return {k,t,tod:h>=5&&h<10?'morning':h<17&&h>=10?'day':h>=17&&h<21?'evening':'night',season};
+}
+function wSky(){
+ const x=wWx(),night=x.tod==='night';
+ const col={morning:'rgba(255,190,110,.13)',day:'',evening:'rgba(255,120,60,.11)',night:'rgba(16,24,72,.5)'}[x.tod];
+ const tint=(col?`<rect width="100" height="140" fill="${col}"/>`:'')+(x.k==='snow'?'<rect width="100" height="140" fill="rgba(255,255,255,.28)"/>':'')
+  +(night?`<g fill="#ffd96a">${[[8,9],[11,6],[15,12],[89,8],[93,11],[63,18],[30,48],[71,40],[56,70],[13,95],[86,98],[51,118],[92,124]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r=".7"><animate attributeName="opacity" values="1;.4;1" dur="${2+a%3}s" repeatCount="indefinite"/></circle>`).join('')}</g><text x="94" y="6" font-size="6" text-anchor="middle">🌙</text>`:'');
+ const fl=x.k==='snow'?Array.from({length:36},(_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:-${(i*.73)%9}s;animation-duration:${7+(i%5)}s;font-size:${8+(i%3)*3}px">❄</i>`).join('')
+  :x.k==='rain'?Array.from({length:40},(_,i)=>`<b style="left:${(i*29)%100}%;animation-delay:-${(i*.37)%2}s;animation-duration:${.8+(i%4)*.15}s"></b>`).join(''):'';
+ const fx=`<div class="wfx ${x.k}" aria-hidden="true">${fl}</div>`;
+ const ru={snow:['❄️','Сего́дня снег','Heute schneit es'],rain:['🌧️','Сего́дня дождь','Heute regnet es'],fog:['🌫️','Сего́дня тума́н','Heute ist es neblig'],clear:[night?'🌙':'☀️',night?'Я́сная ночь':'Сего́дня со́лнечно',night?'Klare Nacht':'Heute ist es sonnig']}[x.k];
+ const tod={morning:['До́брое у́тро','Guten Morgen'],day:['До́брый день','Guten Tag'],evening:['До́брый ве́чер','Guten Abend'],night:['До́брой но́чи','Gute Nacht']}[x.tod];
+ const line=`<button class="wwx" data-wsay="${esc(tod[0]+'! '+ru[1]+', '+x.t+' '+(Math.abs(x.t)%10===1&&Math.abs(x.t)%100!==11?'гра́дус':[2,3,4].includes(Math.abs(x.t)%10)&&![12,13,14].includes(Math.abs(x.t)%100)?'гра́дуса':'гра́дусов'))}">${ru[0]} <b>${tod[0]}! ${ru[1]}, ${x.t>0?'+':''}${x.t}°</b><span class="tr">${tod[1]}! ${ru[2]}, ${x.t}°</span></button>`;
+ return {tint,fx,line};
+}
 function wMap(sel){
  const here=wP(WS().at)||WP[0],road=WP.map(p=>`${p.x},${p.y}`).join(' ');
- wEl.innerHTML=`<div class="wmap" id="wmap"><svg viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true">${MAPBG}${MAPBG2}
+ wEl.innerHTML=`<div class="wmap" id="wmap"><svg viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true">${MAPBG}${MAPBG2}${wSky().tint}
    <polyline points="${road}" fill="none" stroke="#c9a46a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 3.2"/></svg>
   ${WP.map(p=>{const open=WS().open.includes(p.id);return `<button class="wpin${open?'':' lock'}${p.id===here.id?' here':''}" style="left:${p.x}%;top:${my(p.y)}%" data-wp="${p.id}" aria-label="${esc(p.name)}${open?'':' (gesperrt)'}">${wQnow()?.[0]===p.id&&open?'<b class="qb">📜</b>':''}<i>${p.icon}</i><span>${esc(p.name)}</span>${open?'':`<small>🔒 ${p.cost}</small>`}</button>`}).join('')}
-  <span class="when" id="when" style="left:${here.x}%;top:${my(here.y)}%">${hen()}</span>${wDecor()}</div>
+  <span class="when" id="when" style="left:${here.x}%;top:${my(here.y)}%">${hen()}</span>${wDecor()}${wSky().fx}</div>${wSky().line}
   ${sel?(()=>{const p=wP(sel);return `<div class="card prac"><div><b>${p.icon} ${esc(p.name)} freischalten</b><small>${WS().c>=p.cost?`Kostet ${p.cost} ${COIN} – du hast ${WS().c}.`:`Du brauchst ${p.cost} ${COIN}, hast aber erst ${WS().c}. Spiel Szenen und Minispiele!`}</small></div><button data-wbuy="${p.id}" ${WS().c>=p.cost?'':'disabled'}>Kaufen</button></div>`})():`<p class="hint">Tipp auf einen Ort – die Henne läuft hin. Für Szenen, Minispiele und Gespräche gibt es Münzen ${COIN}, damit schaltest du neue Orte frei.</p>`}`+wBonus()+wQuests()+`<div class="wact" style="margin-top:14px"><button data-whs><span class="em">🧺</span><div><b>Магази́н для ку́рицы <small style="font-weight:500">Hühner-Shop</small></b><small>Kleidung für deine Henne und Deko für die Karte.</small></div></button><button data-wrl><span class="em">🎰</span><div><b>Руле́тка <small style="font-weight:500">Roulette</small></b><small>Setz deine Münzen auf Rot oder Schwarz – richtig geraten verdoppelt den Einsatz.</small></div></button></div>`;
 }
 // roulette for coins: red or black, a hit doubles the bet, 0 (green) loses
@@ -1843,7 +1870,7 @@ wEl.onclick=e=>{
  const buy=t.closest('[data-wbuy]');if(buy){const p=wP(buy.dataset.wbuy);if(WS().c>=p.cost){WS().open.push(p.id);wCoins(-p.cost);wGo(p.id)}return}
  const bk=t.closest('[data-wback]');if(bk){wStop();wGame=null;wView=bk.dataset.wback==='map'?null:{k:'place',id:wView.id};scrollTo(0,0);return renderWelt()}
  const d=t.closest('[data-wdo]');if(d){const k=d.dataset.wdo;wStop();wGame=null;wView={k,id:wView.id,i:0,log:[]};scrollTo(0,0);return renderWelt()}
- const sb=t.closest('[data-wsay]');if(sb){sb.classList.toggle('open');if(sb.classList.contains('open')){say(sb.dataset.wsay,.85);talk(wEl.querySelector('.wst'),sb.dataset.wsay)}return}
+ const sb=t.closest('[data-wsay]');if(sb){sb.classList.toggle('open');if(sb.classList.contains('open')){say(sb.dataset.wsay,.85);const st_=wEl.querySelector('.wst');if(st_)talk(st_,sb.dataset.wsay)}return}
  const c=t.closest('[data-wc]');if(c&&!wView.me)return wPick(+c.dataset.wc);
  const g=t.closest('[data-wg]');if(g&&wGame&&!wGame.lock)return wHit(+g.dataset.wg===wGame.opts.indexOf(wGame.right),g);
  if(wView?.k==='shop'){const v=wView,sh=wP(v.id).shop,d=t.closest('button')?.dataset||{};
