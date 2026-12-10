@@ -332,8 +332,11 @@ if pairs_file:
         else:
             ds = [x for x in (drill(w, d, e) for e in examples.get(k, [])) if x]
         if ds: groups[kind].append(ds)
+    def at(s):  # exercises use the Austrian word (Erdapfel); dictionary and texts keep Kartoffel
+        s = re.sub(r'\b(mit|von|zu|aus|bei|nach) Kartoffeln\b', r'\1 Erdäpfeln', s)
+        return re.sub(r'Kartoffel', 'Erdapfel', re.sub(r'Kartoffeln\b', 'Erdäpfel', s))
     def st_drill(d):  # [gap sentence, answer, distractors, German, rule]
-        return [stress.text(d[0]), stress.word(d[1]), [stress.word(x) for x in d[2]], d[3], stress.text(d[4])]
+        return [stress.text(d[0]), stress.word(d[1]), [stress.word(x) for x in d[2]], at(d[3]), at(stress.text(d[4]))]
     groups = {k: (g if k == 'x' else [[st_drill(d) for d in ds] for ds in g]) for k, g in groups.items()}
     for kind, g in groups.items():
         json.dump(g, open(f'{out_dir}/drills-{kind}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
