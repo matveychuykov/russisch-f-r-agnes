@@ -441,7 +441,7 @@ body.ownkb #kbt{display:none}
   <header class="hd"><div><h1>Russisch ok</h1><p>Russisch für Agnesь</p></div>
    <div class="pills"><span class="pill fl" title="Tage in Folge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5 5.5 5.6 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.3 1.1-3.9 2.3-5 0 2.2 1 3.3 2.2 3.3 0-3.2-1-5.2 1-8.8z"/></svg><b id="ss">0</b></span><span class="pill xp" title="XP"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><b id="sx">0</b></span><button class="pill acc" id="acc" aria-label="Konto"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg><span class="uav"></span><i></i></button></div>
   </header>
-  <section class="card ach" id="ach"></section><article class="card pod rev" id="rev" hidden></article><section class="card wk" id="wk"></section><div class="toast" id="toast" role="status"></div>
+  <section class="card wk" id="wk"></section><section class="card ach" id="ach"></section><article class="card pod rev" id="rev" hidden></article><div class="toast" id="toast" role="status"></div>
   <article class="card pod" id="pod"></article>
   <article class="card next" id="next"></article>
   <h2 class="sec">Alle Themen</h2>
@@ -665,7 +665,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='03772a1d';
+const PV='bbf89e62';
 const DV='5bcb2c8d';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1160,7 +1160,14 @@ $('#wk').onclick=e=>{if(e.target.closest('[data-wk]')){wkOpen=!wkOpen;renderWeek
 // ---- messages between accounts (Supabase table „messages“, see tools/messages.sql): to someone's e-mail, visible only to them ----
 // contacts: S.msgTo = [{e: e-mail, n: name}] (older versions kept plain e-mails)
 const msC=()=>(S.msgTo||[]).map(x=>typeof x==='string'?{e:x,n:x.split('@')[0]}:x);
-let msTo='',msDraft={};
+let msTo='',msDraft={},msNamed=false;
+// the contact's name = the name in their account (Supabase function display_name, tools/contact-name.sql); null if unknown
+const msName=async e=>{try{const n=await api('rpc/display_name?e='+encodeURIComponent(e));return typeof n==='string'&&n.trim()?n.trim().slice(0,40):null}catch(x){return null}};
+async function msNames(){ // once per visit: names of all contacts, in case someone renamed their account
+ if(msNamed||!msC().length)return;msNamed=true;let ch=false;
+ const cs=await Promise.all(msC().map(async c=>{const n=await msName(c.e);if(n&&n!==c.n)ch=true;return n?{...c,n}:c}));
+ if(ch){S.msgTo=cs;save();renderMsg()}
+}
 let MS=[],msAt=0,msOpen='',msErr='',msBusy=false,msArch=false,msTr={};
 async function msLoad(force){
  if(!AU||!AU.email||msBusy)return;if(!force&&Date.now()-msAt<60000)return;msAt=Date.now();
@@ -1176,19 +1183,19 @@ function renderMsg(){
   <div class="msgb"><button class="spk" data-s="${esc(m.body)}" aria-label="Anhören">${I.spk}</button><button data-mswords="${m.id}">Wörter merken</button>${m.read_at?'':`<button class="main" data-msread="${m.id}">Gelesen ✓</button>`}</div></div>`};
  el.innerHTML=(un.length?un.map(card).join(''):'')+`<button class="achh" data-msw><b>✉️ Nachricht schreiben</b><span>${old.length?`${old.length} gelesen`:''}</span></button>`
   +(msOpen==='w'?`<form class="msgf" data-msform><label>An</label>${cs.length?`<div class="chips mscs">${cs.map(c=>`<button type="button" class="chip ${c.e===sel?'on':''}" data-msto="${esc(c.e)}">${esc(c.n)}<span class="msx" data-msdel="${esc(c.e)}" aria-label="Kontakt löschen">✕</span></button>`).join('')}<button type="button" class="chip ${sel==='new'?'on':''}" data-msto="new">＋ Neu</button></div>`:''}
-   ${sel==='new'?`<input id="msto" type="email" placeholder="E-Mail, mit der sie/er angemeldet ist" autocomplete="email"><input id="msname" placeholder="Name für den Kontakt (z. B. Agnes)">`:''}
+   ${sel==='new'?`<input id="msto" type="email" placeholder="E-Mail, mit der sie/er angemeldet ist" autocomplete="email">`:''}
    <label>Nachricht auf Russisch</label><textarea id="msbody" rows="3" lang="ru" placeholder="Ты молодец! 💛">${esc(msDraft.b||'')}</textarea><label>Übersetzung <small>(freiwillig)</small></label><input id="msde" placeholder="Du bist super!" value="${esc(msDraft.d||'')}">
    ${msErr?`<p class="wfb">${esc(msErr)}</p>`:''}<button class="dkgo" ${msBusy?'disabled':''}>${msBusy?'…':'Senden'}</button></form>`:'')
   +(old.length?`<button class="msga" data-msarch>${msArch?'▾':'▸'} Deine Nachrichten (${old.length})</button>${msArch?old.map(card).join(''):''}`:'')
   +(msErr&&msOpen!=='w'?`<p class="hint" style="padding:0 18px 12px">${esc(msErr)}</p>`:'');
 }
 async function msSend(){
- const nw=!!$('#msto'),to=nw?$('#msto').value.trim().toLowerCase():(msC().some(c=>c.e===msTo)?msTo:msC()[0]?.e),name=nw?$('#msname').value.trim():'',body=$('#msbody').value.trim(),de=$('#msde').value.trim();
+ const nw=!!$('#msto'),to=nw?$('#msto').value.trim().toLowerCase():(msC().some(c=>c.e===msTo)?msTo:msC()[0]?.e),body=$('#msbody').value.trim(),de=$('#msde').value.trim();
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)){msErr='Bitte eine gültige E-Mail-Adresse eingeben.';return renderMsg()}
  if(!body){msErr='Die Nachricht ist leer.';return renderMsg()}
  msBusy=true;msErr='';renderMsg();
  try{await api('messages',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({from_id:AU.uid,from_name:AU.name||AU.email.split('@')[0],to_email:to,body:body.slice(0,1000),de:de.slice(0,1000)||null})});
-  const old=msC().find(c=>c.e===to);S.msgTo=[{e:to,n:name||old?.n||to.split('@')[0]},...msC().filter(c=>c.e!==to)].slice(0,8);msTo=to;msDraft={};save();msOpen='';toast('✉️ Nachricht gesendet')}
+  const name=await msName(to),old=msC().find(c=>c.e===to);S.msgTo=[{e:to,n:name||old?.n||to.split('@')[0]},...msC().filter(c=>c.e!==to)].slice(0,8);msTo=to;msDraft={};save();msOpen='';toast('✉️ Nachricht gesendet')}
  catch(e){msErr=e===404||e===400?'In Supabase fehlt noch die Tabelle „messages“ (SQL aus tools/messages.sql ausführen).':e===401||e===403?'Keine Berechtigung – Regeln der Tabelle „messages“ prüfen.':'Senden hat nicht geklappt – bitte nochmal.'}
  msBusy=false;renderMsg();
 }
@@ -1218,7 +1225,7 @@ function renderAch(){
 $('#ach').onclick=e=>{if(e.target.closest('[data-ach]')){achOpen=!achOpen;renderAch()}};
 function renderHome(){
  $('#sx').textContent=S.xp;$('#ss').textContent=streakNow();
- renderRev();renderWeek();renderMsg();msLoad();renderPod();renderAch();
+ renderRev();renderWeek();renderMsg();msLoad();if(AU)msNames();renderPod();renderAch();
  const ni=L.findIndex(l=>!S.done[l.id]),nx=$('#next');
  if(ni<0){nx.style.setProperty('--c','var(--acc)');nx.innerHTML='<div><small>Alles geschafft</small><h3>Молодец! Alle Lektionen fertig.</h3></div>'}
  else{const l=L[ni],ls=L.filter(x=>x.ui===l.ui),n=ls.filter(x=>S.done[x.id]).length;nx.style.setProperty('--c',l.u.c);
