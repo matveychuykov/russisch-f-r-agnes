@@ -5,6 +5,7 @@
 //  - mode "chat": role-play with a person from the „Welt“ tab (café waitress, taxi driver …)
 //  - mode "word": explains a dictionary word (usage, similar words, examples, typical mistakes), optional follow-up question
 //  - mode "practice": new gap exercises for the rules the learner got wrong
+//  - mode "translate": translates a short Russian message (from another account) into German
 // Setup (Cloudflare dashboard): Workers & Pages → Create → Worker → paste this file → Deploy,
 // then Settings → Variables and Secrets → add a Secret named GEMINI_KEY with the Google AI Studio key.
 // Only logged-in users of the site (Supabase accounts) can use it, so the key cannot be used by strangers.
@@ -85,6 +86,17 @@ Antworte nur mit JSON: {"text": "..."}`;
       if (t instanceof Response) return t;
       if (!t.text) return json({ error: 'Antwort nicht lesbar – bitte nochmal.' }, 502);
       return json({ text: String(t.text).slice(0, 3000), model: t.model });
+    }
+
+    if (body.mode === 'translate') {
+      const text = str(body.text, 1000);
+      if (!text) return json({ error: 'kein Text' }, 400);
+      const t = await gemini(env, `Übersetze diese kurze russische Nachricht ins Deutsche (österreichisch, natürlich, gleicher Ton, Emojis behalten). Nur die Übersetzung.
+Nachricht: ${text}
+Antworte nur mit JSON: {"de": "..."}`, 0.2, ['gemini-flash-lite-latest', 'gemini-flash-latest', 'gemini-2.5-flash']);
+      if (t instanceof Response) return t;
+      if (!t.de) return json({ error: 'Antwort nicht lesbar – bitte nochmal.' }, 502);
+      return json({ de: String(t.de).slice(0, 1500), model: t.model });
     }
 
     if (body.mode === 'practice') {

@@ -247,7 +247,10 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .wpin.lock i{filter:grayscale(1) brightness(1.08);background:#f4f4f4}.wpin.lock small{font-size:11px;color:var(--mut)}.wpin.here i{outline:3px solid var(--acc)}
 .when{position:absolute;font-size:30px;transform:translate(10%,-125%);transition:left .9s ease-in-out,top .9s ease-in-out;pointer-events:none;z-index:2;filter:drop-shadow(0 2px 2px rgb(0 0 0/.25))}
 .when.walk{animation:hop .3s ease-in-out infinite alternate}@keyframes hop{to{margin-top:-6px}}
-.ach,.wk{padding:0;overflow:hidden}.wkb{padding:0 18px 16px}.wkbars{display:flex;gap:8px;height:110px;align-items:stretch}.wkc{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}.wkc i{width:100%;min-height:3px;background:color-mix(in srgb,var(--acc) 45%,transparent);border-radius:6px 6px 3px 3px}.wkc.on i{background:var(--acc)}.wkc.fut i{opacity:.3}.wkc small{font-size:12px;color:var(--mut)}.wkc.on small{color:var(--acc);font-weight:700}
+.ach,.wk,.msgc{padding:0;overflow:hidden}.msgi{margin:12px 12px 0;background:color-mix(in srgb,#f5b301 12%,var(--bg));border-radius:18px;padding:14px 16px}.msgi.rd{background:var(--bg)}.msgc>.msgi:last-child{margin-bottom:12px}.msgh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.msgh small{color:var(--mut)}
+.msgt{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;font-size:20px;line-height:1.4;padding:8px 0;color:inherit;cursor:pointer}.msgde{margin:0 0 8px;color:var(--mut)}.msgb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.msgb button:not(.spk){border:0;border-radius:12px;padding:9px 12px;font:inherit;font-weight:600;font-size:14px;background:var(--card,#fff);color:inherit;cursor:pointer}.msgb button.main{background:var(--acc);color:#fff;margin-left:auto}
+.msgf{display:grid;gap:6px;padding:0 18px 16px}.msgf label{font-size:13px;font-weight:600;color:var(--mut);margin-top:4px}.msgf input,.msgf textarea{font:inherit;font-size:17px;border:1.5px solid color-mix(in srgb,var(--mut) 35%,transparent);border-radius:12px;padding:10px 12px;background:var(--bg);color:inherit;width:100%;box-sizing:border-box}.msga{display:block;border:0;background:none;font:inherit;color:var(--mut);padding:0 18px 14px;cursor:pointer}
+.wkb{padding:0 18px 16px}.wkbars{display:flex;gap:8px;height:110px;align-items:stretch}.wkc{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}.wkc i{width:100%;min-height:3px;background:color-mix(in srgb,var(--acc) 45%,transparent);border-radius:6px 6px 3px 3px}.wkc.on i{background:var(--acc)}.wkc.fut i{opacity:.3}.wkc small{font-size:12px;color:var(--mut)}.wkc.on small{color:var(--acc);font-weight:700}
 .wknums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;text-align:center}.wknums div{background:var(--bg);border-radius:14px;padding:10px 4px}.wknums b{display:block;font-size:20px}.wknums small{font-size:12px;color:var(--mut)}
 .achh{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;font:inherit;font-size:17px;padding:18px 20px;color:inherit;cursor:pointer}.achh span{color:var(--mut);font-size:15px}
 .achg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;padding:0 16px 16px}.achi{background:var(--bg);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:3px;opacity:.5;filter:grayscale(1)}.achi.on{opacity:1;filter:none;background:color-mix(in srgb,#f5b301 14%,var(--bg))}.achi i{font-style:normal;font-size:28px}.achi b{font-size:14px}.achi small{font-size:12px;color:var(--mut);line-height:1.3}.achi em{font-style:normal;font-size:12px;font-weight:700;display:flex;align-items:center;gap:4px;margin-top:auto}.achi .coin{width:14px;height:14px}
@@ -431,7 +434,7 @@ body.ownkb #kbt{display:none}
   <header class="hd"><div><h1>Russisch ok</h1><p>Russisch für Agnesь</p></div>
    <div class="pills"><span class="pill fl" title="Tage in Folge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5 5.5 5.6 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.3 1.1-3.9 2.3-5 0 2.2 1 3.3 2.2 3.3 0-3.2-1-5.2 1-8.8z"/></svg><b id="ss">0</b></span><span class="pill xp" title="XP"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><b id="sx">0</b></span><button class="pill acc" id="acc" aria-label="Konto"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg><span class="uav"></span><i></i></button></div>
   </header>
-  <article class="card pod rev" id="rev" hidden></article><section class="card wk" id="wk"></section><div class="toast" id="toast" role="status"></div>
+  <section class="card msgc" id="msg" hidden></section><article class="card pod rev" id="rev" hidden></article><section class="card wk" id="wk"></section><div class="toast" id="toast" role="status"></div>
   <article class="card pod" id="pod"></article>
   <article class="card next" id="next"></article>
   <h2 class="sec">Alle Themen</h2>
@@ -655,7 +658,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='cb482426';
+const PV='f6640baf';
 const DV='c5046879';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1147,6 +1150,53 @@ function renderWeek(){
   <p class="hint" style="text-align:center;margin:6px 0 0">${cmp===null?'Balken = XP pro Tag. Nächste Woche siehst du hier den Vergleich.':cmp>=0?`📈 +${cmp} % XP gegenüber den gleichen Tagen letzte Woche`:`📉 ${cmp} % XP gegenüber den gleichen Tagen letzte Woche`}</p></div>`:'');
 }
 $('#wk').onclick=e=>{if(e.target.closest('[data-wk]')){wkOpen=!wkOpen;renderWeek()}};
+// ---- messages between accounts (Supabase table „messages“, see tools/messages.sql): to someone's e-mail, visible only to them ----
+let MS=[],msAt=0,msOpen='',msErr='',msBusy=false,msArch=false,msTr={};
+async function msLoad(force){
+ if(!AU||!AU.email||msBusy)return;if(!force&&Date.now()-msAt<60000)return;msAt=Date.now();
+ try{MS=await api(`messages?select=*&to_email=eq.${encodeURIComponent(AU.email.toLowerCase())}&order=created_at.desc&limit=40`);msErr=''}
+ catch(e){msErr=e===404||e===400?'In Supabase fehlt noch die Tabelle „messages“ (SQL aus tools/messages.sql ausführen).':''}
+ renderMsg();
+}
+function renderMsg(){
+ const el=$('#msg');if(!el)return;if(!AU){el.hidden=true;return}el.hidden=false;
+ const un=MS.filter(m=>!m.read_at),old=MS.filter(m=>m.read_at),to=(S.msgTo||[]);
+ const card=m=>{const tr=m.de||msTr[m.id];return `<div class="msgi${m.read_at?' rd':''}"><div class="msgh"><b>✉️ Nachricht von ${esc(m.from_name||'jemandem')}</b><small>${new Date(m.created_at).toLocaleDateString('de-AT',{day:'numeric',month:'short'})}</small></div>
+  <button class="msgt" data-mstr="${m.id}">${esc(m.body)}</button>${msOpen===m.id?`<p class="msgde">${tr?esc(tr):KI?'<button class="aiwhy" data-msai="'+m.id+'">🤖 Übersetzen lassen</button>':''}</p>`:''}
+  <div class="msgb"><button class="spk" data-s="${esc(m.body)}" aria-label="Anhören">${I.spk}</button><button data-mswords="${m.id}">Wörter merken</button>${m.read_at?'':`<button class="main" data-msread="${m.id}">Gelesen ✓</button>`}</div></div>`};
+ el.innerHTML=(un.length?un.map(card).join(''):'')+`<button class="achh" data-msw><b>✉️ Nachricht schreiben</b><span>${old.length?`${old.length} gelesen`:''}</span></button>`
+  +(msOpen==='w'?`<form class="msgf" data-msform><label>An (E-Mail)</label><input id="msto" type="email" list="mstol" placeholder="name@mail.at" value="${esc(to[0]||'')}" autocomplete="email"><datalist id="mstol">${to.map(t=>`<option value="${esc(t)}">`).join('')}</datalist>
+   <label>Nachricht auf Russisch</label><textarea id="msbody" rows="3" lang="ru" placeholder="Ты молодец! 💛"></textarea><label>Übersetzung <small>(freiwillig)</small></label><input id="msde" placeholder="Du bist super!">
+   ${msErr?`<p class="wfb">${esc(msErr)}</p>`:''}<button class="dkgo" ${msBusy?'disabled':''}>${msBusy?'…':'Senden'}</button></form>`:'')
+  +(old.length?`<button class="msga" data-msarch>${msArch?'▾':'▸'} Deine Nachrichten (${old.length})</button>${msArch?old.map(card).join(''):''}`:'')
+  +(msErr&&msOpen!=='w'?`<p class="hint" style="padding:0 18px 12px">${esc(msErr)}</p>`:'');
+}
+async function msSend(){
+ const to=$('#msto').value.trim().toLowerCase(),body=$('#msbody').value.trim(),de=$('#msde').value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)){msErr='Bitte eine gültige E-Mail-Adresse eingeben.';return renderMsg()}
+ if(!body){msErr='Die Nachricht ist leer.';return renderMsg()}
+ msBusy=true;msErr='';renderMsg();
+ try{await api('messages',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({from_id:AU.uid,from_name:AU.name||AU.email.split('@')[0],to_email:to,body:body.slice(0,1000),de:de.slice(0,1000)||null})});
+  S.msgTo=[to,...(S.msgTo||[]).filter(x=>x!==to)].slice(0,5);save();msOpen='';toast('✉️ Nachricht gesendet')}
+ catch(e){msErr=e===404||e===400?'In Supabase fehlt noch die Tabelle „messages“ (SQL aus tools/messages.sql ausführen).':e===401||e===403?'Keine Berechtigung – Regeln der Tabelle „messages“ prüfen.':'Senden hat nicht geklappt – bitte nochmal.'}
+ msBusy=false;renderMsg();
+}
+$('#msg').addEventListener('submit',e=>{e.preventDefault();msSend()});
+$('#msg').onclick=async e=>{
+ const t=e.target,d=t.closest('button')?.dataset||{};
+ if('msw' in d){msOpen=msOpen==='w'?'':'w';msErr='';renderMsg();if(msOpen==='w')setTimeout(()=>$('#msbody')?.focus(),50);return}
+ if('msarch' in d){msArch=!msArch;return renderMsg()}
+ if(d.mstr){msOpen=msOpen===d.mstr?'':d.mstr;return renderMsg()}
+ if(d.s!==undefined)return say(d.s,.75);
+ if(d.msread){const m=MS.find(x=>x.id===d.msread);m.read_at=new Date().toISOString();renderMsg();try{await api('messages?id=eq.'+m.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({read_at:m.read_at})})}catch(e){}return}
+ if(d.mswords){const m=MS.find(x=>x.id===d.mswords);if(!D||!D.length){loadDict();return toast('Wörterbuch lädt – gleich nochmal tippen')}let n=0;
+  for(const {r} of await scMatch(m.body.match(/[А-Яа-яЁё-]+/g)||[]))if(r&&!S.saved.includes(D[r-1].k)&&!S.learn.includes(D[r-1].k)){putWord(D[r-1].k,'saved',true);n++}
+  save();toast(n?`⭐ ${n} ${n===1?'Wort':'Wörter'} in „Allgemein“`:'Keine neuen Wörter in der Nachricht');return}
+ if(d.msai){t.closest('button').disabled=true;const m=MS.find(x=>x.id===d.msai);
+  try{const tk=await token();const r=await fetch(KI,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify({mode:'translate',text:m.body})});const j=await r.json();if(!r.ok||!j.de)throw 0;msTr[m.id]=j.de}
+  catch(e){msTr[m.id]='Übersetzung hat nicht geklappt.'}
+  return renderMsg()}
+};
 function renderAch(){
  const n=S.ach.length;
  $('#ach').innerHTML=`<button class="achh" data-ach><b>🏆 Erfolge</b><span>${n} von ${ACH.length}</span></button>`+(achOpen?`<div class="achg">${ACH.map(a=>{const on=S.ach.includes(a[0]);return `<div class="achi${on?' on':''}"><i>${a[1]}</i><b>${a[2]}</b><small>${a[3]}</small><em>${COIN} ${a[5]}</em></div>`}).join('')}</div>`:'');
@@ -1154,7 +1204,7 @@ function renderAch(){
 $('#ach').onclick=e=>{if(e.target.closest('[data-ach]')){achOpen=!achOpen;renderAch()}};
 function renderHome(){
  $('#sx').textContent=S.xp;$('#ss').textContent=streakNow();
- renderRev();renderWeek();renderPod();renderAch();
+ renderRev();renderWeek();renderMsg();msLoad();renderPod();renderAch();
  const ni=L.findIndex(l=>!S.done[l.id]),nx=$('#next');
  if(ni<0){nx.style.setProperty('--c','var(--acc)');nx.innerHTML='<div><small>Alles geschafft</small><h3>Молодец! Alle Lektionen fertig.</h3></div>'}
  else{const l=L[ni],ls=L.filter(x=>x.ui===l.ui),n=ls.filter(x=>S.done[x.id]).length;nx.style.setProperty('--c',l.u.c);
