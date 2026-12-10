@@ -259,9 +259,9 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .wbon{margin-top:14px;align-items:center}.wbon .wchest{font-size:38px;line-height:1;flex:none}.wchest.open{animation:chest .7s ease}.wbon.got .wchest{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes chest{0%{transform:scale(1)}30%{transform:scale(1.25) rotate(-12deg)}60%{transform:scale(1.25) rotate(12deg)}100%{transform:scale(0) rotate(0)}}
 .hen{position:relative;display:inline-block;line-height:1;width:1em;height:1.37em;vertical-align:middle}.hsvg{width:100%;height:100%;display:block}
-.hw{position:absolute;font-style:normal;line-height:1;pointer-events:none;transform:translate(-50%,-50%)}.hw img{width:100%;height:auto;display:block}
+.hw{position:absolute;font-style:normal;line-height:1;pointer-events:none;transform:translate(-50%,-50%)}.hw img{width:100%;height:auto;display:block;filter:drop-shadow(0 .02em .02em rgba(0,0,0,.28))}
 .hw-head{left:43%;top:14%;width:58%}.hw-korona{width:42%;top:9%}.hw-shlyapa{width:50%;top:7%}.hw-kokoshnik{width:56%;top:10%}.hw-alpenhut{width:62%;top:10%}.hw-eyes{left:43%;top:24.5%;width:50%;z-index:2}
-.hw-neck{left:44%;top:53%;width:40%}.hw-dirndl{top:66%;width:70%}.hw-feet{left:49%;top:88%;width:48%}
+.hw-neck{left:44%;top:55%;width:56%}.hw-dirndl{top:66%;width:70%}.hw-feet{left:49%;top:85%;width:52%}
 .wdec svg{width:30px;height:30px;display:block}.wdec{position:absolute;font-size:26px;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 2px 2px rgb(0 0 0/.25));z-index:3}
 .hsh h3{margin:6px 0 4px}.hsprev{font-size:120px;text-align:center;padding:30px 0 14px;background:light-dark(#eaf6e3,#1f3a22);border-radius:20px}
 .hsg{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:8px}.hsi{border:2px solid transparent;background:var(--bg);border-radius:16px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;color:inherit;cursor:pointer}
@@ -668,7 +668,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='657f8963';
+const PV='a8145782';
 const DV='a123e658';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
