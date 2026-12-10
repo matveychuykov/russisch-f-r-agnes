@@ -47,7 +47,7 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .pill.acc .uav{display:none;width:22px;height:22px;place-items:center;font-size:19px;line-height:1;border-radius:50%;overflow:hidden}.pill.acc .uav img,#accd .upic img{width:100%;height:100%;object-fit:cover;display:block}.pill.acc.hasav svg{display:none}.pill.acc.hasav .uav{display:grid}
 .abadge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#e03131;color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--bg)}
 small.de{display:block;font-size:11px;color:var(--mut);font-weight:500}.wpin small.de{font-size:10px;line-height:1.1;background:rgb(255 255 255/.75);border-radius:6px;padding:0 4px;color:#555}
-.dhrow{display:flex;justify-content:flex-end;margin:-6px 0 4px}.debtn{border:1px solid var(--sep);background:var(--card);border-radius:99px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;color:inherit}.debtn.on{background:var(--ink);color:var(--bg)}
+.pill.debtn{border:0;font:inherit;font-size:18px;cursor:pointer;color:inherit;padding:6px 10px;opacity:.6}.pill.debtn.on{opacity:1;box-shadow:inset 0 0 0 2px var(--acc)}
 .wsec small.de{display:inline;font-size:14px}small.de[hidden]{display:none!important}
 .foldtools{display:flex;gap:6px;margin:-6px 0 12px}.foldtools button{border:0;background:none;color:var(--mut);font:inherit;font-size:14px;cursor:pointer;padding:4px 6px}
 .foldf{display:grid;gap:10px;padding:14px 16px;margin-bottom:14px}.foldr{display:flex;gap:8px}.foldr #fe{width:54px;text-align:center;font-size:20px}.foldr #fn{flex:1}.foldf .btns{display:flex;gap:8px;justify-content:flex-end}.foldf .del{color:var(--bad);margin-right:auto}
@@ -486,7 +486,7 @@ body.ownkb #kbt{display:none}
   <div id="saved"></div>
  </section>
  <section class="tab" id="t-welt" hidden>
-  <header class="hd"><div><h1>Welt</h1><p>Spazier durch Russland</p></div><div class="pills"><span class="pill coin" id="wcoins">0</span></div></header>
+  <header class="hd"><div><h1 lang="ru">Мир</h1><p lang="ru">Гуля́й по Росси́и</p></div><div class="pills"><button class="pill debtn" id="wdeb" aria-pressed="false" title="Deutsch zeigen">🇦🇹</button><span class="pill coin" id="wcoins">0</span></div></header>
   <div id="welt"></div>
  </section>
  <section class="tab" id="t-dict" hidden>
@@ -695,7 +695,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='7f7b01b5';
+const PV='cc58588f';
 const DV='ddb77e82';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1649,7 +1649,7 @@ const wCoins=n=>{WS().c+=n;save();$('#wcoins').innerHTML=COIN+' '+WS().c};
 async function renderWelt(){
  if(!henT)henT=setInterval(henLife,7000);
  $('#wcoins').innerHTML=COIN+' '+WS().c;
- if(!WP){wEl.innerHTML='<p class="empty">Wird geladen …</p>';try{const j=await (await fetch('welt.json?v='+DV)).json();WP=j.places||j;WQ=j.quests||[];for(const p of WP){p.icon=`<img class="ico" src="img/pin/${p.id}.webp" alt="">`;for(const i of p.shop?.items||[])i.icon=`<img src="img/ya/${i.id}.webp" alt="">`}}catch(e){wEl.innerHTML='<p class="empty">Konnte nicht geladen werden.</p>';return}}
+ if(!WP){wEl.innerHTML='<p class="empty" lang="ru">Загру́жается …</p>';try{const j=await (await fetch('welt.json?v='+DV)).json();WP=j.places||j;WQ=j.quests||[];for(const p of WP){p.icon=`<img class="ico" src="img/pin/${p.id}.webp" alt="">`;for(const i of p.shop?.items||[])i.icon=`<img src="img/ya/${i.id}.webp" alt="">`}}catch(e){wEl.innerHTML='<p class="empty" lang="ru">Не получи́лось загрузи́ть.</p>';return}}
  if(!wView)return wMap();
  ({place:wPlace,scene:wScene,game:wGameView,chat:wChat,shop:wShop,roulette:wRoulette,hshop:wHshop})[wView.k]();
 }
@@ -1657,20 +1657,21 @@ async function renderWelt(){
 let wBonusMsg='';
 function wBonus(){
  const w=WS(),t=dayN();
- if(w.bday===t)return wBonusMsg?`<div class="card prac wbon got"><span class="wchest"><img src="img/ui/coins.webp" alt=""></span><div><b>${wBonusMsg}</b><small>Morgen gibt’s den nächsten Bonus.</small></div></div>`:'';
+ if(w.bday===t)return wBonusMsg?`<div class="card prac wbon got"><span class="wchest"><img src="img/ui/coins.webp" alt=""></span><div><b>${R(...wBonusMsg)}</b><small>${R('Сле́дующий бо́нус – за́втра.','Morgen gibt’s den nächsten Bonus.')}</small></div></div>`:'';
  const n=w.bday===t-1?(w.bn||0)+1:1;
- return `<div class="card prac wbon"><span class="wchest"><img src="img/ui/gift.webp" alt=""></span><div><b>Tagesbonus</b><small>Tag ${n} in Folge${n%7===0?' – heute 25 Münzen!':` · am 7. Tag gibt’s 25 Münzen`}</small></div><button data-wbonus>Öffnen</button></div>`;
+ return `<div class="card prac wbon"><span class="wchest"><img src="img/ui/gift.webp" alt=""></span><div><b>${R('Ежедне́вный бо́нус','Tagesbonus')}</b><small>${R(`${n}-й день подря́д${n%7===0?' – сего́дня 25 моне́т!':' · на 7-й день – 25 моне́т'}`,`Tag ${n} in Folge${n%7===0?' – heute 25 Münzen!':' · am 7. Tag gibt’s 25 Münzen'}`)}</small></div><button data-wbonus lang="ru">Откры́ть</button></div>`;
 }
 function wBonusTake(){
  const w=WS(),t=dayN();if(w.bday===t)return;
- w.bn=w.bday===t-1?(w.bn||0)+1:1;w.bday=t;const g=w.bn%7===0?25:5;wBonusMsg=`+${g} Münzen – Tag ${w.bn} in Folge!`;wCoins(g);
+ w.bn=w.bday===t-1?(w.bn||0)+1:1;w.bday=t;const g=w.bn%7===0?25:5;wBonusMsg=[`+${g} моне́т – ${w.bn}-й день подря́д!`,`+${g} Münzen – Tag ${w.bn} in Folge!`];wCoins(g);
  const c=wEl.querySelector('.wbon');if(c){c.querySelector('.wchest').classList.add('open');setTimeout(()=>wView||wMap(),700)}
 }
 // ---- Hühner-Shop: clothes for the chicken (worn on the map and in the mini game) and decorations for the map ----
 // the world speaks Russian: German only after tapping 🇦🇹
 const dh=()=>'tipp';let wDe=false;
 const deOn=()=>dh()==='immer'||(dh()==='tipp'&&wDe),pRu=p=>p.ru||p.name,DE=t=>`<small class="de"${deOn()?'':' hidden'}>${esc(t)}</small>`;
-const deBtn=()=>dh()==='tipp'?`<button class="debtn${wDe?' on':''}" data-wde>🇦🇹 ${wDe?'Deutsch aus':'Deutsch'}</button>`:'';
+const R=(ru,de)=>`<span lang="ru">${ru}</span>${DE(de)}`,ruPl=(n,a,b,c)=>{const m=n%100,k=n%10;return m>10&&m<20?c:k===1?a:k>1&&k<5?b:c};
+$('#wdeb').onclick=()=>{wDe=!wDe;$('#wdeb').classList.toggle('on',wDe);$('#wdeb').setAttribute('aria-pressed',wDe);wEl.querySelectorAll('small.de').forEach(x=>x.hidden=!wDe)}; // German help for the whole world, one tap
 const HS=[ // id, picture, Russian, German, price, slot
  ['sharf','🧣','шарф','Schal',25,'neck'],
  ['ochki','🕶️','очки́','Sonnenbrille',30,'eyes'],
@@ -1702,15 +1703,15 @@ function wDecor(){return (WS().own||[]).map(hsI).filter(h=>h&&h[5]==='decor'&&!(
 let hsMsg='';
 function wHshop(){
  const w=WS(),own=w.own||[],wear=hsW();
- wEl.innerHTML=`<div class="wtop"><button data-wback="map">‹ Karte</button></div>
- <section class="card hsh"><div class="hsprev">${hen()}</div><h3>🧺 Магази́н для ку́рицы <small>Hühner-Shop</small></h3><p class="hint">Kauf deiner Henne etwas zum Anziehen – tipp auf Gekauftes, um es an- oder auszuziehen. Deko steht dann auf der Karte.</p>
+ wEl.innerHTML=`<div class="wtop"><button data-wback="map" lang="ru">‹ Ка́рта</button></div>
+ <section class="card hsh"><div class="hsprev">${hen()}</div><h3>🧺 ${R('Магази́н для ку́рицы','Hühner-Shop')}</h3><p class="hint">${R('Купи́ ку́рице что́-нибудь из оде́жды. Нажми́ на ку́пленное, что́бы наде́ть и́ли снять. Украше́ния появля́ются на ка́рте.','Kauf deiner Henne etwas zum Anziehen – tipp auf Gekauftes, um es an- oder auszuziehen. Deko steht dann auf der Karte.')}</p>
  ${hsMsg?`<p class="wfb">${hsMsg}</p>`:''}${[['Для ку́рицы','Für die Henne',h=>h[5]!=='decor'],['Для ка́рты','Für die Karte',h=>h[5]==='decor']].map(([ru,de,f])=>`<h3 class="wsec">${ru} ${DE(de)}</h3><div class="hsg">${HS.filter(f).map(h=>{const has=own.includes(h[0]),on=h[5]==='decor'?has&&!(w.hide||[]).includes(h[0]):wear[h[5]]===h[0];
-  return `<button class="hsi${has?' has':''}${on?' on':''}" data-hs="${h[0]}"><i>${h[1]}</i><b>${h[2]}</b>${DE(h[3])}<em>${has?(h[5]==='decor'?(on?'✓ steht':'aufstellen'):(on?'✓ an':'anziehen')):`${COIN} ${h[4]}`}</em></button>`}).join('')}</div>`).join('')}</section>`;
+  return `<button class="hsi${has?' has':''}${on?' on':''}" data-hs="${h[0]}"><i>${h[1]}</i><b>${h[2]}</b>${DE(h[3])}<em>${has?(h[5]==='decor'?(on?R('✓ стои́т','✓ steht'):R('поста́вить','aufstellen')):(on?R('✓ наде́то','✓ an'):R('наде́ть','anziehen'))):`${COIN} ${h[4]}`}</em></button>`}).join('')}</div>`).join('')}</section>`;
 }
 function hsTap(id){
  const w=WS(),h=hsI(id);w.own||=[];hsMsg='';
- if(!w.own.includes(id)){if(w.c<h[4]){hsMsg=`Dafür brauchst du ${h[4]} Münzen – du hast ${w.c}.`;return wHshop()}
-  w.own.push(id);if(h[5]==='decor')w.hide=(w.hide||[]).filter(x=>x!==id);else hsW()[h[5]]=id;hsMsg=h[5]==='decor'?`Ку́плено! ${h[2]} steht jetzt ${h[6].length>1?h[6].length+'-mal ':''}auf der Karte.`:`Ку́плено! ${h[2]} gehört jetzt dir.`;wCoins(-h[4]);return wHshop()}
+ if(!w.own.includes(id)){if(w.c<h[4]){hsMsg=R(`Для э́того ну́жно ${h[4]} моне́т – у тебя́ ${w.c}.`,`Dafür brauchst du ${h[4]} Münzen – du hast ${w.c}.`);return wHshop()}
+  w.own.push(id);if(h[5]==='decor')w.hide=(w.hide||[]).filter(x=>x!==id);else hsW()[h[5]]=id;hsMsg=h[5]==='decor'?R(`Ку́плено! ${h[2]} тепе́рь на ка́рте${h[6].length>1?` (${h[6].length}×)`:''}.`,`Gekauft! ${h[3]} steht jetzt ${h[6].length>1?h[6].length+'-mal ':''}auf der Karte.`):R(`Ку́плено! ${h[2]} – тепе́рь твоё.`,`Gekauft! ${h[3]} gehört jetzt dir.`);wCoins(-h[4]);return wHshop()}
  if(h[5]==='decor'){w.hide||=[];w.hide=w.hide.includes(id)?w.hide.filter(x=>x!==id):[...w.hide,id]}
  else{const wr=hsW();wr[h[5]]=wr[h[5]]===id?'':id}
  save();wHshop();
@@ -1753,7 +1754,7 @@ function wMap(sel){
  wEl.innerHTML=`<div class="wmapw" id="wmapw"><div class="wmap" id="wmap"><img class="wmapi" src="img/karte.webp" alt=""><svg viewBox="0 0 100 104.4" preserveAspectRatio="none" aria-hidden="true">${wSky().tint}</svg>
   ${WP.map(p=>{const open=WS().open.includes(p.id);return `<button class="wpin${open?'':' lock'}${p.id===here.id?' here':''}" style="left:${p.x}%;top:${my(p.y)}%" data-wp="${p.id}" aria-label="${esc(pRu(p))} – ${esc(p.name)}${open?'':' (gesperrt)'}">${wQnow()?.[0]===p.id&&open?'<b class="qb"><img src="img/ui/quest.webp" alt=""></b>':''}<i>${p.icon}</i><span lang="ru">${esc(pRu(p))}</span>${DE(p.name)}${open?'':`<small>🔒 ${p.cost}</small>`}</button>`}).join('')}
   <span class="when" id="when" style="left:${here.x}%;top:${my(here.y)}%">${hen()}</span>${wDecor()}${wSky().fx}</div></div>${wSky().line}
-  <div class="dhrow">${deBtn()}</div><p class="hint">Tipp auf einen Ort – die Henne läuft hin. Für Szenen, Minispiele und Gespräche gibt es Münzen ${COIN}, damit schaltest du neue Orte frei. Die Karte kannst du mit dem Finger verschieben.</p>${sel?(()=>{const p=wP(sel);return `<div class="wbuyo" data-wclose><div class="card wbuyc" role="dialog" aria-label="${esc(p.name)} freischalten"><button class="wbx" data-wclose aria-label="Schließen">✕</button><div class="wbuyi">${p.icon}</div><b lang="ru">${esc(pRu(p))}</b>${DE(p.name)}<small>freischalten</small><small>${WS().c>=p.cost?`Kostet ${p.cost} ${COIN} – du hast ${WS().c}.`:`Du brauchst ${p.cost} ${COIN}, hast aber erst ${WS().c}. Spiel Szenen und Minispiele!`}</small><button class="dkgo" data-wbuy="${p.id}" ${WS().c>=p.cost?'':'disabled'}>Kaufen · ${p.cost} ${COIN}</button></div></div>`})():''}`+wBonus()+wQuests()+`<div class="wact" style="margin-top:14px"><button data-whs><span class="em"><img src="img/ui/hshop.webp" alt=""></span><div><b>Магази́н для ку́рицы <small style="font-weight:500">Hühner-Shop</small></b><small>Kleidung für deine Henne und Deko für die Karte.</small></div></button><button data-wrl><span class="em"><img src="img/ui/roulette.webp" alt=""></span><div><b>Руле́тка <small style="font-weight:500">Roulette</small></b><small>Setz deine Münzen auf Rot oder Schwarz – richtig geraten verdoppelt den Einsatz.</small></div></button></div>`;
+  <p class="hint">${R(`Нажми́ на ме́сто – ку́рица пойдёт туда́. За сце́ны, ми́ни-и́гры и разгово́ры ты получа́ешь моне́ты ${COIN} и открыва́ешь на них но́вые места́. Ка́рту мо́жно дви́гать па́льцем.`,'Tipp auf einen Ort – die Henne läuft hin. Für Szenen, Minispiele und Gespräche gibt es Münzen, damit schaltest du neue Orte frei. Die Karte kannst du mit dem Finger verschieben.')}</p>${sel?(()=>{const p=wP(sel);return `<div class="wbuyo" data-wclose><div class="card wbuyc" role="dialog" aria-label="${esc(p.name)} freischalten"><button class="wbx" data-wclose aria-label="Schließen">✕</button><div class="wbuyi">${p.icon}</div><b lang="ru">${esc(pRu(p))}</b>${DE(p.name)}<small>${WS().c>=p.cost?R(`Откры́ть ме́сто сто́ит ${p.cost} ${COIN} – у тебя́ ${WS().c}.`,`Freischalten kostet ${p.cost} Münzen – du hast ${WS().c}.`):R(`Ну́жно ${p.cost} ${COIN}, а у тебя́ то́лько ${WS().c}. Игра́й в сце́ны и ми́ни-и́гры!`,`Du brauchst ${p.cost} Münzen, hast aber erst ${WS().c}. Spiel Szenen und Minispiele!`)}</small><button class="dkgo" data-wbuy="${p.id}" ${WS().c>=p.cost?'':'disabled'} lang="ru">Купи́ть · ${p.cost} ${COIN}</button></div></div>`})():''}`+wBonus()+wQuests()+`<div class="wact" style="margin-top:14px"><button data-whs><span class="em"><img src="img/ui/hshop.webp" alt=""></span><div><b>${R('Магази́н для ку́рицы','Hühner-Shop')}</b><small>${R('Оде́жда для ку́рицы и украше́ния для ка́рты.','Kleidung für deine Henne und Deko für die Karte.')}</small></div></button><button data-wrl><span class="em"><img src="img/ui/roulette.webp" alt=""></span><div><b>${R('Руле́тка','Roulette')}</b><small>${R('Ставь моне́ты на кра́сное и́ли чёрное. Угада́л – ста́вка удва́ивается.','Setz deine Münzen auf Rot oder Schwarz – richtig geraten verdoppelt den Einsatz.')}</small></div></button></div>`;
  const w=$('#wmapw');if(keep){[w.scrollLeft,w.scrollTop]=keep}else{w.scrollLeft=here.x/100*w.scrollWidth-w.clientWidth/2;w.scrollTop=my(here.y)/100*w.scrollHeight-w.clientHeight/2} // start with the hen in view
  wDrag(w);
 }
@@ -1768,15 +1769,15 @@ function wDrag(w){ // mouse: drag the map like on a phone; a drag is not a tap o
 const RLO=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26],RLR=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
 const rlCol=n=>n===0?'green':RLR.has(n)?'red':'black',RL={bet:10,col:'red',spin:false,rot:0,last:null,msg:''};
 const rlWheel=`conic-gradient(${RLO.map((n,i)=>`${{green:'#1e9e5a',red:'#d63031',black:'#222'}[rlCol(n)]} ${i*360/37}deg ${(i+1)*360/37}deg`).join(',')})`;
-function wRoulette(){wEl.innerHTML=`<div class="wtop"><button data-wback="map">‹ Karte</button></div>`+rlHtml()}
+function wRoulette(){wEl.innerHTML=`<div class="wtop"><button data-wback="map" lang="ru">‹ Ка́рта</button></div>`+rlHtml()}
 function rlHtml(){
  const c=WS().c,bets=[5,10,25,50].filter(b=>b<=Math.max(c,5));if(RL.bet>c&&c>0)RL.bet=Math.min(...[5,10,25,50].filter(b=>b<=c).concat([c]));
- return `<section class="card rl"><h3>🎰 Руле́тка <small>Roulette</small></h3>
+ return `<section class="card rl"><h3>🎰 ${R('Руле́тка','Roulette')}</h3>
   <div class="rlw"><div class="rlp">▼</div><div class="rlwh" id="rlwh" style="background:${rlWheel};transform:rotate(${RL.rot}deg)"></div><div class="rlc">${RL.last===null?'?':RL.last}</div></div>
-  <p class="ylab">Ста́вка <small>Einsatz</small></p><div class="yopts">${[...new Set(bets.concat(c>0?[c]:[]))].map(b=>`<button class="${RL.bet===b?'on':''}" data-rlb="${b}">${b===c&&![5,10,25,50].includes(b)?'Всё ':''}${b}</button>`).join('')}</div>
-  <p class="ylab">Цвет <small>Farbe</small></p><div class="yopts rlc2"><button class="red ${RL.col==='red'?'on':''}" data-rlc="red">Кра́сное <small>rot</small></button><button class="black ${RL.col==='black'?'on':''}" data-rlc="black">Чёрное <small>schwarz</small></button></div>
+  <p class="ylab">${R('Ста́вка','Einsatz')}</p><div class="yopts">${[...new Set(bets.concat(c>0?[c]:[]))].map(b=>`<button class="${RL.bet===b?'on':''}" data-rlb="${b}">${b===c&&![5,10,25,50].includes(b)?'Всё ':''}${b}</button>`).join('')}</div>
+  <p class="ylab">${R('Цвет','Farbe')}</p><div class="yopts rlc2"><button class="red ${RL.col==='red'?'on':''}" data-rlc="red">${R('Кра́сное','rot')}</button><button class="black ${RL.col==='black'?'on':''}" data-rlc="black">${R('Чёрное','schwarz')}</button></div>
   ${RL.msg?`<p class="rlm">${RL.msg}</p>`:''}
-  <button class="ybtn" data-rlspin ${RL.spin||c<RL.bet||c<=0?'disabled':''}>${RL.spin?'Кру́тится … <small>dreht sich</small>':c<=0?'Нет моне́т <small>keine Münzen</small>':'Крути́ть! <small>Drehen</small>'}</button></section>`;
+  <button class="ybtn" data-rlspin ${RL.spin||c<RL.bet||c<=0?'disabled':''}>${RL.spin?R('Кру́тится …','dreht sich'):c<=0?R('Нет моне́т','keine Münzen'):R('Крути́ть!','Drehen')}</button></section>`;
 }
 function rlSpin(){
  if(RL.spin||WS().c<RL.bet)return;RL.spin=true;RL.msg='';wCoins(-RL.bet);
@@ -1787,10 +1788,10 @@ function rlSpin(){
  setTimeout(()=>{RL.spin=false;RL.last=n; // own timer: the result counts even if you leave the roulette meanwhile
  const col=rlCol(n),win=col===RL.col;
   if(win){S.cnt.rl=cnt('rl')+1;wCoins(RL.bet*2)}
-  RL.msg=win?`🎉 Вы вы́играли! <small>Gewonnen!</small> +${RL.bet*2} ${COIN}`:`${n===0?'Зеро́! ':''}Вы проигра́ли. <small>Verloren${n===0?' – die Null ist grün':''}.</small>`;
+  RL.msg=win?`🎉 ${R('Вы вы́играли!','Gewonnen!')} +${RL.bet*2} ${COIN}`:R(`${n===0?'Зеро́! ':''}Вы проигра́ли.`,`Verloren${n===0?' – die Null ist grün':''}.`);
   if(wView?.k==='roulette'&&curTab==='welt')wRoulette()},3300);
 }
-const wMapKeep=()=>{const sec=document.querySelector('.rl');if(sec){const b=sec.querySelector('[data-rlspin]');b.disabled=true;b.innerHTML='Кру́тится … <small>dreht sich</small>';sec.querySelector('.rlm')?.remove()}};
+const wMapKeep=()=>{const sec=document.querySelector('.rl');if(sec){const b=sec.querySelector('[data-rlspin]');b.disabled=true;b.innerHTML=R('Кру́тится …','dreht sich');sec.querySelector('.rlm')?.remove()}};
 function wGo(id){
  const p=wP(id),ch=$('#when');if(WS().at===id||!ch){WS().at=id;save();wView={k:'place',id};return renderWelt()}
  WS().at=id;save();ch.classList.add('walk');ch.style.left=p.x+'%';ch.style.top=my(p.y)+'%';
@@ -1803,40 +1804,40 @@ function wQend(v,p,top){
  const q=wQ(v.q),w=WS();
  if(!v.paid){v.paid=1;w.qa.i++;if(w.qa.i>=q.steps.length){w.qa=null;(w.qd||=[]).push(q.id);v.done=1;wCoins(q.reward)}else save()}
  const nx=!v.done&&wP(q.steps[w.qa.i][0]);
- wEl.innerHTML=`${top}${stage(p.id,'h')}<div class="vn"><span class="tag">${p.who}</span><div class="t">Спаси́бо! 🎉</div></div><div class="card wrew"><h2>${v.done?'Auftrag erledigt!':'Weiter geht’s'}</h2><p>${v.done?`${esc(q.de)} · +${q.reward} ${COIN}`:`Nächster Schritt: geh zu ${nx.icon} ${esc(nx.name)}.`}</p><div class="btns"><button class="main" data-wback="map">Zur Karte</button></div></div>`;
+ wEl.innerHTML=`${top}${stage(p.id,'h')}<div class="vn"><span class="tag">${p.who}</span><div class="t">Спаси́бо! 🎉</div></div><div class="card wrew"><h2>${v.done?R('Поруче́ние вы́полнено!','Auftrag erledigt!'):R('Продолжа́ем!','Weiter geht’s')}</h2><p>${v.done?`${R(esc(q.title),q.de)} +${q.reward} ${COIN}`:R(`Да́льше: ${nx.icon} ${esc(pRu(nx))}.`,`Nächster Schritt: ${nx.name}.`)}</p><div class="btns"><button class="main" data-wback="map" lang="ru">На ка́рту</button></div></div>`;
 }
 function wQuests(){
  if(!WQ.length)return '';const w=WS(),qd=w.qd||[],a=w.qa;
  return `<h3 class="wsec"><img class="ico" src="img/ui/quest.webp" alt=""> Поруче́ния ${DE('Aufträge')}</h3><div class="card unit wqs" style="--c:#c9a46a"><div class="rows">${WQ.map(q=>{
   const miss=[...new Set(q.steps.map(s=>s[0]))].filter(id=>!w.open.includes(id)).map(id=>pRu(wP(id))),act=a?.id===q.id,dn=qd.includes(q.id);
-  const sub=dn?'✓ erledigt':act?`Schritt ${a.i+1}/${q.steps.length} · geh zu ${wP(q.steps[a.i][0]).icon} ${esc(pRu(wP(q.steps[a.i][0])))}`:miss.length?`🔒 Zuerst freischalten: ${esc(miss.join(', '))}`:`${q.steps.length} Schritte · +${q.reward} Münzen`;
-  const btn=!dn&&!act&&!miss.length&&!a?`<button class="wqa" data-wqa="${q.id}">Annehmen</button>`:act?'<span class="wqa on">aktiv</span>':'';
+  const nx=act&&wP(q.steps[a.i][0]),sub=dn?R('✓ вы́полнено','✓ erledigt'):act?R(`Шаг ${a.i+1}/${q.steps.length} · да́льше: ${nx.icon} ${esc(pRu(nx))}`,`Schritt ${a.i+1}/${q.steps.length} · geh zu ${nx.name}`):miss.length?R(`🔒 Снача́ла откро́й: ${esc(miss.join(', '))}`,'Zuerst diese Orte freischalten'):R(`Шаго́в: ${q.steps.length} · +${q.reward} ${COIN}`,`${q.steps.length} Schritte · +${q.reward} Münzen`);
+  const btn=!dn&&!act&&!miss.length&&!a?`<button class="wqa" data-wqa="${q.id}" lang="ru">Приня́ть</button>`:act?'<span class="wqa on" lang="ru">акти́вно</span>':'';
   return `<div class="row ${dn?'done':''}"><div><b lang="ru">${esc(q.title)}</b>${DE(q.de)}<small>${sub}</small></div>${btn}</div>`}).join('')}</div></div>`;
 }
 function wPlace(){
  const p=wP(wView.id),done=WS().sc[p.id],best=WS().best[p.id]||0;
- wEl.innerHTML=`<div class="wtop"><button data-wback="map">‹ Karte</button></div>
-  <div class="wbig2"><span class="em">${p.icon}</span><div><h2 lang="ru">${esc(pRu(p))}</h2>${DE(p.name)}<p><span class="lv lv-${p.lvl}">${p.lvl}</span> ${p.who} · ${esc(p.role)}</p></div></div>
+ wEl.innerHTML=`<div class="wtop"><button data-wback="map" lang="ru">‹ Ка́рта</button></div>
+  <div class="wbig2"><span class="em">${p.icon}</span><div><h2 lang="ru">${esc(pRu(p))}</h2>${DE(p.name)}<p><span class="lv lv-${p.lvl}">${p.lvl}</span> ${p.who}</p>${DE(p.role)}</div></div>
   <div class="wact">
-   ${wQnow()?.[0]===p.id?`<button data-wq class="wqbtn"><span class="em"><img src="img/ui/quest.webp" alt=""></span><div><b>Auftrag: ${esc(wQ(WS().qa.id).title)}</b><small>${esc(wQ(WS().qa.id).de)} – Schritt ${WS().qa.i+1} von ${wQ(WS().qa.id).steps.length}</small></div></button>`:''}
-   ${p.kind==='shop'?`<button data-wdo="shop"><span class="em">${p.icon}</span><div><b>Aufgabe: online bestellen ${done?'✓':''}</b><small>Ein Online-Shop ganz auf Russisch – bestell genau, was in der Aufgabe steht. +25 ${COIN}</small></div></button>`
-   :`<button data-wdo="scene"><span class="em"><img src="img/ui/scene.webp" alt=""></span><div><b>Szene ${done?'✓':''}</b><small>Ein kurzes Gespräch – such die passende Antwort. ${done?'+5':'+20'} ${COIN}</small></div></button>`}
-   <button data-wdo="game"><span class="em"><img src="img/ui/game.webp" alt=""></span><div><b>Minispiel: Wortregen</b><small>Fang das richtige Wort, bevor es landet. 1 ${COIN} pro Treffer, ab 10 Treffern +5 Bonus.${best?` Rekord: ${best}`:''}</small></div></button>
-   <button data-wdo="chat" ${KI?'':'disabled'}><span class="em"><img src="img/ui/chat.webp" alt=""></span><div><b>Plaudern mit ${p.who}</b><small>Frei schreiben auf Russisch – die KI antwortet und verbessert dich. 2 ${COIN} pro Nachricht</small></div></button>
+   ${wQnow()?.[0]===p.id?`<button data-wq class="wqbtn"><span class="em"><img src="img/ui/quest.webp" alt=""></span><div><b>${R('Поруче́ние: '+esc(wQ(WS().qa.id).title),'Auftrag: '+wQ(WS().qa.id).de)}</b><small>${R(`Шаг ${WS().qa.i+1} из ${wQ(WS().qa.id).steps.length}`,`Schritt ${WS().qa.i+1} von ${wQ(WS().qa.id).steps.length}`)}</small></div></button>`:''}
+   ${p.kind==='shop'?`<button data-wdo="shop"><span class="em">${p.icon}</span><div><b>${R('Зада́ние: заказа́ть онла́йн','Aufgabe: online bestellen')} ${done?'✓':''}</b><small>${R(`Интерне́т-магази́н то́лько на ру́сском. Закажи́ то́чно то, что ска́зано в зада́нии. +25 ${COIN}`,'Ein Online-Shop ganz auf Russisch – bestell genau, was in der Aufgabe steht. +25 Münzen')}</small></div></button>`
+   :`<button data-wdo="scene"><span class="em"><img src="img/ui/scene.webp" alt=""></span><div><b>${R('Сце́на','Szene')} ${done?'✓':''}</b><small>${R(`Коро́ткий разгово́р – вы́бери подходя́щий отве́т. ${done?'+5':'+20'} ${COIN}`,`Ein kurzes Gespräch – such die passende Antwort. ${done?'+5':'+20'} Münzen`)}</small></div></button>`}
+   <button data-wdo="game"><span class="em"><img src="img/ui/game.webp" alt=""></span><div><b>${R('Ми́ни-игра́: дождь из слов','Minispiel: Wortregen')}</b><small>${R(`Пойма́й пра́вильное сло́во, пока́ оно́ не упа́ло. 1 ${COIN} за попада́ние, от 10 попада́ний +5.${best?` Реко́рд: ${best}`:''}`,`Fang das richtige Wort, bevor es landet. 1 Münze pro Treffer, ab 10 Treffern +5 Bonus.${best?` Rekord: ${best}`:''}`)}</small></div></button>
+   <button data-wdo="chat" ${KI?'':'disabled'}><span class="em"><img src="img/ui/chat.webp" alt=""></span><div><b>${R(`Чат: ${p.who}`,`Plaudern mit ${p.who.replace(/\u0301/g,'')}`)}</b><small>${R(`Пиши́ свобо́дно по-ру́сски – ИИ отвеча́ет и исправля́ет оши́бки. 2 ${COIN} за сообще́ние`,'Frei schreiben auf Russisch – die KI antwortet und verbessert dich. 2 Münzen pro Nachricht')}</small></div></button>
   </div>`;
 }
 // scripted scene, visual-novel style: stage with the person, dialogue box, answer choices
 function wScene(){
- const p=wP(wView.id),v=wView,sc=wSc(v),st=sc[v.i],top=`<div class="wtop"><button data-wback="${v.q?'map':'place'}">‹ ${v.q?'Ка́рта':esc(pRu(p))}</button>${st?`<span class="hint" style="margin:0 0 0 auto">${v.q?'📜 Auftrag':`${v.i+1} / ${sc.length}`}</span>`:''}</div>`;
+ const p=wP(wView.id),v=wView,sc=wSc(v),st=sc[v.i],top=`<div class="wtop"><button data-wback="${v.q?'map':'place'}">‹ ${v.q?'Ка́рта':esc(pRu(p))}</button>${st?`<span class="hint" style="margin:0 0 0 auto">${v.q?'📜 Поруче́ние':`${v.i+1} / ${sc.length}`}</span>`:''}</div>`;
  if(v.first===undefined)v.first=!WS().sc[p.id];
  if(!st&&v.q)return wQend(v,p,top);
  if(!st){if(!v.paid){v.paid=1;WS().sc[p.id]=1;wCoins(v.first?20:5)}
-  wEl.innerHTML=`${top}${stage(p.id,'h')}<div class="vn"><span class="tag">${p.who}</span><div class="t">Молоде́ц! 🎉</div></div><div class="card wrew"><h2>Geschafft!</h2><p>+${v.first?20:5} ${COIN}</p><div class="btns"><button class="main" data-wback="place">Weiter</button></div></div>`;return}
+  wEl.innerHTML=`${top}${stage(p.id,'h')}<div class="vn"><span class="tag">${p.who}</span><div class="t">Молоде́ц! 🎉</div></div><div class="card wrew"><h2>${R('Гото́во!','Geschafft!')}</h2><p>+${v.first?20:5} ${COIN}</p><div class="btns"><button class="main" data-wback="place" lang="ru">Да́льше</button></div></div>`;return}
  if(v.ordFor!==v.i){v.ordFor=v.i;v.ord=shuf(st[2].map((c,i)=>i))} // answers in random order, fixed while this line is shown
- const box=v.me?`<div class="vn me"><span class="tag">Du</span><div class="t">${esc(v.me)}</div></div>`
+ const box=v.me?`<div class="vn me"><span class="tag" lang="ru">Ты</span><div class="t">${esc(v.me)}</div></div>`
   :`<div class="vn" data-wsay="${esc(st[0])}"><span class="tag">${p.who}</span><div class="t">${esc(st[0])}</div><div class="tr">${esc(st[1])}</div></div>`;
  wEl.innerHTML=`${top}${stage(p.id,v.ex||'n')}${box}
-  ${v.me?'':`<div class="wch">${v.ord.map(i=>`<button data-wc="${i}" class="${v.bad?.includes(i)?'bad':''}">${esc(st[2][i][0])}</button>`).join('')}</div>${v.fb?`<p class="wfb">${esc(v.fb)}</p>`:''}<p class="hint">Tipp auf den Text für die Übersetzung.</p>`}`;
+  ${v.me?'':`<div class="wch">${v.ord.map(i=>`<button data-wc="${i}" class="${v.bad?.includes(i)?'bad':''}">${esc(st[2][i][0])}</button>`).join('')}</div>${v.fb?`<p class="wfb">${esc(v.fb)}</p>`:''}<p class="hint">${R('Нажми́ на текст – уви́дишь перево́д.','Tipp auf den Text für die Übersetzung.')}</p>`}`;
  const sv=wEl.querySelector('.wst');
  if(v.anim){sv.classList.add(v.anim);v.anim=''}
  if(!v.me&&!v.shown){v.shown=1;say(st[0],.85);talk(sv,st[0])}
@@ -1874,10 +1875,10 @@ function wShop(){
  if(v.page==='done'){const ok=!v.errs.length;
   if(!v.paid){v.paid=1;if(ok)WS().sc[p.id]=1;wCoins(ok?25:5)}
   body=`<div class="wrew"><div class="em">${ok?'📦':'🤔'}</div><h3>${L(ok?'Заказ оформлен!':'Заказ оформлен, но…','Bestellung aufgegeben'+(ok?'!':', aber …'))}</h3>
-   ${ok?`<p>Alles genau wie in der Aufgabe. +25 ${COIN}</p>`:`<ul class="yerr">${v.errs.map(e=>`<li>${esc(e)}</li>`).join('')}</ul><p>+5 ${COIN}</p>`}
-   <div class="btns"><button data-wback="place">Fertig</button><button class="main" data-yagain>Neue Aufgabe</button></div></div>`}
- wEl.innerHTML=`<div class="wtop"><button data-wback="place">‹ ${esc(pRu(p))}</button><button class="yhelp${v.help?' on':''}" data-yhelp style="margin-left:auto">🇩🇪 Hilfe ${v.help?'an':'aus'}</button></div>
-  <div class="card ytask"><b>Aufgabe</b><p>${esc(m.de)}</p></div>
+   ${ok?`<p>${R('Всё то́чно как в зада́нии.','Alles genau wie in der Aufgabe.')} +25 ${COIN}</p>`:`<ul class="yerr">${v.errs.map(e=>`<li>${esc(e)}</li>`).join('')}</ul><p>+5 ${COIN}</p>`}
+   <div class="btns"><button data-wback="place" lang="ru">Гото́во</button><button class="main" data-yagain lang="ru">Но́вое зада́ние</button></div></div>`}
+ wEl.innerHTML=`<div class="wtop"><button data-wback="place">‹ ${esc(pRu(p))}</button><button class="yhelp${v.help?' on':''}" data-yhelp style="margin-left:auto">🇦🇹 ${v.help?'Перево́д: да':'Перево́д: нет'}</button></div>
+  <div class="card ytask"><b>${R('Зада́ние','Aufgabe')}</b><p>${esc(m.de)}</p></div>
   <div class="ywin"><div class="ybar"><span></span><span></span><span></span><i>yagodka.ru</i></div>
    <div class="yhd"><button class="ylogo" data-ypage="home">🍓 Я́годка</button><form class="ysrch" data-ysearch><input id="yq" placeholder="Иска́ть на Я́годке" value="${esc(v.q||'')}" autocomplete="off" lang="ru"><button aria-label="Suchen">🔍</button></form><button class="ycart" data-ypage="cart">🛒<b>${n||''}</b></button></div>
    <div class="ybody">${body}</div></div>`;
@@ -1903,7 +1904,7 @@ function wGameView(){
  if(!wGame||wGame.over&&!wGame.end){wGame={p,round:0,score:0,lives:3,over:false}}
  const g=wGame;
  if(g.end){const best=Math.max(WS().best[p.id]||0,g.score),rec=g.score>(WS().best[p.id]||0);if(!g.paid){g.paid=1;WS().best[p.id]=best;wCoins(g.score+(g.score>=10?5:0))}
-  wEl.innerHTML=`<div class="wtop"><button data-wback="place">‹ ${esc(pRu(p))}</button></div><div class="card wrew"><div class="em">${g.score>=8?'🏆':'🎯'}</div><h2>${g.score} Treffer</h2><p>+${g.score+(g.score>=10?5:0)} ${COIN}${g.score>=10?' (mit Bonus)':''}${rec&&g.score?' · neuer Rekord!':''}</p><div class="btns"><button data-wback="place">Fertig</button><button class="main" data-wdo="game">Nochmal</button></div></div>`;return}
+  wEl.innerHTML=`<div class="wtop"><button data-wback="place">‹ ${esc(pRu(p))}</button></div><div class="card wrew"><div class="em">${g.score>=8?'🏆':'🎯'}</div><h2>${R(`${g.score} ${ruPl(g.score,'попада́ние','попада́ния','попада́ний')}`,`${g.score} Treffer`)}</h2><p>+${g.score+(g.score>=10?5:0)} ${COIN}${g.score>=10?' (с бо́нусом)':''}${rec&&g.score?' · но́вый реко́рд!':''}</p><div class="btns"><button data-wback="place" lang="ru">Гото́во</button><button class="main" data-wdo="game" lang="ru">Ещё раз</button></div></div>`;return}
  const words=p.words,right=words[(Math.random()*words.length)|0],opts=shuf([right,...shuf(words.filter(w=>w!==right)).slice(0,2)]),dur=Math.max(2.6,6-g.round*.3);
  g.right=right;g.round++;
  wEl.innerHTML=`<div class="wtop"><button data-wback="place">‹ ${esc(pRu(p))}</button></div><div class="wgame" id="wgame">
@@ -1927,9 +1928,9 @@ function wChat(){
  const p=wP(wView.id),v=wView;
  if(!v.msgs)v.msgs=[{w:'npc',t:p.scene[0][0],de:p.scene[0][1]}];
  wEl.innerHTML=`<div class="wchv"><div class="wtop"><button data-wback="place">‹ ${esc(pRu(p))}</button><span class="hint" style="margin:0 0 0 auto">💬 ${p.who}</span></div>
-  <div class="wmsgs" id="wmsgs"><p class="hint" style="text-align:center">Tipp auf eine Nachricht für die Übersetzung.</p>${v.msgs.map((m,k)=>m.w==='npc'?`<div class="mrow">${ava(p.id,k===v.msgs.length-1?v.ex||'n':'n')}<div class="bub npc" data-wsay="${esc(m.t)}">${esc(m.t)}${m.de?`<div class="tr">${esc(m.de)}</div>`:''}</div></div>`:`<div class="bub me">${esc(m.t)}${m.fix?`<span class="fix">✏️ Besser: ${esc(m.fix)}</span>`:''}</div>`).join('')}
+  <div class="wmsgs" id="wmsgs"><p class="hint" style="text-align:center">${R('Нажми́ на сообще́ние – уви́дишь перево́д.','Tipp auf eine Nachricht für die Übersetzung.')}</p>${v.msgs.map((m,k)=>m.w==='npc'?`<div class="mrow">${ava(p.id,k===v.msgs.length-1?v.ex||'n':'n')}<div class="bub npc" data-wsay="${esc(m.t)}">${esc(m.t)}${m.de?`<div class="tr">${esc(m.de)}</div>`:''}</div></div>`:`<div class="bub me">${esc(m.t)}${m.fix?`<span class="fix">✏️ Лу́чше: ${esc(m.fix)}</span>`:''}</div>`).join('')}
   ${v.busy?`<div class="mrow">${ava(p.id,'n')}<div class="bub npc">…</div></div>`:''}${v.err?`<p class="wfb">${esc(v.err)}</p>`:''}</div>
-  ${AU?`<div class="wsend"><input id="wmsg" placeholder="Auf Russisch schreiben …" autocomplete="off" lang="ru" enterkeyhint="send"><button data-wsend ${v.busy?'disabled':''}>Senden</button></div>`:'<p class="hint">Zum Plaudern bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.</p>'}</div>`;
+  ${AU?`<div class="wsend"><input id="wmsg" placeholder="Пиши́ по-ру́сски …" autocomplete="off" lang="ru" enterkeyhint="send"><button data-wsend ${v.busy?'disabled':''} lang="ru">Отпра́вить</button></div>`:`<p class="hint">${R('Что́бы поболта́ть, снача́ла войди́ в аккау́нт – кно́пка вверху́ на страни́це «Lernen».','Zum Plaudern bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.')}</p>`}</div>`;
  document.body.style.overflow='hidden';document.body.classList.add('inchat'); // the page stands still, only the messages scroll; no tab bar while chatting
  const avs=wEl.querySelectorAll('.wava'),sv=avs[avs.length-1];if(v.talk){talk(sv,v.talk);v.talk=''}
  wFit();
@@ -1953,16 +1954,15 @@ async function wSend(){
   const raw=await r.text(),j=(()=>{try{return JSON.parse(raw)}catch(e){return {}}})();if(!r.ok||!j.reply)throw j.error||('Fehler '+r.status);
   if(j.fix)v.msgs[v.msgs.length-1].fix=j.fix;v.msgs.push({w:'npc',t:j.reply,de:j.de});say(j.reply,.85);v.talk=j.reply;v.ex=j.fix?'n':'h';
   v.n=(v.n||0)+1;S.cnt.msg=cnt('msg')+1;if(v.n<=10)wCoins(2);else save()}
- catch(e){v.err=typeof e==='string'?e:'Keine Verbindung zur KI.'}
+ catch(e){v.err=typeof e==='string'?e:'Нет свя́зи с ИИ.'}
  v.busy=false;if(wView===v)wChat();
 }
 wEl.onclick=e=>{
  const t=e.target;
  const wx=t.closest('[data-wwx]');if(wx){wx.classList.toggle('open');return}
  if(t.matches('[data-wclose]'))return wMap(); // tap outside the buy card or on ✕
- if(t.closest('[data-wde]')){wDe=!wDe;wEl.querySelectorAll('small.de').forEach(x=>x.hidden=!wDe);t.closest('[data-wde]').outerHTML=deBtn();return}
  if(t.closest('[data-wbonus]'))return wBonusTake();
- const qa=t.closest('[data-wqa]');if(qa&&!WS().qa){WS().qa={id:qa.dataset.wqa,i:0};save();const s=wQnow();toast(`📜 Auftrag angenommen – geh zu: ${wP(s[0]).name}`);return wMap()}
+ const qa=t.closest('[data-wqa]');if(qa&&!WS().qa){WS().qa={id:qa.dataset.wqa,i:0};save();const s=wQnow();toast(`📜 Поруче́ние при́нято! Да́льше: ${pRu(wP(s[0])).replace(/\u0301/g,'')}`);return wMap()}
  if(t.closest('[data-wq]')){wStop();wView={k:'scene',id:wView.id,q:WS().qa.id,qi:WS().qa.i,i:0,log:[]};scrollTo(0,0);return renderWelt()}
  if(t.closest('[data-whs]')){wView={k:'hshop'};hsMsg='';scrollTo(0,0);return wHshop()}
  const hs=t.closest('[data-hs]');if(hs)return hsTap(hs.dataset.hs);
