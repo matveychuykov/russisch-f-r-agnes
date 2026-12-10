@@ -647,7 +647,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='a0854712';
+const PV='b87aaf94';
 const DV='c5046879';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1928,7 +1928,7 @@ function dkCmp(typed,ref){ // marks every word of the reference: 2 right, 1 smal
  while(i<a.length&&j<b.length){const n=near(a[i],b[j]);if(n&&L[i][j]===L[i+1][j+1]+1){m[j]=n;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
  return {m,extra:Math.max(0,a.length-m.filter(Boolean).length)};
 }
-const dkPlay=slow=>{const st=dkS()[rvDk.i];if(st)say(st[0],slow?.55:.8)};
+const dkPlay=slow=>{const st=dkS()[rvDk.i];if(st)say(st[0],slow?.4:.6)};
 function renderDk(){
  const d=rvDk,ss=dkS(),st=ss[d.i];
  if(!st){const ok=d.res.filter(r=>r===1).length,pct=Math.round(d.res.reduce((a,b)=>a+b,0)/ss.length*100);
