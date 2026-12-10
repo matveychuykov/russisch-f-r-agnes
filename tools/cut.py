@@ -4,6 +4,7 @@ Usage: python3 tools/cut.py <folder with the sheets> <site folder>"""
 import json, os, sys
 import cv2
 import numpy as np
+from scipy import ndimage as ndi
 
 SRC, SITE = sys.argv[1], sys.argv[2]
 OUT = os.path.join(SITE, 'img')
@@ -151,10 +152,36 @@ def grabcut(img):
     return (xs.min(), ys.min(), xs.max() - xs.min(), ys.max() - ys.min()), fg == 0
 
 
-def cell_mask(cell):
-    """Hen in one grid cell (light grey background, sometimes a slightly different grey per cell): GrabCut inside the cell."""
-    return ~grabcut(cell)[1]
-
+def bgfit(c):
+    H,W=c.shape[:2];b=12
+    ys,xs=np.mgrid[0:H,0:W];m=np.zeros((H,W),bool);m[:b]=m[-b:]=m[:,:b]=m[:,-b:]=True
+    X=np.stack([np.ones(H*W),xs.ravel(),ys.ravel(),xs.ravel()**2,ys.ravel()**2,(xs*ys).ravel()],1).astype(float)
+    out=np.zeros_like(c,dtype=float)
+    for k in range(3):
+        coef,*_=np.linalg.lstsq(X[m.ravel()],c[...,k].ravel()[m.ravel()].astype(float),rcond=None);out[...,k]=(X@coef).reshape(H,W)
+    return out
+def cell_mask(c):
+    """Hen in one grid cell: white hen on light grey, so GrabCut alone eats the head. Seed = difference to a fitted background + edges + warm tint, holes filled; the floor shadow under the feet is forced to background."""
+    g=cv2.cvtColor(c,cv2.COLOR_BGR2GRAY)
+    d=np.abs(c.astype(float)-bgfit(c)).max(2)
+    warm=(c[...,2].astype(int)-c[...,0].astype(int))
+    e=cv2.Canny(cv2.GaussianBlur(g,(3,3),0),12,30)>0
+    s=(d>14)|e|(warm>7)
+    s=cv2.morphologyEx(s.astype(np.uint8),cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))
+    f=ndi.binary_fill_holes(s)
+    f=cv2.morphologyEx(f.astype(np.uint8),cv2.MORPH_OPEN,np.ones((5,5),np.uint8))
+    n,lab,st,_=cv2.connectedComponentsWithStats(f,8);big=st[1:,4].max()
+    f=np.isin(lab,[k for k in range(1,n) if st[k,4]>0.01*big]).astype(np.uint8)
+    m=np.full(f.shape,cv2.GC_PR_BGD,np.uint8);m[cv2.dilate(f,np.ones((15,15)))==0]=cv2.GC_BGD
+    m[f>0]=cv2.GC_PR_FGD;m[cv2.erode(f,np.ones((15,15)))>0]=cv2.GC_FGD
+    ys=np.where(f.any(1))[0];y0=ys[0]+int(.86*(ys[-1]-ys[0]));bgm=bgfit(c).mean(2)
+    sat=c.max(2).astype(int)-c.min(2).astype(int);shadow=(sat<12)&(c.min(2)>140)&(c.mean(2)<bgm-4);shadow[:y0]=False
+    m[shadow]=cv2.GC_BGD
+    cv2.grabCut(c,m,None,np.zeros((1,65)),np.zeros((1,65)),4,cv2.GC_INIT_WITH_MASK)
+    r=np.isin(m,(1,3)).astype(np.uint8)
+    r=ndi.binary_fill_holes(r)
+    n,lab,st,_=cv2.connectedComponentsWithStats(r.astype(np.uint8),8);big=st[1:,4].max()
+    return np.isin(lab,[k for k in range(1,n) if st[k,4]>0.01*big])
 
 def hens():
     """henne-<hat>.jpg: 12 hens per sheet (4×3) = the same hen in every outfit; cut with one common frame so the hen does not jump when clothes change."""
