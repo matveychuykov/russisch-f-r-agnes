@@ -3,6 +3,8 @@
 //  - mode "explain": explains a mistake from an exercise
 //  - mode "scan": reads the Russian words from a photo of a sheet (vocabulary list, notes)
 //  - mode "chat": role-play with a person from the „Welt“ tab (café waitress, taxi driver …)
+//  - mode "word": explains a dictionary word (usage, similar words, examples, typical mistakes), optional follow-up question
+//  - mode "practice": new gap exercises for the rules the learner got wrong
 // Setup (Cloudflare dashboard): Workers & Pages → Create → Worker → paste this file → Deploy,
 // then Settings → Variables and Secrets → add a Secret named GEMINI_KEY with the Google AI Studio key.
 // Only logged-in users of the site (Supabase accounts) can use it, so the key cannot be used by strangers.
@@ -62,6 +64,47 @@ export default {
 
     let body;
     try { body = await req.json(); } catch { return json({ error: 'kein JSON' }, 400); }
+
+    if (body.mode === 'word') {
+      const word = str(body.word, 60), de = str(body.de, 200), pos = str(body.pos, 40), q = str(body.question, 300), prev = str(body.prev, 2500);
+      if (!word) return json({ error: 'kein Wort' }, 400);
+      const prompt = q ? `Du bist eine Russischlehrerin für eine Österreicherin (Muttersprache Deutsch). Ihr habt über das russische Wort „${word}“ (${de}) gesprochen.
+Deine bisherige Erklärung: ${prev}
+Ihre Nachfrage: ${q}
+Antworte auf Deutsch, kurz und konkret (höchstens 6 Sätze), mit russischen Beispielen in kyrillischer Schrift und deutscher Übersetzung. Keine Begrüßung, kein Schlusssatz.
+Antworte nur mit JSON: {"text": "..."}`
+      : `Du bist eine Russischlehrerin für eine Österreicherin (Muttersprache Deutsch). Erkläre das russische Wort „${word}“ (${pos ? pos + ', ' : ''}Bedeutung laut Wörterbuch: ${de}).
+Schreib auf Deutsch, klar gegliedert, mit diesen kurzen Abschnitten (jeweils mit fett gesetzter Überschrift als **Überschrift**):
+**Wann man es benutzt** – Bedeutung, Stil (neutral, umgangssprachlich, förmlich, derb), typische Situationen.
+**Ähnliche Wörter** – womit man es verwechseln kann und worin der Unterschied liegt (nur wenn es solche gibt).
+**Beispiele** – 3 kurze, natürliche russische Sätze, jeweils mit deutscher Übersetzung.
+**Typische Fehler** – was Deutschsprachige mit diesem Wort oft falsch machen (Fall, Aspekt, Präposition, falsche Freunde).
+Russische Wörter immer in kyrillischer Schrift. Keine Begrüßung, kein Schlusssatz. Insgesamt höchstens 180 Wörter.
+Antworte nur mit JSON: {"text": "..."}`;
+      const t = await gemini(env, prompt, 0.4, ['gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3.5-flash', 'gemini-2.5-flash']);
+      if (t instanceof Response) return t;
+      if (!t.text) return json({ error: 'Antwort nicht lesbar – bitte nochmal.' }, 502);
+      return json({ text: String(t.text).slice(0, 3000), model: t.model });
+    }
+
+    if (body.mode === 'practice') {
+      const errs = (Array.isArray(body.errors) ? body.errors : []).slice(0, 10)
+        .map((e, i) => `${i + 1}. Aufgabe: ${str(e.task, 200)} | richtig: ${str(e.correct, 120)}${e.rule ? ' | Regel: ' + str(e.rule, 200) : ''}`).join('\n');
+      if (!errs) return json({ error: 'keine Fehler' }, 400);
+      const prompt = `Du bist eine Russischlehrerin. Eine Österreicherin, die Russisch lernt, hat bei diesen Übungen Fehler gemacht:
+${errs}
+Erstelle 10 NEUE Lückenübungen, die genau dieselben Regeln trainieren (andere Sätze und Wörter, gleiches Niveau, natürliches Russisch).
+Jede Übung: ein russischer Satz mit genau einer Lücke, geschrieben als „_“ (ein Unterstrich), die richtige Lösung (ein Wort oder eine Wortform), drei falsche, aber plausible Formen (z. B. andere Fälle oder Endungen desselben Wortes), die deutsche Übersetzung des ganzen Satzes und eine kurze Regel auf Deutsch (höchstens 12 Wörter).
+Ohne Betonungszeichen. Die Lösung darf nicht schon im Satz stehen.
+Antworte nur mit JSON: {"items": [{"ru": "Я живу в _.", "ok": "Вене", "wr": ["Вена", "Вену", "Веной"], "de": "Ich wohne in Wien.", "rule": "в + Präpositiv: Wo?"}]}`;
+      const t = await gemini(env, prompt, 0.7, ['gemini-flash-latest', 'gemini-3.5-flash', 'gemini-flash-lite-latest', 'gemini-2.5-flash']);
+      if (t instanceof Response) return t;
+      const items = (Array.isArray(t.items) ? t.items : []).filter(x => x && typeof x.ru === 'string' && x.ru.split('_').length === 2 && x.ok && Array.isArray(x.wr) && x.wr.length >= 2)
+        .map(x => ({ ru: str(x.ru, 200), ok: str(x.ok, 60), wr: x.wr.slice(0, 3).map(w => str(w, 60)).filter(w => w && w !== x.ok), de: str(x.de, 200), rule: str(x.rule, 160) }))
+        .filter(x => x.wr.length >= 2).slice(0, 10);
+      if (items.length < 3) return json({ error: 'Antwort nicht lesbar – bitte nochmal.' }, 502);
+      return json({ items, model: t.model });
+    }
 
     if (body.mode === 'chat') {
       const level = LEVELS.includes(body.level) ? body.level : 'A2';

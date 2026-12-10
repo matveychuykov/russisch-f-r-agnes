@@ -173,6 +173,7 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .rs b{color:var(--acc);font-weight:700;background:color-mix(in srgb,var(--acc) 10%,transparent);border-radius:5px;padding:0 2px}
 .rtools{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}.rtools button{border:0;background:var(--card);color:var(--ink);font-weight:700;font-size:15px;border-radius:12px;padding:10px 14px;min-height:44px}
 .aic button[disabled]{opacity:.6}
+.aiwd{margin:6px 0 4px}.aiwt{font-size:15px;line-height:1.55;background:color-mix(in srgb,#7b2ff7 6%,var(--bg));border-radius:14px;padding:12px 14px}.aiq{font-weight:700;font-size:15px;margin:12px 0 6px}
 .aiwhy{margin-top:10px;border:0;background:color-mix(in srgb,var(--bad) 12%,var(--bg));color:var(--ink);font-weight:700;font-size:15px;border-radius:12px;padding:10px 14px;min-height:44px}.aiwhy[disabled]{opacity:.7}.aiw{font-size:15px;line-height:1.5;margin-top:8px}.aiw:empty{display:none}.rmine{margin:4px 0 12px;font-size:15px;color:var(--mut)}.rmine b{color:var(--acc)}
 #gvc{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
 #gvb{border:0;background:none;color:var(--c);font-weight:600;font-size:17px;min-height:44px;padding:0}
@@ -630,7 +631,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='b0815d2f';
+const PV='1d16a423';
 const DV='96a67b06';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1169,7 +1170,7 @@ function toggleSave(v){
  save();renderDict();renderSaved();
  wvc.querySelectorAll('.star').forEach(b=>{if(b.dataset.save===k)b.outerHTML=svb(k,b.dataset.cat,'star')});
 }
-wvc.onclick=e=>{const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const s=e.target.closest('[data-s]');if(s)return say(s.dataset.s);const w=e.target.closest('[data-w]');if(w)openWord(+w.dataset.w)};
+wvc.onclick=e=>{if(e.target.closest('[data-aiwgo]'))return aiwAsk(+$('#aiwd').dataset.r);const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const s=e.target.closest('[data-s]');if(s)return say(s.dataset.s);const w=e.target.closest('[data-w]');if(w)openWord(+w.dataset.w)};
 function route(){
  const m=location.hash.match(/^#w(\d+)$/);
  if(!m){if(!wv.hidden){wv.hidden=true;document.body.style.overflow=''}return}
@@ -1177,6 +1178,29 @@ function route(){
  showWord(+m[1]);
 }
 addEventListener('hashchange',route);
+wvc.addEventListener('submit',e=>{if(!e.target.closest('[data-aiwq]'))return;e.preventDefault();const q=$('#aiwq').value.trim();if(q)aiwAsk(+$('#aiwd').dataset.r,q)});
+// ---- AI explains a dictionary word (worker mode „word“); answers are kept on this device ----
+let AIW={};try{AIW=JSON.parse(localStorage.getItem('poyekhali-aiw'))||{}}catch(e){}
+const aiwKeep=()=>{const ks=Object.keys(AIW);if(ks.length>60)delete AIW[ks[0]];try{localStorage.setItem('poyekhali-aiw',JSON.stringify(AIW))}catch(e){}};
+const mdl=t=>esc(t).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+let aiwBusy=false,aiwErr='';
+function aiwHtml(w){
+ const a=AIW[w.k];
+ if(!a)return `<button class="aiwhy" data-aiwgo ${aiwBusy?'disabled':''}>${aiwBusy?'🤖 Denkt nach …':'🤖 Erklär mir das Wort'}</button>${aiwErr?`<p class="wfb">${esc(aiwErr)}</p>`:''}`;
+ return `<h3 class="wsec">🤖 Erklärt von der KI</h3><div class="aiwt">${mdl(a.t)}</div>${(a.qa||[]).map(([q,x])=>`<p class="aiq">❓ ${esc(q)}</p><div class="aiwt">${mdl(x)}</div>`).join('')}
+  ${aiwErr?`<p class="wfb">${esc(aiwErr)}</p>`:''}<form class="wsend" data-aiwq style="position:static;padding:8px 0 0"><input id="aiwq" placeholder="Noch eine Frage zum Wort …" autocomplete="off"><button ${aiwBusy?'disabled':''}>${aiwBusy?'…':'Fragen'}</button></form><p class="hint">Von einer KI erklärt – kann Fehler enthalten.</p>`;
+}
+async function aiwAsk(r,question){
+ const w=D[r-1],box=$('#aiwd');if(!w||!box||aiwBusy)return;
+ if(!AU){aiwErr='Für KI-Erklärungen bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.';box.innerHTML=aiwHtml(w);return}
+ aiwBusy=true;aiwErr='';box.innerHTML=aiwHtml(w);
+ try{const t=await token(),a=AIW[w.k];const res=await fetch(KI,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},
+   body:JSON.stringify({mode:'word',word:w.bare,de:w.de,pos:POSL[w.p]||'',question:question||'',prev:question&&a?a.t:''})});
+  const raw=await res.text(),j=(()=>{try{return JSON.parse(raw)}catch(e){return {}}})();if(!res.ok||!j.text)throw j.error||('Fehler '+res.status);
+  if(question)(AIW[w.k].qa||=[]).push([question,j.text]);else AIW[w.k]={t:j.text,qa:[]};aiwKeep()}
+ catch(e){aiwErr=typeof e==='string'?e:'Keine Verbindung zur KI.'}
+ aiwBusy=false;const b=$('#aiwd');if(b&&+b.dataset.r===r)b.innerHTML=aiwHtml(w);
+}
 async function showWord(r){
  const w=D[r-1];if(!w)return;
  wv.hidden=false;document.body.style.overflow='hidden';wv.scrollTop=0;
@@ -1184,7 +1208,7 @@ async function showWord(r){
  wvc.innerHTML=head+'<p class="empty">Lade …</p>';
  let f=null;try{f=(await chunk(Math.floor((r-1)/500)))[(r-1)%500]}catch(e){}
  if(location.hash!=='#w'+r)return;
- let h=head+`<h3 class="wsec">Bedeutung</h3><ul class="mean">${(f?.de||w.de).split(';').map(x=>`<li>${esc(x.trim())}</li>`).join('')}</ul>`;
+ let h=head+`<h3 class="wsec">Bedeutung</h3><ul class="mean">${(f?.de||w.de).split(';').map(x=>`<li>${esc(x.trim())}</li>`).join('')}</ul>`+(KI?`<div class="aiwd" id="aiwd" data-r="${r}">${aiwHtml(w)}</div>`:'');
  if(f?.ex?.length){const mark=(ru,t)=>esc(ru).replace(new RegExp(`(^|[^А-Яа-яЁё])(${esc(t).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})(?![А-Яа-яЁё])`),'$1<b>$2</b>');
   h+=`<h3 class="wsec">Beispiele</h3><ul class="list exs">${f.ex.map(e=>`<li><button class="spk" data-s="${esc(e[0])}" aria-label="Anhören">${I.spk}</button><div><span class="er">${mark(e[0],e[2])}</span><small>${esc(e[1])}</small></div></li>`).join('')}</ul>`}
  if(w.pt){h+=`<h3 class="wsec">Aspektpaar</h3><div class="pairs">${w.pt.split(',').map(x=>{const pr=DK.get(x.trim().toLowerCase().replace(/ё/g,'е'));return pr?`<button class="pair" data-w="${pr}">${esc(D[pr-1].acc)} <small>${w.p==='vi'?'vollendet':'unvollendet'}</small></button>`:`<span class="pair">${esc(x.trim())}</span>`}).join('')}</div>`}
@@ -1789,7 +1813,7 @@ function renderSaved(){
   const ts=Object.entries(S.err).sort((a,b)=>b[1].at-a[1].at);
   const ws=D&&D.length?[...new Set(Object.keys(S.errw).flatMap(k=>[DK.get(k),...S.errw[k].r]).filter(Boolean))].map(r=>D[r-1]).filter(Boolean):[];
   if(!D)loadDict();
-  $('#saved').innerHTML=seg+(ne?`<div class="card prac"><div><b>Alle Fehler üben</b><small>${ne} Aufgaben aus ${ts.length} ${ts.length===1?'Thema':'Themen'}</small></div><button data-err="*">Üben</button></div>`
+  $('#saved').innerHTML=seg+(ne&&KI?`<div class="card prac"><div><b>🤖 Neue Übungen zu meinen Fehlern</b><small>${aiPrBusy?'Die KI denkt sich Aufgaben aus …':aiPrErr?esc(aiPrErr):'Eine KI erfindet 10 neue Aufgaben genau zu den Regeln, bei denen du dich vertan hast.'}</small></div><button data-aipr ${aiPrBusy?'disabled':''}>${aiPrBusy?'…':'Los'}</button></div>`:'')+(ne?`<div class="card prac"><div><b>Alle Fehler üben</b><small>${ne} Aufgaben aus ${ts.length} ${ts.length===1?'Thema':'Themen'}</small></div><button data-err="*">Üben</button></div>`
    +`<h3 class="wsec">Nach Thema</h3><section class="card unit" style="--c:#e03131"><div class="rows">${ts.map(([id,e])=>`<button class="row" data-err="${esc(id)}"><div><b>${esc(e.title)}</b><small><span class="eb">${e.qs.length} Fehler</span>${e.name!==e.title?' · '+esc(e.name):''}</small></div>${chev}</button>`).join('')}</div></section>`:'')
    +(ws.length?`<h3 class="wsec">Wörter mit Fehlern</h3><p class="hint">Bleiben hier, bis du sie mit ✕ entfernst.</p><ul class="list">${ws.map(w=>wrow(w,'','err')).join('')}</ul>`:'');
   return}
@@ -1801,7 +1825,7 @@ function renderSaved(){
   if(c==='learn'){$('#saved').innerHTML=seg+`<div class="card prac"><div><b>Möchte ich lernen · üben</b><small>Karten: Wort ansehen, umdrehen, ✓ gewusst oder ✕ noch nicht</small></div><button data-lstart>Üben</button></div><ul class="list">${list.map(w=>wrow(w)).join('')}</ul>`;return}
  $('#saved').innerHTML=seg+(c==='saved'&&list.length?`<div class="card prac"><div><b>Texte lesen</b><small>Kurze Texte, in denen deine Wörter vorkommen</small></div><button data-texts>Lesen</button></div>`:'')+(list.length>=3?`<div class="card prac"><div><b>${lab} · üben</b><small>${Math.min(5,list.length)} Wörter: Bedeutung, schreiben, Formen und ein Satz pro Wort</small></div><button id="prac">Üben</button></div>`:`<p class="hint">Ab 3 gemerkten Wörtern kannst du sie hier üben.</p>`)+`<ul class="list">${list.map(w=>wrow(w)).join('')}</ul>`;
 }
-$('#saved').onclick=e=>{if(learnClick(e))return;if(e.target.closest('[data-texts]'))return openTexts();const rm=e.target.closest('[data-erm]');if(rm)return removeErrWord(+rm.dataset.erm);const er=e.target.closest('[data-err]');if(er)return practiceErr(er.dataset.err);const sc=e.target.closest('[data-sc]');if(sc){lSess=null;S.scat=sc.dataset.sc;if(S.scat!=='err')S.wcat=S.scat;save();return renderSaved()}const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const b=e.target.closest('[data-s]');if(b)return say(b.dataset.s);if(e.target.closest('#prac'))return practiceSaved(e.target.closest('#prac'));
+$('#saved').onclick=e=>{if(learnClick(e))return;if(e.target.closest('[data-aipr]'))return aiPractice();if(e.target.closest('[data-texts]'))return openTexts();const rm=e.target.closest('[data-erm]');if(rm)return removeErrWord(+rm.dataset.erm);const er=e.target.closest('[data-err]');if(er)return practiceErr(er.dataset.err);const sc=e.target.closest('[data-sc]');if(sc){lSess=null;S.scat=sc.dataset.sc;if(S.scat!=='err')S.wcat=S.scat;save();return renderSaved()}const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const b=e.target.closest('[data-s]');if(b)return say(b.dataset.s);if(e.target.closest('#prac'))return practiceSaved(e.target.closest('#prac'));
  const w=e.target.closest('[data-w]');if(w)openWord(+w.dataset.w)};
 $('#chips').onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;lvl=b.dataset.lv;more=0;renderDict()};
 $('#t-learn').onclick=e=>{if(cardClick(e))return;const s=e.target.closest('[data-s]');if(s)return say(s.dataset.s,.65);const b=e.target.closest('button[data-l]');if(b&&!b.disabled)start(+b.dataset.l)};
@@ -1966,6 +1990,20 @@ function removeErrWord(r){const w=D[r-1];for(const k of Object.keys(S.errw))if(k
 const errN=id=>S.err[id]?.qs.length||0,errTag=id=>errN(id)?` · <span class="eb">${errN(id)} Fehler</span>`:'';
 const errOf=w=>{let n=S.errw[w.k]?.n||0;for(const x of Object.values(S.errw))if(x.r.includes(w.r))n+=x.n;return n};
 // practise the mistakes of one topic, topped up with more exercises from the same topic; '*' = all mistakes mixed
+let aiPrBusy=false,aiPrErr='';
+async function aiPractice(){
+ if(aiPrBusy)return;
+ if(!AU){aiPrErr='Bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.';return renderSaved()}
+ const qs=Object.values(S.err).sort((a,b)=>b.at-a.at).flatMap(e=>e.qs.slice(-4).reverse()).slice(0,10);
+ const errors=qs.map(q=>({task:q.g?'Lücke füllen: '+q.g[0]:'Übersetze: '+q.p[2],correct:q.g?q.g[1]:q.p[0],rule:q.g?.[4]||q.p[3]||''}));
+ aiPrBusy=true;aiPrErr='';renderSaved();
+ try{const t=await token();const r=await fetch(KI,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({mode:'practice',errors})});
+  const raw=await r.text(),j=(()=>{try{return JSON.parse(raw)}catch(e){return {}}})();if(!r.ok||!Array.isArray(j.items))throw j.error||('Fehler '+r.status);
+  const ex=j.items.map(x=>gramEx({ru:x.ru,ok:x.ok,wr:x.wr,full:x.ru.replace('_',x.ok),de:x.de,rule:x.rule}));
+  aiPrBusy=false;renderSaved();
+  start(-1,{id:'ai-err',src:'err-*',title:'KI-Übung zu deinen Fehlern',u:{name:'KI-Übung',c:'#7b2ff7',p:[]},items:[],extra:ex})}
+ catch(e){aiPrBusy=false;aiPrErr=typeof e==='string'?e:'Keine Verbindung zur KI.';renderSaved()}
+}
 function practiceErr(id){
  const all=id==='*',ids=all?Object.keys(S.err):[id];if(!ids.length||!S.err[ids[0]])return;
  const qs=shuf(ids.flatMap(k=>S.err[k].qs.map(q=>({...q,src:k})))).slice(0,all?12:30),e=S.err[ids[0]];
