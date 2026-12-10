@@ -173,6 +173,8 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .rs b{color:var(--acc);font-weight:700;background:color-mix(in srgb,var(--acc) 10%,transparent);border-radius:5px;padding:0 2px}
 .rtools{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}.rtools button{border:0;background:var(--card);color:var(--ink);font-weight:700;font-size:15px;border-radius:12px;padding:10px 14px;min-height:44px}
 .aic button[disabled]{opacity:.6}
+.dkb{display:flex;gap:10px;margin-top:14px}.dkgo{flex:1;border:0;border-radius:16px;padding:15px;font:inherit;font-weight:700;font-size:17px;background:var(--acc);color:#fff;cursor:pointer}.dkgo.sec{background:none;color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.dkt{min-height:64px;white-space:pre-wrap;font-size:20px}.dkin{width:100%;font:inherit;font-size:19px;resize:vertical;box-sizing:border-box}.dkres{background:var(--bg);border-radius:16px;padding:14px 16px;margin:6px 0 14px}.dkyou{color:var(--mut);margin:0 0 8px}.dkref{font-size:20px;line-height:1.5;margin:0 0 6px}.dk2{color:#2b8a3e}.dk1{color:#b7791f;background:#fff3bf;border-radius:4px}.dk0{color:#e03131;text-decoration:underline wavy;text-underline-offset:4px}
 .aiwd{margin:6px 0 4px}.aiwt{font-size:15px;line-height:1.55;background:color-mix(in srgb,#7b2ff7 6%,var(--bg));border-radius:14px;padding:12px 14px}.aiq{font-weight:700;font-size:15px;margin:12px 0 6px}
 .aiwhy{margin-top:10px;border:0;background:color-mix(in srgb,var(--bad) 12%,var(--bg));color:var(--ink);font-weight:700;font-size:15px;border-radius:12px;padding:10px 14px;min-height:44px}.aiwhy[disabled]{opacity:.7}.aiw{font-size:15px;line-height:1.5;margin-top:8px}.aiw:empty{display:none}.rmine{margin:4px 0 12px;font-size:15px;color:var(--mut)}.rmine b{color:var(--acc)}
 #gvc{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
@@ -645,7 +647,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='09def83a';
+const PV='a0854712';
 const DV='c5046879';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1914,6 +1916,54 @@ async function aiText(){
  catch(e){aiErr=typeof e==='string'?e:'Keine Verbindung zur KI.'}
  aiBusy=false;renderTexts();
 }
+// ---- dictation inside a text: hear a sentence, write it, compare word by word ----
+let rvDk=null;
+const dkS=()=>rvText.s.map(([ru,de])=>[ru.replace(/\*/g,''),de]);
+const dkW=t=>t.replace(/́/g,'').toLowerCase().replace(/ё/g,'е').split(/[^а-яa-z0-9-]+/).filter(w=>w&&w!=='-');
+function dkCmp(typed,ref){ // marks every word of the reference: 2 right, 1 small typo, 0 missing/wrong (LCS over words, typos allowed)
+ const a=dkW(typed),b=dkW(ref),near=(x,y)=>x===y?2:y.length>3&&lev(x,y)<=1?1:0;
+ const L=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
+ for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)L[i][j]=near(a[i],b[j])?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const m=Array(b.length).fill(0);let i=0,j=0;
+ while(i<a.length&&j<b.length){const n=near(a[i],b[j]);if(n&&L[i][j]===L[i+1][j+1]+1){m[j]=n;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+ return {m,extra:Math.max(0,a.length-m.filter(Boolean).length)};
+}
+const dkPlay=slow=>{const st=dkS()[rvDk.i];if(st)say(st[0],slow?.55:.8)};
+function renderDk(){
+ const d=rvDk,ss=dkS(),st=ss[d.i];
+ if(!st){const ok=d.res.filter(r=>r===1).length,pct=Math.round(d.res.reduce((a,b)=>a+b,0)/ss.length*100);
+  rvc.innerHTML=`<div class="wmeta" style="margin-top:4px"><span class="lv lv-${rvText.lvl}">${rvText.lvl}</span><span>✍️ Diktat</span></div><h2 class="wbig gt">${esc(rvText.title)}</h2>
+   <div class="card wrew"><h2>Fertig!</h2><p>${ok} von ${ss.length} Sätzen fehlerfrei · ${pct} % der Wörter richtig</p><div class="dkb"><button class="dkgo sec" data-dkagain>Nochmal</button><button class="dkgo" data-dkend>Zum Text</button></div></div>`;return}
+ const c=d.chk;let wi=0;
+ const marked=c?esc(st[0]).replace(/[А-Яа-яЁёA-Za-z0-9\u0301]+(?:-[А-Яа-яЁёA-Za-z0-9\u0301]+)*/g,w=>dkW(w).length?`<span class="dk${c.m[wi++]??0}">${w}</span>`:w):'';
+ rvc.innerHTML=`<div class="wmeta" style="margin-top:4px"><span class="lv lv-${rvText.lvl}">${rvText.lvl}</span><span>✍️ Diktat · Satz ${d.i+1} von ${ss.length}</span></div><h2 class="wbig gt">${esc(rvText.title)}</h2>
+  <div class="rtools"><button data-dkplay>▶ Anhören</button><button data-dkslow>🐢 Langsam</button></div>
+  <p class="hint">Hör zu und schreib den Satz auf Russisch. Groß- und Kleinschreibung, Satzzeichen und Betonungszeichen zählen nicht.</p>
+  ${c?`<div class="dkres"><p class="dkyou">Du: ${esc(d.v)||'<i>(leer)</i>'}</p><p class="dkref">${marked}</p><p class="rde" style="display:block">${esc(st[1])}</p>
+     <p class="hint">${c.m.every(x=>x)?(c.m.every(x=>x===2)?'Perfekt! 🎉':'Fast – kleine Tippfehler sind gelb.'):'Rot = fehlt oder falsch geschrieben.'}${c.extra?` · ${c.extra} Wort${c.extra>1?'e':''} zu viel`:''}</p></div>
+     <div class="dkb"><button class="dkgo" data-dknext>${d.i+1<ss.length?'Weiter':'Ergebnis'}</button></div>`
+   :`${KBM==='own'?`<textarea class="typed dkin" id="dkin" lang="ru" rows="3" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Auf Russisch schreiben …">${esc(d.v)}</textarea>`:`<div class="typed dkt" id="dkt">${esc(d.v)}</div>${kbd(true)}`}
+     <div class="dkb"><button class="dkgo" data-dkchk>Prüfen</button></div>`}`;
+ if(!c&&!d.played){d.played=1;setTimeout(()=>rvDk===d&&dkPlay(),250)}
+}
+function dkClick(e){
+ const d=rvDk,t=e.target;
+ if(t.closest('[data-dkplay]')){dkPlay();return true}
+ if(t.closest('[data-dkslow]')){dkPlay(true);return true}
+ const k=t.closest('.key[data-k]');if(k){dkKey(k.dataset.k);return true}
+ if(t.closest('[data-dkchk]')){if($('#dkin'))d.v=$('#dkin').value.trim();const st=dkS()[d.i];d.chk=dkCmp(d.v,st[0]);d.res[d.i]=d.chk.m.every(x=>x===2)&&!d.chk.extra?1:d.chk.m.reduce((a,b)=>a+(b?1:0),0)/Math.max(1,d.chk.m.length);renderDk();return true}
+ if(t.closest('[data-dknext]')){d.i++;d.v='';d.chk=null;d.played=0;renderDk();rv.scrollTop=0;return true}
+ if(t.closest('[data-dkagain]')){rvDk={i:0,v:'',res:[],chk:null};renderDk();return true}
+ if(t.closest('[data-dkend]')){rvDk=null;renderTexts();return true}
+ return false;
+}
+function dkKey(k){const d=rvDk;d.v=k==='⌫'?d.v.slice(0,-1):d.v+k;const b=$('#dkt');if(b)b.innerHTML=esc(d.v)+''}
+document.addEventListener('keydown',e=>{ // physical keyboard with the on-screen one (any layout → Russian letters)
+ if(rv.hidden||!rvDk||rvDk.chk||KBM!=='site'||e.ctrlKey||e.metaKey||e.altKey)return;
+ let k=null;if(e.key==='Backspace')k='⌫';else if(e.key===' ')k=' ';else if(e.key==='-')k='-';else if(/^[а-яё]$/i.test(e.key))k=e.key.toLowerCase();else if(CODE[e.code])k=CODE[e.code];
+ if(e.key==='Enter'){e.preventDefault();rvc.querySelector('[data-dkchk]')?.click();return}
+ if(k!==null){e.preventDefault();dkKey(k)}
+});
 const txMine=t=>{const m=new Set();for(const ks of Object.values(t.w))for(const k of ks)if(S.saved.includes(k))m.add(k);return [...m]};
 const LVO=['A1','A2','B1','B2','C1','C2'];
 async function openTexts(){
@@ -1923,11 +1973,12 @@ async function openTexts(){
 }
 function renderTexts(){
  rv.scrollTop=0;
+ if(rvText&&rvDk)return renderDk();
  if(rvText){const t=rvText,mine=t.ai?[...new Set(t.s.flatMap(([ru])=>[...ru.matchAll(/\*\*([^*]+)\*\*/g)].map(m=>m[1])))]:txMine(t),slow=/^A/.test(t.lvl)||t.lvl==='B1';
   const hl=ru=>t.ai?esc(ru).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>'):esc(ru).replace(/[А-Яа-яЁё́]+(?:-[А-Яа-яЁё́]+)?/g,w=>{const ks=t.w[w.replace(/́/g,'').toLowerCase().replace(/ё/g,'е')];return ks&&ks.some(k=>S.saved.includes(k))?`<b>${w}</b>`:w});
   rvc.innerHTML=`<div class="wmeta" style="margin-top:4px"><span class="lv lv-${t.lvl}">${t.lvl}</span><span>${t.ai?'KI-Text':'Lesetext'}</span></div><h2 class="wbig gt">${esc(t.title)}</h2>
    ${mine.length?`<p class="rmine">Deine Wörter: <b>${mine.map(esc).join(', ')}</b></p>`:''}
-   <div class="rtools"><button data-rall>▶ Alles vorlesen</button><button data-rtr>Übersetzung ${rvc.querySelector('.alltr')?'aus':'an'}</button>${t.ai?'<button data-ainew>✨ Noch ein Text</button>':''}</div>${t.ai?`<p class="hint">Von einer KI geschrieben – kann kleine Fehler enthalten.</p>`:''}
+   <div class="rtools"><button data-rall>▶ Alles vorlesen</button><button data-rtr>Übersetzung ${rvc.querySelector('.alltr')?'aus':'an'}</button><button data-dk>✍️ Diktat</button>${t.ai?'<button data-ainew>✨ Noch ein Text</button>':''}</div>${t.ai?`<p class="hint">Von einer KI geschrieben – kann kleine Fehler enthalten.</p>`:''}
    <p class="hint">Tipp auf einen Satz für die Übersetzung und zum Anhören.</p>
    <div class="rtx">${t.s.map(([ru,de],i)=>`<button class="rs" data-rs="${i}">${hl(ru)}<span class="rde">${esc(de)}</span></button>`).join('')}</div>`;
   rvc.dataset.slow=slow?1:'';return}
@@ -1935,15 +1986,17 @@ function renderTexts(){
  const row=({t,m})=>`<button class="row" data-rt="${t.id}"><span class="lv lv-${t.lvl}" style="margin-right:4px">${t.lvl}</span><div><b>${esc(t.title)}</b><small>${m.length?`${m.length} ${m.length===1?'Wort aus deiner Liste':'Wörter aus deiner Liste'}: ${esc(m.slice(0,4).join(', '))}${m.length>4?' …':''}`:`${t.s.length} Sätze`}</small></div>${chev}</button>`;
  const withW=rows.filter(r=>r.m.length),rest=rows.filter(r=>!r.m.length);
  const aiCard=KI?`<div class="card prac aic"><div><b>✨ Neuer Text mit deinen Wörtern</b><small>Eine KI schreibt eine kurze Geschichte mit bis zu 8 Wörtern aus „Allgemein“</small><div class="chips" style="margin:10px 0 0">${['A1','A2','B1','B2'].map(l=>`<button class="chip ${l===aiLvl?'on':''}" data-ailvl="${l}">${l}</button>`).join('')}</div>${aiErr?`<small style="color:var(--bad);margin-top:8px">${esc(aiErr)}</small>`:''}</div><button data-ainew ${aiBusy||!S.saved.length?'disabled':''}>${aiBusy?'Schreibt …':'Schreiben'}</button></div>`:'';
- rvc.innerHTML=`<h2 class="wbig gt">Texte lesen</h2>${aiCard}<p class="gp">Kurze Texte von A1 bis B2. Oben stehen die Texte mit den meisten Wörtern aus deiner Liste „Allgemein“ – im Text sind sie markiert.</p>
+ rvc.innerHTML=`<h2 class="wbig gt">Texte & Diktate</h2>${aiCard}<p class="gp">Kurze Texte von A1 bis B2. Oben stehen die Texte mit den meisten Wörtern aus deiner Liste „Allgemein“ – im Text sind sie markiert. In jedem Text kannst du auf ✍️ Diktat tippen: Du hörst Satz für Satz und schreibst mit.</p>
   ${withW.length?`<section class="card unit"><div class="rows">${withW.map(row).join('')}</div></section>`:'<p class="hint">In keinem Text kommt eins deiner Wörter vor – merk dir mehr Wörter oder lies einfach los.</p>'}
   ${rest.length?`<h3 class="wsec">Weitere Texte</h3><section class="card unit"><div class="rows">${rest.map(row).join('')}</div></section>`:''}`;
 }
-$('#rvb').onclick=()=>{if(rvText){rvText=null;renderTexts()}else{rv.hidden=true;document.body.style.overflow='';speechSynthesis?.cancel?.()}};
+$('#rvb').onclick=()=>{if(rvDk){rvDk=null;speechSynthesis?.cancel?.();renderTexts()}else if(rvText){rvText=null;renderTexts()}else{rv.hidden=true;document.body.style.overflow='';speechSynthesis?.cancel?.()}};
 rvc.onclick=e=>{
  const al=e.target.closest('[data-ailvl]');if(al){aiLvl=al.dataset.ailvl;return renderTexts()}
  if(e.target.closest('[data-ainew]')){if(!aiBusy){if(rvText?.ai)aiLvl=rvText.lvl;aiText()}return}
- const r=e.target.closest('[data-rt]');if(r){rvText=TX.find(t=>t.id===r.dataset.rt);return renderTexts()}
+ const r=e.target.closest('[data-rt]');if(r){rvText=TX.find(t=>t.id===r.dataset.rt);rvDk=null;return renderTexts()}
+ if(rvDk&&dkClick(e))return;
+ if(e.target.closest('[data-dk]')){rvDk={i:0,v:'',res:[],chk:null};return renderTexts()}
  const sb=e.target.closest('[data-rs]');if(sb){sb.classList.toggle('open');if(sb.classList.contains('open'))say(rvText.s[+sb.dataset.rs][0].replace(/\*/g,''),rvc.dataset.slow?.65:.85);return}
  if(e.target.closest('[data-rtr]')){const x=rvc.querySelector('.rtx');x.classList.toggle('alltr');e.target.closest('[data-rtr]').textContent='Übersetzung '+(x.classList.contains('alltr')?'aus':'an');return}
  if(e.target.closest('[data-rall]'))say(rvText.s.map(x=>x[0]).join(' ').replace(/\*/g,''),rvc.dataset.slow?.65:.85);
@@ -1979,7 +2032,7 @@ function renderSaved(){
  const list=S[c].map(k=>D[DK.get(k)-1]).filter(Boolean);
  if(c==='learn'&&lSess){$('#saved').innerHTML=seg+learnCard(list[0]);return}
   if(c==='learn'){$('#saved').innerHTML=seg+`<div class="card prac"><div><b>Möchte ich lernen · üben</b><small>Karten: Wort ansehen, umdrehen, ✓ gewusst oder ✕ noch nicht</small></div><button data-lstart>Üben</button></div><ul class="list">${list.map(w=>wrow(w)).join('')}</ul>`;return}
- $('#saved').innerHTML=seg+(c==='saved'&&list.length?`<div class="card prac"><div><b>Texte lesen</b><small>Kurze Texte, in denen deine Wörter vorkommen</small></div><button data-texts>Lesen</button></div>`:'')+(list.length>=3?`<div class="card prac"><div><b>${lab} · üben</b><small>${Math.min(5,list.length)} Wörter: Bedeutung, schreiben, Formen und ein Satz pro Wort</small></div><button id="prac">Üben</button></div>`:`<p class="hint">Ab 3 gemerkten Wörtern kannst du sie hier üben.</p>`)+`<ul class="list">${list.map(w=>wrow(w)).join('')}</ul>`;
+ $('#saved').innerHTML=seg+(c==='saved'&&list.length?`<div class="card prac"><div><b>Texte lesen & Diktate schreiben</b><small>Kurze Texte mit deinen Wörtern – lesen, anhören oder als Diktat schreiben</small></div><button data-texts>Öffnen</button></div>`:'')+(list.length>=3?`<div class="card prac"><div><b>${lab} · üben</b><small>${Math.min(5,list.length)} Wörter: Bedeutung, schreiben, Formen und ein Satz pro Wort</small></div><button id="prac">Üben</button></div>`:`<p class="hint">Ab 3 gemerkten Wörtern kannst du sie hier üben.</p>`)+`<ul class="list">${list.map(w=>wrow(w)).join('')}</ul>`;
 }
 $('#saved').onclick=e=>{if(learnClick(e))return;if(e.target.closest('[data-aipr]'))return aiPractice();if(e.target.closest('[data-texts]'))return openTexts();const rm=e.target.closest('[data-erm]');if(rm)return removeErrWord(+rm.dataset.erm);const er=e.target.closest('[data-err]');if(er)return practiceErr(er.dataset.err);const sc=e.target.closest('[data-sc]');if(sc){lSess=null;S.scat=sc.dataset.sc;if(S.scat!=='err')S.wcat=S.scat;save();return renderSaved()}const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const b=e.target.closest('[data-s]');if(b)return say(b.dataset.s);if(e.target.closest('#prac'))return practiceSaved(e.target.closest('#prac'));
  const w=e.target.closest('[data-w]');if(w)openWord(+w.dataset.w)};
