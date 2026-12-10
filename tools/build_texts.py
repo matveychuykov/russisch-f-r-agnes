@@ -23,8 +23,8 @@ for n, ln in enumerate(open(os.path.join(os.path.dirname(__file__), 'texts.txt')
     if not ln.strip() or ln.startswith('# '):
         continue
     if ln.startswith('## '):
-        lvl, title = [x.strip() for x in ln[3:].split('|')]
-        texts.append({'id': f't{len(texts) + 1}', 'lvl': lvl, 'title': title, 's': [], 'w': {}})
+        lvl, title, *by = [x.strip() for x in ln[3:].split('|')]  # optional third part: author (real texts for the bookshelf)
+        texts.append({'id': f't{len(texts) + 1}', 'lvl': lvl, 'title': title, 's': [], 'w': {}, **({'by': by[0]} if by else {})})
         continue
     parts = ln.split('\t')
     if len(parts) != 2:
@@ -36,7 +36,7 @@ for n, ln in enumerate(open(os.path.join(os.path.dirname(__file__), 'texts.txt')
         ks = sorted(set(lemma.get(k, []) + forms.get(k, [])))
         if ks: t['w'][k] = ks
 for t in texts:
-    if not 5 <= len(t['s']) <= 8: problems.append(f'{t["title"]}: {len(t["s"])} sentences, need 5–8')
+    if not t.get('by') and not 5 <= len(t['s']) <= 8: problems.append(f'{t["title"]}: {len(t["s"])} sentences, need 5–8')
 if problems:
     sys.exit('texts.txt:\n  ' + '\n  '.join(problems))
 json.dump(texts, open(f'{site}/texts.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
