@@ -311,3 +311,73 @@
 Она не давала советов, а просто слушала и поддерживала меня.	Sie gab keine Ratschläge, sondern hörte einfach zu und unterstützte mich.
 Через месяц я нашла новую работу, даже лучше пре́жней.	Nach einem Monat fand ich eine neue Arbeit, sogar besser als die alte.
 Но тот вечер с подругой я не забуду никогда.	Aber diesen Abend mit meiner Freundin werde ich nie vergessen.
+## A0 | Hallo!
+Привет! Я Агнес.	Hallo! Ich bin Agnes.
+Я из Австрии.	Ich komme aus Österreich.
+Я живу в Клагенфурте.	Ich wohne in Klagenfurt.
+Я учу русский язык.	Ich lerne Russisch.
+Русский язык красивый.	Russisch ist schön.
+А как тебя зовут?	Und wie heißt du?
+## A0 | Mein Haus
+Это мой дом.	Das ist mein Haus.
+Дом большой и белый.	Das Haus ist groß und weiß.
+Вот моя комната.	Hier ist mein Zimmer.
+Там стол, стул и кровать.	Dort sind ein Tisch, ein Sessel und ein Bett.
+Окно большое.	Das Fenster ist groß.
+Мне тут хорошо.	Mir geht es hier gut.
+## A0 | Meine Katze
+У меня есть кошка.	Ich habe eine Katze.
+Её зовут Му́рка.	Sie heißt Murka.
+Му́рка маленькая и чёрная.	Murka ist klein und schwarz.
+Она любит молоко.	Sie mag Milch.
+Днём она спит.	Am Tag schläft sie.
+Ночью она играет.	In der Nacht spielt sie.
+## A0 | Am Morgen
+Утро. Я дома.	Morgen. Ich bin zu Hause.
+Я пью кофе.	Ich trinke Kaffee.
+Кофе горячий.	Der Kaffee ist heiß.
+Я ем хлеб и сыр.	Ich esse Brot und Käse.
+Пото́м я иду на работу.	Dann gehe ich zur Arbeit.
+Хорошего дня!	Einen schönen Tag!
+## A0 | Meine Familie
+Это моя семья.	Das ist meine Familie.
+Это мама и папа.	Das sind Mama und Papa.
+Мама добрая.	Mama ist lieb.
+Папа высокий.	Papa ist groß.
+У меня есть сестра.	Ich habe eine Schwester.
+Мы часто вместе.	Wir sind oft zusammen.
+## A0 | Im Geschäft
+Я в магазине.	Ich bin im Geschäft.
+Я покупаю хлеб и молоко.	Ich kaufe Brot und Milch.
+Ещё я покупаю яблоки.	Ich kaufe auch Äpfel.
+Яблоки красные.	Die Äpfel sind rot.
+Ско́лько сто́ит?	Wie viel kostet das?
+Спасибо! До свидания!	Danke! Auf Wiedersehen!
+## A0 | Das Wetter
+Сегодня холодно.	Heute ist es kalt.
+Идёт снег.	Es schneit.
+Снег белый.	Der Schnee ist weiß.
+Я дома, мне тепло.	Ich bin zu Hause, mir ist warm.
+Я пью чай.	Ich trinke Tee.
+Завтра будет солнце.	Morgen scheint die Sonne.
+## A0 | Mein Freund
+Это мой друг.	Das ist mein Freund.
+Его зовут Ива́н.	Er heißt Iwan.
+Ива́н из Москвы.	Iwan kommt aus Moskau.
+Он говорит по-русски.	Er spricht Russisch.
+Я говорю по-немецки.	Ich spreche Deutsch.
+Мы говорим медленно.	Wir sprechen langsam.
+## A0 | Farben
+Небо синее.	Der Himmel ist blau.
+Трава зелёная.	Das Gras ist grün.
+Солнце жёлтое.	Die Sonne ist gelb.
+Снег белый, ночь чёрная.	Der Schnee ist weiß, die Nacht ist schwarz.
+Мой любимый цвет красный.	Meine Lieblingsfarbe ist Rot.
+А твой?	Und deine?
+## A0 | Das Wochenende
+Сегодня суббота.	Heute ist Samstag.
+Я не работаю.	Ich arbeite nicht.
+Я гуляю в парке.	Ich gehe im Park spazieren.
+Пото́м я читаю книгу.	Dann lese ich ein Buch.
+Вечером я смотрю фильм.	Am Abend schaue ich einen Film.
+Я люблю выходные!	Ich liebe das Wochenende!
