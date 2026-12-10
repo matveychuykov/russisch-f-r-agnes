@@ -325,13 +325,13 @@
 Там стол, стул и кровать.	Dort sind ein Tisch, ein Sessel und ein Bett.
 Окно большое.	Das Fenster ist groß.
 Мне тут хорошо.	Mir geht es hier gut.
-## A0 | Meine Katze
-У меня есть кошка.	Ich habe eine Katze.
-Её зовут Фа́йне.	Sie heißt Feine.
-Фа́йне маленькая и чёрная.	Feine ist klein und schwarz.
-Она любит молоко.	Sie mag Milch.
-Днём она спит.	Am Tag schläft sie.
-Ночью она играет.	In der Nacht spielt sie.
+## A0 | Mein Kater
+У меня есть кот.	Ich habe einen Kater.
+Его зовут Фа́йне.	Er heißt Feine.
+Фа́йне маленький и чёрный.	Feine ist klein und schwarz.
+Он любит молоко.	Er mag Milch.
+Днём он спит.	Am Tag schläft er.
+Ночью он играет.	In der Nacht spielt er.
 ## A0 | Am Morgen
 Утро. Я дома.	Morgen. Ich bin zu Hause.
 Я пью кофе.	Ich trinke Kaffee.
