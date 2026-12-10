@@ -175,6 +175,7 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .aic button[disabled]{opacity:.6}
 .dkb{display:flex;gap:10px;margin-top:14px}.dkgo{flex:1;border:0;border-radius:16px;padding:15px;font:inherit;font-weight:700;font-size:17px;background:var(--acc);color:#fff;cursor:pointer}.dkgo.sec{background:none;color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
 .dkt{min-height:64px;white-space:pre-wrap;font-size:20px}.dkin{width:100%;font:inherit;font-size:19px;resize:vertical;box-sizing:border-box}.dkres{background:var(--bg);border-radius:16px;padding:14px 16px;margin:6px 0 14px}.dkyou{color:var(--mut);margin:0 0 8px}.dkref{font-size:20px;line-height:1.5;margin:0 0 6px}.dk2{color:#2b8a3e}.dk1{color:#b7791f;background:#fff3bf;border-radius:4px}.dk0{color:#e03131;text-decoration:underline wavy;text-underline-offset:4px}
+.odd{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opt.oddi{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:16px 8px}.oddi i{font-style:normal;font-size:40px;line-height:1}.oddi .ow{font-size:19px;font-weight:700}.oddi small{font-size:13px;color:var(--mut);font-weight:500}
 .aiwd{margin:6px 0 4px}.aiwt{font-size:15px;line-height:1.55;background:color-mix(in srgb,#7b2ff7 6%,var(--bg));border-radius:14px;padding:12px 14px}.aiq{font-weight:700;font-size:15px;margin:12px 0 6px}
 .aiwhy{margin-top:10px;border:0;background:color-mix(in srgb,var(--bad) 12%,var(--bg));color:var(--ink);font-weight:700;font-size:15px;border-radius:12px;padding:10px 14px;min-height:44px}.aiwhy[disabled]{opacity:.7}.aiw{font-size:15px;line-height:1.5;margin-top:8px}.aiw:empty{display:none}.rmine{margin:4px 0 12px;font-size:15px;color:var(--mut)}.rmine b{color:var(--acc)}
 #gvc{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
@@ -649,7 +650,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='a56d744f';
+const PV='0e7b0075';
 const DV='c5046879';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -2092,6 +2093,15 @@ const slowFor=l=>(l=l.src?{id:l.src}:l,!/^(g-|w-|saved|err)/.test(l.id)||/^g-(A1
 // an unfinished lesson is kept per id (S.runs) and continues where it was left, also after closing the app
 const keepRun=()=>{S.runs[lesson.id]={Q:Q.map(q=>({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,neu:q.neu,src:q.src,form:q.form})),qi,hp,good,at:Date.now()};
  const ids=Object.keys(S.runs).sort((a,b)=>S.runs[b].at-S.runs[a].at);ids.slice(15).forEach(k=>delete S.runs[k]);save()};
+// ---- „Was passt nicht?“: three words of one group, one from another family, each with a small picture ----
+const ODD=/*ODD*/[["food","Obst",[["я́блоко","🍎","Apfel"],["гру́ша","🍐","Birne"],["бана́н","🍌","Banane"],["апельси́н","🍊","Orange"],["лимо́н","🍋","Zitrone"],["виногра́д","🍇","Weintrauben"],["клубни́ка","🍓","Erdbeere"],["ви́шня","🍒","Kirsche"],["арбу́з","🍉","Wassermelone"]]],["food","Gemüse",[["помидо́р","🍅","Tomate"],["огуре́ц","🥒","Gurke"],["морко́вь","🥕","Karotte"],["карто́шка","🥔","Kartoffel"],["лук","🧅","Zwiebel"],["капу́ста","🥬","Kraut"],["пе́рец","🫑","Paprika"],["чесно́к","🧄","Knoblauch"],["кукуру́за","🌽","Mais"]]],["food","Getränke",[["вода́","💧","Wasser"],["чай","🍵","Tee"],["ко́фе","☕","Kaffee"],["сок","🧃","Saft"],["молоко́","🥛","Milch"],["вино́","🍷","Wein"],["пи́во","🍺","Bier"]]],["food","Essen",[["хлеб","🍞","Brot"],["сыр","🧀","Käse"],["суп","🍲","Suppe"],["яйцо́","🥚","Ei"],["мя́со","🥩","Fleisch"],["ры́ба","🐟","Fisch"],["торт","🎂","Torte"],["пи́цца","🍕","Pizza"],["ма́сло","🧈","Butter"]]],["animal","Haustiere",[["ко́шка","🐈","Katze"],["соба́ка","🐕","Hund"],["попуга́й","🦜","Papagei"],["хомя́к","🐹","Hamster"],["кро́лик","🐇","Hase"]]],["animal","Bauernhof",[["коро́ва","🐄","Kuh"],["ло́шадь","🐎","Pferd"],["свинья́","🐖","Schwein"],["ку́рица","🐔","Huhn"],["коза́","🐐","Ziege"],["овца́","🐑","Schaf"],["у́тка","🦆","Ente"]]],["animal","Wildtiere",[["медве́дь","🐻","Bär"],["волк","🐺","Wolf"],["лиса","🦊","Fuchs"],["тигр","🐅","Tiger"],["слон","🐘","Elefant"],["обезья́на","🐒","Affe"],["жира́ф","🦒","Giraffe"],["лев","🦁","Löwe"]]],["thing","Kleidung",[["руба́шка","👔","Hemd"],["пла́тье","👗","Kleid"],["ку́ртка","🧥","Jacke"],["ша́пка","🧢","Mütze"],["носки","🧦","Socken"],["шарф","🧣","Schal"],["джи́нсы","👖","Jeans"],["перча́тки","🧤","Handschuhe"]]],["thing","Möbel",[["стул","🪑","Stuhl"],["крова́ть","🛏️","Bett"],["дива́н","🛋️","Sofa"],["шкаф","🗄️","Kasten"],["полка","📚","Regal"]]],["thing","Küche",[["таре́лка","🍽️","Teller"],["ло́жка","🥄","Löffel"],["вилка","🍴","Gabel"],["нож","🔪","Messer"],["ча́шка","☕","Tasse"],["кастрю́ля","🍲","Topf"],["сковоро́дка","🍳","Pfanne"]]],["thing","Schule",[["ру́чка","🖊️","Kuli"],["каранда́ш","✏️","Bleistift"],["тетра́дь","📓","Heft"],["кни́га","📕","Buch"],["рюкза́к","🎒","Rucksack"],["лине́йка","📏","Lineal"],["но́жницы","✂️","Schere"]]],["thing","Technik",[["телефо́н","📱","Handy"],["компью́тер","💻","Computer"],["телеви́зор","📺","Fernseher"],["фотоаппара́т","📷","Fotoapparat"],["нау́шники","🎧","Kopfhörer"],["часы́","⌚","Uhr"]]],["move","Verkehrsmittel",[["маши́на","🚗","Auto"],["авто́бус","🚌","Bus"],["по́езд","🚆","Zug"],["самолёт","✈️","Flugzeug"],["велосипе́д","🚲","Fahrrad"],["трамва́й","🚋","Straßenbahn"],["метро́","🚇","U-Bahn"],["такси́","🚕","Taxi"],["кора́бль","🚢","Schiff"]]],["people","Familie",[["ма́ма","👩","Mama"],["па́па","👨","Papa"],["брат","👦","Bruder"],["сестра́","👧","Schwester"],["ба́бушка","👵","Oma"],["де́душка","👴","Opa"],["сын","👶","Sohn"],["дочь","👱‍♀️","Tochter"]]],["people","Berufe",[["врач","👨‍⚕️","Arzt"],["учи́тель","👨‍🏫","Lehrer"],["по́вар","👨‍🍳","Koch"],["полице́йский","👮","Polizist"],["пожа́рный","👨‍🚒","Feuerwehrmann"],["води́тель","🚗","Fahrer"],["программи́ст","👨‍💻","Programmierer"],["певи́ца","🎤","Sängerin"]]],["body","Körper",[["голова́","🗣️","Kopf"],["рука́","✋","Hand"],["нога́","🦵","Bein"],["глаз","👁️","Auge"],["у́хо","👂","Ohr"],["нос","👃","Nase"],["рот","👄","Mund"],["зуб","🦷","Zahn"]]],["nature","Wetter",[["со́лнце","☀️","Sonne"],["дождь","🌧️","Regen"],["снег","❄️","Schnee"],["ве́тер","💨","Wind"],["о́блако","☁️","Wolke"],["гроза́","⛈️","Gewitter"],["тума́н","🌫️","Nebel"],["ра́дуга","🌈","Regenbogen"]]],["nature","Natur",[["де́рево","🌳","Baum"],["цвето́к","🌸","Blume"],["гора́","⛰️","Berg"],["мо́ре","🌊","Meer"],["река́","🏞️","Fluss"],["лес","🌲","Wald"],["о́зеро","⛵","See"],["трава́","🌿","Gras"]]],["place","Orte in der Stadt",[["магази́н","🏪","Geschäft"],["апте́ка","💊","Apotheke"],["больни́ца","🏥","Krankenhaus"],["шко́ла","🏫","Schule"],["банк","🏦","Bank"],["вокза́л","🚉","Bahnhof"],["кафе́","☕","Café"],["музе́й","🏛️","Museum"],["це́рковь","⛪","Kirche"]]],["time","Wochentage",[["понеде́льник","📅","Montag"],["вто́рник","📅","Dienstag"],["среда́","📅","Mittwoch"],["четве́рг","📅","Donnerstag"],["пя́тница","📅","Freitag"],["суббо́та","📅","Samstag"],["воскресе́нье","📅","Sonntag"]]],["time","Jahreszeiten",[["зима́","⛄","Winter"],["весна́","🌷","Frühling"],["ле́то","🏖️","Sommer"],["о́сень","🍂","Herbst"]]],["color","Farben",[["кра́сный","🟥","rot"],["си́ний","🟦","blau"],["зелёный","🟩","grün"],["жёлтый","🟨","gelb"],["чёрный","⬛","schwarz"],["бе́лый","⬜","weiß"],["ора́нжевый","🟧","orange"],["фиоле́товый","🟪","lila"]]],["num","Zahlen",[["оди́н","1️⃣","eins"],["два","2️⃣","zwei"],["три","3️⃣","drei"],["четы́ре","4️⃣","vier"],["пять","5️⃣","fünf"],["шесть","6️⃣","sechs"],["семь","7️⃣","sieben"],["де́сять","🔟","zehn"]]],["feel","Gefühle",[["ра́дость","😊","Freude"],["грусть","😢","Traurigkeit"],["страх","😨","Angst"],["злость","😠","Wut"],["любо́вь","❤️","Liebe"],["удивле́ние","😲","Staunen"]]],["hobby","Sport",[["футбо́л","⚽","Fußball"],["те́ннис","🎾","Tennis"],["хокке́й","🏒","Eishockey"],["пла́вание","🏊","Schwimmen"],["лы́жи","⛷️","Schifahren"],["бокс","🥊","Boxen"],["баскетбо́л","🏀","Basketball"]]],["hobby","Musikinstrumente",[["гита́ра","🎸","Gitarre"],["пиани́но","🎹","Klavier"],["скри́пка","🎻","Geige"],["бараба́н","🥁","Trommel"],["труба́","🎺","Trompete"],["саксофо́н","🎷","Saxofon"]]],["verb","Bewegung (Verben)",[["идти́","🚶","gehen"],["бежа́ть","🏃","laufen"],["е́хать","🚗","fahren"],["лете́ть","✈️","fliegen"],["плыть","🏊","schwimmen"],["пры́гать","🤸","springen"]]],["verb2","Essen & Trinken (Verben)",[["есть","🍽️","essen"],["пить","🥤","trinken"],["гото́вить","🍳","kochen"],["за́втракать","🥐","frühstücken"],["ужинать","🍝","zu Abend essen"]]],["verb3","Sprechen (Verben)",[["говори́ть","🗣️","sprechen"],["сказа́ть","💬","sagen"],["спра́шивать","❓","fragen"],["отвеча́ть","💡","antworten"],["крича́ть","📢","schreien"],["шепта́ть","🤫","flüstern"]]]]/*ODD*/;
+function oddQ(words){ // words: Russian words of the lesson; a group containing one of them is preferred
+ const has=new Set(words.map(w=>n2(w))),mine=ODD.filter(g=>g[2].some(x=>has.has(n2(x[0]))));
+ const g=pick(mine.length?mine:ODD),other=pick(ODD.filter(x=>x[0]!==g[0])),odd=pick(other[2]);
+ const three=shuf(g[2].filter(x=>has.has(n2(x[0])))).concat(shuf(g[2].filter(x=>!has.has(n2(x[0]))))).slice(0,3);
+ const why=`${odd[2]} – gehört zu „${other[1]}“, die anderen sind ${g[1]}.`;
+ return {t:'odd',g:[[...three,odd],odd[0]],p:[odd[0],'',why,'']};
+}
 function start(gi,custom){
  gi0=gi;lesson=custom||L[gi];const it=lesson.items;rate=slowFor(lesson)?.65:.85;
  const run=S.runs[lesson.id];
@@ -2099,7 +2109,8 @@ function start(gi,custom){
  const first=custom?[]:it.map(p=>({t:'ru2de',p,neu:true}));
  const second=shuf(it).map(p=>({t:pick(lesson.noType?['ru2de','de2ru','hear']:p[0].includes(' ')?['de2ru','hear','build','type']:['de2ru','hear','type','type']),p}));
  const gram=(lesson.g||[]).map(g=>({t:'gap',g,p:[g[0].replace('_',g[1]),'',g[3],g[4]]}));
- Q=[...first,...(lesson.lead||[]),...shuf([...second,...gram,...(lesson.extra||[])])]; qi=0;hp=5;good=0; // lead: fixed opening questions
+ const odd=!custom||lesson.id.startsWith('saved-')?[oddQ((lesson.u.p||[]).concat(it).map(p=>p[0]))]:[];
+ Q=[...first,...(lesson.lead||[]),...shuf([...second,...gram,...odd,...(lesson.extra||[])])]; qi=0;hp=5;good=0; // lead: fixed opening questions
  ov.style.setProperty('--lc',lesson.u.c);ov.hidden=false;document.body.style.overflow='hidden';show();
 }
 function close(){rate=.85;ov.hidden=true;document.body.style.overflow='';speechSynthesis?.cancel?.();renderHome();renderGram();renderSaved()}
@@ -2125,6 +2136,9 @@ function show(){
  }else if(q.t==='gap'){
   q.o=shuf([q.g[1],...q.g[2]]);
   h=`<p class="k">${q.form?'Welche Form passt?':'Ergänze den Satz'}</p><div class="gs">${esc(q.g[0]).replace('_','<span class="blank">&nbsp;</span>')}</div><div class="gde">${esc(q.g[3])}</div>${q.g[5]?`<div class="ghint">Wort: ${esc(q.g[5])}</div>`:''}<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span>${i+1}</span><div>${esc(o)}</div></button>`).join('')}</div>`;
+ }else if(q.t==='odd'){
+  q.o=shuf(q.g[0]);
+  h=`<p class="k">Was passt nicht dazu?</p><div class="odd">${q.o.map((o,i)=>`<button class="opt oddi" data-i="${i}"><i>${o[1]}</i><div class="ow">${esc(o[0])}</div></button>`).join('')}</div>`;
  }else if(q.t==='type'){
   q.v='';
   h=`<p class="k">Schreib es auf Russisch</p><div class="de">${q.p[2]}</div>${typeBox()}`;
@@ -2201,7 +2215,7 @@ function rxHtml(q,ok){
  return (w?.t?`<p class="why"><b>Warum?</b> ${w.t}</p>`:'')+(key?`<details class="rx"${nw||!ok?' open':''}><summary>${nw?'Neue Regel':'Regel'}: ${RX[key][0]}</summary>${RX[key][1]}</details>`:'');
 }
 // ---- mistakes: S.err[topic id] keeps the questions answered wrong, S.errw[word form] marks the word in the dictionary ----
-const errWord=q=>{if(q.g&&/^[А-ЯЁ]/.test(q.g[1]||'')&&!q.g[0].trim().startsWith('_'))return ''; // names like Вене: no dictionary mark
+const errWord=q=>{if(q.t==='odd')return '';if(q.g&&/^[А-ЯЁ]/.test(q.g[1]||'')&&!q.g[0].trim().startsWith('_'))return ''; // names like Вене: no dictionary mark
  const n=nk(q.g?q.g[1]||'':q.p[0].trim().includes(' ')?'':q.p[0]).replace(/[^а-я-]/g,'');return n.length>1?n:''};
 const qkey=q=>q.t+'|'+q.p[0];
 async function fxRanks(n){await fxLoad(n.codePointAt(0));return FXC[n.codePointAt(0)]?.get(n)||[]}
@@ -2225,7 +2239,8 @@ let aiPrBusy=false,aiPrErr='';
 async function aiPractice(){
  if(aiPrBusy)return;
  if(!AU){aiPrErr='Bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.';return renderSaved()}
- const qs=Object.values(S.err).sort((a,b)=>b.at-a.at).flatMap(e=>e.qs.slice(-4).reverse()).slice(0,10);
+ const qs=Object.values(S.err).sort((a,b)=>b.at-a.at).flatMap(e=>e.qs.filter(q=>q.t!=='odd').slice(-4).reverse()).slice(0,10);
+ if(!qs.length){aiPrErr='Dafür braucht die KI Fehler aus Übungen mit Sätzen oder Lücken.';return renderSaved()}
  const errors=qs.map(q=>({task:q.g?'Lücke füllen: '+q.g[0]:'Übersetze: '+q.p[2],correct:q.g?q.g[1]:q.p[0],rule:q.g?.[4]||q.p[3]||''}));
  aiPrBusy=true;aiPrErr='';renderSaved();
  try{const t=await token();const r=await fetch(KI,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({mode:'practice',errors})});
@@ -2248,13 +2263,14 @@ function check(){
  const q=Q[qi];let ok,typo=false;if($('#tin'))$('#tin').readOnly=true;
  if(q.t==='type'){const a=n2(q.v),b=n2(q.p[0]);ok=a===b;if(!ok&&b.length>4&&lev(a,b)<=1)ok=typo=true}
  else if(q.t==='gapt'){ok=n2(q.v)===n2(q.ans);const bl=ex.querySelector('.blank');if(bl){bl.textContent=q.ans;bl.classList.add('fill')}} // endings count letter by letter: no typo tolerance
+ else if(q.t==='odd'){ok=q.o[picked][0]===q.g[1];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');x.insertAdjacentHTML('beforeend',`<small>${esc(q.o[i][2])}</small>`);if(q.o[i][0]===q.g[1])x.classList.add('right');else if(i===picked)x.classList.add('wrong')})}
  else if(q.t==='build'){const a=n2(q.sel.map(t=>t.t).join(' '));ok=(q.alt||[q.p[0]]).some(x=>n2(x)===a)}
  else if(q.t==='gap'){ok=q.o[picked]===q.g[1];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');if(q.o[i]===q.g[1])x.classList.add('right');else if(i===picked)x.classList.add('wrong')});const bl=ex.querySelector('.blank');if(bl){bl.textContent=q.g[1];bl.classList.add('fill')}}
  else{ok=q.o[picked][q.f]===q.p[q.f];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');if(q.o[i][q.f]===q.p[q.f])x.classList.add('right');else if(i===picked)x.classList.add('wrong')})}
  if(!ok)lastWrong={ // for „Warum?“ (AI explanation)
-  task:q.t==='gap'||q.t==='gapt'?'Lücke füllen: '+q.g[0]:q.t==='type'||q.t==='build'?'Übersetze ins Russische: '+q.p[2]:q.t==='ru2de'?'Was bedeutet: '+q.p[0]:q.t==='hear'?'Hörverstehen, gehört: '+q.p[0]:'Wie sagt man auf Russisch: '+q.p[2],
-  given:q.t==='type'||q.t==='gapt'?q.v:q.t==='build'?q.sel.map(t=>t.t).join(' '):q.t==='gap'?q.o[picked]:q.o[picked]?.[q.f],
-  correct:q.t==='gap'?q.g[1]:q.t==='gapt'?q.ans:q.f===2?q.p[2]:q.p[0],full:q.p[0],de:q.p[2],rule:q.p[3]||q.g?.[4]||''};
+  task:q.t==='odd'?'Welches Wort passt nicht: '+q.g[0].map(x=>x[0]).join(', '):q.t==='gap'||q.t==='gapt'?'Lücke füllen: '+q.g[0]:q.t==='type'||q.t==='build'?'Übersetze ins Russische: '+q.p[2]:q.t==='ru2de'?'Was bedeutet: '+q.p[0]:q.t==='hear'?'Hörverstehen, gehört: '+q.p[0]:'Wie sagt man auf Russisch: '+q.p[2],
+  given:q.t==='odd'?q.o[picked][0]:q.t==='type'||q.t==='gapt'?q.v:q.t==='build'?q.sel.map(t=>t.t).join(' '):q.t==='gap'?q.o[picked]:q.o[picked]?.[q.f],
+  correct:q.t==='odd'?q.g[1]:q.t==='gap'?q.g[1]:q.t==='gapt'?q.ans:q.f===2?q.p[2]:q.p[0],full:q.p[0],de:q.p[2],rule:q.p[3]||q.g?.[4]||''};
  if(ok){if(q.src)clearErr(q)}else recordErr(q,q.src||lesson.src||lesson.id);
  if(ok)good++;else{hp--;hpEl.textContent=hp;Q.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,src:q.src,form:q.form})} // wrong ones come back at the end
  ft.className=ok?'ok':'bad';
