@@ -1,0 +1,173 @@
+"""Cuts the Gemini picture sheets into single pictures for the site (img/…webp).
+The light background becomes transparent; sheets are split by finding the separate objects (row by row, left to right).
+Usage: python3 tools/cut.py <folder with the sheets> <site folder>"""
+import json, os, sys
+import cv2
+import numpy as np
+
+SRC, SITE = sys.argv[1], sys.argv[2]
+OUT = os.path.join(SITE, 'img')
+os.makedirs(OUT, exist_ok=True)
+
+
+def load(name):
+    for ext in ('.jpg', '.png', '.jpeg'):
+        p = os.path.join(SRC, name + ext)
+        if os.path.exists(p):
+            return cv2.imread(p)
+    raise FileNotFoundError(name)
+
+
+def background(img, islands=True, grid_lines=False):
+    """Mask of the background: everything reachable from the border without crossing an edge (object outlines stop it, even white on light grey)."""
+    h, w = img.shape[:2]
+    work = img.copy()
+    gray = cv2.cvtColor(work, cv2.COLOR_BGR2GRAY)
+    # grid lines (some sheets have them): paint them like the background so they are no barrier
+    dark = (gray < 200).astype(np.uint8)
+    lines = cv2.morphologyEx(dark, cv2.MORPH_OPEN, np.ones((1, w // 4), np.uint8)) | cv2.morphologyEx(dark, cv2.MORPH_OPEN, np.ones((h // 4, 1), np.uint8))
+    lines = cv2.dilate(lines, np.ones((5, 5), np.uint8))
+    if not grid_lines: lines[:] = 0
+    work[lines > 0] = 250
+    blur = cv2.GaussianBlur(work, (5, 5), 0)
+    edges = cv2.Canny(cv2.cvtColor(blur, cv2.COLOR_BGR2GRAY), 8, 24)
+    ref = np.median(np.concatenate([blur[0], blur[-1], blur[:, 0], blur[:, -1]]), axis=0)
+    colour = np.abs(blur.astype(int) - ref).max(axis=2) > 28  # clearly not background colour
+    barrier = cv2.dilate(edges, np.ones((3, 3), np.uint8)) > 0
+    barrier = cv2.morphologyEx((barrier | colour).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)) > 0
+    n, lab = cv2.connectedComponents((~barrier).astype(np.uint8), connectivity=4)
+    border = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]])))
+    bg = np.isin(lab, [k for k in border if k != 0]) & ~barrier
+    # enclosed light islands (between legs, inside handles) of background colour
+    near = np.abs(blur.astype(int) - ref).max(axis=2) < 8
+    for k in range(1, n if islands else 1):
+        if k not in border:
+            m = lab == k
+            c = m.sum()
+            if c > 300 and near[m].mean() > 0.97:
+                bg |= m
+    # give the background back the thin band the barrier took, where it really is background colour
+    band = cv2.dilate(bg.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+    bg |= band & near & ~colour
+    return bg
+
+
+def objects(img, expected, merge=25, islands=True):
+    bg = background(img, islands)
+    fg = (~bg).astype(np.uint8)
+    fg = cv2.morphologyEx(fg, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    big = cv2.dilate(fg, np.ones((merge, merge), np.uint8))
+    n, lab, st, cen = cv2.connectedComponentsWithStats(big, 8)
+    boxes = [tuple(st[i, :4]) for i in range(1, n) if st[i, 4] > 0.15 * np.median(st[1:, 4]) and st[i, 4] > 1500]
+    boxes = [(x + merge // 2, y + merge // 2, w - merge, h - merge) for x, y, w, h in boxes]
+    # rows: sort by vertical centre, start a new row when the centre jumps by more than half a box height
+    boxes.sort(key=lambda b: b[1] + b[3] / 2)
+    rows, cur = [], []
+    for b in boxes:
+        if cur and (b[1] + b[3] / 2) - (cur[-1][1] + cur[-1][3] / 2) > 0.5 * max(c[3] for c in cur):
+            rows.append(cur); cur = []
+        cur.append(b)
+    if cur: rows.append(cur)
+    out = [b for r in rows for b in sorted(r, key=lambda b: b[0])]
+    assert len(out) == expected, f'{len(out)} statt {expected} Bilder gefunden'
+    return out, bg
+
+
+def save(img, bg, box, name, size, alpha=True, inset=0):
+    x, y, w, h = box
+    pad = 6
+    x0, y0 = max(0, x - pad + inset), max(0, y - pad + inset)
+    x1, y1 = min(img.shape[1], x + w + pad - inset), min(img.shape[0], y + h + pad - inset)
+    crop = img[y0:y1, x0:x1]
+    if alpha:
+        a = np.where(bg[y0:y1, x0:x1], 0, 255).astype(np.uint8)
+        a = cv2.GaussianBlur(cv2.erode(a, np.ones((3, 3), np.uint8)), (3, 3), 0)  # 1 px in: no white fringe on dark backgrounds  # soft edge instead of a jagged cut-out
+        crop = np.dstack([crop, a])
+    s = size / max(crop.shape[:2])
+    if s < 1:
+        crop = cv2.resize(crop, (round(crop.shape[1] * s), round(crop.shape[0] * s)), interpolation=cv2.INTER_AREA)
+    p = os.path.join(OUT, name + '.webp')
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    cv2.imwrite(p, crop, [cv2.IMWRITE_WEBP_QUALITY, 86])
+
+
+def cells(img, cols, rows, n, grid_lines=False):
+    """Sheets whose objects fall apart into pieces (snow, confetti): fixed grid, one box around everything in each cell."""
+    bg = background(img, grid_lines=grid_lines)
+    fg = cv2.morphologyEx((~bg).astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+    h, w = fg.shape; out = []
+    for i in range(n):
+        r, c = divmod(i, cols)
+        x0, x1, y0, y1 = c * w // cols, (c + 1) * w // cols, r * h // rows, (r + 1) * h // rows
+        k, lab, st, _ = cv2.connectedComponentsWithStats(fg[y0:y1, x0:x1], 8)
+        keep = [j for j in range(1, k) if st[j, 4] > 200]
+        assert keep, f'Feld {i + 1} leer'
+        xs = [st[j, 0] for j in keep]; ys = [st[j, 1] for j in keep]
+        xe = [st[j, 0] + st[j, 2] for j in keep]; ye = [st[j, 1] + st[j, 3] for j in keep]
+        out.append((x0 + min(xs), y0 + min(ys), max(xe) - min(xs), max(ye) - min(ys)))
+    return out, bg
+
+
+def sheet(src, names, size, alpha=True, inset=0, merge=25, skip=(), grid=None):
+    img = load(src)
+    if grid:
+        boxes, bg = cells(img, grid[0], grid[1], len(names) + len(skip), src == 'lernen-2')
+        boxes = [b for i, b in enumerate(boxes) if i not in skip]
+        for b, n in zip(boxes, names):
+            if n: save(img, bg, b, n, size, alpha, inset)
+        return
+    try:
+        boxes, bg = objects(img, len(names) + len(skip), merge)
+    except AssertionError as e:
+        print(src, e, file=sys.stderr); return
+    boxes = [b for i, b in enumerate(boxes) if i not in skip]
+    for b, n in zip(boxes, names):
+        if n:
+            save(img, bg, b, n, size, alpha, inset)
+
+
+PL = ['cafe', 'markt', 'bahnhof', 'datscha', 'apotheke', 'taxi', 'pc', 'arzt', 'spb', 'party', 'uni']
+HS = ['sharf', 'ochki', 'shlyapa', 'ushanka', 'valenki', 'kokoshnik', 'korona', 'alpenhut', 'dirndl', 'matryoshka', 'snegovik', 'yolka', 'chaynik', 'edelweiss', 'flagge', 'kasnudeln', 'lindwurm']
+YA = ['shapka', 'sharf', 'kurtka', 'krossovki', 'valenki', 'kruzhka', 'pled', 'naushniki', 'zaryadka', 'krem', 'shampun', 'medved']
+ACH = ['l1', 'l10', 'l30', 's3', 's7', 's30', 'x100', 'x1k', 'k10', 'k100', 'k500', 'rv10', 'g1', 'g10', 'ef', 'w1', 'w5', 'o4', 'oA', 'm10', 'm20', 'ch', 'rl', 'c200', 'd7', 'sh1', 'q1']
+ICW = [f'pin/{p}' for p in PL] + ['ui/scene', 'ui/game', 'ui/chat', 'ui/roulette', 'ui/hshop', 'ui/quest', 'ui/gift', 'ui/coins', None, 'ui/coin']
+
+def grabcut(img):
+    """Single object on a light gradient (the hen): GrabCut, started from the rough outline."""
+    rough = ~background(img, islands=False)
+    ys, xs = np.where(cv2.morphologyEx(rough.astype(np.uint8), cv2.MORPH_OPEN, np.ones((9, 9), np.uint8)) > 0)
+    x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max()
+    m = np.full(img.shape[:2], cv2.GC_BGD, np.uint8)
+    m[max(0, y0 - 30):y1 + 30, max(0, x0 - 30):x1 + 30] = cv2.GC_PR_BGD
+    m[rough] = cv2.GC_PR_FGD
+    cx, cy = (x0 + x1) // 2, (y0 + y1) // 2
+    m[cy - (y1 - y0) // 4:cy + (y1 - y0) // 4, cx - (x1 - x0) // 5:cx + (x1 - x0) // 5] = cv2.GC_FGD
+    cv2.grabCut(img, m, None, np.zeros((1, 65)), np.zeros((1, 65)), 6, cv2.GC_INIT_WITH_MASK)
+    fg = np.isin(m, (cv2.GC_FGD, cv2.GC_PR_FGD)).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(fg, 8)
+    k = 1 + np.argmax(st[1:, 4]); fg = (lab == k).astype(np.uint8)
+    fg = cv2.morphologyEx(fg, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
+    ys, xs = np.where(fg > 0)
+    return (xs.min(), ys.min(), xs.max() - xs.min(), ys.max() - ys.min()), fg == 0
+
+
+if __name__ == '__main__':
+    img = load('henne'); b, bg = grabcut(img); save(img, bg, b, 'henne', 400)
+    img = load('karte'); h = img.shape[0]; img = img[round(h * 20 / 140):round(h * 124 / 140)]  # only the city, without the empty space above and below
+    cv2.imwrite(os.path.join(OUT, 'karte.webp'), cv2.resize(img, (720, round(720 * img.shape[0] / img.shape[1])), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_WEBP_QUALITY, 82])
+    sheet('orte-1', [f'bg/{p}' for p in PL[0:4]], 760, alpha=False, grid=(2, 2))
+    sheet('orte-2', [f'bg/{p}' for p in PL[4:8]], 760, alpha=False, inset=10, grid=(2, 2))
+    sheet('orte-3', [f'bg/{p}' for p in PL[8:11]], 760, alpha=False, inset=10, grid=(2, 2))
+    sheet('personen-1', [f'ch/{p}' for p in PL[0:6]], 360, grid=(3, 2))
+    sheet('personen-2', [f'ch/{p}' for p in PL[6:11]], 360, grid=(3, 2))
+    sheet('shop-henne', [f'hs/{h}' for h in HS], 200, skip=(16,))
+    sheet('shop-yagodka', [f'ya/{y}' for y in YA], 200)
+    sheet('icons-welt', ICW, 160)
+    sheet('erfolge-1', [f'ach/{a}' for a in ACH[:14]], 140)
+    sheet('erfolge-2', [f'ach/{a}' for a in ACH[14:]], 140)
+    sheet('app', [None, 'tab/learn', 'tab/welt', 'tab/gram', 'tab/saved', 'tab/dict', 'ui/win', 'ui/lose'], 360, grid=(4, 2))
+    # „Was passt nicht?“: sheet order = tools/lernen-sheets.json (groups from index.html, without Wochentage and Zahlen)
+    keys = json.load(open(os.path.join(os.path.dirname(__file__), 'lernen-keys.json')))
+    for i, ks in enumerate(keys):
+        sheet(f'lernen-{i + 1}', [f'odd/{k}' for k in ks], 160, grid=(5, 4) if i == 1 else None)
+    print('fertig', file=sys.stderr)

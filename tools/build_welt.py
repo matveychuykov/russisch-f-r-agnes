@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import stress
 
 P = [
- dict(id='cafe', name='Café „Ёлка“', icon='☕', cost=0, lvl='A1', x=22, y=30,
+ dict(id='cafe', name='Café „Ёлка“', icon='☕', cost=0, lvl='A1', x=50, y=28,
   who='Ольга', role='Kellnerin im Café', persona='Olga, 25, freundliche Kellnerin in einem gemütlichen Café in Moskau. Sie empfiehlt gern Kuchen und plaudert über das Wetter und die Stadt.',
   scene=[
    ['Здравствуйте! Что вы будете?', 'Guten Tag! Was nehmen Sie?', [
@@ -32,7 +32,7 @@ P = [
   words=[['кофе', 'Kaffee'], ['чай', 'Tee'], ['молоко', 'Milch'], ['сахар', 'Zucker'], ['торт', 'Torte'], ['счёт', 'Rechnung'],
          ['чашка', 'Tasse'], ['вода', 'Wasser'], ['сок', 'Saft'], ['меню', 'Speisekarte'], ['вкусный', 'lecker'], ['официантка', 'Kellnerin'],
          ['пирожное', 'Törtchen'], ['ложка', 'Löffel'], ['салфетка', 'Serviette'], ['стакан', 'Glas'], ['завтрак', 'Frühstück'], ['обед', 'Mittagessen'], ['булочка', 'Semmel'], ['мороженое', 'Eis'], ['лимон', 'Zitrone'], ['горячий', 'heiß'], ['холодный', 'kalt'], ['сладкий', 'süß']]),
- dict(id='markt', name='Markt', icon='🥕', cost=0, lvl='A1', x=70, y=24,
+ dict(id='markt', name='Markt', icon='🥕', cost=0, lvl='A1', x=36, y=46,
   who='Тётя Галя', role='Marktfrau', persona='Tante Galja, 60, laute und herzliche Marktfrau, verkauft Gemüse, Obst und Honig vom eigenen Garten. Sie lobt ihre Ware übertrieben und nennt alle „девушка“ oder „дорогая“.',
   scene=[
    ['Девушка, подходи́те! Помидоры свежие!', 'Junge Frau, kommen Sie! Frische Tomaten!', [
@@ -58,7 +58,7 @@ P = [
   words=[['рынок', 'Markt'], ['помидор', 'Tomate'], ['огурец', 'Gurke'], ['яблоко', 'Apfel'], ['мёд', 'Honig'], ['картошка', 'Kartoffeln'],
          ['килограмм', 'Kilo'], ['дорого', 'teuer'], ['дёшево', 'billig'], ['пакет', 'Sackerl'], ['сумка', 'Tasche'], ['свежий', 'frisch'],
          ['груша', 'Birne'], ['лук', 'Zwiebel'], ['морковь', 'Karotte'], ['капуста', 'Kraut'], ['ягода', 'Beere'], ['клубника', 'Erdbeere'], ['виноград', 'Weintrauben'], ['яйцо', 'Ei'], ['сыр', 'Käse'], ['хлеб', 'Brot'], ['рыба', 'Fisch'], ['продавец', 'Verkäufer']]),
- dict(id='bahnhof', name='Bahnhof', icon='🚉', cost=20, lvl='A2', x=48, y=52,
+ dict(id='bahnhof', name='Bahnhof', icon='🚉', cost=20, lvl='A2', x=62, y=42,
   who='Кассир', role='Mann an der Bahnhofskassa', persona='Ein etwas müder, aber korrekter Kassier am Leningrader Bahnhof in Moskau. Er verkauft Zugtickets, fragt nach Datum, Platz und Pass und erklärt Abfahrtszeiten.',
   scene=[
    ['Следующий! Куда едете?', 'Der Nächste! Wohin fahren Sie?', [
@@ -84,7 +84,7 @@ P = [
   words=[['вокзал', 'Bahnhof'], ['поезд', 'Zug'], ['билет', 'Ticket'], ['касса', 'Kassa'], ['место', 'Platz'], ['окно', 'Fenster'],
          ['туда', 'hin'], ['обратно', 'zurück'], ['паспорт', 'Pass'], ['вагон', 'Waggon'], ['платформа', 'Bahnsteig'], ['расписание', 'Fahrplan'],
          ['отправление', 'Abfahrt'], ['прибытие', 'Ankunft'], ['пассажир', 'Fahrgast'], ['чемодан', 'Koffer'], ['опоздание', 'Verspätung'], ['купе́', 'Abteil'], ['проводник', 'Schaffner'], ['остановка', 'Haltestelle'], ['рюкзак', 'Rucksack'], ['туалет', 'Toilette'], ['электричка', 'Regionalzug'], ['по́лка', 'Liegeplatz']]),
- dict(id='datscha', name='Datscha bei Oma', icon='🏡', cost=40, lvl='A2', x=16, y=68,
+ dict(id='datscha', name='Datscha bei Oma', icon='🏡', cost=40, lvl='A2', x=14, y=60,
   who='Бабушка Нина', role='Oma auf der Datscha', persona='Oma Nina, 78, lebt im Sommer auf ihrer Datscha. Sie will alle füttern, fragt neugierig nach Uni, Freund und Hochzeit, erzählt von ihrem Garten und ihren Gurken.',
   scene=[
    ['Ой, вну́ченька приехала! Проходи, проходи! Голодная?', 'Oh, mein Enkelkind ist da! Komm rein! Hast du Hunger?', [
@@ -110,7 +110,7 @@ P = [
   words=[['бабушка', 'Oma'], ['дача', 'Datscha'], ['сад', 'Garten'], ['борщ', 'Borschtsch'], ['пельмени', 'Pelmeni'], ['варенье', 'Marmelade'],
          ['огород', 'Gemüsegarten'], ['банка', 'Glas'], ['голодный', 'hungrig'], ['вну́чка', 'Enkelin'], ['пирог', 'Kuchen'], ['баня', 'Sauna'],
          ['дрова', 'Brennholz'], ['грядка', 'Beet'], ['лопата', 'Schaufel'], ['ведро', 'Kübel'], ['цветы', 'Blumen'], ['малина', 'Himbeere'], ['самовар', 'Samowar'], ['печка', 'Ofen'], ['колодец', 'Brunnen'], ['комар', 'Gelse'], ['гамак', 'Hängematte'], ['крыльцо', 'Vortreppe']]),
- dict(id='apotheke', name='Apotheke', icon='💊', cost=80, lvl='B1', x=78, y=60,
+ dict(id='apotheke', name='Apotheke', icon='💊', cost=80, lvl='B1', x=79, y=52,
   who='Фармацевт', role='Apothekerin', persona='Eine ruhige, kompetente Apothekerin in Sankt Petersburg. Sie fragt nach Symptomen, empfiehlt Mittel, erklärt die Einnahme und schickt bei Bedarf zum Arzt.',
   scene=[
    ['Добрый день. Чем могу помочь?', 'Guten Tag. Wie kann ich helfen?', [
@@ -136,7 +136,7 @@ P = [
   words=[['аптека', 'Apotheke'], ['горло', 'Hals'], ['голова', 'Kopf'], ['таблетка', 'Tablette'], ['лекарство', 'Medikament'], ['температура', 'Fieber'],
          ['врач', 'Arzt'], ['рецепт', 'Rezept'], ['болеть', 'weh tun'], ['кашель', 'Husten'], ['насморк', 'Schnupfen'], ['здоровый', 'gesund'],
          ['витамины', 'Vitamine'], ['мазь', 'Salbe'], ['капли', 'Tropfen'], ['пластырь', 'Pflaster'], ['градусник', 'Fieberthermometer'], ['аллергия', 'Allergie'], ['живот', 'Bauch'], ['зуб', 'Zahn'], ['спина', 'Rücken'], ['простуда', 'Erkältung'], ['укол', 'Spritze'], ['больница', 'Krankenhaus']]),
- dict(id='taxi', name='Taxi in Moskau', icon='🚕', cost=100, lvl='B1', x=52, y=84,
+ dict(id='taxi', name='Taxi in Moskau', icon='🚕', cost=100, lvl='B1', x=55, y=59,
   who='Гена', role='Taxifahrer in Moskau', persona='Gena, 50, gesprächiger Moskauer Taxifahrer. Er schimpft über Staus, erzählt Anekdoten über Moskau, fragt Fahrgäste aus und gibt ungefragt Tipps für Sehenswürdigkeiten und Essen.',
   scene=[
    ['Добрый вечер! Куда едем?', 'Guten Abend! Wohin fahren wir?', [
@@ -162,7 +162,7 @@ P = [
   words=[['такси', 'Taxi'], ['водитель', 'Fahrer'], ['улица', 'Straße'], ['площадь', 'Platz'], ['пробка', 'Stau'], ['направо', 'rechts'],
          ['налево', 'links'], ['прямо', 'geradeaus'], ['быстро', 'schnell'], ['медленно', 'langsam'], ['остановиться', 'anhalten'], ['сдача', 'Wechselgeld'],
          ['светофор', 'Ampel'], ['перекрёсток', 'Kreuzung'], ['мост', 'Brücke'], ['набережная', 'Kai'], ['аэропорт', 'Flughafen'], ['гостиница', 'Hotel'], ['адрес', 'Adresse'], ['ремень', 'Gurt'], ['багажник', 'Kofferraum'], ['поворот', 'Abzweigung'], ['метро', 'U-Bahn'], ['тротуар', 'Gehsteig']]),
- dict(id='pc', name='Computer', icon='💻', cost=60, lvl='A2', x=86, y=82, kind='shop',
+ dict(id='pc', name='Computer', icon='💻', cost=60, lvl='A2', x=80, y=10, kind='shop',
   who='Али́са', role='Kundenservice des Online-Shops „Ягодка“', persona='Alisa, Mitarbeiterin im Kundenservice des Online-Marktplatzes „Ягодка“. Sie hilft höflich (mit вы) bei Bestellungen, Lieferung, Abholpunkten, Rückgabe, Größen und Zahlungen und fragt nach der Bestellnummer.',
   scene=[['Здра́вствуйте! Служба поддержки «Ягодки». Чем могу помочь?', 'Guten Tag! Kundenservice von „Ягодка“. Wie kann ich helfen?', []]],
   words=[['корзина', 'Warenkorb'], ['заказ', 'Bestellung'], ['доставка', 'Lieferung'], ['оплата', 'Bezahlung'], ['цена', 'Preis'], ['скидка', 'Rabatt'],
@@ -196,7 +196,7 @@ P = [
     dict(de='Schenk einem Kind einen braunen Kuscheltier-Bären und dazu eine Handcreme für die Mama. Abholpunkt ул. Пушкина, online mit Karte bezahlen.',
          item='medved', color='кори́чневый', size='', qty=1, extra='krem', deliv='pvz', pvz=2, pay='card')])),
 
- dict(id='arzt', name='Arzt', icon='🩺', cost=90, lvl='B1', x=84, y=106,
+ dict(id='arzt', name='Arzt', icon='🩺', cost=90, lvl='B1', x=85, y=75,
   who='До́ктор Ивано́в', role='Hausarzt in der Poliklinik', persona='Doktor Iwanow, 55, ruhiger, freundlicher Hausarzt in einer Moskauer Poliklinik. Er siezt immer, fragt genau nach Beschwerden und Fieber und empfiehlt gern Tee mit Honig und Bettruhe.',
   scene=[
    ['Здравствуйте, проходите, садитесь. На что жалуетесь?', 'Guten Tag, kommen Sie herein, setzen Sie sich. Was fehlt Ihnen?', [
@@ -223,7 +223,7 @@ P = [
          ['голова', 'Kopf'], ['живот', 'Bauch'], ['спина', 'Rücken'], ['кашель', 'Husten'], ['насморк', 'Schnupfen'], ['простуда', 'Erkältung'],
          ['болеть', 'wehtun'], ['здоровый', 'gesund'], ['больной', 'krank'], ['укол', 'Spritze'], ['таблетка', 'Tablette'], ['медсестра', 'Krankenschwester'],
          ['приём', 'Sprechstunde'], ['давление', 'Blutdruck'], ['сердце', 'Herz'], ['аллергия', 'Allergie'], ['зуб', 'Zahn'], ['больничный', 'Krankenstand']]),
- dict(id='spb', name='Petersburg', icon='🌉', cost=150, lvl='B2', x=80, y=129,
+ dict(id='spb', name='Petersburg', icon='🌉', cost=150, lvl='B2', x=60, y=79,
   who='Арка́дий Петро́вич', role='Stadtführer in Sankt Petersburg', persona='Arkadij Petrowitsch, 65, belesener Stadtführer in Sankt Petersburg. Erzählt gern von Peter dem Großen, den weißen Nächten, den Brücken über die Newa und der Eremitage, spricht etwas gehoben und siezt.',
   scene=[
    ['Добро пожаловать в Санкт-Петербург! Вы здесь впервые?', 'Willkommen in Sankt Petersburg! Sind Sie zum ersten Mal hier?', [
@@ -250,7 +250,7 @@ P = [
          ['памятник', 'Denkmal'], ['экскурсия', 'Führung'], ['экскурсовод', 'Fremdenführer'], ['белые ночи', 'weiße Nächte'], ['развод мостов', 'Brückenöffnung'], ['царь', 'Zar'],
          ['императрица', 'Kaiserin'], ['история', 'Geschichte'], ['картина', 'Gemälde'], ['живопись', 'Malerei'], ['архитектура', 'Architektur'], ['площадь', 'Platz'],
          ['туман', 'Nebel'], ['дождь', 'Regen'], ['фонтан', 'Brunnen'], ['корабль', 'Schiff'], ['очередь', 'Schlange'], ['билет', 'Ticket']]),
- dict(id='party', name='Geburtstagsparty', icon='🎉', cost=110, lvl='B1', x=50, y=124,
+ dict(id='party', name='Geburtstagsparty', icon='🎉', cost=110, lvl='B1', x=30, y=88,
   who='Ди́ма', role='Gastgeber der Party', persona='Dima, 24, feiert Geburtstag in seiner Wohnung in Moskau. Locker und lustig, duzt alle, benutzt etwas Jugendslang (класс, круто, го), fragt nach Musik, Essen und bringt Trinksprüche.',
   scene=[
    ['О, привет! Проходи, раздевайся! Ты, наверное, подруга Кати?', 'Oh, hallo! Komm rein, leg ab! Du bist sicher Katjas Freundin?', [
@@ -277,7 +277,7 @@ P = [
          ['музыка', 'Musik'], ['танцевать', 'tanzen'], ['гость', 'Gast'], ['тост', 'Trinkspruch'], ['поздравлять', 'gratulieren'], ['весело', 'lustig'],
          ['друг', 'Freund'], ['подруга', 'Freundin'], ['шарик', 'Luftballon'], ['пицца', 'Pizza'], ['вино', 'Wein'], ['сок', 'Saft'],
          ['песня', 'Lied'], ['сюрприз', 'Überraschung'], ['приглашение', 'Einladung'], ['сосед', 'Nachbar'], ['громко', 'laut'], ['праздновать', 'feiern']]),
- dict(id='uni', name='Universität', icon='🎓', cost=70, lvl='A2', x=18, y=112,
+ dict(id='uni', name='Universität', icon='🎓', cost=70, lvl='A2', x=14, y=10,
   who='Ма́ша', role='Studentin an der Uni', persona='Mascha, 20, studiert Philologie an der Uni in Moskau. Hilfsbereit und gesprächig, duzt sofort, erzählt von Vorlesungen, Prüfungen, dem Studentenheim und der Mensa.',
   scene=[
    ['Привет! Ты новенькая? Я тебя раньше не видела.', 'Hallo! Bist du neu? Ich habe dich noch nie gesehen.', [
