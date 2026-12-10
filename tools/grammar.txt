@@ -401,7 +401,7 @@ Bei нравиться steht die Person im Dativ, die Sache ist das Subjekt: М�
 - > В субботу у нас гости. | У нас в субботу гости.	Am Samstag haben wir Gäste.	у нас + Nomen, ohne есть bei Ereignissen.
 - > Можно здесь сесть? | Здесь можно сесть?	Darf man sich hier hinsetzen?	можно + Infinitiv, Frage nur durch die Stimme.
 - > Я тоже люблю кофе.	Ich mag auch Kaffee.	тоже steht direkt nach dem Subjekt.
-- > Сколько сто́ит этот билет? | Сколько этот билет сто́ит?	Wie viel kostet dieses Ticket?	Fragewort vorne.
+- > Сколько сто́ит этот билет? | Сколько этот билет сто́ит?	Wie viel kostet dieser Fahrschein?	Fragewort vorne.
 - > Я уже был в Москве.	Ich war schon in Moskau.	уже steht vor dem Verb.
 - > Нам было очень весело.	Wir hatten viel Spaß.	Dativ + было + Adverb, wörtlich „uns war lustig“.
 ## Alle sechs Fälle
@@ -835,7 +835,7 @@ Der Akkusativ Plural ist bei Lebewesen gleich dem Genitiv (вижу студен
 - Я горжусь {родителями|родители,родителей,родителям}.	Ich bin stolz auf meine Eltern.	гордиться + Instrumental Plural: -ями.
 - У нас нет {денег|деньги,деньгам,деньгах}.	Wir haben kein Geld.	нет + Genitiv Plural: деньги → денег.
 - Я вижу {студентов|студенты,студентам,студентах}.	Ich sehe die Studenten.	Akkusativ Plural, belebt = Genitiv: -ов.
-- Мы уже купили {билеты|билетов,билетам,билетами}.	Wir haben die Tickets schon gekauft.	Akkusativ Plural, unbelebt = Nominativ.
+- Мы уже купили {билеты|билетов,билетам,билетами}.	Wir haben die Fahrscheine schon gekauft.	Akkusativ Plural, unbelebt = Nominativ.
 - Я буду через пять {минут|минуты,минутам,минута}.	Ich bin in fünf Minuten da.	ab 5 → Genitiv Plural: минута → минут.
 - В этом доме много {окон|окна,окнам,окнах}.	Dieses Haus hat viele Fenster.	Genitiv Plural sächlich: окно → окон (mit eingeschobenem о).
 - Она интересуется {языками|языки,языков,языкам}.	Sie interessiert sich für Sprachen.	интересоваться + Instrumental Plural: -ами.
@@ -866,7 +866,7 @@ Das Partizip Präsens Aktiv heißt „der, der gerade … tut“. Es kommt von d
 | купить | купленный | куплен |
 - Магазин {открыт|открыта,открыто,открыты} до девяти.	Das Geschäft ist bis neun offen.	магазин männlich → открыт.
 - Письмо уже {написано|написан,написана,написаны}.	Der Brief ist schon geschrieben.	письмо sächlich → -о.
-- Билеты {куплены|куплен,куплена,куплено}.	Die Tickets sind gekauft.	Mehrzahl → -ы.
+- Билеты {куплены|куплен,куплена,куплено}.	Die Fahrscheine sind gekauft.	Mehrzahl → -ы.
 - Дверь {закрыта|закрыт,закрыто,закрыты}.	Die Tür ist zu.	дверь weiblich → -а.
 - Это книга, {написанная|написанный,написанное,написанные} Толстым.	Das ist ein Buch, geschrieben von Tolstoi.	weiblich, Nominativ: -ная.
 - Работа {сделана|сделан,сделано,сделаны}.	Die Arbeit ist erledigt.	работа weiblich → -а.
@@ -1110,7 +1110,7 @@ Unvollendet beschreibt den Vorgang: дом строится = das Haus wird (ger
 - Вопрос {обсуждается|обсуждён,обсуждал,обсуждать} уже неделю.	Die Frage wird schon eine Woche lang besprochen.	Vorgang → -ся.
 - Дом был построен в 1900 {году|год,года,годом}.	Das Haus wurde im Jahr 1900 gebaut.	в … году (Präpositiv).
 - Эта картина написана {Репиным|Репин,Репина,Репину}.	Dieses Bild wurde von Repin gemalt.	wer es getan hat → Instrumental.
-- Билеты {продаются|продаёт,продать,продал} в кассе.	Tickets werden an der Kasse verkauft.	Vorgang → -ся.
+- Билеты {продаются|продаёт,продать,продал} в кассе.	Fahrscheine werden an der Kassa verkauft.	Vorgang → -ся.
 ## Feste Rektion
 Viele Verben und Präpositionen verlangen einen festen Fall. Den lernt man am besten gleich mit dem Wort.
 | Ausdruck | Fall | Beispiel |
@@ -1159,7 +1159,7 @@ Nach начать, кончить, продолжать, перестать, б�
 - Он перестал {курить|покурить,закурить,выкурить}.	Er hat aufgehört zu rauchen.	nach перестать → unvollendet.
 - Мы продолжаем {работать|поработать,заработать,сработать}.	Wir arbeiten weiter.	nach продолжать → unvollendet.
 - Я не успела {позавтракать|завтракать,завтракала,позавтракала}.	Ich habe es nicht geschafft zu frühstücken.	nach успеть → vollendet.
-- Мне удалось {купить|покупать,купила,покупала} билеты.	Es ist mir gelungen, Tickets zu kaufen.	nach удаться → vollendet.
+- Мне удалось {купить|покупать,купила,покупала} билеты.	Es ist mir gelungen, Fahrscheine zu kaufen.	nach удаться → vollendet.
 - Она кончила {писать|написать,написала,писала} письмо.	Sie ist mit dem Brief fertig geworden.	nach кончить → unvollendet.
 - Я привыкла рано {вставать|встать,встала,вставала}.	Ich bin es gewohnt, früh aufzustehen.	nach привыкнуть → unvollendet.
 - Не забудь {выключить|выключать,выключила,выключал} свет.	Vergiss nicht, das Licht auszumachen.	einmalige Handlung → vollendet.
@@ -1212,7 +1212,7 @@ Lage (wo?): стоять, лежать, сидеть, висеть. Bewegung (wo
 - {Поставь|Положи,Посади,Повесь} вазу на стол.	Stell die Vase auf den Tisch.	stellen → поставить.
 - {Положи|Поставь,Посади,Повесь} ключи на стол.	Leg die Schlüssel auf den Tisch.	legen → положить.
 - {Повесь|Поставь,Положи,Посади} куртку в шкаф.	Häng die Jacke in den Schrank.	hängen → повесить.
-- Я {посадила|поставила,положила,повесила} ребёнка на стул.	Ich habe das Kind auf den Stuhl gesetzt.	setzen → посадить.
+- Я {посадила|поставила,положила,повесила} ребёнка на стул.	Ich habe das Kind auf den Sessel gesetzt.	setzen → посадить.
 - Куда ты {положил|посадил,повесил,сидел} мой телефон?	Wohin hast du mein Handy gelegt?	legen → положить.
 - Машина {стоит|лежит,сидит,висит} у дома.	Das Auto steht vor dem Haus.	Fahrzeuge „stehen“ → стоять.
 ## Satzbau: Stil und Inversion

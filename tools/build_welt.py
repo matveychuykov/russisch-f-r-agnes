@@ -80,8 +80,8 @@ P = [
    ['Пять тысяч рублей. Ваш паспорт, пожалуйста.', '5000 Rubel. Ihren Pass, bitte.', [
      ['Вот мой паспорт.', 1, ''],
      ['Вот моя паспорт.', 0, 'паспорт ist männlich → мой паспорт.'],
-     ['У меня нет паспорт.', 0, 'Nach нет steht der Genitiv: нет паспорта – und ohne Pass gibt es kein Ticket 😉']]]],
-  words=[['вокзал', 'Bahnhof'], ['поезд', 'Zug'], ['билет', 'Ticket'], ['касса', 'Kassa'], ['место', 'Platz'], ['окно', 'Fenster'],
+     ['У меня нет паспорт.', 0, 'Nach нет steht der Genitiv: нет паспорта – und ohne Pass gibt es keinen Fahrschein 😉']]]],
+  words=[['вокзал', 'Bahnhof'], ['поезд', 'Zug'], ['билет', 'Fahrschein'], ['касса', 'Kassa'], ['место', 'Platz'], ['окно', 'Fenster'],
          ['туда', 'hin'], ['обратно', 'zurück'], ['паспорт', 'Pass'], ['вагон', 'Waggon'], ['платформа', 'Bahnsteig'], ['расписание', 'Fahrplan'],
          ['отправление', 'Abfahrt'], ['прибытие', 'Ankunft'], ['пассажир', 'Fahrgast'], ['чемодан', 'Koffer'], ['опоздание', 'Verspätung'], ['купе́', 'Abteil'], ['проводник', 'Schaffner'], ['остановка', 'Haltestelle'], ['рюкзак', 'Rucksack'], ['туалет', 'Toilette'], ['электричка', 'Regionalzug'], ['по́лка', 'Liegeplatz']]),
  dict(id='datscha', name='Datscha bei Oma', icon='🏡', cost=40, lvl='A2', x=14, y=60,
@@ -167,7 +167,7 @@ P = [
   scene=[['Здра́вствуйте! Служба поддержки «Ягодки». Чем могу помочь?', 'Guten Tag! Kundenservice von „Ягодка“. Wie kann ich helfen?', []]],
   words=[['корзина', 'Warenkorb'], ['заказ', 'Bestellung'], ['доставка', 'Lieferung'], ['оплата', 'Bezahlung'], ['цена', 'Preis'], ['скидка', 'Rabatt'],
          ['размер', 'Größe'], ['цвет', 'Farbe'], ['поиск', 'Suche'], ['о́тзыв', 'Bewertung'], ['возврат', 'Rückgabe'], ['курьер', 'Kurier'],
-         ['товар', 'Ware'], ['покупатель', 'Käufer'], ['пароль', 'Passwort'], ['акка́унт', 'Konto'], ['отменить', 'stornieren'], ['оплатить', 'bezahlen'], ['посылка', 'Paket'], ['акция', 'Aktion'], ['бесплатно', 'gratis'], ['избранное', 'Favoriten'], ['кошелёк', 'Geldbörse'], ['пункт выдачи', 'Abholpunkt']],
+         ['товар', 'Ware'], ['покупатель', 'Käufer'], ['пароль', 'Passwort'], ['акка́унт', 'Konto'], ['отменить', 'stornieren'], ['оплатить', 'bezahlen'], ['посылка', 'Paket'], ['акция', 'Aktion'], ['бесплатно', 'gratis'], ['избранное', 'Favoriten'], ['кошелёк', 'Geldtasche'], ['пункт выдачи', 'Abholpunkt']],
   shop=dict(
    cats=[['Одежда', 'Kleidung'], ['Обувь', 'Schuhe'], ['Дом', 'Haushalt'], ['Электроника', 'Elektronik'], ['Красота', 'Kosmetik'], ['Детям', 'Für Kinder']],
    items=[
@@ -242,14 +242,14 @@ P = [
      ['Очень! Особенно импрессионистов.', 1, ''],
      ['Да, мне нравится живопись.', 1, ''],
      ['Я люблю живописи.', 0, 'любить + Akkusativ: я люблю живопись.']]],
-   ['Тогда купите билеты заранее, там всегда очереди. Чем ещё могу помочь?', 'Dann kaufen Sie die Tickets im Voraus, dort gibt es immer Schlangen. Womit kann ich noch helfen?', [
+   ['Тогда купите билеты заранее, там всегда очереди. Чем ещё могу помочь?', 'Dann kaufen Sie die Fahrscheine im Voraus, dort gibt es immer Schlangen. Womit kann ich noch helfen?', [
      ['Подскажите, где здесь можно попробовать пышки?', 1, ''],
      ['Спасибо, вы очень помогли!', 1, ''],
      ['Помогите ещё.', 0, 'Etwas schroff 😄 Höflicher: Подскажите, пожалуйста, …']]]],
   words=[['мост', 'Brücke'], ['река', 'Fluss'], ['канал', 'Kanal'], ['дворец', 'Palast'], ['музей', 'Museum'], ['собор', 'Kathedrale'],
          ['памятник', 'Denkmal'], ['экскурсия', 'Führung'], ['экскурсовод', 'Fremdenführer'], ['белые ночи', 'weiße Nächte'], ['развод мостов', 'Brückenöffnung'], ['царь', 'Zar'],
          ['императрица', 'Kaiserin'], ['история', 'Geschichte'], ['картина', 'Gemälde'], ['живопись', 'Malerei'], ['архитектура', 'Architektur'], ['площадь', 'Platz'],
-         ['туман', 'Nebel'], ['дождь', 'Regen'], ['фонтан', 'Brunnen'], ['корабль', 'Schiff'], ['очередь', 'Schlange'], ['билет', 'Ticket']]),
+         ['туман', 'Nebel'], ['дождь', 'Regen'], ['фонтан', 'Brunnen'], ['корабль', 'Schiff'], ['очередь', 'Schlange'], ['билет', 'Fahrschein']]),
  dict(id='party', name='Geburtstagsparty', icon='🎉', cost=110, lvl='B1', x=30, y=88,
   who='Ди́ма', role='Gastgeber der Party', persona='Dima, 24, feiert Geburtstag in seiner Wohnung in Moskau. Locker und lustig, duzt alle, benutzt etwas Jugendslang (класс, круто, го), fragt nach Musik, Essen und bringt Trinksprüche.',
   scene=[
@@ -322,10 +322,10 @@ Q = [
     ['Что-нибудь от кашля, пожалуйста. Это для подруги.', 1, ''], ['Что-нибудь для кашля.', 0, '„Gegen“ Husten heißt от + Genitiv: от кашля.'], ['У меня болит кашель.', 0, 'Husten tut nicht weh 🙂 Sag: что-нибудь от кашля.']]],
   ['cafe', 'Вы мой ангел! Сколько я вам должна?', 'Sie sind mein Engel! Wie viel schulde ich Ihnen?', [
     ['Ничего, выздоравливайте!', 1, ''], ['Двести рублей, но не спешите.', 1, ''], ['Вы должен двести.', 0, 'Bei вы steht immer der Plural: вы должны.']]]]),
- dict(id='kosh', title='Забы́тый кошелёк', de='Die vergessene Geldbörse', reward=50, steps=[
-  ['taxi', 'Слушай, тут пассажир кошелёк забыл. Говорил, что едет на вокзал. Отвезёшь туда?', 'Hör mal, ein Fahrgast hat seine Geldbörse vergessen. Er hat gesagt, er fährt zum Bahnhof. Bringst du sie hin?', [
+ dict(id='kosh', title='Забы́тый кошелёк', de='Die vergessene Geldtasche', reward=50, steps=[
+  ['taxi', 'Слушай, тут пассажир кошелёк забыл. Говорил, что едет на вокзал. Отвезёшь туда?', 'Hör mal, ein Fahrgast hat seine Geldtasche vergessen. Er hat gesagt, er fährt zum Bahnhof. Bringst du sie hin?', [
     ['Давайте, отвезу!', 1, ''], ['Давайте, отвезу в вокзале.', 0, 'Wohin? → на + Akkusativ: на вокзал.'], ['Это не мой кошелёк.', 0, 'Stimmt 😄 aber er bittet dich, sie hinzubringen.']]],
-  ['bahnhof', 'Кошелёк? Да, тут мужчина ищет кошелёк! Как он выглядит?', 'Eine Geldbörse? Ja, hier sucht ein Mann eine Geldbörse! Wie sieht sie aus?', [
+  ['bahnhof', 'Кошелёк? Да, тут мужчина ищет кошелёк! Как он выглядит?', 'Eine Geldtasche? Ja, hier sucht ein Mann eine Geldtasche! Wie sieht sie aus?', [
     ['Чёрный, кожаный, с паспортом внутри.', 1, ''], ['Он чёрная.', 0, 'кошелёк ist männlich: он чёрный.'], ['Он выглядит хорошо.', 0, 'Gemeint ist das Aussehen: чёрный, кожаный …']]],
   ['bahnhof', 'Он вам очень благодарен! Вот, возьмите шоколадку от него.', 'Er ist Ihnen sehr dankbar! Hier, nehmen Sie eine Schokolade von ihm.', [
     ['Спасибо, не стоило!', 1, ''], ['Пожалуйста, всегда рада помочь.', 1, ''], ['Спасибо, я рад.', 0, 'Als Frau: я рада.']]]]),

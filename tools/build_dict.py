@@ -8,6 +8,7 @@ part of speech's share of running text. shortcut: approximate ranking, replace i
 import csv, sys, re, json, os
 sys.path.insert(0, os.path.dirname(__file__))
 import stress
+from at_words import at  # Austrian words in exercises
 
 src, out_dir = sys.argv[1], sys.argv[2]
 pairs_file = sys.argv[3] if len(sys.argv) > 3 else None
@@ -332,10 +333,7 @@ if pairs_file:
         else:
             ds = [x for x in (drill(w, d, e) for e in examples.get(k, [])) if x]
         if ds: groups[kind].append(ds)
-    def at(s):  # exercises use the Austrian word (Erdapfel); dictionary and texts keep Kartoffel
-        s = re.sub(r'\b(mit|von|zu|aus|bei|nach) Kartoffeln\b', r'\1 Erdäpfeln', s)
-        return re.sub(r'Kartoffel', 'Erdapfel', re.sub(r'Kartoffeln\b', 'Erdäpfel', s))
-    def st_drill(d):  # [gap sentence, answer, distractors, German, rule]
+    def st_drill(d):  # Austrian words via tools/at_words.py; [gap sentence, answer, distractors, German, rule]
         return [stress.text(d[0]), stress.word(d[1]), [stress.word(x) for x in d[2]], at(d[3]), at(stress.text(d[4]))]
     groups = {k: (g if k == 'x' else [[st_drill(d) for d in ds] for ds in g]) for k, g in groups.items()}
     for kind, g in groups.items():

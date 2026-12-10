@@ -37,7 +37,7 @@
 Я люблю {зиму|зима}.	Ich mag den Winter.	любить что? → Akkusativ: -а → -у.
 Летом мы едем на {море|море}.	Im Sommer fahren wir ans Meer.	на + Akkusativ = wohin?
 Мы отдыхали на {озере|озеро}.	Wir haben am See Urlaub gemacht.	на + Präpositiv = wo?
-Сколько сто́ит {билет|билет}?	Wie viel kostet die Fahrkarte?	Nominativ.
+Сколько сто́ит {билет|билет}?	Wie viel kostet der Fahrschein?	Nominativ.
 Дайте, пожалуйста, два {билета|билет}.	Zwei Karten, bitte.	Nach 2–4: Genitiv Singular.
 Поезд опаздывает на десять {минут|минута}.	Der Zug hat zehn Minuten Verspätung.	Nach 5–20: Genitiv Plural.
 Где ближайшая {остановка|остановка}?	Wo ist die nächste Haltestelle?	Nominativ.
@@ -150,7 +150,7 @@
 Ты {придёшь|прийти} на ужин?	Kommst du zum Abendessen?	ты придёшь.
 Она {пришла|прийти} домой поздно.	Sie ist spät nach Hause gekommen.	Vergangenheit weiblich: пришла.
 Он {сказал|сказать}, что придёт.	Er hat gesagt, dass er kommt.	Vergangenheit männlich.
-Мы {купили|купить} билеты.	Wir haben die Tickets gekauft.	Vergangenheit Mehrzahl: -ли.
+Мы {купили|купить} билеты.	Wir haben die Fahrscheine gekauft.	Vergangenheit Mehrzahl: -ли.
 Я {забыл|забыть|забуду,забудешь,забыть} пароль.	Ich habe das Passwort vergessen.	Vergangenheit männlich: -л.
 Ты {можешь|мочь} мне помочь?	Kannst du mir helfen?	ты можешь.
 Можешь мне {помочь|помочь}?	Kannst du mir helfen?	Nach мочь steht der Infinitiv.
