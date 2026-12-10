@@ -665,8 +665,8 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='faf22430';
-const DV='7d89fbe8';
+const PV='0a6dd1dc';
+const DV='5bcb2c8d';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1154,7 +1154,7 @@ function renderWeek(){
  $('#wk').innerHTML=`<button class="achh" data-wk><b>📊 Diese Woche</b><span>${min} Min. · ${xp} XP</span></button>`+(wkOpen?`<div class="wkb">
   <div class="wkbars">${wk.map(({d,r})=>`<div class="wkc${ymd(d)===today?' on':''}${d>now?' fut':''}"><i style="height:${Math.round(r[3]/max*100)}%"></i><small>${['Mo','Di','Mi','Do','Fr','Sa','So'][(d.getDay()+6)%7]}</small></div>`).join('')}</div>
   <div class="wknums"><div><b>${min}</b><small>Minuten</small></div><div><b>${sum(wk,1)}</b><small>neue Wörter</small></div><div><b>${sum(wk,2)}</b><small>Lektionen</small></div></div>
-  <p class="hint" style="text-align:center;margin:6px 0 0">${cmp===null?'Balken = XP pro Tag. Nächste Woche siehst du hier den Vergleich.':cmp>=0?`📈 +${cmp} % XP gegenüber den gleichen Tagen letzte Woche`:`📉 ${cmp} % XP gegenüber den gleichen Tagen letzte Woche`}</p></div>`:'');
+  <p class="hint" style="text-align:center;margin:6px 0 0">${cmp===null?'Balken = XP pro Tag. Nächste Woche siehst du hier den Vergleich.':cmp>=0?`📈 +${cmp} % XP gegenüber denselben Tagen der Vorwoche`:`📉 ${cmp} % XP gegenüber denselben Tagen der Vorwoche`}</p></div>`:'');
 }
 $('#wk').onclick=e=>{if(e.target.closest('[data-wk]')){wkOpen=!wkOpen;renderWeek()}};
 // ---- messages between accounts (Supabase table „messages“, see tools/messages.sql): to someone's e-mail, visible only to them ----

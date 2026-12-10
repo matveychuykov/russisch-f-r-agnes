@@ -200,7 +200,7 @@ P = [
   who='До́ктор Ивано́в', role='Hausarzt in der Poliklinik', persona='Doktor Iwanow, 55, ruhiger, freundlicher Hausarzt in einer Moskauer Poliklinik. Er siezt immer, fragt genau nach Beschwerden und Fieber und empfiehlt gern Tee mit Honig und Bettruhe.',
   scene=[
    ['Здравствуйте, проходите, садитесь. На что жалуетесь?', 'Guten Tag, kommen Sie herein, setzen Sie sich. Was fehlt Ihnen?', [
-     ['У меня болит горло и голова.', 1, ''],
+     ['У меня болит горло.', 1, ''],
      ['У меня болят горло.', 0, 'горло ist Singular: у меня болит горло.'],
      ['Я жалуюсь на вас.', 0, '„Ich beschwere mich über Sie“ 😄 Er will deine Beschwerden wissen: У меня болит …']]],
    ['Температура есть?', 'Haben Sie Fieber?', [
