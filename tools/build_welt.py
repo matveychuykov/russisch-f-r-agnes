@@ -195,6 +195,147 @@ P = [
          item='valenki', color='серый', size='39', qty=1, deliv='kur', pvz=-1, pay='cash'),
     dict(de='Schenk einem Kind einen braunen Kuscheltier-Bären und dazu eine Handcreme für die Mama. Abholpunkt ул. Пушкина, online mit Karte bezahlen.',
          item='medved', color='кори́чневый', size='', qty=1, extra='krem', deliv='pvz', pvz=2, pay='card')])),
+
+ dict(id='arzt', name='Arzt', icon='🩺', cost=90, lvl='B1', x=84, y=106,
+  who='До́ктор Ивано́в', role='Hausarzt in der Poliklinik', persona='Doktor Iwanow, 55, ruhiger, freundlicher Hausarzt in einer Moskauer Poliklinik. Er siezt immer, fragt genau nach Beschwerden und Fieber und empfiehlt gern Tee mit Honig und Bettruhe.',
+  scene=[
+   ['Здравствуйте, проходите, садитесь. На что жалуетесь?', 'Guten Tag, kommen Sie herein, setzen Sie sich. Was fehlt Ihnen?', [
+     ['У меня болит горло и голова.', 1, ''],
+     ['У меня болят горло.', 0, 'горло ist Singular: у меня болит горло.'],
+     ['Я жалуюсь на вас.', 0, '„Ich beschwere mich über Sie“ 😄 Er will deine Beschwerden wissen: У меня болит …']]],
+   ['Температура есть?', 'Haben Sie Fieber?', [
+     ['Да, вчера было тридцать восемь.', 1, ''],
+     ['Нет, температуры нет.', 1, ''],
+     ['Да, у меня есть температуру.', 0, 'Nach есть steht der Nominativ: у меня есть температура.']]],
+   ['Откройте рот, скажите «а-а-а».', 'Öffnen Sie den Mund, sagen Sie „a-a-a“.', [
+     ['А-а-а…', 1, ''],
+     ['Открою рот завтра.', 0, 'Der Arzt wartet 😄 Einfach: А-а-а…'],
+     ['Скажите «а-а-а».', 0, 'Das hat er gesagt – jetzt bist du dran: А-а-а…']]],
+   ['Горло красное. Это простуда. Аллергия на лекарства есть?', 'Der Hals ist rot. Das ist eine Erkältung. Haben Sie eine Allergie gegen Medikamente?', [
+     ['Нет, аллергии нет.', 1, ''],
+     ['Да, на пенициллин.', 1, ''],
+     ['Нет, аллергия нет.', 0, 'Nach нет steht der Genitiv: аллергии нет.']]],
+   ['Пейте много чаю с мёдом и лежите три дня. Вот рецепт. Вам нужен больничный?', 'Trinken Sie viel Tee mit Honig und bleiben Sie drei Tage im Bett. Hier ist das Rezept. Brauchen Sie eine Krankmeldung?', [
+     ['Да, пожалуйста, для университета.', 1, ''],
+     ['Нет, спасибо, не нужен.', 1, ''],
+     ['Да, нужна больничная.', 0, 'больничный (лист) ist männlich: да, нужен больничный.']]]],
+  words=[['врач', 'Arzt'], ['больница', 'Krankenhaus'], ['поликлиника', 'Ambulanz'], ['рецепт', 'Rezept'], ['температура', 'Fieber'], ['горло', 'Hals'],
+         ['голова', 'Kopf'], ['живот', 'Bauch'], ['спина', 'Rücken'], ['кашель', 'Husten'], ['насморк', 'Schnupfen'], ['простуда', 'Erkältung'],
+         ['болеть', 'wehtun'], ['здоровый', 'gesund'], ['больной', 'krank'], ['укол', 'Spritze'], ['таблетка', 'Tablette'], ['медсестра', 'Krankenschwester'],
+         ['приём', 'Sprechstunde'], ['давление', 'Blutdruck'], ['сердце', 'Herz'], ['аллергия', 'Allergie'], ['зуб', 'Zahn'], ['больничный', 'Krankenstand']]),
+ dict(id='spb', name='Petersburg', icon='🌉', cost=150, lvl='B2', x=80, y=129,
+  who='Арка́дий Петро́вич', role='Stadtführer in Sankt Petersburg', persona='Arkadij Petrowitsch, 65, belesener Stadtführer in Sankt Petersburg. Erzählt gern von Peter dem Großen, den weißen Nächten, den Brücken über die Newa und der Eremitage, spricht etwas gehoben und siezt.',
+  scene=[
+   ['Добро пожаловать в Санкт-Петербург! Вы здесь впервые?', 'Willkommen in Sankt Petersburg! Sind Sie zum ersten Mal hier?', [
+     ['Да, впервые. Город просто потрясающий!', 1, ''],
+     ['Да, в первый раз.', 1, ''],
+     ['Да, я здесь первая.', 0, '„Ich bin hier die Erste“ – gemeint ist: впервые / в первый раз.']]],
+   ['Город основал Пётр Первый в тысяча семьсот третьем году. Вы знали?', 'Peter der Große hat die Stadt 1703 gegründet. Wussten Sie das?', [
+     ['Нет, не знала. Как интересно!', 1, ''],
+     ['Да, я читала об этом.', 1, ''],
+     ['Да, я знал.', 0, 'Als Frau: я знала.']]],
+   ['Сейчас белые ночи – солнце почти не садится. Хотите посмотреть, как разводят мосты?', 'Jetzt sind weiße Nächte – die Sonne geht fast nicht unter. Möchten Sie sehen, wie die Brücken hochgeklappt werden?', [
+     ['Конечно! А во сколько?', 1, ''],
+     ['Да, хочу посмотреть на мосты.', 1, ''],
+     ['Да, хочу посмотреть мостами.', 0, 'посмотреть на + Akkusativ: посмотреть на мосты.']]],
+   ['Около часа ночи. А днём советую сходить в Эрмитаж. Вы любите живопись?', 'Gegen ein Uhr nachts. Und tagsüber empfehle ich die Eremitage. Mögen Sie Malerei?', [
+     ['Очень! Особенно импрессионистов.', 1, ''],
+     ['Да, мне нравится живопись.', 1, ''],
+     ['Я люблю живописи.', 0, 'любить + Akkusativ: я люблю живопись.']]],
+   ['Тогда купите билеты заранее, там всегда очереди. Чем ещё могу помочь?', 'Dann kaufen Sie die Tickets im Voraus, dort gibt es immer Schlangen. Womit kann ich noch helfen?', [
+     ['Подскажите, где здесь можно попробовать пышки?', 1, ''],
+     ['Спасибо, вы очень помогли!', 1, ''],
+     ['Помогите ещё.', 0, 'Etwas schroff 😄 Höflicher: Подскажите, пожалуйста, …']]]],
+  words=[['мост', 'Brücke'], ['река', 'Fluss'], ['канал', 'Kanal'], ['дворец', 'Palast'], ['музей', 'Museum'], ['собор', 'Kathedrale'],
+         ['памятник', 'Denkmal'], ['экскурсия', 'Führung'], ['экскурсовод', 'Fremdenführer'], ['белые ночи', 'weiße Nächte'], ['развод мостов', 'Brückenöffnung'], ['царь', 'Zar'],
+         ['императрица', 'Kaiserin'], ['история', 'Geschichte'], ['картина', 'Gemälde'], ['живопись', 'Malerei'], ['архитектура', 'Architektur'], ['площадь', 'Platz'],
+         ['туман', 'Nebel'], ['дождь', 'Regen'], ['фонтан', 'Brunnen'], ['корабль', 'Schiff'], ['очередь', 'Schlange'], ['билет', 'Ticket']]),
+ dict(id='party', name='Geburtstagsparty', icon='🎉', cost=110, lvl='B1', x=50, y=124,
+  who='Ди́ма', role='Gastgeber der Party', persona='Dima, 24, feiert Geburtstag in seiner Wohnung in Moskau. Locker und lustig, duzt alle, benutzt etwas Jugendslang (класс, круто, го), fragt nach Musik, Essen und bringt Trinksprüche.',
+  scene=[
+   ['О, привет! Проходи, раздевайся! Ты, наверное, подруга Кати?', 'Oh, hallo! Komm rein, leg ab! Du bist sicher Katjas Freundin?', [
+     ['Да, привет! С днём рождения!', 1, ''],
+     ['Да, с днём рождением!', 0, 'Fester Ausdruck: с днём рождения (Genitiv).'],
+     ['Нет, я подруга Кате.', 0, '„Freundin von Katja“ → Genitiv: подруга Кати.']]],
+   ['Спасибо! Ой, это мне? Что там?', 'Danke! Oh, ist das für mich? Was ist drin?', [
+     ['Небольшой подарок – открой!', 1, ''],
+     ['Это тебе, маленький сюрприз.', 1, ''],
+     ['Это мне подарок.', 0, '„Das ist ein Geschenk für mich“ – umgekehrt: Это тебе!']]],
+   ['Класс, спасибо! Будешь что-нибудь пить? Есть сок, вино, лимонад.', 'Super, danke! Möchtest du etwas trinken? Es gibt Saft, Wein, Limonade.', [
+     ['Мне сок, пожалуйста.', 1, ''],
+     ['Давай немного вина.', 1, ''],
+     ['Я буду пью сок.', 0, 'Futur: я буду + Infinitiv → я буду пить сок (oder einfach: мне сок).']]],
+   ['Сейчас будем говорить тосты. Скажешь что-нибудь?', 'Gleich gibt es Trinksprüche. Sagst du auch etwas?', [
+     ['Давай! Желаю тебе счастья и здоровья!', 1, ''],
+     ['Желаю тебе счастье и здоровье!', 0, 'желать + Genitiv: желаю счастья и здоровья.'],
+     ['Нет, я не говорю.', 0, 'Das heißt „Ich spreche nicht“ 😄 Trau dich: Желаю тебе счастья!']]],
+   ['Ура! Слушай, уже поздно. Тебе вызвать такси?', 'Hurra! Hör mal, es ist schon spät. Soll ich dir ein Taxi rufen?', [
+     ['Да, спасибо, было очень весело!', 1, ''],
+     ['Не надо, меня заберут. Спасибо за вечер!', 1, ''],
+     ['Да, позвони мне такси.', 0, 'Ein Taxi rufen heißt вызвать такси: Да, вызови, пожалуйста.']]]],
+  words=[['праздник', 'Fest'], ['вечеринка', 'Party'], ['день рождения', 'Geburtstag'], ['подарок', 'Geschenk'], ['торт', 'Torte'], ['свеча', 'Kerze'],
+         ['музыка', 'Musik'], ['танцевать', 'tanzen'], ['гость', 'Gast'], ['тост', 'Trinkspruch'], ['поздравлять', 'gratulieren'], ['весело', 'lustig'],
+         ['друг', 'Freund'], ['подруга', 'Freundin'], ['шарик', 'Luftballon'], ['пицца', 'Pizza'], ['вино', 'Wein'], ['сок', 'Saft'],
+         ['песня', 'Lied'], ['сюрприз', 'Überraschung'], ['приглашение', 'Einladung'], ['сосед', 'Nachbar'], ['громко', 'laut'], ['праздновать', 'feiern']]),
+ dict(id='uni', name='Universität', icon='🎓', cost=70, lvl='A2', x=18, y=112,
+  who='Ма́ша', role='Studentin an der Uni', persona='Mascha, 20, studiert Philologie an der Uni in Moskau. Hilfsbereit und gesprächig, duzt sofort, erzählt von Vorlesungen, Prüfungen, dem Studentenheim und der Mensa.',
+  scene=[
+   ['Привет! Ты новенькая? Я тебя раньше не видела.', 'Hallo! Bist du neu? Ich habe dich noch nie gesehen.', [
+     ['Да, я студентка по обмену из Австрии.', 1, ''],
+     ['Да, я новый.', 0, 'Als Frau: я но́вая / я новенькая.'],
+     ['Нет, я тебя не видела.', 0, 'Sie fragt, ob du neu bist – antworte mit да oder нет.']]],
+   ['Здорово! А на каком ты факультете?', 'Cool! Und an welcher Fakultät bist du?', [
+     ['На филологическом.', 1, ''],
+     ['В филологический.', 0, 'Wo? → на + Präpositiv: на филологическом (факультете).'],
+     ['Я учу факультет.', 0, '„Ich lerne die Fakultät“ 😄 Antwort: на … факультете.']]],
+   ['У нас сейчас лекция по истории. Пойдём вместе?', 'Wir haben jetzt eine Vorlesung in Geschichte. Gehen wir zusammen?', [
+     ['Давай! А в какой аудитории?', 1, ''],
+     ['Давай, пойдём!', 1, ''],
+     ['Давай пойдём в лекции.', 0, 'Wohin? → на + Akkusativ: пойдём на лекцию.']]],
+   ['Ой, я забыла ручку. У тебя нет лишней?', 'Oh, ich habe meinen Kuli vergessen. Hast du einen übrig?', [
+     ['Есть, держи!', 1, ''],
+     ['Извини, у меня только одна ручка.', 1, ''],
+     ['Да, у меня нет ручка.', 0, 'Nach нет steht der Genitiv: нет ручки.']]],
+   ['После пар идём в столовую. Ты с нами?', 'Nach den Lehrveranstaltungen gehen wir in die Mensa. Kommst du mit?', [
+     ['Конечно, с удовольствием!', 1, ''],
+     ['Да, я с вами!', 1, ''],
+     ['Я в столовой.', 0, 'Das heißt „Ich bin in der Mensa“. Sie fragt, ob du mitkommst: Да, с удовольствием!']]]],
+  words=[['университет', 'Universität'], ['студент', 'Student'], ['лекция', 'Vorlesung'], ['экзамен', 'Prüfung'], ['преподаватель', 'Lehrender'], ['аудитория', 'Hörsaal'],
+         ['общежитие', 'Studentenheim'], ['столовая', 'Mensa'], ['библиотека', 'Bibliothek'], ['учебник', 'Lehrbuch'], ['тетрадь', 'Heft'], ['ручка', 'Kuli'],
+         ['факультет', 'Fakultät'], ['семинар', 'Seminar'], ['оценка', 'Note'], ['стипендия', 'Stipendium'], ['расписание', 'Stundenplan'], ['зачёт', 'Testat'],
+         ['курс', 'Studienjahr'], ['сессия', 'Prüfungszeit'], ['конспект', 'Mitschrift'], ['задание', 'Aufgabe'], ['перерыв', 'Pause'], ['однокурсник', 'Studienkollege']]),
+]
+
+# „Aufträge“: small errands across several places; each step = [place, line, German, choices]
+Q = [
+ dict(id='med', title='Мёд для ба́бушки', de='Honig für Oma', reward=30, steps=[
+  ['datscha', 'Внучка, у меня мёд закончился. Купишь на рынке банку?', 'Enkelin, mein Honig ist aus. Kaufst du am Markt ein Glas?', [
+    ['Конечно, бабушка, куплю!', 1, ''], ['Конечно, куплю мёда банку.', 0, '„Ein Glas Honig“ = банка мёда → куплю банку мёда.'], ['Мёд? Я не люблю.', 0, 'Oma bittet dich um einen Gefallen 😉']]],
+  ['markt', 'Мёд? Есть липовый и гречишный. Какой хотите?', 'Honig? Es gibt Linden- und Buchweizenhonig. Welchen möchten Sie?', [
+    ['Липовый, пожалуйста, одну банку.', 1, ''], ['Гречишный, одну банку.', 1, ''], ['Одна банка липовую.', 0, 'Akkusativ: одну банку липового.']]],
+  ['datscha', 'Ой, спасибо, внучка! Садись, будем пить чай с мёдом.', 'Oh, danke, Enkelin! Setz dich, wir trinken Tee mit Honig.', [
+    ['С удовольствием!', 1, ''], ['Спасибо, бабушка!', 1, ''], ['Садись, бабушка.', 0, 'Oma lädt dich ein – antworte: С удовольствием!']]]]),
+ dict(id='lek', title='Лека́рство для О́льги', de='Medizin für Olga', reward=40, steps=[
+  ['cafe', 'Кхе-кхе… Простите, я заболела, а уйти с работы не могу. Можете купить мне что-нибудь от кашля?', 'Khe-khe … Entschuldigung, ich bin krank, kann aber nicht von der Arbeit weg. Können Sie mir etwas gegen Husten kaufen?', [
+    ['Конечно, сейчас схожу в аптеку.', 1, ''], ['Конечно, схожу в аптеке.', 0, 'Wohin? → в + Akkusativ: в аптеку.'], ['Я тоже кашляю.', 0, 'Sie bittet um Hilfe 🙂 Antwort: Конечно, схожу в аптеку.']]],
+  ['apotheke', 'Здравствуйте! Что вам?', 'Guten Tag! Was darf es sein?', [
+    ['Что-нибудь от кашля, пожалуйста. Это для подруги.', 1, ''], ['Что-нибудь для кашля.', 0, '„Gegen“ Husten heißt от + Genitiv: от кашля.'], ['У меня болит кашель.', 0, 'Husten tut nicht weh 🙂 Sag: что-нибудь от кашля.']]],
+  ['cafe', 'Вы мой ангел! Сколько я вам должна?', 'Sie sind mein Engel! Wie viel schulde ich Ihnen?', [
+    ['Ничего, выздоравливайте!', 1, ''], ['Двести рублей, но не спешите.', 1, ''], ['Вы должен двести.', 0, 'Bei вы steht immer der Plural: вы должны.']]]]),
+ dict(id='kosh', title='Забы́тый кошелёк', de='Die vergessene Geldbörse', reward=50, steps=[
+  ['taxi', 'Слушай, тут пассажир кошелёк забыл. Говорил, что едет на вокзал. Отвезёшь туда?', 'Hör mal, ein Fahrgast hat seine Geldbörse vergessen. Er hat gesagt, er fährt zum Bahnhof. Bringst du sie hin?', [
+    ['Давайте, отвезу!', 1, ''], ['Давайте, отвезу в вокзале.', 0, 'Wohin? → на + Akkusativ: на вокзал.'], ['Это не мой кошелёк.', 0, 'Stimmt 😄 aber er bittet dich, sie hinzubringen.']]],
+  ['bahnhof', 'Кошелёк? Да, тут мужчина ищет кошелёк! Как он выглядит?', 'Eine Geldbörse? Ja, hier sucht ein Mann eine Geldbörse! Wie sieht sie aus?', [
+    ['Чёрный, кожаный, с паспортом внутри.', 1, ''], ['Он чёрная.', 0, 'кошелёк ist männlich: он чёрный.'], ['Он выглядит хорошо.', 0, 'Gemeint ist das Aussehen: чёрный, кожаный …']]],
+  ['bahnhof', 'Он вам очень благодарен! Вот, возьмите шоколадку от него.', 'Er ist Ihnen sehr dankbar! Hier, nehmen Sie eine Schokolade von ihm.', [
+    ['Спасибо, не стоило!', 1, ''], ['Пожалуйста, всегда рада помочь.', 1, ''], ['Спасибо, я рад.', 0, 'Als Frau: я рада.']]]]),
+ dict(id='konsp', title='Конспе́кт для Ди́мы', de='Mitschrift für Dima', reward=50, steps=[
+  ['party', 'Слушай, ты же учишься с Машей? Попроси у неё конспект по истории, у меня завтра экзамен!', 'Hör mal, du studierst doch mit Mascha? Bitte sie um die Mitschrift in Geschichte, ich habe morgen Prüfung!', [
+    ['Хорошо, попрошу!', 1, ''], ['Ладно, попрошу у Маши.', 1, ''], ['Хорошо, попрошу у Маша.', 0, 'у + Genitiv: у Маши.']]],
+  ['uni', 'Конспект для Димы? Опять он всё пропустил! Ладно, держи.', 'Die Mitschrift für Dima? Schon wieder hat er alles verpasst! Na gut, hier.', [
+    ['Спасибо! Я верну завтра.', 1, ''], ['Спасибо, ты лучшая!', 1, ''], ['Спасибо, я вернусь завтра.', 0, 'вернуться = selbst zurückkommen; etwas zurückgeben = вернуть: я верну.']]],
+  ['party', 'Ты меня спасла! С меня шоколадка.', 'Du hast mich gerettet! Ich schulde dir eine Schokolade.', [
+    ['Удачи на экзамене!', 1, ''], ['Ни пуха ни пера!', 1, ''], ['Удачи на экзамен!', 0, 'на + Präpositiv: на экзамене.']]]]),
 ]
 
 site = sys.argv[1]
@@ -216,5 +357,10 @@ for p in P:
             it = next(i for i in sh['items'] if i['id'] == m['item'])
             assert (not it['colors'] or m['color'] in it['colors']) and (not it['sizes'] or m['size'] in it['sizes']), m
         sh['cats'] = [[stress.text(a), b] for a, b in sh['cats']]
-json.dump(P, open(f'{site}/welt.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+for q in Q:
+    for st in q['steps']:
+        assert any(x['id'] == st[0] for x in P) and any(c[1] for c in st[3]) and all(c[1] or c[2] for c in st[3]), st
+        st[1] = stress.text(st[1])
+        for c in st[3]: c[0] = stress.text(c[0])
+json.dump(dict(places=P, quests=Q), open(f'{site}/welt.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(f'welt.json: {len(P)} Orte', file=sys.stderr)

@@ -237,7 +237,7 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .tabbar button{flex:1;max-width:120px;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--mut);min-width:0;min-height:48px}
 .tabbar button.on{color:var(--acc)}
 .pill.coin{font-weight:800;display:inline-flex;align-items:center;gap:5px}svg.coin{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
-.wmap{position:relative;aspect-ratio:1/1.05;border-radius:24px;overflow:hidden;background:#ece8df;margin-bottom:14px;box-shadow:inset 0 0 0 1px #0000000f}
+.wmap{position:relative;aspect-ratio:1/1.47;border-radius:24px;overflow:hidden;background:#ece8df;margin-bottom:14px;box-shadow:inset 0 0 0 1px #0000000f}
 .wmap svg{position:absolute;inset:0;width:100%;height:100%}
 .wpin{position:absolute;transform:translate(-50%,-50%);border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;color:#1c1c1e;font-weight:700;font-size:12px;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
 .wpin i{font-style:normal;font-size:28px;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:light-dark(#fff,#2a2a31);box-shadow:0 3px 10px rgb(0 0 0/.18)}
@@ -256,6 +256,7 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.025em;line-he
 .hsg{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:12px}.hsi{border:2px solid transparent;background:var(--bg);border-radius:16px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;color:inherit;cursor:pointer}
 .hsi i{font-style:normal;font-size:34px;height:40px;width:44px;display:flex;align-items:center;justify-content:center}.hsi i svg{width:44px;height:auto}.hsi b{font-size:15px}.hsi small{font-size:12px;color:var(--mut)}.hsi em{font-style:normal;font-size:12px;font-weight:700;display:flex;align-items:center;gap:3px;margin-top:4px}.hsi em .coin{width:14px;height:14px}
 .hsi.has em{color:var(--mut)}.hsi.on{border-color:var(--acc)}.hsi.on em{color:var(--acc)}
+.qb{position:absolute;top:-8px;right:-8px;font-size:16px;z-index:1;animation:hop .5s ease-in-out infinite alternate}.wqa{border:0;background:var(--acc);color:#fff;font:inherit;font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px;flex:none;cursor:pointer}.wqa.on{background:none;color:var(--acc);padding:0 4px}.wqs .row{cursor:default}.wqbtn{outline:2px solid #c9a46a}
 .wact{display:grid;gap:10px}.wact button{display:flex;align-items:center;gap:14px;text-align:left;border:0;background:var(--card);border-radius:20px;padding:16px;color:var(--ink);min-height:72px}
 .wact button b{display:block;font-size:17px}.wact button small{color:var(--mut);font-size:14px}.wact button .em{font-size:30px;width:40px;text-align:center}.wact button[disabled]{opacity:.5}
 .wtop{display:flex;align-items:center;gap:10px;margin:0 0 10px}.wtop button{border:0;background:none;color:var(--acc);font-weight:600;font-size:17px;min-height:44px;padding:0}
@@ -644,8 +645,8 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='428c1e8d';
-const DV='96a67b06';
+const PV='bcae48ba';
+const DV='c5046879';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1446,7 +1447,11 @@ const CH={
  datscha:{skin:'#f3d0b5',hair:'#d9d9d9',style:'bun',top:'#7b4f9e',glasses:1,cheek:1,lip:'#c46a72'},
  apotheke:{skin:'#e9b996',hair:'#1f1f24',style:'bob',top:'#ffffff',coat:1,lip:'#b8505a'},
  taxi:{skin:'#e8b892',hair:'#3a2c24',style:'flat',top:'#6b4428',stubble:1},
- pc:{skin:'#f4cdb2',hair:'#d4a24c',style:'pony',top:'#7b2ff7',headset:1,lip:'#c4545c'}
+ pc:{skin:'#f4cdb2',hair:'#d4a24c',style:'pony',top:'#7b2ff7',headset:1,lip:'#c4545c'},
+ uni:{skin:'#f5d0b5',hair:'#3a2a20',style:'pony',top:'#3b7dd8',lip:'#c4545c',cheek:1},
+ arzt:{skin:'#f0c9a8',hair:'#bdbdbd',style:'short',top:'#ffffff',coat:1,glasses:1,stache:1},
+ party:{skin:'#efc29e',hair:'#2a211c',style:'short',top:'#e67e22',stubble:1},
+ spb:{skin:'#efc8a8',hair:'#cfcfcf',style:'flat',top:'#34495e',glasses:1,stache:1}
 };
 function chara(c,ex){ // ex: 'n' normal, 'h' happy, 'w' wrong/confused
  const k=c.skin,hr=c.hair,eyes=ex==='h'?`<path d="M158 118q7-8 14 0M188 118q7-8 14 0" stroke="#2b2b2b" stroke-width="3.2" fill="none" stroke-linecap="round"/>`
@@ -1462,6 +1467,7 @@ function chara(c,ex){ // ex: 'n' normal, 'h' happy, 'w' wrong/confused
   scarf:`<path d="M128 118q2-64 52-64t52 64q-6-34-52-36t-52 36z" fill="${hr}"/><g fill="#fff" opacity=".8"><circle cx="160" cy="70" r="3"/><circle cx="196" cy="66" r="3"/><circle cx="178" cy="58" r="3"/><circle cx="214" cy="86" r="3"/><circle cx="146" cy="90" r="3"/></g><path d="M170 176l10 12 10-12z" fill="${hr}"/>`,
   cap:`<path d="M136 104q4-44 44-44t44 44q-20-10-44-10t-44 10z" fill="${hr}"/><path d="M132 92q48-26 96 0v-14q-48-24-96 0z" fill="#1f3355"/><rect x="132" y="88" width="96" height="9" rx="3" fill="#16253f"/><circle cx="180" cy="80" r="5" fill="#e3b341"/>`,
   bun:`<path d="M134 112q2-54 46-54t46 54q-10-30-46-30t-46 30z" fill="${hr}"/>`,
+  short:`<path d="M133 110q0-54 47-54t47 54q-6-24-22-28q-24 8-50 2q-16 6-22 26z" fill="${hr}"/>`,
   bob:`<path d="M134 110q2-52 46-52t46 52q-6-22-26-26q-20 10-48 6q-12 6-18 20z" fill="${hr}"/>`,
   flat:`<path d="M132 98q4-40 48-40t48 40q-22-12-48-12t-48 12z" fill="#5a4636"/><path d="M128 98q52-18 104 4l-6 6q-46-16-92-2z" fill="#4a382b"/>`}[c.style]||'';
  const body=`<path d="M96 260q4-62 84-66q80 4 84 66z" fill="${c.top}"/>`+(c.apron?`<path d="M150 214h60v46h-60z" fill="#fff"/><path d="M150 214q30 14 60 0" stroke="#e8e8e8" stroke-width="3" fill="none"/>`:'')
@@ -1485,9 +1491,19 @@ const BG={
  datscha:`<rect width="360" height="260" fill="#bfe6ff"/><circle cx="310" cy="46" r="24" fill="#ffd34d"/><path d="M20 150l50-46 50 46z" fill="#b5523b"/><rect x="30" y="150" width="80" height="60" fill="#e9c891"/><rect x="58" y="168" width="24" height="24" fill="#bfe3f5"/><rect y="200" width="360" height="60" fill="#6fbf5a"/><g fill="#3e9b44">${[250,280,310,340].map(x=>`<circle cx="${x}" cy="196" r="16"/>`).join('')}</g><g fill="#e74c3c">${[256,286,316].map(x=>`<circle cx="${x}" cy="190" r="4"/>`).join('')}</g>`,
  apotheke:`<rect width="360" height="260" fill="#eaf6f1"/><g>${[40,90,140].map(y=>`<rect x="0" y="${y}" width="360" height="6" fill="#c9ddd5"/>`+[0,1,2,3,4,5,6,7].map(i=>`<rect x="${12+i*44}" y="${y-22}" width="16" height="22" rx="3" fill="${['#ffffff','#9ad0ec','#f5b7b1','#fff3b0'][i%4]}" stroke="#c9ddd5"/>`).join('')).join('')}</g><rect x="290" y="8" width="44" height="44" rx="8" fill="#2f9e6a"/><path d="M312 16v28M298 30h28" stroke="#fff" stroke-width="8"/><rect y="204" width="360" height="56" fill="#cfe3db"/>`,
  pc:`<rect width="360" height="260" fill="#efe9ff"/><rect x="20" y="30" width="110" height="74" rx="8" fill="#2b2b3a"/><rect x="26" y="36" width="98" height="56" rx="4" fill="#7b2ff7"/><text x="75" y="70" font-size="16" fill="#fff" text-anchor="middle" font-family="sans-serif">Я́годка</text><rect x="68" y="104" width="14" height="16" fill="#2b2b3a"/><path d="M300 150q-14-40 0-70q14 30 0 70z" fill="#3e9b44"/><rect x="290" y="150" width="20" height="24" rx="4" fill="#c97b4a"/><rect y="196" width="360" height="64" fill="#cbbfe8"/>`,
+ uni:`<rect width="360" height="260" fill="#e8eef7"/><rect x="20" y="20" width="200" height="110" rx="6" fill="#2f4f3f" stroke="#8a6a44" stroke-width="5"/><path d="M40 48h90M40 70h130M40 92h70" stroke="#e8f0e8" stroke-width="4" stroke-linecap="round" opacity=".75"/><text x="200" y="118" font-size="16" fill="#e8f0e8" text-anchor="end" font-family="serif" opacity=".85">a² + b² = c²</text><rect x="250" y="20" width="90" height="120" rx="6" fill="#bfe3f5"/><path d="M295 20v120M250 80h90" stroke="#e8eef7" stroke-width="5"/><rect y="200" width="360" height="60" fill="#b98a5e"/><rect y="194" width="360" height="10" fill="#9c7048"/>`,
+ arzt:`<rect width="360" height="260" fill="#eef6fb"/><rect x="24" y="30" width="90" height="100" rx="8" fill="#fff" stroke="#cfe0ea" stroke-width="3"/><path d="M69 56v48M45 80h48" stroke="#e53935" stroke-width="12"/><rect x="250" y="24" width="80" height="124" rx="4" fill="#fff" stroke="#cfe0ea" stroke-width="3"/><g font-family="sans-serif" fill="#333" text-anchor="middle"><text x="290" y="60" font-size="26">Ш Б</text><text x="290" y="90" font-size="18">М Н К</text><text x="290" y="114" font-size="12">Ы М Б Ш</text><text x="290" y="134" font-size="8">Б Ы Н К М</text></g><rect y="210" width="360" height="50" fill="#d7e6ee"/>`,
+ party:`<rect width="360" height="260" fill="#3b2a5a"/><path d="M0 24q45 28 90 0t90 0 90 0 90 0" stroke="#ffd34d" stroke-width="2" fill="none"/><g>${[20,60,100,140,180,220,260,300,340].map((x,i)=>`<path d="M${x-8} ${i%2?20:30}l8 14 8-14z" fill="${['#ff6b6b','#4dabf7','#69db7c','#ffd43b'][i%4]}"/>`).join('')}</g><g>${[[36,100,'#ff6b6b'],[70,78,'#4dabf7'],[296,84,'#ffd43b'],[328,108,'#69db7c']].map(([x,y,c])=>`<path d="M${x} ${y+22}q-6 30 4 60" stroke="#ddd" stroke-width="1.5" fill="none"/><ellipse cx="${x}" cy="${y}" rx="17" ry="21" fill="${c}"/>`).join('')}</g><circle cx="180" cy="40" r="16" fill="#cfd8e3"/><path d="M168 34h24M166 42h28M170 50h20" stroke="#8fa0b3" stroke-width="2"/><g fill="#fff" opacity=".7">${Array.from({length:18},(_,i)=>`<circle cx="${(i*67)%360}" cy="${60+(i*41)%130}" r="1.6"/>`).join('')}</g><rect y="212" width="360" height="48" fill="#5a3f7a"/>`,
+ spb:`<rect width="360" height="260" fill="#f6e4dc"/><circle cx="300" cy="64" r="22" fill="#ffd8a8"/><rect x="16" y="112" width="150" height="70" fill="#f2d16b"/><g fill="#fff8e1">${[0,1,2,3,4,5,6].map(i=>`<rect x="${26+i*20}" y="124" width="8" height="48"/>`).join('')}</g><rect x="66" y="80" width="50" height="32" fill="#f2d16b"/><path d="M91 18l5 62h-10z" fill="#e0a800"/><circle cx="91" cy="18" r="3" fill="#e0a800"/><rect y="180" width="360" height="80" fill="#7fa7c9"/><path d="M0 200q30-6 60 0t60 0 60 0 60 0 60 0 60 0" stroke="#a9c6de" stroke-width="3" fill="none"/><path d="M200 180l40-46M320 180l-40-46" stroke="#2f3e4e" stroke-width="9" stroke-linecap="round"/><path d="M196 182h128" stroke="#2f3e4e" stroke-width="6"/>`,
  taxi:`<rect width="360" height="260" fill="#1b2140"/><g fill="#2c3563">${[[0,120,50],[46,90,40],[80,110,46],[130,70,50],[190,100,40],[240,80,56],[300,110,60]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${200-y}"/>`).join('')}</g><g fill="#ffd34d" opacity=".8">${Array.from({length:22},(_,i)=>`<rect x="${(i*53)%350+6}" y="${100+(i*37)%90}" width="5" height="7"/>`).join('')}</g><path d="M150 70l6-30h48l6 30z" fill="#c0392b"/><circle cx="180" cy="30" r="10" fill="#e74c3c"/><rect y="200" width="360" height="60" fill="#2b2b2b"/><path d="M0 200q180-30 360 0" fill="#3a3a3a"/>`
 };
 const stage=(id,ex,small)=>`<svg class="wst${small?' sm':''}" viewBox="0 0 360 260" preserveAspectRatio="${small?'xMidYMid':'xMidYMax'} slice" aria-hidden="true">${BG[id]||''}${chara(CH[id]||CH.cafe,ex)}</svg>`;
+const MAPBG2=`<rect y="99.5" width="100" height="41" fill="#ece8df"/>
+<g fill="#cfe8b8"><path d="M2 104q14-4 26 2t4 20q-14 6-28-2z"/><path d="M70 112q10-4 16 2t-2 10q-10 2-14-4z"/></g>
+<g stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M34 99v41M64 99v41M0 116h100M40 140l24-24"/></g>
+<path d="M44 140q14-8 30-6t28-8v20H44z" fill="#9fd1f2"/><path d="M48 139q14-6 28-4t26-7" fill="none" stroke="#b9e0f8" stroke-width="1.2"/>
+<path d="M94 118l.9 10h-1.8z" fill="#e0a800"/><rect x="90" y="128" width="8" height="4" fill="#f2d16b"/>
+<circle cx="53.4" cy="114.2" r="1.6" fill="#5aa854"/><circle cx="7.6" cy="119.3" r="1.6" fill="#4b9a47"/><circle cx="8.7" cy="104.3" r="1.8" fill="#5aa854"/><circle cx="42.8" cy="130.8" r="1.8" fill="#5aa854"/><circle cx="95.7" cy="102.7" r="1.4" fill="#5aa854"/><circle cx="15.8" cy="105.2" r="1.6" fill="#5aa854"/><circle cx="19.3" cy="121.9" r="1.8" fill="#5aa854"/><circle cx="54.6" cy="103.3" r="1.4" fill="#5aa854"/><circle cx="7.7" cy="108.4" r="1.6" fill="#5aa854"/><circle cx="45.5" cy="111.8" r="1.4" fill="#5aa854"/><circle cx="25.4" cy="121.7" r="1.6" fill="#5aa854"/><circle cx="52.4" cy="132.5" r="1.6" fill="#5aa854"/><circle cx="72.0" cy="111.4" r="1.6" fill="#5aa854"/><circle cx="96.1" cy="105.3" r="1.8" fill="#5aa854"/><circle cx="42.1" cy="128.3" r="1.8" fill="#4b9a47"/><circle cx="16.6" cy="118.6" r="1.8" fill="#5aa854"/><circle cx="5.8" cy="125.1" r="1.8" fill="#5aa854"/><circle cx="75.4" cy="121.6" r="1.4" fill="#4b9a47"/><circle cx="86.0" cy="112.3" r="1.8" fill="#5aa854"/><circle cx="7.8" cy="126.3" r="1.4" fill="#5aa854"/><circle cx="4.2" cy="117.6" r="1.6" fill="#4b9a47"/><circle cx="18.1" cy="105.2" r="1.8" fill="#5aa854"/><circle cx="7.7" cy="128.7" r="1.4" fill="#4b9a47"/><circle cx="54.7" cy="132.8" r="1.6" fill="#4b9a47"/><circle cx="93.9" cy="106.4" r="1.4" fill="#5aa854"/><circle cx="24.4" cy="118.5" r="1.8" fill="#4b9a47"/><circle cx="93.5" cy="125.9" r="1.6" fill="#5aa854"/><circle cx="88.4" cy="129.1" r="1.6" fill="#4b9a47"/><circle cx="11.9" cy="123.8" r="1.4" fill="#5aa854"/><circle cx="8.0" cy="103.4" r="1.4" fill="#5aa854"/><circle cx="2.0" cy="106.4" r="1.6" fill="#5aa854"/><circle cx="4.4" cy="132.5" r="1.6" fill="#5aa854"/><circle cx="26.2" cy="113.5" r="1.6" fill="#5aa854"/><circle cx="10.2" cy="104.7" r="1.8" fill="#5aa854"/>`;
 const MAPBG=`<rect width="100" height="100" fill="#ece8df"/>
 <g fill="#cfe8b8"><path d="M0 60q10-6 22 2t8 18l-30 6z"/><path d="M58 28q10-4 16 4t-4 12q-12 2-14-6z"/><path d="M80 66q12-2 18 6v14q-12 2-18-6z"/><path d="M30 2h22q2 8-8 10t-14-10z"/></g>
 <g stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M0 40h100M0 76h100M34 0v100M64 0v100M0 14l100 10M10 100l30-60 60-30"/></g>
@@ -1519,13 +1535,14 @@ const ava=(id,ex)=>`<svg class="wava" viewBox="116 46 128 128" aria-hidden="true
 // mouth moves while the line is spoken
 let talkT=0;function talk(el,text){if(!el)return;el.classList.add('talk');clearTimeout(talkT);talkT=setTimeout(()=>el.classList.remove('talk'),Math.min(7000,400+text.length*75))}
 // ---- „Welt“: a small map of places (welt.json). Each place: a scripted scene, a falling-words mini game, a chat with a local (AI) ----
-let WP=null,wView=null,wTimer=0;const wEl=$('#welt');
+let WP=null,WQ=[],wView=null,wTimer=0;const MH=140,my=y=>y/MH*100; // map is 100×140 units
+const wEl=$('#welt');
 const wP=id=>WP.find(p=>p.id===id),WS=()=>S.world;
 const wStop=()=>{clearTimeout(wTimer);wGame&&(wGame.over=true);document.body.style.overflow='';document.body.classList.remove('inchat')};
 const wCoins=n=>{WS().c+=n;save();$('#wcoins').innerHTML=COIN+' '+WS().c};
 async function renderWelt(){
  $('#wcoins').innerHTML=COIN+' '+WS().c;
- if(!WP){wEl.innerHTML='<p class="empty">Wird geladen …</p>';try{WP=await (await fetch('welt.json?v='+DV)).json()}catch(e){wEl.innerHTML='<p class="empty">Konnte nicht geladen werden.</p>';return}}
+ if(!WP){wEl.innerHTML='<p class="empty">Wird geladen …</p>';try{const j=await (await fetch('welt.json?v='+DV)).json();WP=j.places||j;WQ=j.quests||[]}catch(e){wEl.innerHTML='<p class="empty">Konnte nicht geladen werden.</p>';return}}
  if(!wView)return wMap();
  ({place:wPlace,scene:wScene,game:wGameView,chat:wChat,shop:wShop,roulette:wRoulette,hshop:wHshop})[wView.k]();
 }
@@ -1562,7 +1579,7 @@ const HEN=`<svg class="hsvg" viewBox="0 0 40 44" aria-label="Henne"><path d="M15
 function hen(){
  const w=hsW();return `<span class="hen">${HEN}${['head','eyes','neck','feet'].map(k=>w[k]?`<i class="hw hw-${k}">${hsI(w[k])[1]}</i>`:'').join('')}</span>`;
 }
-function wDecor(){return (WS().own||[]).map(hsI).filter(h=>h&&h[5]==='decor'&&!(WS().hide||[]).includes(h[0])).map(h=>`<span class="wdec" style="left:${h[6]}%;top:${h[7]}%">${h[1]}</span>`).join('')}
+function wDecor(){return (WS().own||[]).map(hsI).filter(h=>h&&h[5]==='decor'&&!(WS().hide||[]).includes(h[0])).map(h=>`<span class="wdec" style="left:${h[6]}%;top:${my(h[7])}%">${h[1]}</span>`).join('')}
 let hsMsg='';
 function wHshop(){
  const w=WS(),own=w.own||[],wear=hsW();
@@ -1581,11 +1598,11 @@ function hsTap(id){
 }
 function wMap(sel){
  const here=wP(WS().at)||WP[0],road=WP.map(p=>`${p.x},${p.y}`).join(' ');
- wEl.innerHTML=`<div class="wmap" id="wmap"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${MAPBG}
+ wEl.innerHTML=`<div class="wmap" id="wmap"><svg viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true">${MAPBG}${MAPBG2}
    <polyline points="${road}" fill="none" stroke="#c9a46a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 3.2"/></svg>
-  ${WP.map(p=>{const open=WS().open.includes(p.id);return `<button class="wpin${open?'':' lock'}${p.id===here.id?' here':''}" style="left:${p.x}%;top:${p.y}%" data-wp="${p.id}" aria-label="${esc(p.name)}${open?'':' (gesperrt)'}"><i>${p.icon}</i><span>${esc(p.name)}</span>${open?'':`<small>🔒 ${p.cost}</small>`}</button>`}).join('')}
-  <span class="when" id="when" style="left:${here.x}%;top:${here.y}%">${hen()}</span>${wDecor()}</div>
-  ${sel?(()=>{const p=wP(sel);return `<div class="card prac"><div><b>${p.icon} ${esc(p.name)} freischalten</b><small>${WS().c>=p.cost?`Kostet ${p.cost} ${COIN} – du hast ${WS().c}.`:`Du brauchst ${p.cost} ${COIN}, hast aber erst ${WS().c}. Spiel Szenen und Minispiele!`}</small></div><button data-wbuy="${p.id}" ${WS().c>=p.cost?'':'disabled'}>Kaufen</button></div>`})():`<p class="hint">Tipp auf einen Ort – die Henne läuft hin. Für Szenen, Minispiele und Gespräche gibt es Münzen ${COIN}, damit schaltest du neue Orte frei.</p>`}`+wBonus()+`<div class="wact" style="margin-top:14px"><button data-whs><span class="em">🧺</span><div><b>Магази́н для ку́рицы <small style="font-weight:500">Hühner-Shop</small></b><small>Kleidung für deine Henne und Deko für die Karte.</small></div></button><button data-wrl><span class="em">🎰</span><div><b>Руле́тка <small style="font-weight:500">Roulette</small></b><small>Setz deine Münzen auf Rot oder Schwarz – richtig geraten verdoppelt den Einsatz.</small></div></button></div>`;
+  ${WP.map(p=>{const open=WS().open.includes(p.id);return `<button class="wpin${open?'':' lock'}${p.id===here.id?' here':''}" style="left:${p.x}%;top:${my(p.y)}%" data-wp="${p.id}" aria-label="${esc(p.name)}${open?'':' (gesperrt)'}">${wQnow()?.[0]===p.id&&open?'<b class="qb">📜</b>':''}<i>${p.icon}</i><span>${esc(p.name)}</span>${open?'':`<small>🔒 ${p.cost}</small>`}</button>`}).join('')}
+  <span class="when" id="when" style="left:${here.x}%;top:${my(here.y)}%">${hen()}</span>${wDecor()}</div>
+  ${sel?(()=>{const p=wP(sel);return `<div class="card prac"><div><b>${p.icon} ${esc(p.name)} freischalten</b><small>${WS().c>=p.cost?`Kostet ${p.cost} ${COIN} – du hast ${WS().c}.`:`Du brauchst ${p.cost} ${COIN}, hast aber erst ${WS().c}. Spiel Szenen und Minispiele!`}</small></div><button data-wbuy="${p.id}" ${WS().c>=p.cost?'':'disabled'}>Kaufen</button></div>`})():`<p class="hint">Tipp auf einen Ort – die Henne läuft hin. Für Szenen, Minispiele und Gespräche gibt es Münzen ${COIN}, damit schaltest du neue Orte frei.</p>`}`+wBonus()+wQuests()+`<div class="wact" style="margin-top:14px"><button data-whs><span class="em">🧺</span><div><b>Магази́н для ку́рицы <small style="font-weight:500">Hühner-Shop</small></b><small>Kleidung für deine Henne und Deko für die Karte.</small></div></button><button data-wrl><span class="em">🎰</span><div><b>Руле́тка <small style="font-weight:500">Roulette</small></b><small>Setz deine Münzen auf Rot oder Schwarz – richtig geraten verdoppelt den Einsatz.</small></div></button></div>`;
 }
 // roulette for coins: red or black, a hit doubles the bet, 0 (green) loses
 const RLO=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26],RLR=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
@@ -1616,14 +1633,32 @@ function rlSpin(){
 const wMapKeep=()=>{const sec=document.querySelector('.rl');if(sec){const b=sec.querySelector('[data-rlspin]');b.disabled=true;b.innerHTML='Кру́тится … <small>dreht sich</small>';sec.querySelector('.rlm')?.remove()}};
 function wGo(id){
  const p=wP(id),ch=$('#when');if(WS().at===id||!ch){WS().at=id;save();wView={k:'place',id};return renderWelt()}
- WS().at=id;save();ch.classList.add('walk');ch.style.left=p.x+'%';ch.style.top=p.y+'%';
+ WS().at=id;save();ch.classList.add('walk');ch.style.left=p.x+'%';ch.style.top=my(p.y)+'%';
  wTimer=setTimeout(()=>{wView={k:'place',id};renderWelt()},950);
+}
+// ---- „Aufträge“: errands over several places (welt.json → quests); WS().qa = active {id,i}, WS().qd = done ids ----
+const wQ=id=>WQ.find(q=>q.id===id),wQnow=()=>{const a=WS().qa,q=a&&wQ(a.id);return q?q.steps[a.i]:null};
+const wSc=v=>v.q?[wQ(v.q).steps[v.qi].slice(1)]:wP(v.id).scene;
+function wQend(v,p,top){
+ const q=wQ(v.q),w=WS();
+ if(!v.paid){v.paid=1;w.qa.i++;if(w.qa.i>=q.steps.length){w.qa=null;(w.qd||=[]).push(q.id);v.done=1;wCoins(q.reward)}else save()}
+ const nx=!v.done&&wP(q.steps[w.qa.i][0]);
+ wEl.innerHTML=`${top}${stage(p.id,'h')}<div class="vn"><span class="tag">${p.who}</span><div class="t">Спаси́бо! 🎉</div></div><div class="card wrew"><h2>${v.done?'Auftrag erledigt!':'Weiter geht’s'}</h2><p>${v.done?`${esc(q.de)} · +${q.reward} ${COIN}`:`Nächster Schritt: geh zu ${nx.icon} ${esc(nx.name)}.`}</p><div class="btns"><button class="main" data-wback="map">Zur Karte</button></div></div>`;
+}
+function wQuests(){
+ if(!WQ.length)return '';const w=WS(),qd=w.qd||[],a=w.qa;
+ return `<h3 class="wsec">📜 Поруче́ния <small style="font-weight:500;color:var(--mut)">Aufträge</small></h3><div class="card unit wqs" style="--c:#c9a46a"><div class="rows">${WQ.map(q=>{
+  const miss=[...new Set(q.steps.map(s=>s[0]))].filter(id=>!w.open.includes(id)).map(id=>wP(id).name),act=a?.id===q.id,dn=qd.includes(q.id);
+  const sub=dn?'✓ erledigt':act?`Schritt ${a.i+1}/${q.steps.length} · geh zu ${wP(q.steps[a.i][0]).icon} ${esc(wP(q.steps[a.i][0]).name)}`:miss.length?`🔒 Zuerst freischalten: ${esc(miss.join(', '))}`:`${q.steps.length} Schritte · +${q.reward} Münzen`;
+  const btn=!dn&&!act&&!miss.length&&!a?`<button class="wqa" data-wqa="${q.id}">Annehmen</button>`:act?'<span class="wqa on">aktiv</span>':'';
+  return `<div class="row ${dn?'done':''}"><div><b>${esc(q.title)} <small style="font-weight:500">${esc(q.de)}</small></b><small>${sub}</small></div>${btn}</div>`}).join('')}</div></div>`;
 }
 function wPlace(){
  const p=wP(wView.id),done=WS().sc[p.id],best=WS().best[p.id]||0;
  wEl.innerHTML=`<div class="wtop"><button data-wback="map">‹ Karte</button></div>
   <div class="wbig2"><span class="em">${p.icon}</span><div><h2>${esc(p.name)}</h2><p><span class="lv lv-${p.lvl}">${p.lvl}</span> ${p.who} · ${esc(p.role)}</p></div></div>
   <div class="wact">
+   ${wQnow()?.[0]===p.id?`<button data-wq class="wqbtn"><span class="em">📜</span><div><b>Auftrag: ${esc(wQ(WS().qa.id).title)}</b><small>${esc(wQ(WS().qa.id).de)} – Schritt ${WS().qa.i+1} von ${wQ(WS().qa.id).steps.length}</small></div></button>`:''}
    ${p.kind==='shop'?`<button data-wdo="shop"><span class="em">🛒</span><div><b>Aufgabe: online bestellen ${done?'✓':''}</b><small>Ein Online-Shop ganz auf Russisch – bestell genau, was in der Aufgabe steht. +25 ${COIN}</small></div></button>`
    :`<button data-wdo="scene"><span class="em">🎭</span><div><b>Szene ${done?'✓':''}</b><small>Ein kurzes Gespräch – such die passende Antwort. ${done?'+5':'+20'} ${COIN}</small></div></button>`}
    <button data-wdo="game"><span class="em">🎯</span><div><b>Minispiel: Wortregen</b><small>Fang das richtige Wort, bevor es landet. 1 ${COIN} pro Treffer, ab 10 Treffern +5 Bonus.${best?` Rekord: ${best}`:''}</small></div></button>
@@ -1632,8 +1667,9 @@ function wPlace(){
 }
 // scripted scene, visual-novel style: stage with the person, dialogue box, answer choices
 function wScene(){
- const p=wP(wView.id),v=wView,st=p.scene[v.i],top=`<div class="wtop"><button data-wback="place">‹ ${esc(p.name)}</button>${st?`<span class="hint" style="margin:0 0 0 auto">${v.i+1} / ${p.scene.length}</span>`:''}</div>`;
+ const p=wP(wView.id),v=wView,sc=wSc(v),st=sc[v.i],top=`<div class="wtop"><button data-wback="${v.q?'map':'place'}">‹ ${v.q?'Karte':esc(p.name)}</button>${st?`<span class="hint" style="margin:0 0 0 auto">${v.q?'📜 Auftrag':`${v.i+1} / ${sc.length}`}</span>`:''}</div>`;
  if(v.first===undefined)v.first=!WS().sc[p.id];
+ if(!st&&v.q)return wQend(v,p,top);
  if(!st){if(!v.paid){v.paid=1;WS().sc[p.id]=1;wCoins(v.first?20:5)}
   wEl.innerHTML=`${top}${stage(p.id,'h')}<div class="vn"><span class="tag">${p.who}</span><div class="t">Молоде́ц! 🎉</div></div><div class="card wrew"><h2>Geschafft!</h2><p>+${v.first?20:5} ${COIN}</p><div class="btns"><button class="main" data-wback="place">Weiter</button></div></div>`;return}
  if(v.ordFor!==v.i){v.ordFor=v.i;v.ord=shuf(st[2].map((c,i)=>i))} // answers in random order, fixed while this line is shown
@@ -1646,7 +1682,7 @@ function wScene(){
  if(!v.me&&!v.shown){v.shown=1;say(st[0],.85);talk(sv,st[0])}
 }
 function wPick(i){
- const v=wView,p=wP(v.id),ch=p.scene[v.i][2][i];
+ const v=wView,ch=wSc(v)[v.i][2][i];
  if(ch[1]){v.me=ch[0];v.ex='h';v.anim='bump';v.fb='';wScene();say(ch[0],.85);
   wTimer=setTimeout(()=>{if(wView!==v)return;v.i++;v.me='';v.ex='n';v.shown=0;v.bad=[];wScene()},1300);return}
  v.bad=[...(v.bad||[]),i];v.fb=ch[2];v.ex='w';v.anim='shk';wScene();
@@ -1763,6 +1799,8 @@ async function wSend(){
 wEl.onclick=e=>{
  const t=e.target;
  if(t.closest('[data-wbonus]'))return wBonusTake();
+ const qa=t.closest('[data-wqa]');if(qa&&!WS().qa){WS().qa={id:qa.dataset.wqa,i:0};save();const s=wQnow();toast(`📜 Auftrag angenommen – geh zu ${wP(s[0]).icon} ${wP(s[0]).name}`);return wMap()}
+ if(t.closest('[data-wq]')){wStop();wView={k:'scene',id:wView.id,q:WS().qa.id,qi:WS().qa.i,i:0,log:[]};scrollTo(0,0);return renderWelt()}
  if(t.closest('[data-whs]')){wView={k:'hshop'};hsMsg='';scrollTo(0,0);return wHshop()}
  const hs=t.closest('[data-hs]');if(hs)return hsTap(hs.dataset.hs);
  if(t.closest('[data-wrl]')){wView={k:'roulette'};scrollTo(0,0);return wRoulette()}
