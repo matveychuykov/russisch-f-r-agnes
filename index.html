@@ -68,6 +68,14 @@ u.unk{text-decoration:underline dotted color-mix(in srgb,var(--acc) 70%,transpar
 .mb small{font-size:12px;color:var(--mut);padding:0 6px}.mbx{padding:4px 6px}.mbx p{margin:0 0 6px;color:var(--mut)}
 .msempty{text-align:center;padding:20px 8px}.msde summary{color:var(--mut);cursor:pointer;font-size:14px;padding:2px 0}.msde input{margin-top:6px;width:100%}
 .msgf{padding:12px 14px 16px}
+.room{position:relative;aspect-ratio:854/885;margin:0 auto 10px;max-width:560px;user-select:none;-webkit-user-select:none}.rbg{position:absolute;inset:0;width:100%;height:100%}
+.ri{position:absolute;transform:translate(-50%,-100%);border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.ri img{width:100%;display:block;filter:drop-shadow(0 3px 3px rgb(0 0 0/.18));transition:transform .15s}.ri:active img{transform:scale(.94)}
+.ri.go img{animation:rglow 3s ease-in-out infinite}@keyframes rglow{50%{filter:drop-shadow(0 3px 3px rgb(0 0 0/.18)) drop-shadow(0 0 6px rgb(255 214 120/.9))}}
+.room .when{font-size:clamp(28px,8vw,46px);transform:translate(-50%,-100%)}
+.rwin{position:absolute;inset:0;pointer-events:none;overflow:hidden}.rwin.night{background:rgb(16 24 72/.55)}.rwin.evening{background:rgb(255 120 60/.18)}.rwin.morning{background:rgb(255 190 110/.12)}.rwin.fog{backdrop-filter:blur(2px);background-color:rgb(255 255 255/.35)}
+.rwin i{position:absolute;top:-5%;font-style:normal;color:#fff;font-size:11px;animation:rfall 6s linear infinite;left:0}.rwin.rain i{font-size:9px}@keyframes rfall{to{transform:translateY(560px)}}
+.rsay{transform:translate(-50%,-100%)!important;z-index:200}
+.tvv{position:relative;width:min(80vw,380px);margin:10px auto}.tvv img{width:100%;display:block}.tvs{position:absolute;left:31%;top:32.5%;width:50%;height:38%;border-radius:14%;background:#1d2a3a;color:#fff;display:grid;place-content:center;text-align:center;gap:4px;box-shadow:inset 0 0 18px rgb(120 200 255/.35);animation:tvf 2.5s ease-in-out infinite}.tvs b{font-size:clamp(14px,4.5vw,22px)}.tvs span{font-size:clamp(10px,3vw,14px);opacity:.8}@keyframes tvf{50%{box-shadow:inset 0 0 24px rgb(120 200 255/.55)}}
 .books{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}.book{display:grid;gap:4px;justify-items:start;text-align:left;border:0;border-radius:16px;padding:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 12%,var(--bg)),var(--bg));box-shadow:inset 6px 0 0 color-mix(in srgb,var(--acc) 55%,transparent),0 2px 8px rgb(0 0 0/.08);cursor:pointer;font:inherit;color:inherit}.book i{font-style:normal;width:100%;display:grid;place-items:center;height:96px}.book i img{max-width:100%;max-height:96px;object-fit:contain}.book b{font-size:17px}.book small{color:var(--mut)}
 .refs{position:sticky;top:0;z-index:2;background:var(--bg);padding:4px 0 10px}.refs input{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px 16px;border-radius:14px;border:1px solid var(--sep);background:var(--card);color:var(--ink)}
 .refc{background:var(--card);border-radius:16px;margin-bottom:8px;overflow:hidden;box-shadow:0 1px 0 var(--sep)}.refh{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:none;font:inherit;color:inherit;padding:16px 18px;cursor:pointer;text-align:left;font-size:17px}.refc.open .chev{transform:rotate(90deg)}
@@ -707,8 +715,8 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='d7ff7c0d';
-const DV='0072ac15';
+const PV='e6644758';
+const DV='fa746643';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1712,8 +1720,9 @@ async function renderWelt(){
  if(!henT)henT=setInterval(henLife,7000);
  $('#wcoins').innerHTML=COIN+' '+WS().c;
  if(!WP){wEl.innerHTML='<p class="empty" lang="ru">Загру́жается …</p>';try{const j=await (await fetch('welt.json?v='+DV)).json();WP=j.places||j;WQ=j.quests||[];for(const p of WP){p.icon=`<img class="ico" src="img/pin/${p.id}.webp" alt="">`;for(const i of p.shop?.items||[])i.icon=`<img src="img/ya/${i.id}.webp" alt="">`}}catch(e){wEl.innerHTML='<p class="empty" lang="ru">Не получи́лось загрузи́ть.</p>';return}}
- if(!wView)return wMap();
- ({place:wPlace,scene:wScene,game:wGameView,chat:wChat,shop:wShop,roulette:wRoulette,hshop:wHshop,shelf:wShelf})[wView.k]();
+ if(WS().open.includes('pc')&&!WS().pcRef){WS().pcRef=1;WS().open=WS().open.filter(x=>x!=='pc');if(WS().at==='pc')WS().at='cafe';wCoins(wP('pc').cost);toast(`💻 Компью́тер тепе́рь в ко́мнате – ${wP('pc').cost} моне́т обра́тно`)} // the computer moved from the map into the room
+ if(!wView)return wRoom();
+ ({map:()=>wMap(),tv:wTv,place:wPlace,scene:wScene,game:wGameView,chat:wChat,shop:wShop,roulette:wRoulette,hshop:wHshop,shelf:wShelf})[wView.k]();
 }
 // daily bonus: 5 coins, 25 on every 7th day in a row
 let wBonusMsg='';
@@ -1726,7 +1735,7 @@ function wBonus(){
 function wBonusTake(){
  const w=WS(),t=dayN();if(w.bday===t)return;
  w.bn=w.bday===t-1?(w.bn||0)+1:1;w.bday=t;const g=w.bn%7===0?25:5;wBonusMsg=[`+${g} моне́т – ${w.bn}-й день подря́д!`,`+${g} Münzen – Tag ${w.bn} in Folge!`];wCoins(g);
- const c=wEl.querySelector('.wbon');if(c){c.querySelector('.wchest').classList.add('open');setTimeout(()=>wView||wMap(),700)}
+ const c=wEl.querySelector('.wbon');if(c){c.querySelector('.wchest').classList.add('open');setTimeout(()=>renderWelt(),700)}
 }
 // ---- Hühner-Shop: clothes for the chicken (worn on the map and in the mini game) and decorations for the map ----
 // the world speaks Russian: German only after tapping 🇦🇹
@@ -1768,16 +1777,64 @@ const BOOKI={'Ма́ленькие расска́зы':'kids','У́мная га
 async function wShelf(){
  if(!TX){wEl.innerHTML='<p class="empty" lang="ru">Загру́жается …</p>';try{TX=await (await fetch('texts.json?v='+DV)).json()}catch(e){wEl.innerHTML='<p class="empty" lang="ru">Не получи́лось загрузи́ть.</p>';return}}
  const read=WS().books||[];
- wEl.innerHTML=`<div class="wtop"><button data-wback="map" lang="ru">‹ Ка́рта</button></div><section class="card shelf"><h3><img class="ico" src="img/ui/shelf.webp" alt=""> ${R('Кни́жная по́лка','Bücherregal')}</h3><p class="hint">${R('Э́ти расска́зы Лев Толсто́й написа́л в 1875 году́ для крестья́нских дете́й. Э́то настоя́щий ру́сский язы́к – чита́й, слу́шай и пиши́ дикта́нт. За ка́ждую но́вую кни́гу +10 моне́т.','Diese Geschichten schrieb Lew Tolstoi 1875 für Bauernkinder. Echtes Russisch – lesen, anhören, Diktat schreiben. Für jedes neue Buch +10 Münzen.')}</p>
+ wEl.innerHTML=`<div class="wtop"><button data-wback="room" lang="ru">‹ Ко́мната</button></div><section class="card shelf"><h3><img class="ico" src="img/ui/shelf.webp" alt=""> ${R('Кни́жная по́лка','Bücherregal')}</h3><p class="hint">${R('Э́ти расска́зы Лев Толсто́й написа́л в 1875 году́ для крестья́нских дете́й. Э́то настоя́щий ру́сский язы́к – чита́й, слу́шай и пиши́ дикта́нт. За ка́ждую но́вую кни́гу +10 моне́т.','Diese Geschichten schrieb Lew Tolstoi 1875 für Bauernkinder. Echtes Russisch – lesen, anhören, Diktat schreiben. Für jedes neue Buch +10 Münzen.')}</p>
   <div class="books">${TX.filter(t=>t.by).map(t=>`<button class="book" data-wbook="${t.id}"><i><img src="img/books/${BOOKI[t.title]||'open'}.webp" alt=""></i><b lang="ru">${esc(t.title)}</b><small><span class="lv lv-${t.lvl}">${t.lvl}</span> ${t.s.length} ${ruPl(t.s.length,'предложе́ние','предложе́ния','предложе́ний')}${read.includes(t.id)?' · ✓':''}</small></button>`).join('')}</div></section>`;
 }
 async function wBook(id){
  if(!(WS().books||=[]).includes(id)){WS().books.push(id);wCoins(10);toast('📚 +10 моне́т за но́вую кни́гу!')}
  await openTexts();rvText=TX.find(t=>t.id===id);rvShelf=true;renderTexts();
 }
+// ---- the room: start screen of the „Welt“ (img/room: Gemini sheets zimmer + zimmer-dinge). Every object is tappable; the hen walks there first ----
+// x/y = bottom centre of the object in % of the room picture, w = width in %; go = what it opens, ru/de = its name (tap on a plain object says it)
+const ROOM=[
+ {id:'lamp',x:50,y:53,w:8,ru:'торше́р',de:'Stehlampe'},
+ {id:'shelf',x:60,y:57.5,w:15,go:'shelf',ru:'кни́жная по́лка',de:'Bücherregal'},
+ {id:'map',x:81,y:43,w:13,go:'map',ru:'ка́рта',de:'Karte'},
+ {id:'desk',x:26,y:66,w:25,go:'pc',ru:'компью́тер',de:'Computer'},
+ {id:'tv',x:83,y:69,w:15,go:'tv',ru:'телеви́зор',de:'Fernseher'},
+ {id:'samovar',x:73,y:81,w:14,ru:'самова́р',de:'Samowar'},
+ {id:'basket',x:38,y:86,w:16,go:'hshop',ru:'корзи́нка для ку́рицы',de:'Körbchen für die Henne'},
+ {id:'chair',x:20,y:88,w:22,ru:'кре́сло',de:'Fauteuil'},
+ {id:'plant',x:84,y:91,w:11,ru:'цвето́к',de:'Blume'},
+];
+const RDEC={yolka:[10,74,11],snegovik:[93,83,9],matryoshka:[58,88,6],chaynik:[44,62,5],edelweiss:[34,60,5],flagge:[38,32,7],kasnudeln:[57,63,6],lindwurm:[90,96,12]}; // shop decorations in the room
+const RWIN='polygon(17% 26%,36.4% 19.8%,36.4% 34%,17% 45.5%)'; // the window glass (weather and night show there)
+let rHen=[52,72];
+function wRoom(){
+ const x=wWx(),dec=(WS().own||[]).filter(id=>RDEC[id]&&!(WS().hide||[]).includes(id));
+ const items=[...ROOM.map(o=>({...o,img:`img/room/${o.id}.webp`})),...dec.map(id=>({id,x:RDEC[id][0],y:RDEC[id][1],w:RDEC[id][2],img:`img/hs/${id}.webp`,ru:hsI(id)[2],de:hsI(id)[3],dec:1}))].sort((a,b)=>a.y-b.y);
+ const sky={snow:'❄',rain:'💧'}[x.k]||'';
+ wEl.innerHTML=`<div class="room" id="wmap"><img class="rbg" src="img/room/zimmer.webp" alt="">
+  <div class="rwin ${x.tod} ${x.k}" style="clip-path:${RWIN}">${sky?Array.from({length:14},(_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:-${(i*.7)%6}s">${sky}</i>`).join(''):''}</div>
+  ${items.map(o=>`<button class="ri${o.go?' go':''}" data-ro="${o.id}" style="left:${o.x}%;top:${o.y}%;width:${o.w}%;z-index:${Math.round(o.y)}" aria-label="${esc(o.ru)} – ${esc(o.de)}"><img src="${o.img}" alt=""></button>`).join('')}
+  <span class="when" id="when" style="left:${rHen[0]}%;top:${rHen[1]}%;z-index:${Math.round(rHen[1])+1}">${hen()}</span></div>
+  ${wSky().line}<p class="hint">${R('Нажми́ на ве́щи в ко́мнате: по́лка с кни́гами, компью́тер, телеви́зор, ка́рта на стене́, корзи́нка ку́рицы.','Tipp auf die Sachen im Zimmer: Bücherregal, Computer, Fernseher, Karte an der Wand, Körbchen der Henne.')}</p>`
+  +wBonus()+`<div class="wact" style="margin-top:14px"><button data-wgo="map"><span class="em"><img src="img/room/map.webp" alt=""></span><div><b>${R('Ка́рта','Karte')}</b><small>${R('Места́, сце́ны, ми́ни-и́гры и поруче́ния.','Orte, Szenen, Minispiele und Aufträge.')}</small></div></button><button data-wrl><span class="em"><img src="img/ui/roulette.webp" alt=""></span><div><b>${R('Руле́тка','Roulette')}</b><small>${R('Ставь моне́ты на кра́сное и́ли чёрное.','Setz Münzen auf Rot oder Schwarz.')}</small></div></button></div>`;
+}
+function roomTap(id){
+ const o=ROOM.find(r=>r.id===id)||(RDEC[id]&&{id,x:RDEC[id][0],y:RDEC[id][1],ru:hsI(id)[2],de:hsI(id)[3]});if(!o)return;
+ const h=$('#when');rHen=[o.x+(o.x<50?6:-6),Math.min(95,Math.max(58,o.y+3))];
+ if(h){h.classList.add('walk');h.style.left=rHen[0]+'%';h.style.top=rHen[1]+'%';h.style.zIndex=Math.round(rHen[1])+1}
+ if(!o.go){say(o.ru,.8);roomSay(o);return} // plain things: hear and see the Russian word
+ wTimer=setTimeout(()=>{h?.classList.remove('walk');
+  if(o.go==='shelf'){wView={k:'shelf'};return wShelf()}
+  if(o.go==='hshop'){wView={k:'hshop'};hsMsg='';return wHshop()}
+  if(o.go==='map'){wView={k:'map'};return wMap()}
+  if(o.go==='pc'){wView={k:'shop',id:'pc',i:0,log:[]};return wShop()}
+  if(o.go==='tv'){wView={k:'tv'};return wTv()}},700);
+}
+function roomSay(o){
+ const r=$('#wmap');r.querySelector('.hsay')?.remove();const b=document.createElement('button');b.className='hsay open rsay';
+ b.style.left=o.x+'%';b.style.top=(o.y-12)+'%';b.innerHTML=`${esc(o.ru)}<small>${esc(o.de)}</small>`;b.onclick=()=>say(o.ru,.8);r.appendChild(b);
+ setTimeout(()=>{b.isConnected&&b.remove();$('#when')?.classList.remove('walk')},2600);
+}
+function wTv(){
+ wEl.innerHTML=`<div class="wtop"><button data-wback="room" lang="ru">‹ Ко́мната</button></div><div class="tvv"><img src="img/room/tv.webp" alt=""><div class="tvs"><b lang="ru">Но́вости</b><span lang="ru">ско́ро здесь</span></div></div>
+  <p class="hint" style="text-align:center">${R('Ско́ро здесь бу́дут настоя́щие но́вости на ру́сском языке́.','Bald gibt es hier echte Nachrichten auf Russisch.')}</p>`;
+}
 function wHshop(){
  const w=WS(),own=w.own||[],wear=hsW();
- wEl.innerHTML=`<div class="wtop"><button data-wback="map" lang="ru">‹ Ка́рта</button></div>
+ wEl.innerHTML=`<div class="wtop"><button data-wback="room" lang="ru">‹ Ко́мната</button></div>
  <section class="card hsh"><div class="hsprev">${hen()}</div><h3>🧺 ${R('Магази́н для ку́рицы','Hühner-Shop')}</h3><p class="hint">${R('Купи́ ку́рице что́-нибудь из оде́жды. Нажми́ на ку́пленное, что́бы наде́ть и́ли снять. Украше́ния появля́ются на ка́рте.','Kauf deiner Henne etwas zum Anziehen – tipp auf Gekauftes, um es an- oder auszuziehen. Deko steht dann auf der Karte.')}</p>
  ${hsMsg?`<p class="wfb">${hsMsg}</p>`:''}${[['Для ку́рицы','Für die Henne',h=>h[5]!=='decor'],['Для ка́рты','Für die Karte',h=>h[5]==='decor']].map(([ru,de,f])=>`<h3 class="wsec">${ru} ${DE(de)}</h3><div class="hsg">${HS.filter(f).map(h=>{const has=own.includes(h[0]),on=h[5]==='decor'?has&&!(w.hide||[]).includes(h[0]):wear[h[5]]===h[0];
   return `<button class="hsi${has?' has':''}${on?' on':''}" data-hs="${h[0]}"><i>${h[1]}</i><b>${h[2]}</b>${DE(h[3])}<em>${has?(h[5]==='decor'?(on?R('✓ стои́т','✓ steht'):R('поста́вить','aufstellen')):(on?R('✓ наде́то','✓ an'):R('наде́ть','anziehen'))):`${COIN} ${h[4]}`}</em></button>`}).join('')}</div>`).join('')}</section>`;
@@ -1815,7 +1872,7 @@ const HSAY=[['Пойдём гуля́ть!','Gehen wir spazieren!'],['Я хоч�
 const HSAYW={snow:[['Брр, хо́лодно!','Brr, ist das kalt!'],['Сего́дня снег!','Heute schneit es!']],rain:[['Где мой зо́нтик?','Wo ist mein Regenschirm?']],night:[['Я хочу́ спать…','Ich will schlafen …'],['Споко́йной но́чи!','Gute Nacht!']]};
 let henT=0;
 function henLife(){
- const h=$('#when');if(!h||wView||curTab!=='welt'||document.hidden||h.classList.contains('walk'))return;
+ const h=$('#when');if(!h||(wView&&wView.k!=='map')||curTab!=='welt'||document.hidden||h.classList.contains('walk'))return;
  if(Math.random()<.55){h.classList.remove('hop2');void h.offsetWidth;h.classList.add('hop2');return}
  const x=wWx(),pool=[...HSAY,...(HSAYW[x.k]||[]),...(x.tod==='night'?HSAYW.night:[])],[ru,de]=pool[Math.floor(Math.random()*pool.length)];
  $('#wmap').querySelector('.hsay')?.remove();
@@ -1825,10 +1882,10 @@ function henLife(){
 function wMap(sel){
  const here=wP(WS().at)||WP[0];
  const pw=$('#wmapw'),keep=pw&&[pw.scrollLeft,pw.scrollTop];
- wEl.innerHTML=`<div class="wmapw" id="wmapw"><div class="wmap" id="wmap"><img class="wmapi" src="img/karte.webp" alt=""><svg viewBox="0 0 100 104.4" preserveAspectRatio="none" aria-hidden="true">${wSky().tint}</svg>
-  ${WP.map(p=>{const open=WS().open.includes(p.id);return `<button class="wpin${open?'':' lock'}${p.id===here.id?' here':''}" style="left:${p.x}%;top:${my(p.y)}%" data-wp="${p.id}" aria-label="${esc(pRu(p))} – ${esc(p.name)}${open?'':' (gesperrt)'}">${wQnow()?.[0]===p.id&&open?'<b class="qb"><img src="img/ui/quest.webp" alt=""></b>':''}<i>${p.icon}</i><span lang="ru">${esc(pRu(p))}</span>${DE(p.name)}${open?'':`<small>🔒 ${p.cost}</small>`}</button>`}).join('')}
+ wEl.innerHTML=`<div class="wtop"><button data-wback="room" lang="ru">‹ Ко́мната</button></div><div class="wmapw" id="wmapw"><div class="wmap" id="wmap"><img class="wmapi" src="img/karte.webp" alt=""><svg viewBox="0 0 100 104.4" preserveAspectRatio="none" aria-hidden="true">${wSky().tint}</svg>
+  ${WP.filter(p=>p.id!=='pc').map(p=>{const open=WS().open.includes(p.id);return `<button class="wpin${open?'':' lock'}${p.id===here.id?' here':''}" style="left:${p.x}%;top:${my(p.y)}%" data-wp="${p.id}" aria-label="${esc(pRu(p))} – ${esc(p.name)}${open?'':' (gesperrt)'}">${wQnow()?.[0]===p.id&&open?'<b class="qb"><img src="img/ui/quest.webp" alt=""></b>':''}<i>${p.icon}</i><span lang="ru">${esc(pRu(p))}</span>${DE(p.name)}${open?'':`<small>🔒 ${p.cost}</small>`}</button>`}).join('')}
   <span class="when" id="when" style="left:${here.x}%;top:${my(here.y)}%">${hen()}</span>${wDecor()}${wSky().fx}</div></div>${wSky().line}
-  <p class="hint">${R(`Нажми́ на ме́сто – ку́рица пойдёт туда́. За сце́ны, ми́ни-и́гры и разгово́ры ты получа́ешь моне́ты ${COIN} и открыва́ешь на них но́вые места́. Ка́рту мо́жно дви́гать па́льцем.`,'Tipp auf einen Ort – die Henne läuft hin. Für Szenen, Minispiele und Gespräche gibt es Münzen, damit schaltest du neue Orte frei. Die Karte kannst du mit dem Finger verschieben.')}</p>${sel?(()=>{const p=wP(sel);return `<div class="wbuyo" data-wclose><div class="card wbuyc" role="dialog" aria-label="${esc(p.name)} freischalten"><button class="wbx" data-wclose aria-label="Schließen">✕</button><div class="wbuyi">${p.icon}</div><b lang="ru">${esc(pRu(p))}</b>${DE(p.name)}<small>${WS().c>=p.cost?R(`Откры́ть ме́сто сто́ит ${p.cost} ${COIN} – у тебя́ ${WS().c}.`,`Freischalten kostet ${p.cost} Münzen – du hast ${WS().c}.`):R(`Ну́жно ${p.cost} ${COIN}, а у тебя́ то́лько ${WS().c}. Игра́й в сце́ны и ми́ни-и́гры!`,`Du brauchst ${p.cost} Münzen, hast aber erst ${WS().c}. Spiel Szenen und Minispiele!`)}</small><button class="dkgo" data-wbuy="${p.id}" ${WS().c>=p.cost?'':'disabled'} lang="ru">Купи́ть · ${p.cost} ${COIN}</button></div></div>`})():''}`+wBonus()+wQuests()+`<div class="wact" style="margin-top:14px"><button data-wshelf><span class="em"><img src="img/ui/shelf.webp" alt=""></span><div><b>${R('Кни́жная по́лка','Bücherregal')}</b><small>${R('Настоя́щие расска́зы Льва Толсто́го – от A0 до B1.','Echte Geschichten von Lew Tolstoi – von A0 bis B1.')}</small></div></button><button data-whs><span class="em"><img src="img/ui/hshop.webp" alt=""></span><div><b>${R('Магази́н для ку́рицы','Hühner-Shop')}</b><small>${R('Оде́жда для ку́рицы и украше́ния для ка́рты.','Kleidung für deine Henne und Deko für die Karte.')}</small></div></button><button data-wrl><span class="em"><img src="img/ui/roulette.webp" alt=""></span><div><b>${R('Руле́тка','Roulette')}</b><small>${R('Ставь моне́ты на кра́сное и́ли чёрное. Угада́л – ста́вка удва́ивается.','Setz deine Münzen auf Rot oder Schwarz – richtig geraten verdoppelt den Einsatz.')}</small></div></button></div>`;
+  <p class="hint">${R(`Нажми́ на ме́сто – ку́рица пойдёт туда́. За сце́ны, ми́ни-и́гры и разгово́ры ты получа́ешь моне́ты ${COIN} и открыва́ешь на них но́вые места́. Ка́рту мо́жно дви́гать па́льцем.`,'Tipp auf einen Ort – die Henne läuft hin. Für Szenen, Minispiele und Gespräche gibt es Münzen, damit schaltest du neue Orte frei. Die Karte kannst du mit dem Finger verschieben.')}</p>${sel?(()=>{const p=wP(sel);return `<div class="wbuyo" data-wclose><div class="card wbuyc" role="dialog" aria-label="${esc(p.name)} freischalten"><button class="wbx" data-wclose aria-label="Schließen">✕</button><div class="wbuyi">${p.icon}</div><b lang="ru">${esc(pRu(p))}</b>${DE(p.name)}<small>${WS().c>=p.cost?R(`Откры́ть ме́сто сто́ит ${p.cost} ${COIN} – у тебя́ ${WS().c}.`,`Freischalten kostet ${p.cost} Münzen – du hast ${WS().c}.`):R(`Ну́жно ${p.cost} ${COIN}, а у тебя́ то́лько ${WS().c}. Игра́й в сце́ны и ми́ни-и́гры!`,`Du brauchst ${p.cost} Münzen, hast aber erst ${WS().c}. Spiel Szenen und Minispiele!`)}</small><button class="dkgo" data-wbuy="${p.id}" ${WS().c>=p.cost?'':'disabled'} lang="ru">Купи́ть · ${p.cost} ${COIN}</button></div></div>`})():''}`+wQuests()+`<div class="wact" style="margin-top:14px"><button data-whs><span class="em"><img src="img/ui/hshop.webp" alt=""></span><div><b>${R('Магази́н для ку́рицы','Hühner-Shop')}</b><small>${R('Оде́жда для ку́рицы и украше́ния для ка́рты.','Kleidung für deine Henne und Deko für die Karte.')}</small></div></button><button data-wrl><span class="em"><img src="img/ui/roulette.webp" alt=""></span><div><b>${R('Руле́тка','Roulette')}</b><small>${R('Ставь моне́ты на кра́сное и́ли чёрное. Угада́л – ста́вка удва́ивается.','Setz deine Münzen auf Rot oder Schwarz – richtig geraten verdoppelt den Einsatz.')}</small></div></button></div>`;
  const w=$('#wmapw');if(keep){[w.scrollLeft,w.scrollTop]=keep}else{w.scrollLeft=here.x/100*w.scrollWidth-w.clientWidth/2;w.scrollTop=my(here.y)/100*w.scrollHeight-w.clientHeight/2} // start with the hen in view
  wDrag(w);
 }
@@ -1843,7 +1900,7 @@ function wDrag(w){ // mouse: drag the map like on a phone; a drag is not a tap o
 const RLO=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26],RLR=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
 const rlCol=n=>n===0?'green':RLR.has(n)?'red':'black',RL={bet:10,col:'red',spin:false,rot:0,last:null,msg:''};
 const rlWheel=`conic-gradient(${RLO.map((n,i)=>`${{green:'#1e9e5a',red:'#d63031',black:'#222'}[rlCol(n)]} ${i*360/37}deg ${(i+1)*360/37}deg`).join(',')})`;
-function wRoulette(){wEl.innerHTML=`<div class="wtop"><button data-wback="map" lang="ru">‹ Ка́рта</button></div>`+rlHtml()}
+function wRoulette(){wEl.innerHTML=`<div class="wtop"><button data-wback="room" lang="ru">‹ Ко́мната</button></div>`+rlHtml()}
 function rlHtml(){
  const c=WS().c,bets=[5,10,25,50].filter(b=>b<=Math.max(c,5));if(RL.bet>c&&c>0)RL.bet=Math.min(...[5,10,25,50].filter(b=>b<=c).concat([c]));
  return `<section class="card rl"><h3>🎰 ${R('Руле́тка','Roulette')}</h3>
@@ -1950,8 +2007,8 @@ function wShop(){
   if(!v.paid){v.paid=1;if(ok)WS().sc[p.id]=1;wCoins(ok?25:5)}
   body=`<div class="wrew"><div class="em">${ok?'📦':'🤔'}</div><h3>${L(ok?'Заказ оформлен!':'Заказ оформлен, но…','Bestellung aufgegeben'+(ok?'!':', aber …'))}</h3>
    ${ok?`<p>${R('Всё то́чно как в зада́нии.','Alles genau wie in der Aufgabe.')} +25 ${COIN}</p>`:`<ul class="yerr">${v.errs.map(e=>`<li>${esc(e)}</li>`).join('')}</ul><p>+5 ${COIN}</p>`}
-   <div class="btns"><button data-wback="place" lang="ru">Гото́во</button><button class="main" data-yagain lang="ru">Но́вое зада́ние</button></div></div>`}
- wEl.innerHTML=`<div class="wtop"><button data-wback="place">‹ ${esc(pRu(p))}</button><button class="yhelp${v.help?' on':''}" data-yhelp style="margin-left:auto">🇦🇹 ${v.help?'Перево́д: да':'Перево́д: нет'}</button></div>
+   <div class="btns"><button data-wback="${p.id==='pc'?'room':'place'}" lang="ru">Гото́во</button><button class="main" data-yagain lang="ru">Но́вое зада́ние</button></div></div>`}
+ wEl.innerHTML=`<div class="wtop"><button data-wback="${p.id==='pc'?'room':'place'}" lang="ru">‹ ${p.id==='pc'?'Ко́мната':esc(pRu(p))}</button><button class="yhelp${v.help?' on':''}" data-yhelp style="margin-left:auto">🇦🇹 ${v.help?'Перево́д: да':'Перево́д: нет'}</button></div>
   <div class="card ytask"><b>${R('Зада́ние','Aufgabe')}</b><p>${esc(m.de)}</p></div>
   <div class="ywin"><div class="ybar"><span></span><span></span><span></span><i>yagodka.ru</i></div>
    <div class="yhd"><button class="ylogo" data-ypage="home">🍓 Я́годка</button><form class="ysrch" data-ysearch><input id="yq" placeholder="Иска́ть на Я́годке" value="${esc(v.q||'')}" autocomplete="off" lang="ru"><button aria-label="Suchen">🔍</button></form><button class="ycart" data-ypage="cart">🛒<b>${n||''}</b></button></div>
@@ -2048,7 +2105,9 @@ wEl.onclick=e=>{
  if(t.closest('[data-rlspin]'))return rlSpin();
  const pin=t.closest('[data-wp]');if(pin){const id=pin.dataset.wp;return WS().open.includes(id)?wGo(id):wMap(id)}
  const buy=t.closest('[data-wbuy]');if(buy){const p=wP(buy.dataset.wbuy);if(WS().c>=p.cost){WS().open.push(p.id);wCoins(-p.cost);wGo(p.id)}return}
- const bk=t.closest('[data-wback]');if(bk){wStop();wGame=null;wView=bk.dataset.wback==='map'?null:{k:'place',id:wView.id};scrollTo(0,0);return renderWelt()}
+ const bk=t.closest('[data-wback]');if(bk){const to=bk.dataset.wback;wStop();wGame=null;wView=to==='room'?null:to==='map'?{k:'map'}:{k:'place',id:wView.id};scrollTo(0,0);return renderWelt()}
+ const ro=t.closest('[data-ro]');if(ro)return roomTap(ro.dataset.ro);
+ const wg2=t.closest('[data-wgo]');if(wg2){wView={k:'map'};scrollTo(0,0);return wMap()}
  const d=t.closest('[data-wdo]');if(d){const k=d.dataset.wdo;wStop();wGame=null;wView={k,id:wView.id,i:0,log:[]};scrollTo(0,0);return renderWelt()}
  const sb=t.closest('[data-wsay]');if(sb){sb.classList.toggle('open');if(sb.classList.contains('open')){say(sb.dataset.wsay,.85);const st_=wEl.querySelector('.wst');if(st_)talk(st_,sb.dataset.wsay)}return}
  const c=t.closest('[data-wc]');if(c&&!wView.me)return wPick(+c.dataset.wc);
