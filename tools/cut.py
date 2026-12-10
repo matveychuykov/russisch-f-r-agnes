@@ -171,15 +171,21 @@ def hens():
     ys = [np.where(m)[0] for _, _, m in cells]; xs = [np.where(m)[1] for _, _, m in cells]
     y0, y1 = min(y.min() for y in ys), max(y.max() for y in ys)
     # each cell centred on its own hen horizontally, common height window
+    out = []
     for (name, cell, m), x in zip(cells, xs):
         cx = (x.min() + x.max()) // 2; half = max(int(x.max() - x.min()) for x in xs) // 2 + 4
         x0, x1 = max(0, cx - half), min(cell.shape[1], cx + half)
         crop = np.dstack([cell, np.where(m, 255, 0).astype(np.uint8)])[max(0, y0 - 4):y1 + 4, x0:x1]
         crop[..., 3] = cv2.GaussianBlur(cv2.erode(crop[..., 3], np.ones((3, 3), np.uint8)), (3, 3), 0)
-        s = 300 / crop.shape[0]
-        crop = cv2.resize(crop, (round(crop.shape[1] * s), 300), interpolation=cv2.INTER_AREA)
-        p = os.path.join(OUT, name + '.webp'); os.makedirs(os.path.dirname(p), exist_ok=True)
-        cv2.imwrite(p, crop, [cv2.IMWRITE_WEBP_QUALITY, 86])
+        out.append(crop)
+    # one sprite sheet (12 outfits per row, one row per hat) instead of 72 files: img/hen.webp
+    ch, cw = 260, round(260 * max(c.shape[1] for c in out) / max(c.shape[0] for c in out))
+    sheet_img = np.zeros((ch * 6, cw * 12, 4), np.uint8)
+    for i, c in enumerate(out):
+        c = cv2.resize(c, (cw, ch), interpolation=cv2.INTER_AREA)
+        r, k = divmod(i, 12); sheet_img[r * ch:(r + 1) * ch, k * cw:(k + 1) * cw] = c
+    cv2.imwrite(os.path.join(OUT, 'hen.webp'), sheet_img, [cv2.IMWRITE_WEBP_QUALITY, 82])
+    print('hen.webp', cw, ch, file=sys.stderr)
 
 
 def scenes(src, prefix, cols, rows, n):
