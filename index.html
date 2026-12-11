@@ -483,6 +483,18 @@ body.ownkb #kbt{display:none}
 @media(prefers-reduced-motion:reduce){*:not(.wdrop){animation:none!important;transition:none!important}} /* the word-rain game needs its falling words */
 @media(max-width:600px){.k{font-size:19px}.opt{font-size:17px}#go{width:100%}.next button{width:100%}}
 .fh{color:var(--acc);font-weight:600}
+/* iOS 26 "Liquid Glass" buttons: capsules, frosted glass, top highlight, springy press */
+:root{--glass:light-dark(rgb(255 255 255/.55),rgb(60 60 68/.45));--gl-hi:light-dark(rgb(255 255 255/.9),rgb(255 255 255/.22));--gl-edge:light-dark(rgb(0 0 0/.06),rgb(255 255 255/.1));--gl-sh:light-dark(rgb(0 0 0/.08),rgb(0 0 0/.4))}
+.pill,.spk,.kbt,.chip,.more,.rtools button,.slow,.tvbtn button,#scd .btns button,#accd .btns button,#upd,.fcb .spk{background-color:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 0 var(--gl-hi),inset 0 0 0 .5px var(--gl-edge),0 2px 10px var(--gl-sh)}
+.chip.on,.kbt[aria-pressed=true]{box-shadow:inset 0 1px 0 rgb(255 255 255/.3),0 2px 10px var(--gl-sh)}
+.prac button,.next button,#go,.dkgo,.tvbtn .main,#scd .btns .main,#accd .btns .main,.mssend,.pkn button,.spk.lg,.fcb .no,.fcb .yes{background-image:linear-gradient(rgb(255 255 255/.28),rgb(255 255 255/0) 55%);box-shadow:inset 0 1px 0 rgb(255 255 255/.5),inset 0 -1px 0 rgb(0 0 0/.08),0 6px 18px -6px color-mix(in srgb,var(--acc) 60%,transparent)}
+.dkgo.sec{background-image:none;box-shadow:inset 0 0 0 2px var(--acc)}
+.prac button,.next button,#go,.dkgo,.tvbtn button,#scd .btns button,#accd .btns button,.fcb button,.more,.rtools button,.pkn button,.kbt{border-radius:999px}
+button{transition:transform .35s cubic-bezier(.3,1.6,.5,1),filter .2s}
+button:active:not(:disabled){transform:scale(.95);filter:brightness(1.06)}
+.tabbar{left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto;padding:6px;border:0;border-radius:999px;background:light-dark(rgb(255 255 255/.78),rgb(40 40 46/.72));-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 0 var(--gl-hi),inset 0 0 0 .5px var(--gl-edge),0 8px 30px var(--gl-sh)}
+.tabbar button{border-radius:999px;min-height:54px}
+.tabbar button.on{background:color-mix(in srgb,var(--acc) 12%,transparent)}
 </style>
 </head>
 <body>
