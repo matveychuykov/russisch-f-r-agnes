@@ -718,7 +718,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='b2e33b21';
+const PV='5137452b';
 const DV='14abed62';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1561,7 +1561,7 @@ function renderGram(){
  if(S.gmode==='wa'&&!VF){VF=[];fetch('prefixes.json?v='+DV).then(r=>r.json()).then(x=>{VF=x;renderGram()}).catch(()=>{})}
  const wa=`<p class="hint">Die wichtigsten Wörter jeder Wortart in einfachen, echten Sätzen: 1000 Substantive, 500 Verben, 300 Adjektive. Pronomen nach Art.</p><div class="units">${WA.map(([k,name,sub,c,ic])=>{const rs=k==='p'?(PRON||[]).map(t=>[t.title]):k==='r'?PREP_ROWS.map(r=>[r]):k==='h'?HOM.map(r=>[r.t]):k==='w'?(VF||[]).filter(t=>t.lvl==='W').map(t=>[t.title]):RG(k),key=i=>k==='w'?'g-W-'+(i+1):wKey(k,i),vf=k==='v'?(VF||[]).filter(t=>t.lvl==='V'):[],n=rs.filter((r,i)=>S.done[key(i)]).length+vf.filter(t=>S.done['g-'+t.id]).length;
   return `<section class="card unit${waOpen===k?' open':''}" style="--c:${c}"><button class="uh wah" data-wao="${k}" aria-expanded="${waOpen===k}"><span class="ic">${ic}</span><div><h2>${name}</h2><p>${sub}</p></div><span class="cnt">${n}/${rs.length+vf.length}</span>${chev}</button>${waOpen!==k?'':`<div class="rows">${rs.map(([a,b],i)=>{const d=S.done[key(i)];
-   return `<button class="row ${d?'done':'cur'}" data-wa="${k}:${i}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${k==='p'||k==='r'||k==='h'||k==='w'?esc(a):`Top ${a+1}–${b}`}</b><small>${errN(key(i))?`<span class="eb">${errN(key(i))} Fehler</span> · `:''}${d?stars(d):k==='w'?'Wurzel erklärt · 10 Übungen':k==='h'?HOM[i].d:k==='p'?'10 Übungen':k==='r'?(i<3?'Präposition selbst schreiben':'Die deutsche Bedeutung wählen'):`${k==='n'?25:QN} Sätze pro Runde`}</small></div>${chev}</button>`}).join('')}${k==='v'?`<button class="row cur" data-asp><span class="st">⇄</span><div><b>Aspektpaare – Verb selbst wählen</b><small>убежда́ть – убеди́ть: beide Formen nebeneinander, mit Sätzen und Übungen</small></div>${chev}</button>`:''}${vf.length?`<p class="rsub">Vorsilben – ein Stamm, viele Bedeutungen</p>`+vf.map((t,i)=>{const d=S.done['g-'+t.id];
+   return `<button class="row ${d?'done':'cur'}" data-wa="${k}:${i}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${k==='p'||k==='r'||k==='h'||k==='w'?esc(a):`Top ${a+1}–${b}`}</b><small>${errN(key(i))?`<span class="eb">${errN(key(i))} Fehler</span> · `:''}${d?stars(d):k==='w'?'Wurzel erklärt · 10 Übungen':k==='h'?HOM[i].d:k==='p'?'Üben, solange du willst':k==='r'?(i<3?'Präposition selbst schreiben':'Die deutsche Bedeutung wählen'):'Üben, solange du willst'}</small></div>${chev}</button>`}).join('')}${k==='v'?`<button class="row cur" data-asp><span class="st">⇄</span><div><b>Aspektpaare – Verb selbst wählen</b><small>убежда́ть – убеди́ть: beide Formen nebeneinander, mit Sätzen und Übungen</small></div>${chev}</button>`:''}${vf.length?`<p class="rsub">Vorsilben – ein Stamm, viele Bedeutungen</p>`+vf.map((t,i)=>{const d=S.done['g-'+t.id];
    return `<button class="row ${d?'done':'cur'}" data-wa="f:${i}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${esc(t.title)}</b><small>${d?stars(d):'Erklärung + 10 Übungen'}${errTag('g-'+t.id)}</small></div>${chev}</button>`}).join(''):''}</div>`}</section>`}).join('')}</div>`;
  $('#gram').innerHTML=seg+(S.gmode==='ref'?refHTML():S.gmode==='top'?topHTML():S.gmode==='wa'?wa:`<div class="units">`+Object.keys(LVN).map(lv=>{const ts=GR.filter(t=>t.lvl===lv),n=ts.filter(t=>S.done['g-'+t.id]).length;
   return `${lv==='C1'?`<p class="hint cnote">💬 Mit B2 kommst du im Alltag gut zurecht. C1 und C2 schafft man nicht mit einer App allein – dafür braucht es viel Reden und Zuhören: Gespräche, Filme, Bücher. Die Themen hier helfen beim Lesen und Verstehen.</p>`:''}<section class="card unit${waOpen===lv?' open':''}" style="--c:${LVC[lv]}"><button class="uh wah" data-wao="${lv}" aria-expanded="${waOpen===lv}"><span class="ic">${lv}</span><div><h2>${LVN[lv]}</h2><p>${ts.length} Themen</p></div><span class="cnt">${n}/${ts.length}</span>${chev}</button>${waOpen!==lv?'':`<div class="rows">${ts.map(t=>{const d=S.done['g-'+t.id];
@@ -1781,10 +1781,10 @@ const topicById=id=>(GR||[]).concat(VF||[]).find(x=>x.id===id);
 const tLvC=t=>LVC[t.lvl]||(t.lvl==='W'?'#0b7285':'#3a86f0'),tLvN=t=>LVN[t.lvl]||(t.lvl==='W'?'Wurzelfamilie – gleiche Wurzel':'Verben mit Vorsilben');
 async function practiceWA(k,i,btn){
  if(k==='h'){const r=HOM[i];return start(-1,{id:`w-h-${i}`,title:`Gleiche Wörter · ${r.t}`,u:{name:'Gleiche Wörter',c:'#0ca678',p:r.items},items:shuf(r.items),noType:1,
-  extra:r.gaps.map(g=>({t:'gap',g,p:[g[0].replace('_',g[1]),'',g[3],g[4]]}))})}
+  extra:r.gaps.map(g=>({t:'gap',g,p:[g[0].replace('_',g[1]),'',g[3],g[4]]})),more:()=>shuf([...r.items.map(p=>mkQ(pick(['ru2de','de2ru','hear']),p)),...r.gaps.map(g=>({t:'gap',g,p:[g[0].replace('_',g[1]),'',g[3],g[4]]}))])})}
  if(k==='r'&&i<3){const sc=i===0?SCENES.slice(0,8):i===1?SCENES.slice(8):shuf(SCENES).slice(0,10);
-  return start(-1,{id:`w-r-${i}`,title:`Präpositionen · ${PREP_ROWS[i]}`,u:{name:'Präpositionen',c:'#e0a100',p:[]},items:[],extra:shuf(sc).map(picEx)})}
- if(k==='p'){const t=PRON[i];return start(-1,{id:`w-p-${i}`,title:`Pronomen · ${t.title}`,u:{name:t.title,c:'#2f9e68',p:[]},items:[],extra:shuf(t.ex).map(gramEx)})}
+  return start(-1,{id:`w-r-${i}`,title:`Präpositionen · ${PREP_ROWS[i]}`,u:{name:'Präpositionen',c:'#e0a100',p:[]},items:[],extra:shuf(sc).map(picEx),more:()=>shuf(sc).map(picEx)})}
+ if(k==='p'){const t=PRON[i];return start(-1,{id:`w-p-${i}`,title:`Pronomen · ${t.title}`,u:{name:t.title,c:'#2f9e68',p:[]},items:[],extra:shuf(t.ex).map(gramEx),more:()=>shuf(t.ex).map(gramEx)})}
  btn.disabled=true;
  const f=k==='r'?'x':k;
  try{DR[f]=DR[f]||await fetch(`drills-${f}.json?v=${DV}`).then(r=>{if(!r.ok)throw r.status;return r.json()})}catch(e){btn.disabled=false;return}
@@ -1793,11 +1793,11 @@ async function practiceWA(k,i,btn){
  const title=`${m[1]} · ${k==='r'?PREP_ROWS[i]:`Top ${a+1}–${b}`}`,id=wKey(k,i);
  if(k==='x'||k==='r'){const isP=([acc])=>PREPS.has(acc.replace(/'/g,'')),src=k==='r'?DR.x.filter(isP):part.filter(x=>!isP(x));
   const tup=([acc,de])=>[acc.replace(/'/g,'\u0301'),tl(acc.replace(/'/g,'')),de],pool=src.map(tup);
-  return start(-1,{id,title,u:{name:title,c:m[3],p:pool},items:shuf(pool).slice(0,QN),extra:[],noType:1})}
- const ex=shuf(part.map(ds=>pick(ds))).slice(0,k==='n'?25:QN).map(d=>gramEx({ru:d[0],ok:d[1],wr:d[2],full:d[0].replace('_',d[1]),de:d[3],rule:d[4],hint:d[4].split(' →')[0]}));
+  return start(-1,{id,title,u:{name:title,c:m[3],p:pool},items:shuf(pool).slice(0,QN),extra:[],noType:1,more:()=>shuf(pool).slice(0,QN).map(p=>mkQ(pick(['ru2de','de2ru','hear']),p))})}
+ const batch=()=>shuf(part.map(ds=>pick(ds))).slice(0,QN).map(d=>gramEx({ru:d[0],ok:d[1],wr:d[2],full:d[0].replace('_',d[1]),de:d[3],rule:d[4],hint:d[4].split(' →')[0]})),ex=batch();
  const words=part.map(ds=>{const m_=ds[0][4].match(/^(.+?) \((.+?)\) →/);return m_?[m_[1],m_[2]]:null}).filter(Boolean); // lemma (meaning) from the rule text
  const ref={n:['Substantive: Endungen Singular','Substantive: Endungen Plural'],v:['Verben: Gegenwart','Aspekt: imperfektiv / perfektiv'],a:['Adjektive: Endungen'],p:['Personalpronomen in allen Fällen']}[k];
- start(-1,{id,title,u:{name:title,c:m[3],p:[]},items:[],lead:ref?[{t:'intro',ref,words:k==='n'?null:words}]:[],extra:ex});
+ start(-1,{id,title,u:{name:title,c:m[3],p:[]},items:[],lead:ref?[{t:'intro',ref,words:k==='n'?null:words}]:[],extra:ex,more:batch});
 }
 gvc.addEventListener('input',e=>{if(e.target.id==='aspq'){aspQ=e.target.value;$('#aspl').innerHTML=aspList()}});
 gvc.onclick=e=>{if(aspClick(e))return;const td=e.target.closest('[data-tdik]');if(td){gv.hidden=true;const r=topById(td.dataset.tdik),pool=r.ws.map(([a,d])=>[a,tl(a.replace(/\u0301/g,'')),d]),ln=pool.filter(twL);
@@ -2551,7 +2551,7 @@ const noHp=()=>!L.some(l=>l.id===lesson.id); // lives only in the Lernen lessons
 // slow speech for beginners: all Lernen lessons, grammar topics A1–B1, pronouns and the picture prepositions
 const slowFor=l=>(l=l.src?{id:l.src}:l,!/^(g-|w-|saved|err)/.test(l.id)||/^g-(A1|A2|B1)-/.test(l.id)||/^w-p-|^w-h-|^w-r-[012]$/.test(l.id));
 // an unfinished lesson is kept per id (S.runs) and continues where it was left, also after closing the app
-const keepRun=()=>{S.runs[lesson.id]={Q:Q.map(q=>({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,neu:q.neu,src:q.src,form:q.form})),qi,hp,good,at:Date.now()};
+const keepRun=()=>{if(lesson.more)return;S.runs[lesson.id]={Q:Q.map(q=>({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,neu:q.neu,src:q.src,form:q.form})),qi,hp,good,at:Date.now()};
  const ids=Object.keys(S.runs).sort((a,b)=>S.runs[b].at-S.runs[a].at);ids.slice(15).forEach(k=>delete S.runs[k]);save()};
 // ---- „Was passt nicht?“: three words of one group, one from another family, each with a small picture ----
 // pictures: img/odd/g<group>-<word>.webp from tools/cut.py – the group order in tools/odd.py must stay as it is
@@ -2598,7 +2598,7 @@ function opts(p,f){
 }
 function show(){
  const q=Q[qi];picked=null;state='ask';keepRun();
- pb.style.width=qi/Q.length*100+'%';hpEl.textContent=hp;ov.classList.toggle('nohp',noHp());
+ pb.style.width=(lesson.more?Math.min(good/QN,1):qi/Q.length)*100+'%';hpEl.textContent=hp;ov.classList.toggle('nohp',noHp());
  ft.className='';fb.innerHTML='';go.textContent='Prüfen';go.disabled=true;
  let h='';
  if(q.t==='intro'){
@@ -2764,6 +2764,7 @@ function check(){
   given:q.t==='odd'?q.o[picked][0]:q.t==='type'||q.t==='gapt'?q.v:q.t==='build'?q.sel.map(t=>t.t).join(' '):q.t==='gap'?q.o[picked]:q.o[picked]?.[q.f],
   correct:q.t==='odd'?q.g[1]:q.t==='gap'?q.g[1]:q.t==='gapt'?q.ans:q.f===2?q.p[2]:q.p[0],full:q.p[0],de:q.p[2],rule:q.p[3]||q.g?.[4]||''};
  if(ok){if(q.src)clearErr(q)}else recordErr(q,q.src||lesson.src||lesson.id);
+ if(ok&&lesson.more&&good+1===QN){S.done[lesson.id]=Math.max(S.done[lesson.id]||0,3);save();toast(`✓ ${QN} richtig – Lektion geschafft! Üb weiter, solange du willst.`)} // good is counted just below
  if(ok&&lesson.id.startsWith('t-')&&q.p){const k=nk(q.p[0]);S.tw[k]=(S.tw[k]||0)+1}
  if(ok)good++;else{hp--;hpEl.textContent=hp;Q.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,src:q.src,form:q.form,tr:q.tr,hear:q.hear})} // wrong ones come back at the end
  ft.className=ok?'ok':'bad';
@@ -2795,7 +2796,7 @@ function finish(w){
 }
 go.onclick=()=>{
  if(state==='ask')return check();
- if(state==='next'){if(hp<=0&&!noHp())return finish(false);if(++qi>=Q.length)return finish(true);return show()}
+ if(state==='next'){if(hp<=0&&!noHp())return finish(false);if(++qi>=Q.length){if(!lesson.more)return finish(true);Q.push(...lesson.more())}return show()} // more(): no rounds, practise until ✕
  if(state==='end'){if(!win)return start(gi0,gi0<0?lesson:null);if(gi0>=0&&gi0+1<L.length&&open(gi0+1)){renderHome();return start(gi0+1)}close()}
 };
 $('#x').onclick=close;
