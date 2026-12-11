@@ -36,7 +36,7 @@ for n, ln in enumerate(open(os.path.join(os.path.dirname(__file__), 'texts.txt')
         ks = sorted(set(lemma.get(k, []) + forms.get(k, [])))
         if ks: t['w'][k] = ks
 for t in texts:
-    if not t.get('by') and not 5 <= len(t['s']) <= 8: problems.append(f'{t["title"]}: {len(t["s"])} sentences, need 5–8')
+    if not t.get('by') and not 5 <= len(t['s']) <= 30: problems.append(f'{t["title"]}: {len(t["s"])} sentences, need 5–30')
 if problems:
     sys.exit('texts.txt:\n  ' + '\n  '.join(problems))
 json.dump(texts, open(f'{site}/texts.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

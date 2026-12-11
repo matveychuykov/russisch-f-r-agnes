@@ -800,6 +800,30 @@ Lage (wo?): стоять, лежать, сидеть, висеть. Bewegung (wo
 - Я {посадила|поставила,положила,повесила} ребёнка на стул.	Ich habe das Kind auf den Sessel gesetzt.	setzen → посадить.
 - Куда ты {положил|посадил,повесил,сидел} мой телефон?	Wohin hast du mein Handy gelegt?	legen → положить.
 - Машина {стоит|лежит,сидит,висит} у дома.	Das Auto steht vor dem Haus.	Fahrzeuge „stehen“ → стоять.
+## Verkleinerungsformen @B1-13
+Russisch verkleinert sehr gern – nicht nur Dinge, sondern auch Gefühle: Eine Verkleinerung klingt lieb, zärtlich oder höflich-bescheiden. Man hört sie ständig: чаёк, минуточку, водичка.
+Männlich meist -ик / -ок (дом → домик, друг → дружок), weiblich -ка / -очка (рука → ручка, мама → мамочка), sächlich -ко / -ышко (окно → окошко, солнце → солнышко). Adjektive bekommen -еньк-: тёплый → тёпленький.
+Vor -к- ändert sich oft der Konsonant: к → ч, г → ж (рука → ручка, нога → ножка). Manche Verkleinerungen haben eine eigene Bedeutung: ручка ist auch der Kugelschreiber oder der Griff.
+| Grundwort | Verkleinerung | Bedeutung |
+| дом | домик | Häuschen |
+| кот | котик | Kätzchen, Schatz |
+| рука | ручка | Händchen; Kuli, Griff |
+| нога | ножка | Füßchen; Tischbein |
+| мама | мамочка | Mami |
+| вода | водичка | Wasser (lieb) |
+| окно | окошко | Fensterl |
+| солнце | солнышко | Sonne (lieb); Schatz |
+| тёплый | тёпленький | schön warm |
+- У нас маленький {домик|домчик,домка,домко} в деревне.	Wir haben ein kleines Häuschen auf dem Land.	дом (männlich) → -ик.
+- Дай мне, пожалуйста, {ручку|рукку,рукочку,руковку}, я хочу записать телефон.	Gib mir bitte einen Kuli, ich will mir die Nummer aufschreiben.	рука → ручка (к → ч); ручка heißt auch Kugelschreiber.
+- Выпьешь {чайку|чайчика,чаечки,чайика}?	Trinkst du ein Tässchen Tee?	чай → чаёк; „ein bisschen Tee“ → чайку (Genitiv auf -у).
+- Подождите {минуточку|минуточка,минуточкой,минуточке}.	Warten Sie ein Minütchen.	подождать что? → Akkusativ: минута → минуточка → минуточку.
+- На улице светит {солнышко|солнечко,солнко,солнчик}.	Draußen scheint die liebe Sonne.	солнце → солнышко (sächlich: -ышко).
+- Иди ко мне, мой {котик|котка,котко,котечка}!	Komm zu mir, mein Kätzchen!	кот (männlich) → -ик; auch ein Kosename.
+- Открой, пожалуйста, {окошко|окнышко,окончик,окночко}, здесь душно.	Mach bitte das Fensterl auf, hier ist es stickig.	окно → окошко (sächlich: -ошко).
+- У ребёнка болит {ножка|ногка,ножек,ножик}.	Dem Kind tut das Füßchen weh.	нога → ножка (г → ж). Achtung: ножик ist ein kleines Messer!
+- Вода в озере уже {тёпленькая|тёплинькая,тёпленький,тёпленькое}.	Das Wasser im See ist schon schön warm.	тёплый → тёпленький; вода ist weiblich → -ая.
+- {Мамочка|Мамчик,Мамко,Мамишко}, я тебя очень люблю!	Mami, ich hab dich sehr lieb!	мама → мамочка (-очка klingt zärtlich).
 ## Satzbau: Nebensätze @B1-11
 Nebensätze werden immer mit Komma abgetrennt. Anders als im Deutschen wandert das Verb nicht ans Ende – die Wortstellung bleibt wie im Hauptsatz.
 Typische Bindewörter: что (dass), потому что (weil), когда (wenn, als), если (falls), чтобы (damit, um zu), который (der, die, das).
@@ -1090,6 +1114,28 @@ Dativ + Infinitiv drückt Notwendigkeit, Möglichkeit oder Zweifel aus – ganz 
 - Кому {мне|я,меня,мной} позвонить?	Wen soll ich anrufen?	Dativ: мне.
 - {Вам|Вы,Вас,Вами} выходить на следующей?	Steigen Sie bei der nächsten aus?	typische Frage im Bus: Dativ + Infinitiv.
 - Быть {дождю|дождь,дождя,дождём}.	Es wird bestimmt regnen.	быть + Dativ = es wird sicher …
+## Wortbildung: Nachsilben @B2-13
+Mit wenigen Nachsilben (Suffixen) baut man aus bekannten Wörtern viele neue – und kann unbekannte Wörter oft erraten.
+Personen: -тель (водить → водитель), -ник / -чик (работа → работник, переводить → переводчик), -ец (продавать → продавец). Frauen meist mit -ница, -ка oder -щица / -чица: учительница, студентка, переводчица.
+Begriffe: -ость aus Adjektiven (новый → новость, молодой → молодость), -ние / -ение aus Verben (решить → решение, читать → чтение), -ство für Zustand oder Bereich (дети → детство).
+| Nachsilbe | Bedeutung | Beispiel |
+| -тель | wer etwas tut | учитель, писатель, водитель |
+| -ник / -чик | Person, Beruf | работник, переводчик |
+| -ец | Person | продавец, певец |
+| -ница / -ка | weiblich | учительница, студентка |
+| -ость | Eigenschaft | молодость, новость, радость |
+| -ние / -ение | Handlung, Ergebnis | решение, чтение, приглашение |
+| -ство | Zustand, Bereich | детство, богатство |
+- Мой брат – {водитель|водильщик,водитник,водец} автобуса.	Mein Bruder ist Busfahrer.	водить → водитель (-тель = wer etwas tut).
+- Она работает {переводчицей|переводительницей,переводницей,переводчкой}.	Sie arbeitet als Übersetzerin.	переводчик → переводчица; работать кем? → Instrumental.
+- Какая хорошая {новость|новство,новение,новота}!	Was für eine gute Nachricht!	новый → новость (-ость).
+- Мы приняли важное {решение|решительство,решость,решание}.	Wir haben eine wichtige Entscheidung getroffen.	решить → решение (-ение = Ergebnis einer Handlung).
+- Толстой – великий русский {писатель|писательник,писник,пищик}.	Tolstoi ist ein großer russischer Schriftsteller.	писать → писатель.
+- Спасибо за {приглашение|приглашенство,пригласность,приглашость}!	Danke für die Einladung!	пригласить → приглашение (с → ш).
+- Моё {детство|деткость,детение,детость} прошло в деревне.	Meine Kindheit habe ich auf dem Land verbracht.	дети → детство (-ство = Lebensabschnitt, Zustand).
+- В магазине нам помог вежливый {продавец|продаватель,продавщик,продавник}.	Im Geschäft hat uns ein höflicher Verkäufer geholfen.	продавать → продавец (-ец).
+- Моя сестра – {студентка|студентница,студентиня,студентица}.	Meine Schwester ist Studentin.	студент → студентка.
+- {Чтение|Читание,Читность,Читство} – моё любимое занятие.	Lesen ist meine Lieblingsbeschäftigung.	читать → чтение (Achtung: ohne и).
 ## Satzbau: Wortstellung und Betonung @B2-11
 Weil die Endungen zeigen, wer was macht, ist die Wortstellung frei – aber nicht beliebig. Am Satzende steht das Neue, die eigentliche Information.
 Vergleich: Книгу написал Толстой (wer? – Tolstoi) und Толстой написал книгу (was? – ein Buch). Achte in den Übungen auf die deutsche Übersetzung: Sie zeigt, was neu ist.

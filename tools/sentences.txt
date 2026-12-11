@@ -203,3 +203,47 @@
 Где {твои|твой} ключи?	Wo sind deine Schlüssel?	Mehrzahl → твои.
 Это {наш|наш} дом.	Das ist unser Haus.	дом ist männlich → наш.
 Я забыл {свой|свой} телефон.	Ich habe mein Handy vergessen.	Akkusativ männlich (unbelebt): свой.
+# B1+: Verbalaspekt
+Вчера я весь вечер {читала|читать|прочитала,читаю,прочитаю} книгу.	Gestern habe ich den ganzen Abend ein Buch gelesen.	весь вечер = Dauer → unvollendet: читала.
+Я наконец {прочитала|прочитать|читала,прочитаю,читаю} эту книгу – можешь её взять.	Ich habe dieses Buch endlich ausgelesen – du kannst es nehmen.	fertig, Ergebnis → vollendet: прочитала.
+Каждое утро я {пью|пить|выпью,выпить,выпей} кофе.	Jeden Morgen trinke ich Kaffee.	каждое утро = Wiederholung → unvollendet.
+Завтра я обязательно {позвоню|позвонить|позвонила,звонила,позвони} тебе.	Morgen rufe ich dich auf jeden Fall an.	einmal, in der Zukunft → vollendet: позвоню.
+Не {покупай|покупать|купи,купил,купить} хлеб, у нас ещё есть.	Kauf kein Brot, wir haben noch welches.	nicht nötig → не + unvollendet: не покупай.
+Когда я {пришла|прийти|приходила,приду,прихожу} домой, муж уже приготовил ужин.	Als ich nach Hause kam, hatte mein Mann schon das Abendessen gekocht.	einmaliges Ereignis → vollendet: пришла.
+Пока я {готовила|готовить|приготовила,приготовлю,готовлю} ужин, дети смотрели мультики.	Während ich das Abendessen kochte, schauten die Kinder Zeichentrickfilme.	пока = gleichzeitig, Verlauf → unvollendet.
+Ты уже {сделал|сделать|делал,сделаешь,делаешь} домашнее задание? Тогда иди гулять.	Hast du die Hausübung schon fertig? Dann geh hinaus spielen.	fertig, Ergebnis → vollendet: сделал.
+Я {забыла|забыть|забывала,забуду,забываю} ключи дома и не могу открыть дверь.	Ich habe die Schlüssel zu Hause vergessen und kann die Tür nicht aufsperren.	einmal, Ergebnis wirkt jetzt → vollendet: забыла.
+Он часто {опаздывает|опаздывать|опоздает,опоздал,опоздать} на работу.	Er kommt oft zu spät zur Arbeit.	часто = Wiederholung → unvollendet.
+# B1+: Bewegungsverben
+Сейчас я {иду|идти|хожу,ходить,шла} в магазин.	Ich gehe gerade ins Geschäft.	jetzt, in eine Richtung → идти.
+Каждую субботу мы {ходим|ходить|идём,идти,пошли} в бассейн.	Jeden Samstag gehen wir ins Hallenbad.	regelmäßig hin und zurück → ходить.
+Завтра мы {едем|ехать|ездим,ходим,идём} в Вену на поезде.	Morgen fahren wir mit dem Zug nach Wien.	geplante Fahrt in eine Richtung → ехать.
+Летом мы {ездили|ездить|ехали,ходили,шли} в Италию.	Im Sommer waren wir in Italien.	hin und zurück (= waren dort) → ездили.
+Когда я {шла|идти|ходила,ехала,ездила} на работу, я встретила соседку.	Als ich zur Arbeit ging, traf ich die Nachbarin.	unterwegs zu Fuß, in eine Richtung → шла.
+Мой сын уже умеет {плавать|плавать|плыть,плывёт,плавает}.	Mein Sohn kann schon schwimmen.	Fähigkeit → плавать (ohne Richtung).
+Осенью птицы {летят|лететь|летать,летела,летаю} на юг.	Im Herbst fliegen die Vögel nach Süden.	in eine Richtung → лететь.
+Он всегда {носит|носить|несёт,нести,нёс} с собой зонт.	Er hat immer einen Schirm dabei.	immer, ohne Richtung → носить.
+Сейчас я {несу|нести|носить,нёс,несёт} бабушке пирог.	Ich bringe der Oma gerade einen Kuchen.	jetzt, zu einem Ziel → нести.
+Она {вышла|выйти|пришла,вошла,зашла} из дома в восемь.	Sie ist um acht aus dem Haus gegangen.	из дома → вы- (hinaus): вышла.
+По дороге домой я {зашла|зайти|вышла,ушла,перешла} в аптеку.	Auf dem Heimweg bin ich kurz in die Apotheke gegangen.	kurz hineinschauen → за-: зашла.
+Осторожно {переходи|переходить|приходи,проходи,уходи} улицу!	Geh vorsichtig über die Straße!	über etwas hinüber → пере-.
+# B2: бы, который, чтобы
+Если бы у меня было время, я бы {поехала|поехать|поеду,поехать,еду} в отпуск.	Wenn ich Zeit hätte, würde ich auf Urlaub fahren.	бы + Vergangenheitsform.
+Я бы {хотела|хотеть|хочу,хотеть,захочу} чашку кофе.	Ich hätte gern eine Tasse Kaffee.	höflicher Wunsch: я бы хотела.
+На твоём месте я бы {позвонила|позвонить|позвоню,позвони,звоню} врачу.	An deiner Stelle würde ich den Arzt anrufen.	бы + Vergangenheitsform.
+Если бы ты {пришёл|прийти|придёшь,приди,приходишь} раньше, ты бы увидел Анну.	Wenn du früher gekommen wärst, hättest du Anna gesehen.	если бы + Vergangenheitsform.
+Это мой друг, {который|который|которого,которому,которая} живёт в Вене.	Das ist mein Freund, der in Wien wohnt.	Subjekt im Nebensatz → Nominativ.
+Это девушка, {которую|который|которая,которой,которые} я видел вчера.	Das ist das Mädchen, das ich gestern gesehen habe.	видеть кого? → Akkusativ, weiblich: которую.
+Вот дом, в {котором|который|который,которым,которого} я родилась.	Hier ist das Haus, in dem ich geboren bin.	в + Präpositiv (wo?): в котором.
+Это коллега, с {которой|который|которая,которую,которые} я работаю.	Das ist die Kollegin, mit der ich arbeite.	с + Instrumental, weiblich: с которой.
+Друг, {которому|который|который,которого,которым} я написала, ещё не ответил.	Der Freund, dem ich geschrieben habe, hat noch nicht geantwortet.	написать кому? → Dativ: которому.
+Я учу русский, чтобы {читать|читать|читаю,читала,читает} Толстого в оригинале.	Ich lerne Russisch, um Tolstoi im Original zu lesen.	gleiches Subjekt: чтобы + Infinitiv.
+Мама хочет, чтобы я {позвонила|позвонить|позвоню,позвонить,звоню} ей вечером.	Mama will, dass ich sie am Abend anrufe.	anderes Subjekt: чтобы + Vergangenheitsform.
+Говори громче, чтобы все тебя {слышали|слышать|слышат,услышат,слышать}.	Sprich lauter, damit dich alle hören.	anderes Subjekt: чтобы + Vergangenheitsform.
+Я пришла, чтобы {помочь|помочь|помогу,помогла,помогаю} тебе.	Ich bin gekommen, um dir zu helfen.	gleiches Subjekt: чтобы + Infinitiv.
+# C1: Partizipien
+Девушка, {сидящая|сидеть|сидящий,сидящую,сидящей} у окна, – моя сестра.	Das Mädchen, das beim Fenster sitzt, ist meine Schwester.	Partizip wie Adjektiv: девушка → -ая.
+Я не знаю человека, {читающего|читать|читающий,читающему,читающим} газету.	Ich kenne den Mann nicht, der die Zeitung liest.	знать кого? → человека (Akk. = Gen.) → читающего.
+На столе лежит письмо, {написанное|написать|написанный,написанная,написанные} бабушкой.	Auf dem Tisch liegt ein Brief, den Oma geschrieben hat.	письмо ist sächlich → -ое.
+Магазин {закрыт|закрыть|закрыта,закрыто,закрыты} до понедельника.	Das Geschäft hat bis Montag zu.	Kurzform: магазин ist männlich → закрыт.
+{Вернувшись|вернуться|Вернулся,Вернуться,Вернувшая} домой, я сразу легла спать.	Als ich nach Hause gekommen war, legte ich mich sofort schlafen.	Adverbialpartizip (vollendet): вернувшись = nachdem … zurückgekommen.
