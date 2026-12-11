@@ -238,7 +238,7 @@ if pairs_file:
                     continue
                 others = hard[:i] + hard[i + 1:] or [0]
                 score = max(others) + 300 * abs(len(toks) - 5) + (2000 if re.search(r'\b(Том|Мэри|Тома|Тому|Томом|Мэри)\b', ru) else 0)
-                cand.setdefault(l, []).append((score, ru, de, t))
+                cand.setdefault(l, []).append((score, ru, de, t, max(others), len(toks)))
     words_of = lambda s: set(re.findall(r'[а-яё]+', s.lower()))
     for l, cs in cand.items():
         cs.sort(key=lambda c: c[0])
@@ -250,11 +250,22 @@ if pairs_file:
                 if c in pick_ or (need_new_form and any(c[3].lower() == p_[3].lower() for p_ in pick_)): continue
                 if any(len(words_of(c[1]) & words_of(p_[1])) / len(words_of(c[1]) | words_of(p_[1])) > .4 for p_ in pick_): continue
                 pick_.append(c)
-        examples[l] = [[ru, de, t] for _, ru, de, t in pick_]
+        examples[l] = [[c[1], c[2], c[3]] for c in pick_]
     print(f'examples for {len(examples)} of {N} words', file=sys.stderr)
 
 # ---- part-of-speech drills: real Tatoeba sentences, the word blanked, other forms of it as answers ----
-# drills-<n|v|a|p|x>.json: the 1000 most frequent words of each part of speech, in frequency order.
+# drills-<n|v|a|p|x>.json: the most frequent words of each part of speech (DRILL_N), in frequency order.
+DRILL_N = {'n': 1000, 'v': 500, 'a': 300, 'p': 1000, 'x': 1000}  # 500 verbs and 300 adjectives are enough up to about B1
+def easy_examples(l, cap):
+    # drill sentences: every other word among the `cap` most frequent ones, at most 8 words (no oceanography in Top 250)
+    pick_ = []
+    for c in sorted(cand.get(l, []), key=lambda c: (bool(re.search(r'\b(Том|Мэри)', c[1])), c[4], c[5])):
+        if c[4] > cap or c[5] > 8 or len(pick_) == 4: continue
+        if any(c[3].lower() == p_[3].lower() and c[5] == p_[5] for p_ in pick_) or any(c[1] == p_[1] for p_ in pick_): continue
+        pick_.append(c)
+    return [[c[1], c[2], c[3]] for c in pick_]
+def drill_cap(kind, pos):  # easier sentences for the first lessons
+    return (1500 if pos < 250 else 3000 if pos < 500 else 5000) if kind == 'n' else (1500 if pos < 250 else 3000) if kind == 'v' else 2000
 PREP_CASES = {'в': [3, 5], 'во': [3, 5], 'на': [3, 5], 'за': [3, 4], 'под': [3, 4], 'с': [1, 4], 'со': [1, 4], 'по': [2, 3, 5]}
 CASE_DE = ['Nominativ', 'Genitiv', 'Dativ', 'Akkusativ', 'Instrumental', 'Präpositiv']
 PERS = ['я-Form', 'ты-Form', 'он/она-Form', 'мы-Form', 'вы-Form', 'они-Form']
@@ -321,7 +332,7 @@ if pairs_file:
     groups = {'n': [], 'v': [], 'a': [], 'p': [], 'x': []}
     for w in words:
         k = norm_k(w[4]); d = forms(w[5], w[6]); kind = {'nouns': 'n', 'verbs': 'v', 'adjectives': 'a'}.get(w[5], 'p' if k in CLOSED else 'x')
-        if len(groups[kind]) >= 1000: continue
+        if len(groups[kind]) >= DRILL_N[kind]: continue
         if kind == 'x':
             groups['x'].append([stress.mono(w[0]), de_short(w[2])]); continue
         if kind == 'p':
@@ -331,7 +342,7 @@ if pairs_file:
                 gs = gap_in(ru, t)
                 if gs: ds.append([gs, t, cap_like(t, wr), de_s, f'{plain(w[0])} → {t.lower()}'])
         else:
-            ds = [x for x in (drill(w, d, e) for e in examples.get(k, [])) if x]
+            ds = [x for x in (drill(w, d, e) for e in easy_examples(k, drill_cap(kind, len(groups[kind])))) if x]
         if ds: groups[kind].append(ds)
     def st_drill(d):  # Austrian words via tools/at_words.py; [gap sentence, answer, distractors, German, rule]
         return [stress.text(d[0]), stress.word(d[1]), [stress.word(x) for x in d[2]], at(d[3]), at(stress.text(d[4]))]

@@ -74,7 +74,7 @@ u.unk{text-decoration:underline dotted color-mix(in srgb,var(--acc) 70%,transpar
 .room .when{font-size:clamp(28px,8vw,46px);transform:translate(-50%,-100%)}
 .rwin{position:absolute;inset:0;pointer-events:none;overflow:hidden}.rwin.night{background:rgb(16 24 72/.55)}.rwin.evening{background:rgb(255 120 60/.18)}.rwin.morning{background:rgb(255 190 110/.12)}.rwin.fog{backdrop-filter:blur(2px);background-color:rgb(255 255 255/.35)}
 .rwin i{position:absolute;top:-5%;font-style:normal;color:#fff;font-size:11px;animation:rfall 6s linear infinite;left:0}.rwin.rain i{font-size:9px}@keyframes rfall{to{transform:translateY(560px)}}
-.cnote{margin:6px 2px 2px;line-height:1.45}.rsay{transform:translate(-50%,-100%)!important;z-index:200}.room .hsay{z-index:200}
+.hlph{display:flex;align-items:center;gap:8px;margin-bottom:10px}.hlph .seg{flex:1;margin:0}.hlph .wbx{position:static}#hlp{width:min(94vw,460px);height:min(82vh,680px)}#hb{border:0;background:none;font-size:20px;cursor:pointer;padding:4px 6px;margin-right:2px}.de.trd{font-size:20px;line-height:1.35}.cnote{margin:6px 2px 2px;line-height:1.45}.rsay{transform:translate(-50%,-100%)!important;z-index:200}.room .hsay{z-index:200}
 .tvv{position:relative;width:min(80vw,380px);margin:10px auto}.tvv img{width:100%;display:block}.tvs{position:absolute;left:31%;top:32.5%;width:50%;height:38%;border-radius:14%;background:#1d2a3a;color:#fff;display:grid;place-content:center;text-align:center;gap:4px;box-shadow:inset 0 0 18px rgb(120 200 255/.35);animation:tvf 2.5s ease-in-out infinite}.tvs b{font-size:clamp(14px,4.5vw,22px)}.tvs span{font-size:clamp(10px,3vw,14px);opacity:.8}@keyframes tvf{50%{box-shadow:inset 0 0 24px rgb(120 200 255/.55)}}
 .books{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}.book{display:grid;gap:4px;justify-items:start;text-align:left;border:0;border-radius:16px;padding:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 12%,var(--bg)),var(--bg));box-shadow:inset 6px 0 0 color-mix(in srgb,var(--acc) 55%,transparent),0 2px 8px rgb(0 0 0/.08);cursor:pointer;font:inherit;color:inherit}.book i{font-style:normal;width:100%;display:grid;place-items:center;height:96px}.book i img{max-width:100%;max-height:96px;object-fit:contain}.book b{font-size:17px}.book small{color:var(--mut)}
 .refs{position:sticky;top:0;z-index:2;background:var(--bg);padding:4px 0 10px}.refs input{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px 16px;border-radius:14px;border:1px solid var(--sep);background:var(--card);color:var(--ink)}
@@ -107,7 +107,7 @@ u.unk{text-decoration:underline dotted color-mix(in srgb,var(--acc) 70%,transpar
 #accd input#accemo{width:56px;height:56px;margin:0!important;padding:0!important;text-align:center;font-size:28px!important;border:2px dashed var(--sep)!important;border-radius:14px!important;flex:none}#accd input#accemo.on{border:2px solid var(--acc)!important}
 #accd .avs .up,#accd .avs .upic{width:56px;height:56px;border-radius:14px}#accd .avs .up{font-size:24px}
 #accd hr{border:0;border-top:1px solid var(--sep);margin:16px 0 4px}
-#scd,#accd,#msgd{border:0;border-radius:20px;padding:22px;max-height:88vh;overflow:auto;overscroll-behavior:contain;width:min(92vw,400px);background:var(--bg);color:var(--ink);box-shadow:0 10px 40px rgb(0 0 0/.25)}
+#scd,#accd,#msgd,#hlp{border:0;border-radius:20px;padding:22px;max-height:88vh;overflow:auto;overscroll-behavior:contain;width:min(92vw,400px);background:var(--bg);color:var(--ink);box-shadow:0 10px 40px rgb(0 0 0/.25)}
 #msgd::backdrop,#accd::backdrop{background:rgb(0 0 0/.35)}
 #accd h2,#scd h2{margin:0 0 6px;font-size:22px}
 #accd input{width:100%;box-sizing:border-box;font-size:17px;padding:12px 14px;border:1px solid var(--sep);border-radius:12px;background:var(--card);color:var(--ink);margin:12px 0 10px}
@@ -527,6 +527,7 @@ body.ownkb #kbt{display:none}
 </nav>
 
 <dialog id="accd"><div id="accb"></div></dialog>
+<dialog id="hlp" aria-label="Wörterbuch und Tabellen"><div class="hlph"><div class="seg" role="tablist"><button role="tab" data-hm="d">📖 Wörterbuch</button><button role="tab" data-hm="t">📋 Tabellen</button></div><button class="wbx" data-hx aria-label="Schließen">✕</button></div><div class="refs"><input id="hq" type="search" autocomplete="off" autocorrect="off" spellcheck="false"></div><div id="hr"></div></dialog>
 <dialog id="msgd"><div class="msgc" id="msg"></div></dialog>
 <button id="upd" hidden>Neue Version da – tippen zum Aktualisieren</button>
 <div id="dk" class="sheet" hidden><div><div class="sh"><span>Russische Tastatur</span><button id="dkx">Fertig</button></div><div id="dkb"></div></div></div>
@@ -539,7 +540,7 @@ body.ownkb #kbt{display:none}
 
 <div id="ov" hidden>
   <div class="in lt"><button id="x" aria-label="Lektion schließen">×</button><div class="lbar"><i id="pb"></i></div>
-    <span class="hp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3 1.7-1.8 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><span id="hp">5</span></span></div>
+    <button id="hb" aria-label="Wörterbuch und Tabellen" title="Wörterbuch und Tabellen">📖</button><span class="hp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3 1.7-1.8 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><span id="hp">5</span></span></div>
   <div id="ex" class="in" aria-live="polite"></div>
   <footer id="ft"><div class="in"><div id="fb"></div><button id="go" disabled>Prüfen</button></div></footer>
 </div>
@@ -715,8 +716,8 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='fef80a03';
-const DV='f414c454';
+const PV='56f79bea';
+const DV='bfcd99d8';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -727,6 +728,7 @@ const ymd=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 const stAdd=(i,n)=>{if(!S.st)S.st={};const d=ymd(new Date()),r=S.st[d]||=[0,0,0,0];r[i]+=n};
 let stLast=Date.now();['pointerdown','keydown','touchstart','scroll'].forEach(ev=>addEventListener(ev,()=>{stLast=Date.now()},{passive:true,capture:true}));
 setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-stLast<120000){stAdd(0,10);if(!(++stAdd.n%6))save()}},10000);stAdd.n=0; // counts only while someone is tapping or typing
+const n3=s=>n2(s.replace(/[–—«»"„“:;]/g,' ')); // whole sentences: dashes and quotes don't count
 const n2=s=>norm(s).toLowerCase().replace(/ё/g,'е').replace(/\u0301/g,'');
 const lev=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]};
 // ЙЦУКЕН by physical key position: [e.code, Cyrillic, QWERTZ label]
@@ -1510,9 +1512,9 @@ function renderGram(){
  if(S.gmode==='top'&&!TOP){TOP={cats:[],words:[]};fetch('top2000.json?v='+DV).then(r=>r.json()).then(x=>{TOP=x;renderGram()}).catch(()=>{})}
  if(S.gmode==='wa'&&!PRON){fetch('pronouns.json?v='+DV).then(r=>r.json()).then(x=>{PRON=x;renderGram()}).catch(()=>{PRON=[]})}
  if(S.gmode==='wa'&&!VF){VF=[];fetch('prefixes.json?v='+DV).then(r=>r.json()).then(x=>{VF=x;renderGram()}).catch(()=>{})}
- const wa=`<p class="hint">Die 1000 häufigsten Wörter jeder Wortart, in echten Sätzen. Pronomen nach Art.</p><div class="units">${WA.map(([k,name,sub,c,ic])=>{const rs=k==='p'?(PRON||[]).map(t=>[t.title]):k==='r'?PREP_ROWS.map(r=>[r]):k==='h'?HOM.map(r=>[r.t]):RANGES,key=i=>`w-${k}-${i}`,vf=k==='v'?VF||[]:[],n=rs.filter((r,i)=>S.done[key(i)]).length+vf.filter(t=>S.done['g-'+t.id]).length;
+ const wa=`<p class="hint">Die wichtigsten Wörter jeder Wortart in einfachen, echten Sätzen: 1000 Substantive, 500 Verben, 300 Adjektive. Pronomen nach Art.</p><div class="units">${WA.map(([k,name,sub,c,ic])=>{const rs=k==='p'?(PRON||[]).map(t=>[t.title]):k==='r'?PREP_ROWS.map(r=>[r]):k==='h'?HOM.map(r=>[r.t]):RG(k),key=i=>wKey(k,i),vf=k==='v'?VF||[]:[],n=rs.filter((r,i)=>S.done[key(i)]).length+vf.filter(t=>S.done['g-'+t.id]).length;
   return `<section class="card unit" style="--c:${c}"><header class="uh"><span class="ic">${ic}</span><div><h2>${name}</h2><p>${sub}</p></div><span class="cnt">${n}/${rs.length+vf.length}</span></header><div class="rows">${rs.map(([a,b],i)=>{const d=S.done[key(i)];
-   return `<button class="row ${d?'done':'cur'}" data-wa="${k}:${i}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${k==='p'||k==='r'||k==='h'?esc(a):`Top ${a+1}–${b}`}</b><small>${errN(key(i))?`<span class="eb">${errN(key(i))} Fehler</span> · `:''}${d?stars(d):k==='h'?HOM[i].d:k==='p'?'10 Übungen':k==='r'?(i<3?'Präposition selbst schreiben':'Bedeutung erkennen'):'10 Sätze pro Runde'}</small></div>${chev}</button>`}).join('')}${vf.length?`<p class="rsub">Vorsilben – ein Stamm, viele Bedeutungen</p>`+vf.map((t,i)=>{const d=S.done['g-'+t.id];
+   return `<button class="row ${d?'done':'cur'}" data-wa="${k}:${i}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${k==='p'||k==='r'||k==='h'?esc(a):`Top ${a+1}–${b}`}</b><small>${errN(key(i))?`<span class="eb">${errN(key(i))} Fehler</span> · `:''}${d?stars(d):k==='h'?HOM[i].d:k==='p'?'10 Übungen':k==='r'?(i<3?'Präposition selbst schreiben':'Bedeutung erkennen'):`${k==='n'?25:QN} Sätze pro Runde`}</small></div>${chev}</button>`}).join('')}${vf.length?`<p class="rsub">Vorsilben – ein Stamm, viele Bedeutungen</p>`+vf.map((t,i)=>{const d=S.done['g-'+t.id];
    return `<button class="row ${d?'done':'cur'}" data-wa="f:${i}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${esc(t.title)}</b><small>${d?stars(d):'Erklärung + 10 Übungen'}${errTag('g-'+t.id)}</small></div>${chev}</button>`}).join(''):''}</div></section>`}).join('')}</div>`;
  $('#gram').innerHTML=seg+(S.gmode==='ref'?refHTML():S.gmode==='top'?topHTML():S.gmode==='wa'?wa:`<div class="units">`+Object.keys(LVN).map(lv=>{const ts=GR.filter(t=>t.lvl===lv),n=ts.filter(t=>S.done['g-'+t.id]).length;
   return `${lv==='C1'?`<p class="hint cnote">💬 Mit B2 kommst du im Alltag gut zurecht. C1 und C2 schafft man nicht mit einer App allein – dafür braucht es viel Reden und Zuhören: Gespräche, Filme, Bücher. Die Themen hier helfen beim Lesen und Verstehen.</p>`:''}<section class="card unit" style="--c:${LVC[lv]}"><header class="uh"><span class="ic">${lv}</span><div><h2>${LVN[lv]}</h2><p>${ts.length} Themen</p></div><span class="cnt">${n}/${ts.length}</span></header><div class="rows">${ts.map(t=>{const d=S.done['g-'+t.id];
@@ -1523,17 +1525,20 @@ const stemLen=x=>{if(/[\s-]/.test(x.ok))return 0;let n=x.ok.length;for(const w o
 function gramEx(x){
  if(x.b)return {t:'build',p:[x.full,'',x.de,x.rule],alt:x.alt}; // sentence building: any listed word order counts
  // typing the whole word needs to know which word: only with a hint (the dictionary form); otherwise just the ending
- const n=stemLen(x),k=pick(['gap','gap',x.hint?'word':'end','end']);
+ const n=stemLen(x),k=pick(['gap',x.hint?'word':'end','end',x.hint?'word':'end']); // writing first: 3 of 4 typed
  const g=[x.ru,x.ok,shuf(x.wr).slice(0,3),x.de,x.rule,x.hint],p=[x.full,'',x.de,x.rule];
  return k==='word'||(k==='end'&&n)?{t:'gapt',g,p,end:k==='end'?n:0}:{t:'gap',g,p};
 }
+// translate the whole sentence from German, no options: q.tr = free word order and small typos count, alt = other correct versions
+const trEx=x=>({t:'type',tr:1,p:[x.full,'',x.de,x.rule],alt:x.alt});
+const gramMix=ex=>ex.map((x,i)=>i%5<2?trEx(x):gramEx(x)); // 4 of 10 written in full
 const gv=$('#gv'),gvc=$('#gvc');
 function openTopic(id){
  const t=topicById(id);if(!t)return;
  history.replaceState(null,'','#g-'+id);
  gv.style.setProperty('--c',tLvC(t));gv.hidden=false;document.body.style.overflow='hidden';gv.scrollTop=0;
  const tb=t.table.length?tbl(t.table[0].map(esc),t.table.slice(1).map(r=>r.map(esc))).replace('class="ft"','class="ft wrap"'):''; // grammar tables wrap, no sideways scrolling on phones
- gvc.innerHTML=`<div class="wmeta" style="margin-top:4px"><span class="lv lv-${t.lvl}">${t.lvl==='V'?'Verb':t.lvl}</span><span>${tLvN(t)}</span></div><h2 class="wbig gt">${esc(t.title)}</h2>${t.text.map(p=>`<p class="gp">${esc(p)}</p>`).join('')}${tb}<h3 class="wsec">Beispiel</h3><div class="gex"><strong>${esc(t.ex[0].full)}</strong><span>${esc(t.ex[0].de)}</span></div><button class="gstart" data-gp="${t.id}">${S.runs['g-'+t.id]?`Weitermachen · ${S.runs['g-'+t.id].qi} von ${S.runs['g-'+t.id].Q.length}`:t.ex.length+' Übungen starten'}</button>`;
+ gvc.innerHTML=`<div class="wmeta" style="margin-top:4px"><span class="lv lv-${t.lvl}">${t.lvl==='V'?'Verb':t.lvl}</span><span>${tLvN(t)}</span></div><h2 class="wbig gt">${esc(t.title)}</h2>${t.text.map(p=>`<p class="gp">${esc(p)}</p>`).join('')}${tb}<h3 class="wsec">Beispiel</h3><div class="gex"><strong>${esc(t.ex[0].full)}</strong><span>${esc(t.ex[0].de)}</span></div><button class="gstart" data-gp="${t.id}">${S.runs['g-'+t.id]?`Weitermachen · ${S.runs['g-'+t.id].qi} von ${S.runs['g-'+t.id].Q.length}`:t.ex.length+' Übungen starten'}</button><button class="gstart gtr" data-gtr="${t.id}">✍️ Alle Sätze selbst übersetzen</button>`;
 }
 function closeTopic(){gv.hidden=true;document.body.style.overflow='';history.replaceState(null,'','#grammatik');renderGram()}
 $('#gvb').onclick=closeTopic;
@@ -1596,6 +1601,9 @@ const WA=[['n','Substantive','Fälle in echten Sätzen','#e8743b','S'],['v','Ver
 // homonyms and homographs: items [sentence with <b>word</b>, '', meaning, tip, word]; gaps choose the stress
 const HOM=[{"t": "Gleiche Betonung I", "d": "Bedeutung erkennen", "items": [["Я потеря́л <b>ключ</b> от кварти́ры.", "", "Schlüssel", "ключ: Schlüssel – und auch eine Quelle im Wald.", "ключ"], ["В лесу́ из-под земли́ бьёт <b>ключ</b>.", "", "Quelle", "ключ: Schlüssel – und auch eine Quelle im Wald.", "ключ"], ["Я ре́жу <b>лук</b> для сала́та.", "", "Zwiebel", "лук: Zwiebel – und der Bogen zum Schießen.", "лук"], ["Ро́бин Гуд стреля́л из <b>лу́ка</b>.", "", "Bogen (Waffe)", "лук: Zwiebel – und der Bogen zum Schießen.", "лук"], ["Все лю́ди хотя́т <b>ми́ра</b>, а не войны́.", "", "Frieden", "мир: Frieden – und die Welt.", "мир"], ["Он объе́хал весь <b>мир</b>.", "", "Welt", "мир: Frieden – und die Welt.", "мир"], ["Я учу́ ру́сский <b>язы́к</b>.", "", "Sprache", "язы́к: Sprache – und die Zunge.", "язык"], ["Не пока́зывай <b>язы́к</b>!", "", "Zunge", "язы́к: Sprache – und die Zunge.", "язык"], ["Дай мне <b>ру́чку</b>, я хочу́ записа́ть.", "", "Kugelschreiber", "ру́чка: Kugelschreiber – und Griff, Klinke.", "ручка"], ["У двери́ слома́лась <b>ру́чка</b>.", "", "Türgriff", "ру́чка: Kugelschreiber – und Griff, Klinke.", "ручка"]], "gaps": []}, {"t": "Gleiche Betonung II", "d": "Bedeutung erkennen", "items": [["Уви́димся в <b>сре́ду</b>.", "", "Mittwoch", "среда́: Mittwoch – und Umwelt, Umgebung.", "среда"], ["На́до защища́ть окружа́ющую <b>среду́</b>.", "", "Umwelt", "среда́: Mittwoch – und Umwelt, Umgebung.", "среда"], ["Они́ в <b>бра́ке</b> уже́ де́сять лет.", "", "Ehe", "брак: Ehe – und fehlerhafte Ware.", "брак"], ["На заво́де нашли́ <b>брак</b>.", "", "Ausschuss (Fehlerware)", "брак: Ehe – und fehlerhafte Ware.", "брак"], ["У неё дли́нная <b>коса́</b>.", "", "Zopf", "коса́: Zopf – und die Sense.", "коса"], ["Дед коси́л траву́ <b>косо́й</b>.", "", "Sense", "коса́: Zopf – und die Sense.", "коса"], ["Закро́й <b>кран</b>, вода́ течёт.", "", "Wasserhahn", "кран: Wasserhahn – und Baukran.", "кран"], ["На стро́йке рабо́тает высо́кий <b>кран</b>.", "", "Baukran", "кран: Wasserhahn – und Baukran.", "кран"], ["Мы ходи́ли в ночно́й <b>клуб</b>.", "", "Club", "клуб: Club – und eine Rauchwolke.", "клуб"], ["Из трубы́ шёл <b>клуб</b> ды́ма.", "", "Rauchwolke", "клуб: Club – und eine Rauchwolke.", "клуб"]], "gaps": []}, {"t": "Gleiche Betonung III", "d": "Bedeutung erkennen", "items": [["У неё шу́ба из <b>но́рки</b>.", "", "Nerz", "но́рка: Nerz – und ein kleiner Bau (Mauseloch).", "норка"], ["Мышь спря́талась в <b>но́рку</b>.", "", "Mauseloch", "но́рка: Nerz – und ein kleiner Bau (Mauseloch).", "норка"], ["В лесу́ живёт <b>рысь</b>.", "", "Luchs", "рысь: Luchs – und Trab (beim Pferd).", "рысь"], ["Ло́шадь бежи́т <b>ры́сью</b>.", "", "Trab", "рысь: Luchs – und Trab (beim Pferd).", "рысь"], ["Луна́ – <b>спу́тник</b> Земли́.", "", "Satellit", "спу́тник: Satellit, Mond – und Begleiter.", "спутник"], ["Мой <b>спу́тник</b> в пое́здке был о́чень весёлый.", "", "Reisebegleiter", "спу́тник: Satellit, Mond – und Begleiter.", "спутник"], ["Напиши́ <b>предложе́ние</b> с э́тим сло́вом.", "", "Satz", "предложе́ние: Satz – und Heiratsantrag, Angebot.", "предложение"], ["Он сде́лал ей <b>предложе́ние</b>.", "", "Heiratsantrag", "предложе́ние: Satz – und Heiratsantrag, Angebot.", "предложение"]], "gaps": []}, {"t": "Andere Betonung I", "d": "Betonung und Bedeutung", "items": [["Коро́ль жил в ста́ром <b>за́мке</b>.", "", "Burg", "за́мок = Burg, Schloss · замо́к = Türschloss.", "замок"], ["На двери́ висе́л большо́й <b>замо́к</b>.", "", "Vorhängeschloss", "за́мок = Burg, Schloss · замо́к = Türschloss.", "замок"], ["Э́то была́ настоя́щая <b>му́ка</b>.", "", "Qual", "му́ка = Qual · мука́ = Mehl.", "мука"], ["Для пирога́ нужна́ <b>мука́</b>.", "", "Mehl", "му́ка = Qual · мука́ = Mehl.", "мука"], ["Я сего́дня <b>до́ма</b>.", "", "zu Hause", "до́ма = zu Hause · дома́ = Häuser.", "дома"], ["В э́том райо́не высо́кие <b>дома́</b>.", "", "Häuser", "до́ма = zu Hause · дома́ = Häuser.", "дома"], ["Ско́лько <b>сто́ит</b> биле́т?", "", "kostet", "сто́ит = kostet · стои́т = steht.", "стоит"], ["Маши́на <b>стои́т</b> у до́ма.", "", "steht", "сто́ит = kostet · стои́т = steht.", "стоит"], ["Я <b>пла́чу</b>, когда́ смотрю́ э́тот фильм.", "", "ich weine", "пла́чу = ich weine · плачу́ = ich zahle.", "плачу"], ["Сего́дня я <b>плачу́</b> за у́жин.", "", "ich zahle", "пла́чу = ich weine · плачу́ = ich zahle.", "плачу"]], "gaps": [["Коро́ль жил в ста́ром _.", "за́мке", ["замке́"], "Der König lebte in einer alten Burg.", "за́мок = Burg, Schloss · замо́к = Türschloss."], ["На двери́ висе́л большо́й _.", "замо́к", ["за́мок"], "An der Tür hing ein großes Schloss.", "за́мок = Burg, Schloss · замо́к = Türschloss."], ["Э́то была́ настоя́щая _.", "му́ка", ["мука́"], "Das war eine echte Qual.", "му́ка = Qual · мука́ = Mehl."], ["Для пирога́ нужна́ _.", "мука́", ["му́ка"], "Für den Kuchen braucht man Mehl.", "му́ка = Qual · мука́ = Mehl."], ["Я сего́дня _.", "до́ма", ["дома́"], "Ich bin heute zu Hause.", "до́ма = zu Hause · дома́ = Häuser."], ["В э́том райо́не высо́кие _.", "дома́", ["до́ма"], "In dieser Gegend sind die Häuser hoch.", "до́ма = zu Hause · дома́ = Häuser."], ["Ско́лько _ биле́т?", "сто́ит", ["стои́т"], "Wie viel kostet der Fahrschein?", "сто́ит = kostet · стои́т = steht."], ["Маши́на _ у до́ма.", "стои́т", ["сто́ит"], "Das Auto steht vor dem Haus.", "сто́ит = kostet · стои́т = steht."], ["Я _, когда́ смотрю́ э́тот фильм.", "пла́чу", ["плачу́"], "Ich weine, wenn ich diesen Film schaue.", "пла́чу = ich weine · плачу́ = ich zahle."], ["Сего́дня я _ за у́жин.", "плачу́", ["пла́чу"], "Heute zahle ich das Abendessen.", "пла́чу = ich weine · плачу́ = ich zahle."]]}, {"t": "Andere Betonung II", "d": "Betonung und Bedeutung", "items": [["Се́рдце – ва́жный <b>о́рган</b>.", "", "Organ", "о́рган = Organ · орга́н = Orgel.", "орган"], ["В це́ркви игра́л <b>орга́н</b>.", "", "Orgel", "о́рган = Organ · орга́н = Orgel.", "орган"], ["Возьми́ <b>а́тлас</b> и найди́ А́встрию.", "", "Atlas", "а́тлас = Atlas · атла́с = Satin.", "атлас"], ["Пла́тье сши́то из <b>атла́са</b>.", "", "Satin", "а́тлас = Atlas · атла́с = Satin.", "атлас"], ["В ста́ром до́ме живу́т <b>ду́хи</b>.", "", "Geister", "ду́хи = Geister · духи́ = Parfum.", "духи"], ["Э́то мои́ люби́мые <b>духи́</b>.", "", "Parfum", "ду́хи = Geister · духи́ = Parfum.", "духи"], ["Нале́й чай в <b>кру́жки</b>.", "", "Tassen", "кру́жки = Tassen · кружки́ = Kurse, AGs.", "кружки"], ["Де́ти хо́дят в <b>кружки́</b> по рисова́нию.", "", "Kurse", "кру́жки = Tassen · кружки́ = Kurse, AGs.", "кружки"], ["В па́рке живу́т <b>бе́лки</b>.", "", "Eichhörnchen", "бе́лки = Eichhörnchen · белки́ = Eiweiße.", "белки"], ["Мя́со соде́ржит <b>белки́</b>.", "", "Eiweiße", "бе́лки = Eichhörnchen · белки́ = Eiweiße.", "белки"]], "gaps": [["Се́рдце – ва́жный _.", "о́рган", ["орга́н"], "Das Herz ist ein wichtiges Organ.", "о́рган = Organ · орга́н = Orgel."], ["В це́ркви игра́л _.", "орга́н", ["о́рган"], "In der Kirche spielte die Orgel.", "о́рган = Organ · орга́н = Orgel."], ["Возьми́ _ и найди́ А́встрию.", "а́тлас", ["атла́с"], "Nimm den Atlas und finde Österreich.", "а́тлас = Atlas · атла́с = Satin."], ["Пла́тье сши́то из _.", "атла́са", ["а́тласа"], "Das Kleid ist aus Satin genäht.", "а́тлас = Atlas · атла́с = Satin."], ["В ста́ром до́ме живу́т _.", "ду́хи", ["духи́"], "Im alten Haus wohnen Geister.", "ду́хи = Geister · духи́ = Parfum."], ["Э́то мои́ люби́мые _.", "духи́", ["ду́хи"], "Das ist mein Lieblingsparfum.", "ду́хи = Geister · духи́ = Parfum."], ["Нале́й чай в _.", "кру́жки", ["кружки́"], "Gieß Tee in die Tassen.", "кру́жки = Tassen · кружки́ = Kurse, AGs."], ["Де́ти хо́дят в _ по рисова́нию.", "кружки́", ["кру́жки"], "Die Kinder gehen in Malkurse.", "кру́жки = Tassen · кружки́ = Kurse, AGs."], ["В па́рке живу́т _.", "бе́лки", ["белки́"], "Im Park leben Eichhörnchen.", "бе́лки = Eichhörnchen · белки́ = Eiweiße."], ["Мя́со соде́ржит _.", "белки́", ["бе́лки"], "Fleisch enthält Eiweiß.", "бе́лки = Eichhörnchen · белки́ = Eiweiße."]]}, {"t": "Andere Betonung III", "d": "Betonung und Bedeutung", "items": [["Э́та у́лица <b>у́же</b>, чем на́ша.", "", "schmaler", "у́же = schmaler · уже́ = schon.", "уже"], ["Я <b>уже́</b> до́ма.", "", "schon", "у́же = schmaler · уже́ = schon.", "уже"], ["Э́то не моя́ <b>вина́</b>.", "", "Schuld", "вина́ = Schuld · ви́на = Weine.", "вина"], ["Мы попро́бовали францу́зские <b>ви́на</b>.", "", "Weine", "вина́ = Schuld · ви́на = Weine.", "вина"], ["Футбо́лка из <b>хло́пка</b>.", "", "Baumwolle", "хло́пок = Baumwolle · хлопо́к = Knall.", "хлопок"], ["Мы услы́шали гро́мкий <b>хлопо́к</b>.", "", "Knall", "хло́пок = Baumwolle · хлопо́к = Knall.", "хлопок"], ["О́вощи мо́жно <b>па́рить</b>.", "", "dämpfen", "па́рить = dämpfen · пари́ть = schweben.", "парить"], ["Орёл <b>пари́т</b> в не́бе.", "", "schwebt", "па́рить = dämpfen · пари́ть = schweben.", "парить"], ["На стене́ ви́сят две <b>по́лки</b>.", "", "Regale", "по́лки = Regale · полки́ = Regimenter.", "полки"], ["<b>Полки́</b> шли на войну́.", "", "Regimenter", "по́лки = Regale · полки́ = Regimenter.", "полки"]], "gaps": [["Э́та у́лица _, чем на́ша.", "у́же", ["уже́"], "Diese Straße ist schmaler als unsere.", "у́же = schmaler · уже́ = schon."], ["Я _ до́ма.", "уже́", ["у́же"], "Ich bin schon zu Hause.", "у́же = schmaler · уже́ = schon."], ["Э́то не моя́ _.", "вина́", ["ви́на"], "Das ist nicht meine Schuld.", "вина́ = Schuld · ви́на = Weine."], ["Мы попро́бовали францу́зские _.", "ви́на", ["вина́"], "Wir haben französische Weine probiert.", "вина́ = Schuld · ви́на = Weine."], ["Футбо́лка из _.", "хло́пка", ["хлопка́"], "Das T-Shirt ist aus Baumwolle.", "хло́пок = Baumwolle · хлопо́к = Knall."], ["Мы услы́шали гро́мкий _.", "хлопо́к", ["хло́пок"], "Wir hörten einen lauten Knall.", "хло́пок = Baumwolle · хлопо́к = Knall."], ["О́вощи мо́жно _.", "па́рить", ["пари́ть"], "Gemüse kann man dämpfen.", "па́рить = dämpfen · пари́ть = schweben."], ["Орёл _ в не́бе.", "пари́т", ["па́рит"], "Der Adler schwebt am Himmel.", "па́рить = dämpfen · пари́ть = schweben."], ["На стене́ ви́сят две _.", "по́лки", ["полки́"], "An der Wand hängen zwei Regale.", "по́лки = Regale · полки́ = Regimenter."], ["_ шли на войну́.", "Полки́", ["По́лки"], "Die Regimenter zogen in den Krieg.", "по́лки = Regale · полки́ = Regimenter."]]}];
 const RANGES=[[0,250],[250,500],[500,750],[750,1000]],DR={};
+const R50=n=>[...Array(n/50).keys()].map(i=>[i*50,i*50+50]);
+const RG=k=>k==='v'?R50(500):k==='a'?R50(300):RANGES; // verbs and adjectives in small lessons of 50
+const wKey=(k,i)=>`w-${k}${k==='v'||k==='a'?'s':''}-${i}`; // new key: old progress counted lessons of 250
 // ---- prepositions with pictures: a ball and a table / box, arrows for movement ----
 const PREP_ROWS=['Wo? – Bilder','Wohin? Woher? – Bilder','Alle Bilder gemischt','Bedeutung'];
 const PREPS=new Set('в во на с со к ко по из у от за о об обо до для без под над через при про после перед между около вокруг среди против кроме вместо ради вдоль сквозь мимо возле напротив внутри вне из-за из-под благодаря'.split(' '));
@@ -1641,17 +1649,18 @@ async function practiceWA(k,i,btn){
  const f=k==='r'?'x':k;
  try{DR[f]=DR[f]||await fetch(`drills-${f}.json?v=${DV}`).then(r=>{if(!r.ok)throw r.status;return r.json()})}catch(e){btn.disabled=false;return}
  btn.disabled=false;
- const [a,b]=k==='r'?[0,1000]:RANGES[i],part=DR[f].slice(a,b),m=WA.find(x=>x[0]===k);
- const title=`${m[1]} · ${k==='r'?PREP_ROWS[i]:`Top ${a+1}–${b}`}`,id=`w-${k}-${i}`;
+ const [a,b]=k==='r'?[0,1000]:RG(k)[i],part=DR[f].slice(a,b),m=WA.find(x=>x[0]===k);
+ const title=`${m[1]} · ${k==='r'?PREP_ROWS[i]:`Top ${a+1}–${b}`}`,id=wKey(k,i);
  if(k==='x'||k==='r'){const isP=([acc])=>PREPS.has(acc.replace(/'/g,'')),src=k==='r'?DR.x.filter(isP):part.filter(x=>!isP(x));
   const tup=([acc,de])=>[acc.replace(/'/g,'\u0301'),tl(acc.replace(/'/g,'')),de],pool=src.map(tup);
   return start(-1,{id,title,u:{name:title,c:m[3],p:pool},items:shuf(pool).slice(0,QN),extra:[],noType:1})}
- const ex=shuf(part.map(ds=>pick(ds))).slice(0,QN).map(d=>gramEx({ru:d[0],ok:d[1],wr:d[2],full:d[0].replace('_',d[1]),de:d[3],rule:d[4],hint:d[4].split(' →')[0]}));
+ const ex=shuf(part.map(ds=>pick(ds))).slice(0,k==='n'?25:QN).map(d=>gramEx({ru:d[0],ok:d[1],wr:d[2],full:d[0].replace('_',d[1]),de:d[3],rule:d[4],hint:d[4].split(' →')[0]}));
  start(-1,{id,title,u:{name:title,c:m[3],p:[]},items:[],extra:ex});
 }
-gvc.onclick=e=>{const b=e.target.closest('[data-gp]');if(!b)return;const t=topicById(b.dataset.gp);
+gvc.onclick=e=>{const tr=e.target.closest('[data-gtr]'),b=tr||e.target.closest('[data-gp]');if(!b)return;const t=topicById(b.dataset.gp||b.dataset.gtr);
  gv.hidden=true;
- start(-1,{id:'g-'+t.id,title:t.title,u:{name:t.title,c:tLvC(t),p:t.ex.filter(x=>x.b).map(x=>[x.full])},items:[],extra:t.ex.map(gramEx)})}; // p: spare tiles for sentence building
+ if(tr)return start(-1,{id:'gt-'+t.id,src:'g-'+t.id,title:'Übersetzen · '+t.title,u:{name:t.title,c:tLvC(t),p:[]},items:[],extra:shuf(t.ex.map(trEx))});
+ start(-1,{id:'g-'+t.id,title:t.title,u:{name:t.title,c:tLvC(t),p:t.ex.filter(x=>x.b).map(x=>[x.full])},items:[],extra:gramMix(t.ex)})}; // p: spare tiles for sentence building
 
 // ---- saved words ----
 // Everyday sentences (sentences.json, built from tools/sentences.txt): gap = pick the right form, build = order the words.
@@ -2446,7 +2455,7 @@ function show(){
   h=`<p class="k">Was passt nicht dazu?</p><div class="odd">${q.o.map((o,i)=>`<button class="opt oddi" data-i="${i}"><i>${o[3]?`<img src="${o[3]}" alt="">`:o[1]}</i><div class="ow">${esc(o[0])}</div></button>`).join('')}</div>`;
  }else if(q.t==='type'){
   q.v='';
-  h=`<p class="k">Schreib es auf Russisch</p><div class="de">${q.p[2]}</div>${typeBox()}`;
+  h=q.tr?`<p class="k">Übersetze den ganzen Satz</p><div class="de trd">${esc(q.p[2])}</div><p class="hint">Kein Wort parat? 📖 oben hilft.</p>${typeBox()}`:`<p class="k">Schreib es auf Russisch</p><div class="de">${q.p[2]}</div>${typeBox()}`;
  }else{
   q.f=q.t==='de2ru'?0:2;q.o=opts(q.p,q.f);
   const head=q.t==='ru2de'?`<p class="k">${q.neu?'<em>Neu</em>':''}${q.p[4]?'Was bedeutet das markierte Wort?':'Was bedeutet das?'}</p><div class="say"><button class="spk" data-s="${esc(q.p[0])}" aria-label="Anhören">${I.spk}</button><div><div class="ru">${q.p[0]}</div></div></div>`
@@ -2528,7 +2537,7 @@ async function fxRanks(n){await fxLoad(n.codePointAt(0));return FXC[n.codePointA
 function recordErr(q,id){
  if(!id||id==='err-*')return;
  const e=S.err[id]||={title:title(lesson).replace(/^Fehler · /,''),name:lesson.u.name,c:lesson.u.c,qs:[]};
- if(!e.qs.some(x=>qkey(x)===qkey(q)))e.qs.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt});
+ if(!e.qs.some(x=>qkey(x)===qkey(q)))e.qs.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,tr:q.tr});
  e.qs=e.qs.slice(-30);e.at=Date.now();
  const w=errWord(q);if(w){const x=S.errw[w]||={n:0,r:[]};x.n++;if(!x.r.length)fxRanks(w).then(r=>{x.r=r;save()})}
  save();
@@ -2567,7 +2576,8 @@ function practiceErr(id){
 }
 function check(){
  const q=Q[qi];let ok,typo=false;if($('#tin'))$('#tin').readOnly=true;
- if(q.t==='type'){const a=n2(q.v),b=n2(q.p[0]);ok=a===b;if(!ok&&b.length>4&&lev(a,b)<=1)ok=typo=true}
+ if(q.t==='type'){const a=n3(q.v),xs=(q.alt||[q.p[0]]).map(n3),bag=x=>x.split(' ').sort().join(' ');ok=xs.includes(a)||!!q.tr&&xs.some(x=>bag(x)===bag(a));
+  if(!ok&&xs[0].length>4&&Math.min(...xs.map(x=>lev(a,x)))<=(q.tr?Math.max(1,Math.floor(xs[0].length/15)):1))ok=typo=true}
  else if(q.t==='gapt'){ok=n2(q.v)===n2(q.ans);if(!ok&&!q.end&&!q.pic&&n2(q.ans).length>4&&lev(n2(q.v),n2(q.ans))<=1)ok=typo=true;const bl=ex.querySelector('.blank');if(bl){bl.textContent=q.ans;bl.classList.add('fill')}} // endings count letter by letter: no typo tolerance
  else if(q.t==='odd'){ok=q.o[picked][0]===q.g[1];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');x.insertAdjacentHTML('beforeend',`<small>${esc(q.o[i][2])}</small>`);if(q.o[i][0]===q.g[1])x.classList.add('right');else if(i===picked)x.classList.add('wrong')})}
  else if(q.t==='build'){const a=n2(q.sel.map(t=>t.t).join(' '));ok=(q.alt||[q.p[0]]).some(x=>n2(x)===a)}
@@ -2578,9 +2588,9 @@ function check(){
   given:q.t==='odd'?q.o[picked][0]:q.t==='type'||q.t==='gapt'?q.v:q.t==='build'?q.sel.map(t=>t.t).join(' '):q.t==='gap'?q.o[picked]:q.o[picked]?.[q.f],
   correct:q.t==='odd'?q.g[1]:q.t==='gap'?q.g[1]:q.t==='gapt'?q.ans:q.f===2?q.p[2]:q.p[0],full:q.p[0],de:q.p[2],rule:q.p[3]||q.g?.[4]||''};
  if(ok){if(q.src)clearErr(q)}else recordErr(q,q.src||lesson.src||lesson.id);
- if(ok)good++;else{hp--;hpEl.textContent=hp;Q.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,src:q.src,form:q.form})} // wrong ones come back at the end
+ if(ok)good++;else{hp--;hpEl.textContent=hp;Q.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,src:q.src,form:q.form,tr:q.tr})} // wrong ones come back at the end
  ft.className=ok?'ok':'bad';
- fb.innerHTML=`<b>${typo?'Fast! Kleiner Tippfehler.':ok?pick(['Richtig!','Passt!','Super!','Genau!','Molodez!']):'Nicht ganz.'}</b><div class="sol"><strong>${q.p[0]}</strong> – ${q.p[2]}</div>${q.p[3]?`<p class="note">${q.p[3]}</p>`:''}${rxHtml(q,ok)}${mnote(q.p[0])}${!ok&&KI?'<button class="aiwhy" data-aiwhy>🤖 Warum ist das falsch?</button><div class="aiw" id="aiw"></div>':''}`;
+ fb.innerHTML=`<b>${typo?'Fast! Kleiner Tippfehler.':ok?pick(['Richtig!','Passt!','Super!','Genau!','Molodez!']):'Nicht ganz.'}</b><div class="sol"><strong>${q.p[0]}</strong> – ${q.p[2]}</div>${q.p[3]?`<p class="note">${q.p[3]}</p>`:''}${rxHtml(q,ok)}${mnote(q.p[0])}${!ok&&q.tr?`<p class="note">Deine Antwort: ${esc(q.v)}</p><button class="aiwhy" data-mine>✓ Meine Antwort stimmt auch</button>`:''}${!ok&&KI?'<button class="aiwhy" data-aiwhy>🤖 Warum ist das falsch?</button><div class="aiw" id="aiw"></div>':''}`;
  say(q.p[0]);state='next';go.textContent=hp<=0&&!noHp()?'Ergebnis':'Weiter';go.disabled=false;
 }
 // lost all hearts in Lernen → a "commercial break", closable after 3 s; a passed Lernen lesson shows ads/win1
@@ -2611,9 +2621,31 @@ go.onclick=()=>{
  if(state==='end'){if(!win)return start(gi0,gi0<0?lesson:null);if(gi0>=0&&gi0+1<L.length&&open(gi0+1)){renderHome();return start(gi0+1)}close()}
 };
 $('#x').onclick=close;
-fb.addEventListener('click',e=>{const b=e.target.closest('[data-aiwhy]');if(b)aiWhy(b)});
+fb.addEventListener('click',e=>{const b=e.target.closest('[data-aiwhy]');if(b)aiWhy(b);
+ const m=e.target.closest('[data-mine]');if(m&&state==='next'){const q=Q[qi];Q.pop();hp++;good++;hpEl.textContent=hp;clearErr({...q,src:q.src||lesson.src||lesson.id});ft.className='ok';m.outerHTML='<p class="note">Gezählt als richtig. Russisch erlaubt oft mehrere Lösungen.</p>';go.textContent='Weiter'}}); // a free translation can be right in another way
+// ---- help during an exercise: dictionary and grammar tables ----
+const hlp=$('#hlp');let hM='d';
+function hRender(){
+ const q=$('#hq').value.trim(),hr=$('#hr');$('#hq').placeholder=hM==='d'?'Deutsch oder Russisch, auch privet …':'Suchen: Dativ, мне, Zahlen …';
+ hlp.querySelectorAll('[data-hm]').forEach(b=>b.setAttribute('aria-selected',b.dataset.hm===hM));
+ if(hM==='t'){refQ=q;hr.innerHTML=refList();return}
+ if(D===null)loadDict();
+ if(!D||!D.length){hr.innerHTML=`<p class="hint">${D===false?'Wörterbuch konnte nicht geladen werden.':'Wörterbuch wird geladen …'}</p>`;if(D!==false)setTimeout(()=>hlp.open&&hRender(),500);return}
+ if(!q){hr.innerHTML='<p class="hint">Such ein Wort auf Deutsch oder Russisch.</p>';return}
+ const l0=lvl;lvl='';const res=search(q).slice(0,15);lvl=l0; // the dictionary tab's level chip must not hide words here
+ hr.innerHTML=res.length?`<ul class="list">${res.map(w=>`<li><button class="spk" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button><div class="wt"><span class="r">${esc(w.acc)}</span><small>${esc(w.de.split(/;\s*/).slice(0,3).join('; '))}</small></div></li>`).join('')}</ul>`:'<p class="hint">Nichts gefunden.</p>';
+}
+$('#hb').onclick=()=>{$('#hq').value='';hlp.showModal();hRender()};
+$('#hq').oninput=hRender;
+hlp.onclick=e=>{
+ if(e.target===hlp||e.target.closest('[data-hx]'))return hlp.close();
+ const m=e.target.closest('[data-hm]');if(m){hM=m.dataset.hm;$('#hq').value='';return hRender()}
+ const sp=e.target.closest('[data-s]');if(sp)return say(sp.dataset.s,.8);
+ const rh=e.target.closest('[data-ref]');if(rh){const i=+rh.dataset.ref;refOpen=refOpen===i?-1:i;$('#hq').value='';hRender()}
+};
+hlp.onclose=()=>$('#tin')?.focus();
 document.addEventListener('keydown',e=>{
- if(ov.hidden)return;
+ if(ov.hidden||hlp.open)return;
  if(e.key==='Escape')return close();
  if(state==='ask'&&KBM==='site'&&(Q[qi].t==='type'||Q[qi].t==='gapt')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
   let k=null;
