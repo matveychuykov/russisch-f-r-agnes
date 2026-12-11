@@ -1,6 +1,9 @@
 """Top 2000: the 2000 most frequent dictionary words (dict.tsv is sorted by frequency), sorted into topics.
 Topic = first keyword hit in the German meaning (or a fixed Russian word); otherwise a bucket by word type.
 Run: python3 tools/top2000.py .  → top2000.json [[accented word, German, topic id], …]"""
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from vulg import strip
 import json, re, sys
 SITE = sys.argv[1] if len(sys.argv) > 1 else '.'
 CATS = [  # id, name, emoji, German keywords (word starts)
@@ -43,11 +46,12 @@ def topic(ru, pos, de):
 rows, seen = [], set()
 for line in open(f'{SITE}/dict.tsv', encoding='utf-8'):
     p = line.rstrip('\n').split('\t')
-    if len(p) < 3 or not p[2]: continue
+    if len(p) < 3 or not strip(p[2]): continue  # only vulgar meanings: not an exercise word
     ru = p[0].replace("'", '')
     if ru in seen or (len(ru) <= 2 and ru not in SMALL and ru not in {'ой', 'ах', 'эй', 'ох'}): continue  # skips abbreviations like мм, рф
     seen.add(ru)
-    rows.append([p[0].replace("'", '́'), p[2], topic(ru, p[1], p[2])])
+    de = strip(p[2]) + {'vi': ' · unvollendet', 'vp': ' · vollendet'}.get(p[1], '')  # verbs: aspect, so German → Russian is unambiguous
+    rows.append([p[0].replace("'", '́'), de, topic(ru, p[1], strip(p[2]))])
     if len(rows) == 2000: break
 cats = [[c, n, e] for c, n, e, _ in CATS] + [list(x) for x in EXTRA]
 assert all(r[2] in {c[0] for c in cats} for r in rows)

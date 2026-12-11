@@ -74,7 +74,7 @@ u.unk{text-decoration:underline dotted color-mix(in srgb,var(--acc) 70%,transpar
 .room .when{font-size:clamp(28px,8vw,46px);transform:translate(-50%,-100%)}
 .rwin{position:absolute;inset:0;pointer-events:none;overflow:hidden}.rwin.night{background:rgb(16 24 72/.55)}.rwin.evening{background:rgb(255 120 60/.18)}.rwin.morning{background:rgb(255 190 110/.12)}.rwin.fog{backdrop-filter:blur(2px);background-color:rgb(255 255 255/.35)}
 .rwin i{position:absolute;top:-5%;font-style:normal;color:#fff;font-size:11px;animation:rfall 6s linear infinite;left:0}.rwin.rain i{font-size:9px}@keyframes rfall{to{transform:translateY(560px)}}
-.hlph{display:flex;align-items:center;gap:8px;margin-bottom:10px}.hlph .seg{flex:1;margin:0}.hlph .wbx{position:static}#hlp{width:min(94vw,460px);height:min(82vh,680px)}#hb{border:0;background:none;font-size:20px;cursor:pointer;padding:4px 6px;margin-right:2px}.de.trd{font-size:20px;line-height:1.35}.twl li{position:relative}.twl .twd .r{color:var(--mut)}.twok{color:#2f9e44;font-weight:800;margin-left:auto;padding-left:8px}.twend{font-size:18px;font-weight:700;margin:6px 0 2px}.cnote{margin:6px 2px 2px;line-height:1.45}.rsay{transform:translate(-50%,-100%)!important;z-index:200}.room .hsay{z-index:200}
+.hlph{display:flex;align-items:center;gap:8px;margin-bottom:10px}.hlph .seg{flex:1;margin:0}.hlph .wbx{position:static}#hlp{width:min(94vw,460px);height:min(82vh,680px)}#hb{border:0;background:none;font-size:20px;cursor:pointer;padding:4px 6px;margin-right:2px}.de.trd{font-size:20px;line-height:1.35}.twl li{position:relative}.twl .twd .r{color:var(--mut)}.twok{color:#2f9e44;font-weight:800;margin-left:auto;padding-left:8px}.twend{font-size:18px;font-weight:700;margin:6px 0 2px}.myg{margin-bottom:8px}.ilist{margin-bottom:14px}.cnote{margin:6px 2px 2px;line-height:1.45}.rsay{transform:translate(-50%,-100%)!important;z-index:200}.room .hsay{z-index:200}
 .tvv{position:relative;width:min(80vw,380px);margin:10px auto}.tvv img{width:100%;display:block}.tvs{position:absolute;left:31%;top:32.5%;width:50%;height:38%;border-radius:14%;background:#1d2a3a;color:#fff;display:grid;place-content:center;text-align:center;gap:4px;box-shadow:inset 0 0 18px rgb(120 200 255/.35);animation:tvf 2.5s ease-in-out infinite}.tvs b{font-size:clamp(14px,4.5vw,22px)}.tvs span{font-size:clamp(10px,3vw,14px);opacity:.8}@keyframes tvf{50%{box-shadow:inset 0 0 24px rgb(120 200 255/.55)}}
 .books{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}.book{display:grid;gap:4px;justify-items:start;text-align:left;border:0;border-radius:16px;padding:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 12%,var(--bg)),var(--bg));box-shadow:inset 6px 0 0 color-mix(in srgb,var(--acc) 55%,transparent),0 2px 8px rgb(0 0 0/.08);cursor:pointer;font:inherit;color:inherit}.book i{font-style:normal;width:100%;display:grid;place-items:center;height:96px}.book i img{max-width:100%;max-height:96px;object-fit:contain}.book b{font-size:17px}.book small{color:var(--mut)}
 .refs{position:sticky;top:0;z-index:2;background:var(--bg);padding:4px 0 10px}.refs input{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px 16px;border-radius:14px;border:1px solid var(--sep);background:var(--card);color:var(--ink)}
@@ -461,7 +461,7 @@ body.ownkb #kbt{display:none}
 .eb{color:var(--bad);font-weight:700;white-space:nowrap}
 .why{margin:6px 0 0;font-size:15px}
 .rx{margin-top:10px;background:var(--card);border-radius:12px;padding:10px 12px;max-height:38vh;overflow:auto;font-size:15px}
-.rx summary{font-weight:700;cursor:pointer;color:var(--acc)}
+.rx summary{font-weight:700;cursor:pointer;color:#1c7ed6}
 .rx p{margin:8px 0 0}
 .rxt{border-collapse:collapse;margin-top:8px;font-size:14px}
 .rxt th,.rxt td{padding:4px 8px;border-bottom:1px solid var(--sep);text-align:left}
@@ -527,7 +527,7 @@ body.ownkb #kbt{display:none}
 </nav>
 
 <dialog id="accd"><div id="accb"></div></dialog>
-<dialog id="hlp" aria-label="Wörterbuch und Tabellen"><div class="hlph"><div class="seg" role="tablist"><button role="tab" data-hm="d">📖 Wörterbuch</button><button role="tab" data-hm="t">📋 Tabellen</button></div><button class="wbx" data-hx aria-label="Schließen">✕</button></div><div class="refs"><input id="hq" type="search" autocomplete="off" autocorrect="off" spellcheck="false"></div><div id="hr"></div></dialog>
+<dialog id="hlp" aria-label="Wörterbuch und Tabellen"><div class="hlph"><div class="seg" role="tablist"><button role="tab" data-hm="d">📖 Wörterbuch</button><button role="tab" data-hm="t">📋 Regeln</button></div><button class="wbx" data-hx aria-label="Schließen">✕</button></div><div class="refs"><input id="hq" type="search" autocomplete="off" autocorrect="off" spellcheck="false"></div><div id="hr"></div></dialog>
 <dialog id="msgd"><div class="msgc" id="msg"></div></dialog>
 <button id="upd" hidden>Neue Version da – tippen zum Aktualisieren</button>
 <div id="dk" class="sheet" hidden><div><div class="sh"><span>Russische Tastatur</span><button id="dkx">Fertig</button></div><div id="dkb"></div></div></div>
@@ -716,8 +716,8 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='d7afebe3';
-const DV='bfcd99d8';
+const PV='45c7d0ca';
+const DV='ff1d0800';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -728,6 +728,15 @@ const ymd=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 const stAdd=(i,n)=>{if(!S.st)S.st={};const d=ymd(new Date()),r=S.st[d]||=[0,0,0,0];r[i]+=n};
 let stLast=Date.now();['pointerdown','keydown','touchstart','scroll'].forEach(ev=>addEventListener(ev,()=>{stLast=Date.now()},{passive:true,capture:true}));
 setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-stLast<120000){stAdd(0,10);if(!(++stAdd.n%6))save()}},10000);stAdd.n=0; // counts only while someone is tapping or typing
+// свой ↔ мой/твой/наш/ваш (same form) and свой ↔ его/её/их: German „sein, mein …“ can be either in Russian
+const POSG=['свой мой твой наш ваш','своя моя твоя наша ваша','свое мое твое наше ваше','свои мои твои наши ваши','своего моего твоего нашего вашего','своей моей твоей нашей вашей','своему моему твоему нашему вашему','свою мою твою нашу вашу','своим моим твоим нашим вашим','своих моих твоих наших ваших','своими моими твоими нашими вашими','своем моем твоем нашем вашем'].map(g=>g.split(' '));
+const PREPV=[['с','со'],['в','во'],['к','ко'],['о','об','обо'],['из','изо'],['от','ото']]; // со своими / с его: the vowel follows the next word
+const eqTok=(a,b)=>a===b||PREPV.some(g=>g.includes(a)&&g.includes(b))||POSG.some(g=>g.includes(a)&&g.includes(b)&&(g[0]===a||g[0]===b))||(['его','ее','их'].includes(a)&&POSG.some(g=>g[0]===b))||(['его','ее','их'].includes(b)&&POSG.some(g=>g[0]===a));
+function sameSent(a,b,free){ // free: any word order
+ const x=a.split(' '),y=b.split(' ');if(x.length!==y.length)return false;
+ if(!free)return x.every((t,i)=>eqTok(t,y[i]));
+ const used=y.map(()=>false);return x.every(t=>{const j=y.findIndex((u,k)=>!used[k]&&eqTok(t,u));if(j<0)return false;used[j]=true;return true});
+}
 const n3=s=>n2(s.replace(/[–—«»"„“:;]/g,' ')); // whole sentences: dashes and quotes don't count
 const n2=s=>norm(s).toLowerCase().replace(/ё/g,'е').replace(/\u0301/g,'');
 const lev=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]};
@@ -1507,8 +1516,8 @@ function renderGram(){
  if($('#t-gram').hidden)return;
  if(!GR){$('#gram').innerHTML='<p class="empty">Wird geladen …</p>';fetch('grammar.json?v='+DV).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(g=>{GR=g;renderGram();if(wantTopic){openTopic(wantTopic);wantTopic=null}}).catch(()=>{$('#gram').innerHTML='<p class="empty">Grammatik konnte nicht geladen werden.</p>'});return}
  const done=GR.filter(t=>S.done['g-'+t.id]).length;
- $('#gcount').textContent=S.gmode==='ref'?'Tabellen und Listen zum schnellen Nachschauen':S.gmode==='top'?'Die 2000 häufigsten Wörter und Wörter mit zwei Bedeutungen':S.gmode==='wa'?'Substantive, Verben, Adjektive, Pronomen und mehr':`${GR.length} Themen von A1 bis B2, dazu Feinschliff · ${done} geschafft`;
- const seg=`<div class="seg" role="tablist">${[['lv','Niveau'],['wa','Wortarten'],['top','Wortschatz'],['ref','Tabellen']].map(([m,l])=>`<button role="tab" aria-selected="${S.gmode===m||(!S.gmode&&m==='lv')}" data-gm="${m}">${l}</button>`).join('')}</div>`;
+ $('#gcount').textContent=S.gmode==='ref'?'Deine gelernten Regeln, dazu Tabellen zum Nachschauen':S.gmode==='top'?'Die 2000 häufigsten Wörter und Wörter mit zwei Bedeutungen':S.gmode==='wa'?'Substantive, Verben, Adjektive, Pronomen und mehr':`${GR.length} Themen von A1 bis B2, dazu Feinschliff · ${done} geschafft`;
+ const seg=`<div class="seg" role="tablist">${[['lv','Niveau'],['wa','Wortarten'],['top','Wortschatz'],['ref','Regeln']].map(([m,l])=>`<button role="tab" aria-selected="${S.gmode===m||(!S.gmode&&m==='lv')}" data-gm="${m}">${l}</button>`).join('')}</div>`;
  if(S.gmode==='top'&&!TOP){TOP={cats:[],words:[]};fetch('top2000.json?v='+DV).then(r=>r.json()).then(x=>{TOP=x;renderGram()}).catch(()=>{})}
  if(S.gmode==='wa'&&!PRON){fetch('pronouns.json?v='+DV).then(r=>r.json()).then(x=>{PRON=x;renderGram()}).catch(()=>{PRON=[]})}
  if(S.gmode==='wa'&&!VF){VF=[];fetch('prefixes.json?v='+DV).then(r=>r.json()).then(x=>{VF=x;renderGram()}).catch(()=>{})}
@@ -1542,8 +1551,8 @@ function openTopic(id){
 }
 function closeTopic(){gv.hidden=true;document.body.style.overflow='';history.replaceState(null,'','#grammatik');renderGram()}
 $('#gvb').onclick=closeTopic;
-$('#gram').addEventListener('input',e=>{if(e.target.id!=='refq')return;refQ=e.target.value;$('#refl').innerHTML=refList()}); // only the list changes: the keyboard stays open
-$('#gram').onclick=e=>{const gm=e.target.closest('[data-gm]');if(gm){S.gmode=gm.dataset.gm;save();return renderGram()}const rh=e.target.closest('[data-ref]');if(rh){const i=+rh.dataset.ref;refOpen=refOpen===i?-1:i;if(refQ){refQ='';}return renderGram()}
+$('#gram').addEventListener('input',e=>{if(e.target.id!=='refq')return;refQ=e.target.value;$('#refl').innerHTML=refAll()}); // only the list changes: the keyboard stays open
+$('#gram').onclick=e=>{const gm=e.target.closest('[data-gm]');if(gm){S.gmode=gm.dataset.gm;save();return renderGram()}const rh=e.target.closest('[data-ref]');if(rh){const i=+rh.dataset.ref;refOpen=refOpen===i?-1:i;if(refQ){refQ='';}return renderGram()}const ro=e.target.closest('[data-rxo]');if(ro){rxOpen=rxOpen===ro.dataset.rxo?'':ro.dataset.rxo;refQ='';return renderGram()}
  const rsc=e.target.closest('.rtc');if(rsc)return say(rsc.dataset.s,.8);
  const tp=e.target.closest('[data-top]');if(tp)return topPreview(tp.dataset.top);const w=e.target.closest('[data-wa]');if(w){const [k,i]=w.dataset.wa.split(':');return k==='f'?openTopic('V-'+(+i+1)):practiceWA(k,+i,w)}const b=e.target.closest('[data-g]');if(b)openTopic(b.dataset.g)};
 // ---- „Nachschlagen“: grammar tables and lists for quick lookup (search ignores stress marks and ё) ----
@@ -1573,7 +1582,16 @@ const REF=[
 ];
 const refN=t=>t.toLowerCase().replace(/́/g,'').replace(/ё/g,'е').replace(/<[^>]+>/g,' ');
 let refQ='',refOpen=0;
-const refHTML=()=>`<div class="refs"><input id="refq" type="search" placeholder="Suchen: Dativ, мне, Zahlen …" value="${esc(refQ)}" autocomplete="off"></div><div id="refl">${refList()}</div>`;
+const refHTML=()=>`<div class="refs"><input id="refq" type="search" placeholder="Suchen: Instrumental, мне, Zahlen …" value="${esc(refQ)}" autocomplete="off"></div><div id="refl">${refAll()}</div>`;
+// „Meine Regeln“: every rule already shown in a lesson (S.seen) and every finished grammar topic, to look up again
+let rxOpen='';
+function myRules(inLesson){
+ const q=refN(refQ.trim()),rx=Object.keys(S.seen).filter(k=>RX[k]&&(!q||refN(RX[k][0]+' '+RX[k][1]).includes(q)));
+ const gt=inLesson?[]:(GR||[]).filter(t=>S.done['g-'+t.id]&&(!q||refN(t.title+' '+t.text.join(' ')).includes(q)));
+ if(!rx.length&&!gt.length)return q?'':'<h2 class="sec">Meine Regeln</h2><p class="hint">Hier sammeln sich alle Regeln, die du schon gelernt hast – aus den Lektionen und den Grammatik-Themen.</p><h2 class="sec">Tabellen</h2>';
+ return `<h2 class="sec">Meine Regeln</h2>${rx.map(k=>{const o=q||rxOpen===k;return `<section class="refc${o?' open':''}"><button class="refh" data-rxo="${k}"><b>${RX[k][0]}</b>${chev}</button>${o?`<div class="refb">${RX[k][1]}</div>`:''}</section>`}).join('')}${gt.length?`<div class="card rows myg">${gt.map(t=>`<button class="row done" data-g="${t.id}"><span class="st">${I.ok.replace('22','16').replace('22','16')}</span><div><b>${esc(t.title)}</b><small>Grammatik-Thema · ${t.lvl}</small></div>${chev}</button>`).join('')}</div>`:''}<h2 class="sec">Tabellen</h2>`;
+}
+const refAll=inLesson=>myRules(inLesson)+refList();
 function refList(){
  const q=refN(refQ.trim()),hits=REF.map((r,i)=>({r,i})).filter(({r})=>!q||refN(r.t+' '+r.k+' '+r.h).includes(q));
  return (hits.length?hits.map(({r,i})=>{const o=q||refOpen===i;return `<section class="refc${o?' open':''}"><button class="refh" data-ref="${i}"><b>${r.t}</b>${chev}</button>${o?`<div class="refb">${r.h}</div>`:''}</section>`}).join(''):'<p class="hint">Nichts gefunden – versuch ein anderes Wort.</p>')
@@ -1669,7 +1687,9 @@ async function practiceWA(k,i,btn){
   const tup=([acc,de])=>[acc.replace(/'/g,'\u0301'),tl(acc.replace(/'/g,'')),de],pool=src.map(tup);
   return start(-1,{id,title,u:{name:title,c:m[3],p:pool},items:shuf(pool).slice(0,QN),extra:[],noType:1})}
  const ex=shuf(part.map(ds=>pick(ds))).slice(0,k==='n'?25:QN).map(d=>gramEx({ru:d[0],ok:d[1],wr:d[2],full:d[0].replace('_',d[1]),de:d[3],rule:d[4],hint:d[4].split(' →')[0]}));
- start(-1,{id,title,u:{name:title,c:m[3],p:[]},items:[],extra:ex});
+ const words=part.map(ds=>{const m_=ds[0][4].match(/^(.+?) \((.+?)\) →/);return m_?[m_[1],m_[2]]:null}).filter(Boolean); // lemma (meaning) from the rule text
+ const ref={n:['Substantive: Endungen Singular','Substantive: Endungen Plural'],v:['Verben: Gegenwart','Aspekt: imperfektiv / perfektiv'],a:['Adjektive: Endungen'],p:['Personalpronomen in allen Fällen']}[k];
+ start(-1,{id,title,u:{name:title,c:m[3],p:[]},items:[],lead:ref?[{t:'intro',ref,words:k==='n'?null:words}]:[],extra:ex});
 }
 gvc.onclick=e=>{const ts=e.target.closest('[data-tstart]');if(ts){gv.hidden=true;return practiceTop(ts.dataset.tstart)}const sp=e.target.closest('[data-s]');if(sp)return say(sp.dataset.s,.8);const tr=e.target.closest('[data-gtr]'),b=tr||e.target.closest('[data-gp]');if(!b)return;const t=topicById(b.dataset.gp||b.dataset.gtr);
  gv.hidden=true;
@@ -2428,7 +2448,8 @@ function start(gi,custom){
  const second=shuf(it).map(p=>({t:pick(lesson.noType?['ru2de','de2ru','hear']:p[0].includes(' ')?['de2ru','hear','build','type']:['de2ru','hear','type','type']),p}));
  const gram=(lesson.g||[]).map(g=>({t:'gap',g,p:[g[0].replace('_',g[1]),'',g[3],g[4]]}));
  const odd=!custom||lesson.id.startsWith('saved-')?[oddQ((lesson.u.p||[]).concat(it).map(p=>p[0]))]:[];
- Q=[...first,...(lesson.lead||[]),...shuf([...second,...gram,...odd,...(lesson.extra||[])])]; qi=0;hp=5;good=0; // lead: fixed opening questions
+ const intro=custom?[]:[{t:'intro'}]; // Lernen: look at the new words and the rules first
+ Q=[...intro,...first,...(lesson.lead||[]),...shuf([...second,...gram,...odd,...(lesson.extra||[])])]; qi=0;hp=5;good=0; // lead: fixed opening questions
  Q.push(...roundFill(Q,custom?[]:L.filter(x=>x.u===lesson.u&&x!==lesson&&S.done[x.id]).flatMap(x=>x.items)));
  ov.style.setProperty('--lc',lesson.u.c);ov.hidden=false;document.body.style.overflow='hidden';show();
 }
@@ -2437,7 +2458,7 @@ const QN=20;
 function roundFill(Q,review){
  const out=[],vt=lesson.noType?['ru2de','de2ru','hear']:['de2ru','hear','ru2de','type'];
  for(const p of shuf(review)){if(Q.length+out.length>=QN)break;out.push({t:pick(p[0].includes(' ')?['de2ru','hear','build']:vt),p})}
- const base=Q.filter(q=>q.t!=='odd'&&!q.neu);let k=0;
+ const base=Q.filter(q=>q.t!=='odd'&&q.t!=='intro'&&!q.neu);let k=0;
  while(base.length&&Q.length+out.length<QN){const q=base[k%base.length];out.push(q.p&&['ru2de','de2ru','hear','type','build'].includes(q.t)?{t:pick(q.t==='build'?['build','hear']:vt.filter(t=>t!==q.t)),p:q.p}:{...q});k++;if(k%base.length===0)shuf(base)}
  return out;
 }
@@ -2452,6 +2473,12 @@ function show(){
  pb.style.width=qi/Q.length*100+'%';hpEl.textContent=hp;ov.classList.toggle('nohp',noHp());
  ft.className='';fb.innerHTML='';go.textContent='Prüfen';go.disabled=true;
  let h='';
+ if(q.t==='intro'){
+  const ks=q.ref?[]:lessonRules(lesson);ks.forEach(k=>S.seen[k]=1);save();
+  if(q.ref){ex.innerHTML=`<p class="k">Erst die Regel, dann die Übung</p>${q.ref.map(t=>REF.find(r=>r.t===t)).filter(Boolean).map(r=>`<details class="rx" open><summary>${r.t}</summary>${r.h}</details>`).join('')}${q.words?`<p class="k">Die Wörter dieser Lektion</p><ul class="list ilist">${q.words.map(([a,d])=>`<li><button class="spk" data-s="${esc(a)}" aria-label="Anhören">${I.spk}</button><div class="wt"><span class="r">${esc(a)}</span><small>${esc(d)}</small></div></li>`).join('')}</ul>`:''}`;ex.scrollTop=0;state='next';go.textContent='Los geht’s';go.disabled=false;return}
+  ex.innerHTML=`<p class="k">Neu in dieser Lektion</p><ul class="list ilist">${lesson.items.map(p=>`<li><button class="spk" data-s="${esc(p[0])}" aria-label="Anhören">${I.spk}</button><div class="wt"><span class="r">${p[0]}</span><small>${esc(p[2])}</small></div></li>`).join('')}</ul>${ks.length?`<p class="k">Regeln dazu</p>${ks.map(k=>`<details class="rx" open><summary>${RX[k][0]}</summary>${RX[k][1]}</details>`).join('')}`:''}`;
+  ex.scrollTop=0;state='next';go.textContent='Los geht’s';go.disabled=false;return;
+ }
  if(q.t==='build'){
   const w=norm(q.p[0]).split(' ');
   const extra=shuf([...new Set(lesson.u.p.flatMap(p=>norm(p[0]).split(' ')))].filter(x=>!w.some(y=>n2(y)===n2(x)))).slice(0,2); // no "Без" next to "без"
@@ -2534,6 +2561,11 @@ function why(q){
  if(!r)return null;
  const rule=nk(q.p[3]||'');return {t:rule.includes(pre+' +')||rule.includes('«'+pre)?'':r[0],k:r[1]}; // no repeat if the rule already says it
 }
+function lessonRules(l){ // rule keys (RX) for a Lernen lesson: its unit, its gap exercises, its notes
+ const k=[],add=x=>{if(x&&RX[x]&&!k.includes(x))k.push(x)};add(RXT[l.u.name]);
+ for(const t of [...(l.g||[]).map(g=>g[4]),...l.items.map(p=>p[3])])for(const[re,x]of RXR)if(re.test(nk(t||'')))add(x);
+ return k.slice(0,3);
+}
 function rxHtml(q,ok){
  if(!['gap','gapt','build'].includes(q.t))return '';
  const r=nk(q.p[3]||''),w=why(q),k=[],add=x=>{if(x&&RX[x]&&!k.includes(x))k.push(x)};
@@ -2590,9 +2622,9 @@ function practiceErr(id){
 }
 function check(){
  const q=Q[qi];let ok,typo=false;if($('#tin'))$('#tin').readOnly=true;
- if(q.t==='type'){const a=n3(q.v),xs=(q.alt||[q.p[0]]).map(n3),bag=x=>x.split(' ').sort().join(' ');ok=xs.includes(a)||!!q.tr&&xs.some(x=>bag(x)===bag(a));
+ if(q.t==='type'){const a=n3(q.v),xs=(q.alt||[q.p[0]]).map(n3);ok=xs.some(x=>sameSent(a,x,!!q.tr));
   if(!ok&&xs[0].length>4&&Math.min(...xs.map(x=>lev(a,x)))<=(q.tr?Math.max(1,Math.floor(xs[0].length/15)):1))ok=typo=true}
- else if(q.t==='gapt'){ok=n2(q.v)===n2(q.ans);if(!ok&&!q.end&&!q.pic&&n2(q.ans).length>4&&lev(n2(q.v),n2(q.ans))<=1)ok=typo=true;const bl=ex.querySelector('.blank');if(bl){bl.textContent=q.ans;bl.classList.add('fill')}} // endings count letter by letter: no typo tolerance
+ else if(q.t==='gapt'){ok=n2(q.v)===n2(q.ans)||!q.end&&eqTok(n2(q.v),n2(q.ans));if(!ok&&!q.end&&!q.pic&&n2(q.ans).length>4&&lev(n2(q.v),n2(q.ans))<=1)ok=typo=true;const bl=ex.querySelector('.blank');if(bl){bl.textContent=q.ans;bl.classList.add('fill')}} // endings count letter by letter: no typo tolerance
  else if(q.t==='odd'){ok=q.o[picked][0]===q.g[1];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');x.insertAdjacentHTML('beforeend',`<small>${esc(q.o[i][2])}</small>`);if(q.o[i][0]===q.g[1])x.classList.add('right');else if(i===picked)x.classList.add('wrong')})}
  else if(q.t==='build'){const a=n2(q.sel.map(t=>t.t).join(' '));ok=(q.alt||[q.p[0]]).some(x=>n2(x)===a)}
  else if(q.t==='gap'){ok=q.o[picked]===q.g[1];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');if(q.o[i]===q.g[1])x.classList.add('right');else if(i===picked)x.classList.add('wrong')});const bl=ex.querySelector('.blank');if(bl){bl.textContent=q.g[1];bl.classList.add('fill')}}
@@ -2645,7 +2677,7 @@ const hlp=$('#hlp');let hM='d';
 function hRender(){
  const q=$('#hq').value.trim(),hr=$('#hr');$('#hq').placeholder=hM==='d'?'Deutsch oder Russisch, auch privet …':'Suchen: Dativ, мне, Zahlen …';
  hlp.querySelectorAll('[data-hm]').forEach(b=>b.setAttribute('aria-selected',b.dataset.hm===hM));
- if(hM==='t'){refQ=q;hr.innerHTML=refList();return}
+ if(hM==='t'){refQ=q;hr.innerHTML=refAll(true);return}
  if(D===null)loadDict();
  if(!D||!D.length){hr.innerHTML=`<p class="hint">${D===false?'Wörterbuch konnte nicht geladen werden.':'Wörterbuch wird geladen …'}</p>`;if(D!==false)setTimeout(()=>hlp.open&&hRender(),500);return}
  if(!q){hr.innerHTML='<p class="hint">Such ein Wort auf Deutsch oder Russisch.</p>';return}
@@ -2659,6 +2691,7 @@ hlp.onclick=e=>{
  const m=e.target.closest('[data-hm]');if(m){hM=m.dataset.hm;$('#hq').value='';return hRender()}
  const sp=e.target.closest('[data-s]');if(sp)return say(sp.dataset.s,.8);
  const rh=e.target.closest('[data-ref]');if(rh){const i=+rh.dataset.ref;refOpen=refOpen===i?-1:i;$('#hq').value='';hRender()}
+ const ro=e.target.closest('[data-rxo]');if(ro){rxOpen=rxOpen===ro.dataset.rxo?'':ro.dataset.rxo;$('#hq').value='';hRender()}
 };
 hlp.onclose=()=>$('#tin')?.focus();
 document.addEventListener('keydown',e=>{

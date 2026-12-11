@@ -9,6 +9,7 @@ import csv, sys, re, json, os
 sys.path.insert(0, os.path.dirname(__file__))
 import stress
 from at_words import at  # Austrian words in exercises
+from vulg import mark, strip, rude  # vulgar meanings: marked in the dictionary, not in exercises
 
 src, out_dir = sys.argv[1], sys.argv[2]
 pairs_file = sys.argv[3] if len(sys.argv) > 3 else None
@@ -31,7 +32,7 @@ def clean(s):
 
 def forms(name, row):
     """Compact detail record: {"de": full translation, "t": type, ...forms}."""
-    d = {'de': clean(row['translations_de'])}
+    d = {'de': mark(clean(row['translations_de']))}
     if name == 'nouns':
         d['t'] = 'n'
         d['sg'] = [clean(row['sg_' + c]) for c in CASES]
@@ -61,7 +62,7 @@ for name, share in SHARE.items():
     with open(f'{src}/{name}.csv', encoding='utf-8') as f:
         i = 0
         for row in csv.DictReader(f, delimiter='\t'):
-            de = clean(row.get('translations_de'))
+            de = mark(clean(row.get('translations_de')))
             bare = row['bare'].strip()
             if not de or not bare:
                 continue
@@ -108,7 +109,7 @@ with open(f'{out_dir}/dict.tsv', 'w', encoding='utf-8') as f:
     for acc, pos, de, extra, bare, name, row in words:
         if "'" not in acc: acc = stress.word(acc).replace(stress.ACUTE, "'")  # homographs settled by MANUAL
         acc = stress.mono(acc)
-        f.write('\t'.join([acc, pos, de, extra] + (['S'] if name == 'slang' or bare.lower().replace('ё', 'е') in mark_slang else [])) + '\n')
+        f.write('\t'.join([acc, pos, de, extra] + (['S'] if name == 'slang' or bare.lower().replace('ё', 'е') in mark_slang or not strip(de) else [])) + '\n')  # only vulgar meanings → Slang
 
 
 # ---- everyday sentences (tools/sentences.txt) -> <site-dir>/sentences.json ----
@@ -260,7 +261,7 @@ def easy_examples(l, cap):
     # drill sentences: every other word among the `cap` most frequent ones, at most 8 words (no oceanography in Top 250)
     pick_ = []
     for c in sorted(cand.get(l, []), key=lambda c: (bool(re.search(r'\b(Том|Мэри)', c[1])), c[4], c[5])):
-        if c[4] > cap or c[5] > 8 or len(pick_) == 4: continue
+        if c[4] > cap or c[5] > 8 or len(pick_) == 4 or rude(c[1] + ' ' + c[2]): continue
         if any(c[3].lower() == p_[3].lower() and c[5] == p_[5] for p_ in pick_) or any(c[1] == p_[1] for p_ in pick_): continue
         pick_.append(c)
     return [[c[1], c[2], c[3]] for c in pick_]
@@ -280,7 +281,8 @@ def drill(w, d, ex):
     ru, de_s, t = ex
     lo = norm_k(t)
     if re.search(r'друг\s+(?:\w+\s+)?друг', ru.lower()): return None  # друг друга = each other, not a friend
-    lem = f"{plain(acc)} ({re.split(r'[;,]', re.sub(r'\(.*?\)', '', de))[0].strip()})"
+    asp = {'vi': ', unvollendet', 'vp': ', vollendet'}.get(pos, '')  # verbs: say which aspect is asked for
+    lem = f"{plain(acc)} ({re.split(r'[;,]', re.sub(r'\(.*?\)', '', strip(de)))[0].strip()}{asp})"
     if d['t'] == 'n':
         sg, pl = [plain(x) for x in d.get('sg', [])], [plain(x) for x in d.get('pl', [])]
         in_sg, in_pl = lo in map(norm_k, sg), lo in map(norm_k, pl)
@@ -332,9 +334,9 @@ if pairs_file:
     groups = {'n': [], 'v': [], 'a': [], 'p': [], 'x': []}
     for w in words:
         k = norm_k(w[4]); d = forms(w[5], w[6]); kind = {'nouns': 'n', 'verbs': 'v', 'adjectives': 'a'}.get(w[5], 'p' if k in CLOSED else 'x')
-        if len(groups[kind]) >= DRILL_N[kind]: continue
+        if len(groups[kind]) >= DRILL_N[kind] or not strip(w[2]): continue
         if kind == 'x':
-            groups['x'].append([stress.mono(w[0]), de_short(w[2])]); continue
+            groups['x'].append([stress.mono(w[0]), de_short(strip(w[2]))]); continue
         if kind == 'p':
             ds = []
             for ru, de_s, t in examples.get(k, []):
