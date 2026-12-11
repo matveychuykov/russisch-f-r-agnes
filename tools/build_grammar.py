@@ -19,7 +19,12 @@ def build(src, dst):
         if ln.startswith('= '):
             lvl = ln[2:].strip(); assert lvl in LEVELS, ln
         elif ln.startswith('## '):
-            topics.append({'lvl': lvl, 'id': f'{lvl}-{sum(t["lvl"] == lvl for t in topics) + 1}', 'title': ln[3:].strip(), 'text': [], 'table': [], 'ex': []})
+            title, _, tid = ln[3:].strip().partition(' @')  # "@A1-3" keeps a topic's id (= saved progress) when it moves to another level
+            if not tid:
+                k = 1
+                while any(t['id'] == f'{lvl}-{k}' for t in topics) or f' @{lvl}-{k}' in open(os.path.join(os.path.dirname(__file__), src), encoding='utf-8').read(): k += 1
+                tid = f'{lvl}-{k}'
+            topics.append({'lvl': lvl, 'id': tid, 'title': title.strip(), 'text': [], 'table': [], 'ex': []})
         elif ln.startswith('|'):
             topics[-1]['table'].append([st(c.strip()) for c in ln.strip().strip('|').split('|')])
         elif ln.startswith('- > '):
@@ -43,8 +48,8 @@ def build(src, dst):
             topics[-1]['text'].append(st(ln.strip()))
     if src == 'grammar.txt':
         for l in LEVELS[:6]:
-            n = sum(t['lvl'] == l for t in topics)
-            if n != 12: problems.append(f'level {l}: {n} topics, need 12')
+            if not any(t['lvl'] == l for t in topics): problems.append(f'level {l}: no topics')
+    if len({t['id'] for t in topics}) != len(topics): problems.append('duplicate topic ids')
     for t in topics:
         if len(t['ex']) != 10: problems.append(f'{t["id"]} {t["title"]}: {len(t["ex"])} exercises, need 10')
         if t['table'] and len({len(r) for r in t['table']}) != 1: problems.append(f'{t["id"]} {t["title"]}: table rows differ in length')

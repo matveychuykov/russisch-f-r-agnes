@@ -74,7 +74,7 @@ u.unk{text-decoration:underline dotted color-mix(in srgb,var(--acc) 70%,transpar
 .room .when{font-size:clamp(28px,8vw,46px);transform:translate(-50%,-100%)}
 .rwin{position:absolute;inset:0;pointer-events:none;overflow:hidden}.rwin.night{background:rgb(16 24 72/.55)}.rwin.evening{background:rgb(255 120 60/.18)}.rwin.morning{background:rgb(255 190 110/.12)}.rwin.fog{backdrop-filter:blur(2px);background-color:rgb(255 255 255/.35)}
 .rwin i{position:absolute;top:-5%;font-style:normal;color:#fff;font-size:11px;animation:rfall 6s linear infinite;left:0}.rwin.rain i{font-size:9px}@keyframes rfall{to{transform:translateY(560px)}}
-.rsay{transform:translate(-50%,-100%)!important;z-index:200}.room .hsay{z-index:200}
+.cnote{margin:6px 2px 2px;line-height:1.45}.rsay{transform:translate(-50%,-100%)!important;z-index:200}.room .hsay{z-index:200}
 .tvv{position:relative;width:min(80vw,380px);margin:10px auto}.tvv img{width:100%;display:block}.tvs{position:absolute;left:31%;top:32.5%;width:50%;height:38%;border-radius:14%;background:#1d2a3a;color:#fff;display:grid;place-content:center;text-align:center;gap:4px;box-shadow:inset 0 0 18px rgb(120 200 255/.35);animation:tvf 2.5s ease-in-out infinite}.tvs b{font-size:clamp(14px,4.5vw,22px)}.tvs span{font-size:clamp(10px,3vw,14px);opacity:.8}@keyframes tvf{50%{box-shadow:inset 0 0 24px rgb(120 200 255/.55)}}
 .books{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}.book{display:grid;gap:4px;justify-items:start;text-align:left;border:0;border-radius:16px;padding:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 12%,var(--bg)),var(--bg));box-shadow:inset 6px 0 0 color-mix(in srgb,var(--acc) 55%,transparent),0 2px 8px rgb(0 0 0/.08);cursor:pointer;font:inherit;color:inherit}.book i{font-style:normal;width:100%;display:grid;place-items:center;height:96px}.book i img{max-width:100%;max-height:96px;object-fit:contain}.book b{font-size:17px}.book small{color:var(--mut)}
 .refs{position:sticky;top:0;z-index:2;background:var(--bg);padding:4px 0 10px}.refs input{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px 16px;border-radius:14px;border:1px solid var(--sep);background:var(--card);color:var(--ink)}
@@ -498,7 +498,7 @@ body.ownkb #kbt{display:none}
   <div class="units" id="units"></div>
  </section>
  <section class="tab" id="t-gram" hidden>
-  <header class="hd"><div><h1>Grammatik</h1><p id="gcount">Von A1 bis C2</p></div></header>
+  <header class="hd"><div><h1>Grammatik</h1><p id="gcount">Von A1 bis B2</p></div></header>
   <div id="gram"></div>
  </section>
  <section class="tab" id="t-saved" hidden>
@@ -715,8 +715,8 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='d98dee44';
-const DV='fa746643';
+const PV='fef80a03';
+const DV='f414c454';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1499,13 +1499,13 @@ async function showWord(r){
 }
 // ---- grammar tab (grammar.json, built from tools/grammar.txt) ----
 let GR=null;
-const LVN={A1:'Anfänger',A2:'Grundlagen',B1:'Mittelstufe',B2:'Gute Mittelstufe',C1:'Fortgeschritten',C2:'Fast wie Muttersprache'};
+const LVN={A1:'Anfänger',A2:'Grundlagen',B1:'Mittelstufe',B2:'Gute Mittelstufe',C1:'Feinschliff: Lesen',C2:'Feinschliff: Stil'};
 const LVC={A1:'#2f9e68',A2:'#1f8f86',B1:'#3a7ee0',B2:'#5b63e0',C1:'#8a5fd8',C2:'#a8509f'};
 function renderGram(){
  if($('#t-gram').hidden)return;
  if(!GR){$('#gram').innerHTML='<p class="empty">Wird geladen …</p>';fetch('grammar.json?v='+DV).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(g=>{GR=g;renderGram();if(wantTopic){openTopic(wantTopic);wantTopic=null}}).catch(()=>{$('#gram').innerHTML='<p class="empty">Grammatik konnte nicht geladen werden.</p>'});return}
  const done=GR.filter(t=>S.done['g-'+t.id]).length;
- $('#gcount').textContent=S.gmode==='ref'?'Tabellen und Listen zum schnellen Nachschauen':S.gmode==='top'?'Die 2000 häufigsten Wörter – alle Wortarten':S.gmode==='wa'?'Substantive, Verben, Adjektive, Pronomen und mehr':`${GR.length} Themen von A1 bis C2 · ${done} geschafft`;
+ $('#gcount').textContent=S.gmode==='ref'?'Tabellen und Listen zum schnellen Nachschauen':S.gmode==='top'?'Die 2000 häufigsten Wörter – alle Wortarten':S.gmode==='wa'?'Substantive, Verben, Adjektive, Pronomen und mehr':`${GR.length} Themen von A1 bis B2, dazu Feinschliff · ${done} geschafft`;
  const seg=`<div class="seg" role="tablist">${[['lv','Niveau'],['wa','Wortarten'],['top','Top 2000'],['ref','Tabellen']].map(([m,l])=>`<button role="tab" aria-selected="${S.gmode===m||(!S.gmode&&m==='lv')}" data-gm="${m}">${l}</button>`).join('')}</div>`;
  if(S.gmode==='top'&&!TOP){TOP={cats:[],words:[]};fetch('top2000.json?v='+DV).then(r=>r.json()).then(x=>{TOP=x;renderGram()}).catch(()=>{})}
  if(S.gmode==='wa'&&!PRON){fetch('pronouns.json?v='+DV).then(r=>r.json()).then(x=>{PRON=x;renderGram()}).catch(()=>{PRON=[]})}
@@ -1515,7 +1515,7 @@ function renderGram(){
    return `<button class="row ${d?'done':'cur'}" data-wa="${k}:${i}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${k==='p'||k==='r'||k==='h'?esc(a):`Top ${a+1}–${b}`}</b><small>${errN(key(i))?`<span class="eb">${errN(key(i))} Fehler</span> · `:''}${d?stars(d):k==='h'?HOM[i].d:k==='p'?'10 Übungen':k==='r'?(i<3?'Präposition selbst schreiben':'Bedeutung erkennen'):'10 Sätze pro Runde'}</small></div>${chev}</button>`}).join('')}${vf.length?`<p class="rsub">Vorsilben – ein Stamm, viele Bedeutungen</p>`+vf.map((t,i)=>{const d=S.done['g-'+t.id];
    return `<button class="row ${d?'done':'cur'}" data-wa="f:${i}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${esc(t.title)}</b><small>${d?stars(d):'Erklärung + 10 Übungen'}${errTag('g-'+t.id)}</small></div>${chev}</button>`}).join(''):''}</div></section>`}).join('')}</div>`;
  $('#gram').innerHTML=seg+(S.gmode==='ref'?refHTML():S.gmode==='top'?topHTML():S.gmode==='wa'?wa:`<div class="units">`+Object.keys(LVN).map(lv=>{const ts=GR.filter(t=>t.lvl===lv),n=ts.filter(t=>S.done['g-'+t.id]).length;
-  return `<section class="card unit" style="--c:${LVC[lv]}"><header class="uh"><span class="ic">${lv}</span><div><h2>${LVN[lv]}</h2><p>${ts.length} Themen</p></div><span class="cnt">${n}/${ts.length}</span></header><div class="rows">${ts.map(t=>{const d=S.done['g-'+t.id];
+  return `${lv==='C1'?`<p class="hint cnote">💬 Mit B2 kommst du im Alltag gut zurecht. C1 und C2 schafft man nicht mit einer App allein – dafür braucht es viel Reden und Zuhören: Gespräche, Filme, Bücher. Die Themen hier helfen beim Lesen und Verstehen.</p>`:''}<section class="card unit" style="--c:${LVC[lv]}"><header class="uh"><span class="ic">${lv}</span><div><h2>${LVN[lv]}</h2><p>${ts.length} Themen</p></div><span class="cnt">${n}/${ts.length}</span></header><div class="rows">${ts.map(t=>{const d=S.done['g-'+t.id];
    return `<button class="row ${d?'done':'cur'}" data-g="${t.id}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${esc(t.title)}</b><small>${d?stars(d):t.ex.length+' Übungen'}${errTag('g-'+t.id)}</small></div>${chev}</button>`}).join('')}</div></section>`}).join('')+'</div>');
 }
 // mix: half multiple choice, the rest typed – the ending only when all forms share a stem (Вен|е, Вен|у …)
