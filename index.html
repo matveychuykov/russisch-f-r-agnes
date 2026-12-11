@@ -718,7 +718,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='9f3ce81f';
+const PV='c5c3b63f';
 const DV='ff1d0800';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1560,8 +1560,8 @@ function renderGram(){
    return `<button class="row ${d?'done':'cur'}" data-wa="${k}:${i}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${k==='p'||k==='r'||k==='h'?esc(a):`Top ${a+1}–${b}`}</b><small>${errN(key(i))?`<span class="eb">${errN(key(i))} Fehler</span> · `:''}${d?stars(d):k==='h'?HOM[i].d:k==='p'?'10 Übungen':k==='r'?(i<3?'Präposition selbst schreiben':'Die deutsche Bedeutung wählen'):`${k==='n'?25:QN} Sätze pro Runde`}</small></div>${chev}</button>`}).join('')}${k==='v'?`<button class="row cur" data-asp><span class="st">⇄</span><div><b>Aspektpaare – Verb selbst wählen</b><small>убежда́ть – убеди́ть: beide Formen nebeneinander, mit Sätzen und Übungen</small></div>${chev}</button>`:''}${vf.length?`<p class="rsub">Vorsilben – ein Stamm, viele Bedeutungen</p>`+vf.map((t,i)=>{const d=S.done['g-'+t.id];
    return `<button class="row ${d?'done':'cur'}" data-wa="f:${i}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${esc(t.title)}</b><small>${d?stars(d):'Erklärung + 10 Übungen'}${errTag('g-'+t.id)}</small></div>${chev}</button>`}).join(''):''}</div>`}</section>`}).join('')}</div>`;
  $('#gram').innerHTML=seg+(S.gmode==='ref'?refHTML():S.gmode==='top'?topHTML():S.gmode==='wa'?wa:`<div class="units">`+Object.keys(LVN).map(lv=>{const ts=GR.filter(t=>t.lvl===lv),n=ts.filter(t=>S.done['g-'+t.id]).length;
-  return `${lv==='C1'?`<p class="hint cnote">💬 Mit B2 kommst du im Alltag gut zurecht. C1 und C2 schafft man nicht mit einer App allein – dafür braucht es viel Reden und Zuhören: Gespräche, Filme, Bücher. Die Themen hier helfen beim Lesen und Verstehen.</p>`:''}<section class="card unit" style="--c:${LVC[lv]}"><header class="uh"><span class="ic">${lv}</span><div><h2>${LVN[lv]}</h2><p>${ts.length} Themen</p></div><span class="cnt">${n}/${ts.length}</span></header><div class="rows">${ts.map(t=>{const d=S.done['g-'+t.id];
-   return `<button class="row ${d?'done':'cur'}" data-g="${t.id}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${esc(t.title)}</b><small>${d?stars(d):t.ex.length+' Übungen'}${errTag('g-'+t.id)}</small></div>${chev}</button>`}).join('')}</div></section>`}).join('')+'</div>');
+  return `${lv==='C1'?`<p class="hint cnote">💬 Mit B2 kommst du im Alltag gut zurecht. C1 und C2 schafft man nicht mit einer App allein – dafür braucht es viel Reden und Zuhören: Gespräche, Filme, Bücher. Die Themen hier helfen beim Lesen und Verstehen.</p>`:''}<section class="card unit${waOpen===lv?' open':''}" style="--c:${LVC[lv]}"><button class="uh wah" data-wao="${lv}" aria-expanded="${waOpen===lv}"><span class="ic">${lv}</span><div><h2>${LVN[lv]}</h2><p>${ts.length} Themen</p></div><span class="cnt">${n}/${ts.length}</span>${chev}</button>${waOpen!==lv?'':`<div class="rows">${ts.map(t=>{const d=S.done['g-'+t.id];
+   return `<button class="row ${d?'done':'cur'}" data-g="${t.id}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${esc(t.title)}</b><small>${d?stars(d):t.ex.length+' Übungen'}${errTag('g-'+t.id)}</small></div>${chev}</button>`}).join('')}</div>`}</section>`}).join('')+'</div>');
 }
 // mix: half multiple choice, the rest typed – the ending only when all forms share a stem (Вен|е, Вен|у …)
 const stemLen=x=>{if(/[\s-]/.test(x.ok))return 0;let n=x.ok.length;for(const w of x.wr){let i=0;while(i<n&&i<w.length&&x.ok[i].toLowerCase()===w[i].toLowerCase())i++;n=i}return n>=2&&x.ok.length-n<=4&&x.ok.length>n?n:0};
@@ -1638,15 +1638,15 @@ const topCats=()=>TOP?TOP.cats.map(([c,n,e])=>({k:'c'+c,b:`${e} ${n}`,ws:TOP.wor
 function topHTML(){
  if(!TOP||!TOP.words.length)return '<p class="empty">Wird geladen …</p>';
  const kn=new Set(S.known),unit=(name,sub,c,ic,rs)=>{const n=rs.filter(r=>S.done['t-'+r.k]).length;
-  return `<section class="card unit" style="--c:${c}"><header class="uh"><span class="ic">${ic}</span><div><h2>${name}</h2><p>${sub}</p></div><span class="cnt">${n}/${rs.length}</span></header><div class="rows">${rs.map(r=>{const d=S.done['t-'+r.k],k=r.ws.filter(w=>kn.has(nk(w[0]))).length;
-   return `<button class="row ${d?'done':'cur'}" data-top="${r.k}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${esc(r.b)}</b><small>${errN('t-'+r.k)?`<span class="eb">${errN('t-'+r.k)} Fehler</span> · `:''}${d?'✓ fertig · ':''}${r.ws.filter(twL).length}/${r.ws.length} Wörter gelernt</small></div>${chev}</button>`}).join('')}</div></section>`};
+  return `<section class="card unit${waOpen===name?' open':''}" style="--c:${c}"><button class="uh wah" data-wao="${name}" aria-expanded="${waOpen===name}"><span class="ic">${ic}</span><div><h2>${name}</h2><p>${sub}</p></div><span class="cnt">${n}/${rs.length}</span>${chev}</button>${waOpen!==name?'':`<div class="rows">${rs.map(r=>{const d=S.done['t-'+r.k],k=r.ws.filter(w=>kn.has(nk(w[0]))).length;
+   return `<button class="row ${d?'done':'cur'}" data-top="${r.k}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${esc(r.b)}</b><small>${errN('t-'+r.k)?`<span class="eb">${errN('t-'+r.k)} Fehler</span> · `:''}${d?'✓ fertig · ':''}${r.ws.filter(twL).length}/${r.ws.length} Wörter gelernt</small></div>${chev}</button>`}).join('')}</div>`}</section>`};
  return `<p class="hint">Die 2000 häufigsten Wörter – Substantive, Verben, Adjektive und kleine Wörter gemischt. Jede Runde: 10 neue Wörter. Eine Lektion ist fertig, wenn alle Wörter gelernt sind.</p><div class="units">`
   +unit('Nach Themen','Essen, Familie, Stadt, Zeit …','#d6336c','🗂',topCats())+unit('Nach Häufigkeit','die häufigsten zuerst','#1c7ed6','#',topRows())+homHTML()+'</div>';
 }
 // homonyms (HOM): same spelling, other meaning – vocabulary, so they sit here and not under Wortarten
 function homHTML(){const n=HOM.filter((r,i)=>S.done['w-h-'+i]).length;
- return `<section class="card unit" style="--c:#0ca678"><header class="uh"><span class="ic">≈</span><div><h2>Gleiche Wörter</h2><p>Gleich geschrieben, anders gemeint: ключ, за́мок, мука́ …</p></div><span class="cnt">${n}/${HOM.length}</span></header><div class="rows">${HOM.map((r,i)=>{const d=S.done['w-h-'+i];
-  return `<button class="row ${d?'done':'cur'}" data-wa="h:${i}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${esc(r.t)}</b><small>${d?stars(d):r.d}${errTag('w-h-'+i)}</small></div>${chev}</button>`}).join('')}</div></section>`;
+ return `<section class="card unit${waOpen==='hom'?' open':''}" style="--c:#0ca678"><button class="uh wah" data-wao="hom" aria-expanded="${waOpen==='hom'}"><span class="ic">≈</span><div><h2>Gleiche Wörter</h2><p>Gleich geschrieben, anders gemeint: ключ, за́мок, мука́ …</p></div><span class="cnt">${n}/${HOM.length}</span>${chev}</button>${waOpen!=='hom'?'':`<div class="rows">${HOM.map((r,i)=>{const d=S.done['w-h-'+i];
+  return `<button class="row ${d?'done':'cur'}" data-wa="h:${i}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${esc(r.t)}</b><small>${d?stars(d):r.d}${errTag('w-h-'+i)}</small></div>${chev}</button>`}).join('')}</div>`}</section>`;
 }
 // word progress (S.tw: word key → correct answers): learned after 2 correct answers, or marked „Kann ich schon“
 const twL=w=>(S.tw?.[nk(w[0])]||0)>=2||S.known.includes(nk(w[0]));
