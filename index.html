@@ -718,8 +718,8 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='470b375a';
-const DV='14abed62';
+const PV='07bc14c8';
+const DV='dbb76e6f';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1921,6 +1921,19 @@ const HS=[ // id, picture, Russian, German, price, slot
  ['flagge','','флаг Кари́нтии','Kärntner Fahne',25,'decor',[[40,6],[96,44]]],
  ['kasnudeln','🥟','каринти́йские варе́ники','Kärntner Kasnudeln',40,'decor',[[6,97],[46,97]]],
  ['lindwurm','🐉','линдву́рм','Lindwurm (Klagenfurt)',100,'decor',[[96,78]]],
+ // Russisch, Österreichisch und einfach gemütlich (img/hs from kurica-dinge.jpg, tools/cut_dinge.py); only in the room (RDEC), the map has no free spots
+ ['balalayka','','балала́йка','Balalaika',45,'decor',[]],
+ ['bliny','','блины́','Blini (Palatschinken)',30,'decor',[]],
+ ['lozhka','','хохломска́я ло́жка','Chochloma-Löffel',25,'decor',[]],
+ ['pryanik','','пря́ник','Lebkuchen',25,'decor',[]],
+ ['sacher','','торт «За́хер»','Sachertorte',40,'decor',[]],
+ ['schnitzel','','шни́цель по-ве́нски','Wiener Schnitzel',40,'decor',[]],
+ ['glocke','','альпи́йский колоко́льчик','Kuhglocke',35,'decor',[]],
+ ['ski','','лы́жи','Ski',60,'decor',[]],
+ ['girlyanda','','гирля́нда','Lichterkette',35,'decor',[]],
+ ['gitara','','гита́ра','Gitarre',70,'decor',[]],
+ ['proigryvatel','','прои́грыватель','Plattenspieler',80,'decor',[]],
+ ['myach','','футбо́льный мяч','Fußball',30,'decor',[]],
 ];
 for(const h of HS)h[1]=`<img src="img/hs/${h[0]}.webp" alt="">`;
 const hsI=id=>HS.find(h=>h[0]===id),hsW=()=>WS().wear||={};
@@ -1956,7 +1969,8 @@ const ROOM=[
  {id:'chair',x:20,y:88,w:22,ru:'кре́сло',de:'Fauteuil'},
  {id:'plant',x:84,y:91,w:11,ru:'цвето́к',de:'Blume'},
 ];
-const RDEC={yolka:[10,74,11],snegovik:[93,83,9],matryoshka:[58,88,6],chaynik:[44,62,5],edelweiss:[34,60,5],flagge:[38,32,7],kasnudeln:[57,63,6],lindwurm:[90,96,12]}; // shop decorations in the room
+const RDEC={yolka:[10,74,11],snegovik:[93,83,9],matryoshka:[58,88,6],chaynik:[44,62,5],edelweiss:[34,60,5],flagge:[38,32,7],kasnudeln:[57,63,6],lindwurm:[90,96,12],
+ balalayka:[12,46,7],bliny:[22,47,5],lozhka:[67,31,4],pryanik:[60,36,4],sacher:[33,48,5],schnitzel:[62,64,6],glocke:[73,36,5],ski:[88,52,7],girlyanda:[34,19,14],gitara:[48,84,8],proigryvatel:[65,70,7],myach:[66,84,5]}; // shop decorations in the room
 const RWIN='polygon(35.7% 18.0%,35.9% 24.9%,35.8% 32.1%,35.2% 34.1%,34.5% 35.4%,33.3% 36.6%,30.7% 38.3%,15.3% 46.1%,14.5% 46.1%,14.5% 34.0%,14.7% 29.6%,15.3% 28.0%,16.6% 26.9%,18.9% 26.2%,34.8% 18.1%)'; // the window glass (weather and night show there)
 let rHen=[52,72];
 function wRoom(){
@@ -2006,7 +2020,7 @@ function wHshop(){
  const w=WS(),own=w.own||[],wear=hsW();
  wEl.innerHTML=`<div class="wtop"><button data-wback="room" lang="ru">‹ Ко́мната</button></div>
  <section class="card hsh"><div class="hsprev">${hen()}</div><h3>🧺 ${R('Магази́н для ку́рицы','Hühner-Shop')}</h3><p class="hint">${R('Купи́ ку́рице что́-нибудь из оде́жды. Нажми́ на ку́пленное, что́бы наде́ть и́ли снять. Украше́ния появля́ются на ка́рте.','Kauf deiner Henne etwas zum Anziehen – tipp auf Gekauftes, um es an- oder auszuziehen. Deko steht dann auf der Karte.')}</p>
- ${hsMsg?`<p class="wfb">${hsMsg}</p>`:''}${hsAsk?(h=>`<div class="wbuyo" data-hsn><div class="wbuyc"><i class="hsask">${h[1]}</i><p><b>${R(`Купи́ть ${h[2]} за ${h[4]} моне́т?`,`${h[3]} für ${h[4]} Münzen kaufen?`)}</b></p><p class="hint">${R(`У тебя́ ${w.c} моне́т.`,`Du hast ${w.c} Münzen.`)}</p><div class="tvbtn"><button data-hsn>${R('Нет','Nein')}</button><button class="main" data-hsy="${h[0]}">${R('Купи́ть','Kaufen')}</button></div></div></div>`)(hsI(hsAsk)):''}${[['Для ку́рицы','Für die Henne',h=>h[5]!=='decor'],['Для ка́рты','Für die Karte',h=>h[5]==='decor']].map(([ru,de,f])=>`<h3 class="wsec">${ru} ${DE(de)}</h3><div class="hsg">${HS.filter(f).map(h=>{const has=own.includes(h[0]),on=h[5]==='decor'?has&&!(w.hide||[]).includes(h[0]):wear[h[5]]===h[0];
+ ${hsMsg?`<p class="wfb">${hsMsg}</p>`:''}${hsAsk?(h=>`<div class="wbuyo" data-hsn><div class="wbuyc"><i class="hsask">${h[1]}</i><p><b>${R(`Купи́ть ${h[2]} за ${h[4]} моне́т?`,`${h[3]} für ${h[4]} Münzen kaufen?`)}</b></p><p class="hint">${R(`У тебя́ ${w.c} моне́т.`,`Du hast ${w.c} Münzen.`)}</p><div class="tvbtn"><button data-hsn>${R('Нет','Nein')}</button><button class="main" data-hsy="${h[0]}">${R('Купи́ть','Kaufen')}</button></div></div></div>`)(hsI(hsAsk)):''}${[['Для ку́рицы','Für die Henne',h=>h[5]!=='decor'],['Для ко́мнаты','Fürs Zimmer',h=>h[5]==='decor']].map(([ru,de,f])=>`<h3 class="wsec">${ru} ${DE(de)}</h3><div class="hsg">${HS.filter(f).map(h=>{const has=own.includes(h[0]),on=h[5]==='decor'?has&&!(w.hide||[]).includes(h[0]):wear[h[5]]===h[0];
   return `<button class="hsi${has?' has':''}${on?' on':''}" data-hs="${h[0]}"><i>${h[1]}</i><b>${h[2]}</b>${DE(h[3])}<em>${has?(h[5]==='decor'?(on?R('✓ стои́т','✓ steht'):R('поста́вить','aufstellen')):(on?R('✓ наде́то','✓ an'):R('наде́ть','anziehen'))):`${COIN} ${h[4]}`}</em></button>`}).join('')}</div>`).join('')}</section>`;
 }
 let hsAsk='';
@@ -2014,7 +2028,7 @@ function hsTap(id,sure){
  const w=WS(),h=hsI(id);w.own||=[];hsMsg='';
  if(!w.own.includes(id)){if(w.c<h[4]){hsMsg=R(`Для э́того ну́жно ${h[4]} моне́т – у тебя́ ${w.c}.`,`Dafür brauchst du ${h[4]} Münzen – du hast ${w.c}.`);return wHshop()}
   if(!sure){hsAsk=id;return wHshop()} // ask first: coins are gone once spent
-  hsAsk='';w.own.push(id);if(h[5]==='decor')w.hide=(w.hide||[]).filter(x=>x!==id);else hsW()[h[5]]=id;hsMsg=h[5]==='decor'?R(`Ку́плено! ${h[2]} тепе́рь на ка́рте${h[6].length>1?` (${h[6].length}×)`:''}.`,`Gekauft! ${h[3]} steht jetzt ${h[6].length>1?h[6].length+'-mal ':''}auf der Karte.`):R(`Ку́плено! ${h[2]} – тепе́рь твоё.`,`Gekauft! ${h[3]} gehört jetzt dir.`);wCoins(-h[4]);return wHshop()}
+  hsAsk='';w.own.push(id);if(h[5]==='decor')w.hide=(w.hide||[]).filter(x=>x!==id);else hsW()[h[5]]=id;hsMsg=h[5]==='decor'?(h[6].length?R(`Ку́плено! ${h[2]} тепе́рь в ко́мнате и на ка́рте.`,`Gekauft! ${h[3]} steht jetzt im Zimmer und auf der Karte.`):R(`Ку́плено! ${h[2]} тепе́рь в ко́мнате.`,`Gekauft! ${h[3]} steht jetzt im Zimmer.`)):R(`Ку́плено! ${h[2]} – тепе́рь твоё.`,`Gekauft! ${h[3]} gehört jetzt dir.`);wCoins(-h[4]);return wHshop()}
  if(h[5]==='decor'){w.hide||=[];w.hide=w.hide.includes(id)?w.hide.filter(x=>x!==id):[...w.hide,id]}
  else{const wr=hsW();wr[h[5]]=wr[h[5]]===id?'':id}
  save();wHshop();

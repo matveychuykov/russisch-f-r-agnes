@@ -129,6 +129,7 @@ def sheet(src, names, size, alpha=True, inset=0, merge=25, skip=(), grid=None, l
 
 PL = ['cafe', 'markt', 'bahnhof', 'datscha', 'apotheke', 'taxi', 'pc', 'arzt', 'spb', 'party', 'uni']
 HS = ['sharf', 'ochki', 'shlyapa', 'ushanka', 'valenki', 'kokoshnik', 'korona', 'alpenhut', 'dirndl', 'matryoshka', 'snegovik', 'yolka', 'chaynik', 'edelweiss', 'flagge', 'kasnudeln', 'lindwurm']
+HS2 = ['balalayka', 'bliny', 'lozhka', 'pryanik', 'sacher', 'schnitzel', 'glocke', 'ski', 'girlyanda', 'gitara', 'proigryvatel', 'myach']  # kurica-dinge: 4 × 3, row by row
 YA = ['shapka', 'sharf', 'kurtka', 'krossovki', 'valenki', 'kruzhka', 'pled', 'naushniki', 'zaryadka', 'krem', 'shampun', 'medved']
 ACH = ['l1', 'l10', 'l30', 's3', 's7', 's30', 'x100', 'x1k', 'k10', 'k100', 'k500', 'rv10', 'g1', 'g10', 'ef', 'w1', 'w5', 'o4', 'oA', 'm10', 'm20', 'ch', 'rl', 'c200', 'd7', 'sh1', 'q1']
 ICW = [f'pin/{p}' for p in PL] + ['ui/scene', 'ui/game', 'ui/chat', 'ui/roulette', 'ui/hshop', 'ui/quest', 'ui/gift', 'ui/coins', None, 'ui/coin']
@@ -224,6 +225,7 @@ def scenes(src, prefix, cols, rows, n):
 if __name__ == '__main__':
     if len(sys.argv) > 3:  # only some parts: python3 tools/cut.py <src> <site> hens praep
         if 'hens' in sys.argv: hens()
+        if 'dinge' in sys.argv: sheet('kurica-dinge', [f'hs/{h}' for h in HS2], 200, grid=(4, 3))
         if 'buecher' in sys.argv: sheet('buecher', ['ui/shelf', 'books/kids', 'books/galka', 'books/murav', 'books/kost', 'books/ded', 'books/lev', 'books/open', 'books/stack'], 240, grid=(3, 3))
         if 'praep' in sys.argv:
             scenes('praep-wo', 'praep/wo', 4, 2, 8)
@@ -239,6 +241,7 @@ if __name__ == '__main__':
     sheet('personen-1', [f'ch/{p}' for p in PL[0:6]], 360, grid=(3, 2))
     sheet('personen-2', [f'ch/{p}' for p in PL[6:11]], 360, grid=(3, 2))
     sheet('shop-henne', [f'hs/{h}' for h in HS], 200, skip=(16,))
+    sheet('kurica-dinge', [f'hs/{h}' for h in HS2], 200, grid=(4, 3))
     sheet('shop-yagodka', [f'ya/{y}' for y in YA], 200)
     sheet('icons-welt', ICW, 160)
     sheet('erfolge-1', [f'ach/{a}' for a in ACH[:14]], 140)
