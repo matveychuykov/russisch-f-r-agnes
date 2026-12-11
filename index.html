@@ -718,8 +718,8 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='181e75c7';
-const DV='1498f398';
+const PV='58be9d22';
+const DV='e37381e7';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1559,7 +1559,7 @@ function renderGram(){
  if(S.gmode==='top'&&!TOP){TOP={cats:[],words:[]};fetch('top2000.json?v='+DV).then(r=>r.json()).then(x=>{TOP=x;renderGram()}).catch(()=>{})}
  if(S.gmode==='wa'&&!PRON){fetch('pronouns.json?v='+DV).then(r=>r.json()).then(x=>{PRON=x;renderGram()}).catch(()=>{PRON=[]})}
  if(S.gmode==='wa'&&!VF){VF=[];fetch('prefixes.json?v='+DV).then(r=>r.json()).then(x=>{VF=x;renderGram()}).catch(()=>{})}
- const wa=`<p class="hint">Die wichtigsten Wörter jeder Wortart in einfachen, echten Sätzen: 1000 Substantive, 500 Verben, 300 Adjektive. Pronomen nach Art.</p><div class="units">${WA.map(([k,name,sub,c,ic])=>{const rs=k==='p'?(PRON||[]).map(t=>[t.title]):k==='r'?PREP_ROWS.map(r=>[r]):k==='h'?HOM.map(r=>[r.t]):k==='w'?(VF||[]).filter(t=>t.lvl==='W').map(t=>[t.title]):RG(k),key=i=>k==='w'?'g-W-'+(i+1):wKey(k,i),vf=k==='v'?(VF||[]).filter(t=>t.lvl==='V'):[],n=rs.filter((r,i)=>S.done[key(i)]).length+vf.filter(t=>S.done['g-'+t.id]).length;
+ const wa=`<p class="hint">Die wichtigsten Wörter jeder Wortart in einfachen, echten Sätzen: 1000 Substantive, 500 Verben, 300 Adjektive, 500 Adverbien und Präpositionen. Pronomen nach Art.</p><div class="units">${WA.map(([k,name,sub,c,ic])=>{const rs=k==='p'?(PRON||[]).map(t=>[t.title]):k==='r'?PREP_ROWS.map(r=>[r]):k==='h'?HOM.map(r=>[r.t]):k==='w'?(VF||[]).filter(t=>t.lvl==='W').map(t=>[t.title]):RG(k),key=i=>k==='w'?'g-W-'+(i+1):wKey(k,i),vf=k==='v'?(VF||[]).filter(t=>t.lvl==='V'):[],n=rs.filter((r,i)=>S.done[key(i)]).length+vf.filter(t=>S.done['g-'+t.id]).length;
   return `<section class="card unit${waOpen===k?' open':''}" style="--c:${c}"><button class="uh wah" data-wao="${k}" aria-expanded="${waOpen===k}"><span class="ic">${ic}</span><div><h2>${name}</h2><p>${sub}</p></div><span class="cnt">${n}/${rs.length+vf.length}</span>${chev}</button>${waOpen!==k?'':`<div class="rows">${rs.map(([a,b],i)=>{const d=S.done[key(i)];
    return `<button class="row ${d?'done':'cur'}" data-wa="${k}:${i}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${k==='p'||k==='r'||k==='h'||k==='w'?esc(a):`Top ${a+1}–${b}`}</b><small>${errN(key(i))?`<span class="eb">${errN(key(i))} Fehler</span> · `:''}${d?stars(d):k==='w'?'Wurzel erklärt · 10 Übungen':k==='h'?HOM[i].d:k==='p'?'Üben, solange du willst':k==='r'?(i<3?'Präposition selbst schreiben':'Die deutsche Bedeutung wählen'):'Üben, solange du willst'}</small></div>${chev}</button>`}).join('')}${k==='v'?`<button class="row cur" data-asp><span class="st">⇄</span><div><b>Aspektpaare – Verb selbst wählen</b><small>убежда́ть – убеди́ть: beide Formen nebeneinander, mit Sätzen und Übungen</small></div>${chev}</button>`:''}${vf.length?`<p class="rsub">Vorsilben – ein Stamm, viele Bedeutungen</p>`+vf.map((t,i)=>{const d=S.done['g-'+t.id];
    return `<button class="row ${d?'done':'cur'}" data-wa="f:${i}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${esc(t.title)}</b><small>${d?stars(d):'Erklärung + 10 Übungen'}${errTag('g-'+t.id)}</small></div>${chev}</button>`}).join(''):''}</div>`}</section>`}).join('')}</div>`;
@@ -1742,7 +1742,7 @@ const HOM=[{"t": "Gleiche Betonung I", "d": "Bedeutung erkennen", "items": [["Я
 let waOpen=''; // Wortarten: only the opened part of speech shows its exercises
 const RANGES=[[0,250],[250,500],[500,750],[750,1000]],DR={};
 const R50=n=>[...Array(n/50).keys()].map(i=>[i*50,i*50+50]);
-const RG=k=>k==='v'?R50(500):k==='a'?R50(300):RANGES; // verbs and adjectives in small lessons of 50
+const RG=k=>k==='v'?R50(500):k==='a'?R50(300):k==='x'?RANGES.slice(0,2):RANGES; // adverbs & co.: only the 500 most important // verbs and adjectives in small lessons of 50
 const wKey=(k,i)=>`w-${k}${k==='v'||k==='a'?'s':''}-${i}`; // new key: old progress counted lessons of 250
 // ---- prepositions with pictures: a ball and a table / box, arrows for movement ----
 const PREP_ROWS=['Wo? – Bilder','Wohin? Woher? – Bilder','Alle Bilder gemischt','Was heißt …? без, для, после …'];
@@ -1794,9 +1794,9 @@ async function practiceWA(k,i,btn){
  const f=k==='r'?'x':k;
  try{DR[f]=DR[f]||await fetch(`drills-${f}.json?v=${DV}`).then(r=>{if(!r.ok)throw r.status;return r.json()})}catch(e){btn.disabled=false;return}
  btn.disabled=false;
- const [a,b]=k==='r'?[0,1000]:RG(k)[i],part=DR[f].slice(a,b),m=WA.find(x=>x[0]===k);
+ const [a,b]=k==='r'?[0,500]:RG(k)[i],part=DR[f].slice(a,b),m=WA.find(x=>x[0]===k);
  const title=`${m[1]} · ${k==='r'?PREP_ROWS[i]:`Top ${a+1}–${b}`}`,id=wKey(k,i);
- if(k==='x'||k==='r'){const isP=([acc])=>PREPS.has(acc.replace(/'/g,'')),src=k==='r'?DR.x.filter(isP):part.filter(x=>!isP(x));
+ if(k==='x'||k==='r'){const isP=([acc])=>PREPS.has(acc.replace(/'/g,'')),src=k==='r'?DR.x.slice(0,500).filter(isP):part.filter(x=>!isP(x)); // prepositions: from the 500 most frequent words too
   const tup=([acc,de])=>[acc.replace(/'/g,'\u0301'),tl(acc.replace(/'/g,'')),de],pool=src.map(tup);
   return start(-1,{id,title,u:{name:title,c:m[3],p:pool},items:shuf(pool).slice(0,QN),extra:[],noType:1,lead:k==='r'?[{t:'intro',ref:['Präpositionen und ihre Fälle']}]:[],more:()=>shuf(pool).slice(0,QN).map(p=>mkQ(pick(['ru2de','de2ru','hear']),p))})}
  const batch=()=>shuf(part.map(ds=>pick(ds))).slice(0,QN).map(d=>gramEx({ru:d[0],ok:d[1],wr:d[2],full:d[0].replace('_',d[1]),de:d[3],rule:d[4],hint:d[4].split(' →')[0]})),ex=batch();
