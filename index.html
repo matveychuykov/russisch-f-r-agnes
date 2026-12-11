@@ -718,8 +718,8 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='873dbc6a';
-const DV='29d5c231';
+const PV='88ab741a';
+const DV='e520fb55';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1420,6 +1420,10 @@ function renderDict(){
    const parts=toks.map(t=>{const r=search(t).filter(w=>!seen.has(w.r)).slice(0,1);FH.forEach(x=>fh.add(x));r.forEach(w=>seen.add(w.r));n+=r.length;const tk=t.toLowerCase().replace(/ё/g,'е');
     return `<p class="tok">${esc(t)}</p>`+(r.length?`<ul class="list">${r.map(w=>wrow(w,fh.has(w.r)&&w.k!==tk?t:'')).join('')}</ul>`:'<p class="empty" style="padding:6px 0">Nicht im Wörterbuch.</p>')});
    FH=fh;$('#dict').innerHTML=h+`<h2 class="sec">Wörter (${n}) · ${toks.length} Suchbegriffe</h2>`+parts.join('');return;
+  }
+  if(lvl==='Slang'&&!q){ // normal slang first, vulgar words only after it, under their own heading
+   const sl=D.filter(w=>w.lv==='Slang'),ok=sl.filter(w=>!w.de.includes('vulg.')),vu=sl.filter(w=>w.de.includes('vulg.'));
+   $('#dict').innerHTML=h+`<h2 class="sec">Slang (${ok.length})</h2><ul class="list">${ok.map(w=>wrow(w)).join('')}</ul>`+(vu.length?`<h2 class="sec">Vulgär (${vu.length})</h2><p class="hint">Grobe Wörter und Schimpfwörter – nur zum Verstehen, nicht zum Benutzen.</p><ul class="list">${vu.map(w=>wrow(w)).join('')}</ul>`:'');return;
   }
   const q1=toks[0]||'',list=q?search(q1):lvl?D.filter(w=>w.lv===lvl):D,shown=list.slice(0,50+more); // q1: the one word without a stray comma
   h+=`<h2 class="sec">${q?`Wörter (${list.length})`:lvl?`Wortschatz ${lvl}`:'Häufigste Wörter'}</h2>`;
