@@ -461,7 +461,7 @@ body.ownkb #kbt{display:none}
 .eb{color:var(--bad);font-weight:700;white-space:nowrap}
 .why{margin:6px 0 0;font-size:15px}
 .rx{margin-top:10px;background:var(--card);border-radius:12px;padding:10px 12px;max-height:38vh;overflow:auto;font-size:15px}
-.rx summary{font-weight:700;cursor:pointer;color:#1c7ed6}
+.rx summary{font-weight:700;cursor:pointer;color:var(--acc)}
 .rx p{margin:8px 0 0}
 .rxt{border-collapse:collapse;margin-top:8px;font-size:14px}
 .rxt th,.rxt td{padding:4px 8px;border-bottom:1px solid var(--sep);text-align:left}
@@ -485,7 +485,7 @@ body.ownkb #kbt{display:none}
 .fh{color:var(--acc);font-weight:600}
 /* iOS 26 "Liquid Glass" buttons: capsules, frosted glass, top highlight, springy press */
 :root{--glass:light-dark(rgb(255 255 255/.55),rgb(60 60 68/.45));--gl-hi:light-dark(rgb(255 255 255/.9),rgb(255 255 255/.22));--gl-edge:light-dark(rgb(0 0 0/.06),rgb(255 255 255/.1));--gl-sh:light-dark(rgb(0 0 0/.08),rgb(0 0 0/.4))}
-.pill,.spk,.kbt,.chip,.more,.rtools button,.slow,.tvbtn button,#scd .btns button,#accd .btns button,#upd,.fcb .spk{background-color:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 0 var(--gl-hi),inset 0 0 0 .5px var(--gl-edge),0 2px 10px var(--gl-sh)}
+.pill,.spk,.kbt,.chip,.more,.rtools button,.slow,.tvbtn button,#scd .btns button,#accd .btns button,.fcb .spk{background-color:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 0 var(--gl-hi),inset 0 0 0 .5px var(--gl-edge),0 2px 10px var(--gl-sh)}
 .chip.on,.kbt[aria-pressed=true]{box-shadow:inset 0 1px 0 rgb(255 255 255/.3),0 2px 10px var(--gl-sh)}
 .prac button,.next button,#go,.dkgo,.tvbtn .main,#scd .btns .main,#accd .btns .main,.mssend,.pkn button,.spk.lg,.fcb .no,.fcb .yes{background-image:linear-gradient(rgb(255 255 255/.28),rgb(255 255 255/0) 55%);box-shadow:inset 0 1px 0 rgb(255 255 255/.5),inset 0 -1px 0 rgb(0 0 0/.08),0 6px 18px -6px color-mix(in srgb,var(--acc) 60%,transparent)}
 .dkgo.sec{background-image:none;box-shadow:inset 0 0 0 2px var(--acc)}
@@ -506,6 +506,17 @@ button:active:not(:disabled){transform:scale(.95);filter:brightness(1.06)}
 /* typography: no lone last words, even spacing around "Regeln dazu" */
 p,small,h1,h2,h3{text-wrap:pretty}#gcount{text-wrap:balance}
 .ilist{margin-bottom:30px}.ilist+.k{margin-bottom:12px}
+/* update bar: solid, above the floating tab bar */
+#upd{bottom:calc(92px + env(safe-area-inset-bottom,0px));background:var(--acc);color:#fff;background-image:linear-gradient(rgb(255 255 255/.25),rgb(255 255 255/0) 55%);box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 8px 24px -6px color-mix(in srgb,var(--acc) 70%,transparent);animation:updin .45s cubic-bezier(.3,1.6,.5,1)}
+#upd:active{transform:translateX(-50%) scale(.95)}
+@keyframes updin{from{opacity:0;transform:translate(-50%,20px)}}
+/* Tagesbonus: button on its own row, text gets the full width */
+.wbon button{flex-basis:100%}
+/* smooth screen changes: tabs fade in, full screens slide in like iOS */
+.tab{animation:tabin .22s ease-out}@keyframes tabin{from{opacity:0;transform:translateY(8px)}}
+#gv,#rv,#wv{animation:push .3s cubic-bezier(.2,.8,.2,1)}@keyframes push{from{opacity:.4;transform:translateX(30%)}}
+#ov{animation:sheet .32s cubic-bezier(.2,.8,.2,1)}@keyframes sheet{from{opacity:.4;transform:translateY(12%)}}
+@media (prefers-reduced-motion:reduce){.tab,#gv,#rv,#wv,#ov,#upd{animation:none}}
 </style>
 </head>
 <body>
@@ -742,7 +753,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='e7b3e720';
+const PV='03865041';
 const DV='f78c0800';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
