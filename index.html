@@ -719,7 +719,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='150fdd30';
+const PV='7354c749';
 const DV='ac0645cd';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -2012,7 +2012,7 @@ function roomTap(id){
 }
 function roomSay(o){
  const r=$('#wmap');r.querySelector('.hsay')?.remove();const b=document.createElement('button');b.className='hsay open rsay';
- b.style.left=o.x+'%';b.style.top=(o.y-12)+'%';b.innerHTML=`${esc(o.ru)}<small>${esc(o.de)}</small>`;b.onclick=()=>say(o.ru,.8);r.appendChild(b);
+ b.style.left=o.x+'%';b.style.top=(o.y-12)+'%';b.innerHTML=`${esc(o.ru)}${DE(o.de)}`; // German only with 🇦🇹b.onclick=()=>say(o.ru,.8);r.appendChild(b);
  setTimeout(()=>{b.isConnected&&b.remove();$('#when')?.classList.remove('walk')},2600);
 }
 // TV: news for learners on NewsLingo (newslingo.online/russian, articles by level) – opens in the browser, the site has no feed to show here
@@ -2076,7 +2076,7 @@ function henLife(){
  if(Math.random()<.55){h.classList.remove('hop2');void h.offsetWidth;h.classList.add('hop2');return}
  const x=wWx(),pool=[...HSAY,...(HSAYW[x.k]||[]),...(x.tod==='night'?HSAYW.night:[])],[ru,de]=pool[Math.floor(Math.random()*pool.length)];
  $('#wmap').querySelector('.hsay')?.remove();
- const b=document.createElement('button');b.className='hsay';b.style.left=h.style.left;b.classList.add(parseFloat(h.style.left)<55?'sr':'sl');b.style.top=h.style.top;b.innerHTML=`${esc(ru)}<small>${esc(de)}</small>`;
+ const b=document.createElement('button');b.className='hsay';b.style.left=h.style.left;b.classList.add(parseFloat(h.style.left)<55?'sr':'sl');b.style.top=h.style.top;b.innerHTML=`${esc(ru)}${DE(de)}`;
  b.onclick=()=>{b.classList.toggle('open');say(ru,.8)};$('#wmap').appendChild(b);setTimeout(()=>b.isConnected&&!b.classList.contains('open')&&b.remove(),5000);
 }
 function wMap(sel){
