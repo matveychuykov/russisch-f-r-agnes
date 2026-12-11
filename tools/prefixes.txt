@@ -179,3 +179,169 @@ Die Formen gehen wie bei дать: продам, продашь, продаст,
 - Можешь себе {представить|составить,заставить,доставить}?	Kannst du dir das vorstellen?	представить себе = sich vorstellen.
 - Будильник надо {поставить|составить,заставить,представить} на шесть.	Der Wecker muss auf sechs gestellt werden.	по- = (den Wecker) stellen.
 - Я не могу {заставить|представить,составить,доставить} себя встать рано.	Ich kann mich nicht zwingen, früh aufzustehen.	заставить себя = sich zwingen.
+= W
+## -ход- – gehen
+Die Wurzel ход bedeutet „gehen“. Mit Vorsilben bekommt sie eine Richtung, mit Endungen wird sie zum Nomen: выход ist der Ort, wo man hinausgeht, пешеход der, der zu Fuß geht.
+Wer die Wurzel erkennt, versteht viele neue Wörter von selbst: вы- = hinaus, в- = hinein, при- = ankommen, у- = weg, пере- = hinüber.
+| Wort | Deutsch | Bildung |
+| ходить | gehen (oft, hin und her) | Wurzel + -ить |
+| выходить / выход | hinausgehen / Ausgang | вы- = hinaus |
+| входить / вход | hineingehen / Eingang | в- = hinein |
+| приходить | ankommen | при- = ankommen |
+| уходить | weggehen | у- = weg |
+| переходить / переход | überqueren / Übergang | пере- = hinüber |
+| пешеход | Fußgänger | пеш- (zu Fuß) + ход |
+- Где {выход|вход,переход,пешеход}? Мне нужно на улицу.	Wo ist der Ausgang? Ich muss hinaus.	вы- = hinaus → выход = Ausgang.
+- {Вход|Выход,Переход,Пешеход} в музей – с другой стороны.	Der Eingang ins Museum ist auf der anderen Seite.	в- = hinein → вход = Eingang.
+- Я {прихожу|ухожу,выхожу,перехожу} домой в шесть.	Ich komme um sechs nach Hause.	при- = ankommen.
+- Ты уже {уходишь|приходишь,входишь,переходишь}? Останься!	Gehst du schon? Bleib!	у- = weggehen.
+- Улицу {переходят|выходят,уходят,входят} на зелёный свет.	Über die Straße geht man bei Grün.	пере- = hinüber.
+- {Пешеход|Переход,Выход,Вход} идёт по тротуару.	Der Fußgänger geht auf dem Gehsteig.	пеш- = zu Fuß + ход → der, der zu Fuß geht.
+- Подземный {переход|выход,вход,пешеход} там, справа.	Die Unterführung ist dort rechts.	пере- = hinüber → переход = Übergang.
+- Не {входите|выходите,уходите,приходите}, у нас урок!	Kommen Sie nicht herein, wir haben Unterricht!	в- = hinein.
+- Я каждый день {хожу|выхожу,вхожу,перехожу} в спортзал.	Ich gehe jeden Tag ins Fitnessstudio.	ходить = regelmäßig hingehen, ohne Richtung der Vorsilbe.
+- Мы {выходим|входим,приходим,переходим} из дома в восемь.	Wir gehen um acht aus dem Haus.	вы- = hinaus (из + Genitiv).
+## -пис- – schreiben
+Die Wurzel пис heißt „schreiben“. Daraus werden Verben (написать, записать, подписать), Nomen (письмо, писатель, подпись) und mehr.
+-тель macht aus einem Verb eine Person: писатель = der, der schreibt. под- heißt „unter“: подпись ist das, was man unten hinschreibt.
+| Wort | Deutsch | Bildung |
+| писать / написать | schreiben | на- macht es vollendet |
+| письмо | Brief | Wurzel + -ьмо |
+| писатель | Schriftsteller | -тель = Person |
+| записать / запись | aufschreiben / Notiz, Aufnahme | за- = festhalten |
+| подписать / подпись | unterschreiben / Unterschrift | под- = unter |
+| переписать | abschreiben, neu schreiben | пере- = noch einmal |
+| описать | beschreiben | о- = rundherum |
+- Я {написала|подписала,записала,описала} маме письмо.	Ich habe Mama einen Brief geschrieben.	на- macht писать vollendet: fertig geschrieben.
+- Толстой – известный русский {писатель|письмо,подпись,запись}.	Tolstoi ist ein berühmter russischer Schriftsteller.	-тель = Person: der, der schreibt.
+- Мне пришло {письмо|писатель,подпись,запись} из Москвы.	Ich habe einen Brief aus Moskau bekommen.	письмо = das Geschriebene, ein Brief.
+- {Подпишите|Напишите,Запишите,Опишите} здесь, пожалуйста.	Unterschreiben Sie bitte hier.	под- = unter: unten hinschreiben.
+- Здесь нужна ваша {подпись|запись,писатель,письмо}.	Hier braucht es Ihre Unterschrift.	под- + пис → подпись = Unterschrift.
+- {Запиши|Подпиши,Опиши,Перепиши} мой номер!	Schreib dir meine Nummer auf!	за- = festhalten, notieren.
+- {Опиши|Запиши,Подпиши,Перепиши} свою квартиру.	Beschreib deine Wohnung.	о- = rundherum: alles beschreiben.
+- Я {переписал|подписал,записал,описал} текст без ошибок.	Ich habe den Text ohne Fehler neu geschrieben.	пере- = noch einmal.
+- У меня есть {запись|подпись,писатель,письмо} этого концерта.	Ich habe eine Aufnahme von diesem Konzert.	запись = Notiz oder Aufnahme.
+- Ты любишь {писать|описать,подписать,записать} письма?	Schreibst du gern Briefe?	писать = schreiben ganz allgemein.
+## -каз- – zeigen, sagen
+Die Wurzel каз steckt in „sagen“ und „zeigen“. Mit Vorsilben entstehen ganz verschiedene Wörter: рассказать (erzählen), заказать (bestellen), показать (zeigen).
+Aus den Verben werden Nomen ohne Endung: рассказ = Erzählung, заказ = Bestellung, показ = Vorführung.
+| Wort | Deutsch | Bildung |
+| сказать | sagen | с- macht es vollendet |
+| показать / показ | zeigen / Vorführung | по- |
+| рассказать / рассказ | erzählen / Erzählung | рас- = ausbreiten |
+| заказать / заказ | bestellen / Bestellung | за- |
+| отказать / отказ | absagen, ablehnen / Absage | от- = weg |
+| приказать / приказ | befehlen / Befehl | при- |
+- {Скажи|Покажи,Закажи,Откажи}, пожалуйста, который час?	Sag bitte, wie spät ist es?	сказать = sagen.
+- {Покажи|Скажи,Закажи,Расскажи} мне свои фото!	Zeig mir deine Fotos!	по- + каз → показать = zeigen.
+- {Расскажи|Покажи,Закажи,Откажи} о своей семье.	Erzähl von deiner Familie.	рас- + сказать → erzählen.
+- Мы {заказали|рассказали,показали,отказали} пиццу.	Wir haben Pizza bestellt.	за- + каз → заказать = bestellen.
+- Ваш {заказ|рассказ,показ,отказ} готов.	Ihre Bestellung ist fertig.	заказать → заказ = Bestellung.
+- Это очень интересный {рассказ|заказ,приказ,отказ}.	Das ist eine sehr interessante Erzählung.	рассказать → рассказ = Erzählung.
+- Он {отказал|заказал,показал,сказал} мне в помощи.	Er hat mir die Hilfe verweigert.	от- = weg → absagen, ablehnen.
+- Генерал отдал {приказ|заказ,рассказ,отказ}.	Der General hat einen Befehl gegeben.	при- + каз → приказ = Befehl.
+- Я не понял, что ты {сказал|показал,заказал,отказал}.	Ich habe nicht verstanden, was du gesagt hast.	сказать = sagen.
+- Завтра {показ|приказ,рассказ,заказ} нового фильма.	Morgen ist die Vorführung des neuen Films.	показать → показ = Vorführung.
+## -езд- / -ех- – fahren
+ехать heißt „fahren“, die Wurzel lautet ех oder езд. Mit Vorsilben: приехать (ankommen), уехать (wegfahren), переехать (umziehen).
+Auch Nomen kommen daher: поезд (Zug), поездка (Fahrt, Reise), подъезд (eigentlich „Zufahrt“, heute der Eingang ins Wohnhaus).
+| Wort | Deutsch | Bildung |
+| ехать / ездить | fahren | Wurzel ех / езд |
+| приехать | ankommen | при- = ankommen |
+| уехать | wegfahren | у- = weg |
+| переехать | umziehen, hinüberfahren | пере- = hinüber |
+| поезд | Zug | по- + езд |
+| поездка | Fahrt, Reise | поезд + -ка |
+| подъезд | Hauseingang | под- + ъ + езд |
+- Когда ты {приедешь|уедешь,переедешь,поедешь} в Вену?	Wann kommst du in Wien an?	при- = ankommen.
+- Он {уехал|приехал,переехал,заехал} в отпуск.	Er ist in den Urlaub gefahren.	у- = wegfahren.
+- Мы {переехали|приехали,уехали,заехали} в новую квартиру.	Wir sind in eine neue Wohnung umgezogen.	пере- = hinüber → umziehen.
+- {Поезд|Поездка,Подъезд,Переезд} в Грац уходит в девять.	Der Zug nach Graz fährt um neun ab.	по- + езд → поезд = Zug.
+- Как прошла {поездка|поезд,подъезд,переезд}?	Wie war die Reise?	поездка = Fahrt, Reise.
+- Я жду тебя у {подъезда|поезда,поездки,переезда}.	Ich warte beim Hauseingang auf dich.	под- + ъ + езд → подъезд = Hauseingang.
+- Я каждый день {езжу|еду,приеду,уеду} на работу на автобусе.	Ich fahre jeden Tag mit dem Bus in die Arbeit.	ездить = regelmäßig fahren.
+- Смотри, мы сейчас {едем|ездим,приедем,уедем} мимо озера!	Schau, wir fahren gerade am See vorbei!	ехать = gerade unterwegs.
+- {Переезд|Поезд,Подъезд,Поездка} – это всегда стресс.	Ein Umzug ist immer Stress.	переехать → переезд = Umzug.
+- Мы {заехали|уехали,переехали,приехали} к бабушке по дороге.	Wir haben unterwegs kurz bei Oma vorbeigeschaut.	за- = kurz vorbeischauen.
+## -уч- – lernen, lehren
+Die Wurzel уч steht für Lernen und Lehren. учить heißt „lernen“ (Vokabeln) oder „lehren“, учиться „lernen, studieren“ (allgemein).
+Personen: учитель (Lehrer, -тель = Person), ученик (Schüler, -ник = Person). Mit Vorsilben: выучить (auswendig lernen), изучать (gründlich studieren).
+| Wort | Deutsch | Bildung |
+| учить / выучить | lernen / fertig lernen | вы- = bis zum Ende |
+| учиться | lernen, studieren | -ся |
+| изучать | studieren, erforschen | из- = gründlich |
+| учитель | Lehrer | -тель = Person |
+| ученик | Schüler | -ник = Person |
+| учёба | Studium, das Lernen | Wurzel + -ёба |
+| научить | beibringen | на- |
+- Я {учу|учусь,изучаю,научу} новые слова.	Ich lerne neue Wörter.	учить + Akkusativ = etwas lernen.
+- Агнес {учится|учит,изучает,учитель} в университете.	Agnes studiert an der Uni.	учиться = lernen, studieren (allgemein).
+- Наш {учитель|ученик,учёба,научить} очень добрый.	Unser Lehrer ist sehr nett.	-тель = Person: der, der lehrt.
+- Он хороший {ученик|учитель,учёба,изучение}.	Er ist ein guter Schüler.	-ник = Person: der, der lernt.
+- Я наконец {выучила|научила,изучила,учила} стихотворение.	Ich habe das Gedicht endlich auswendig gelernt.	вы- = bis zum Ende: fertig gelernt.
+- {Научи|Выучи,Изучи,Учись} меня готовить борщ!	Bring mir bei, Borschtsch zu kochen!	на- + учить → beibringen.
+- Он {изучает|учится,учит,выучит} историю России.	Er studiert die Geschichte Russlands.	из- = gründlich: erforschen, studieren.
+- Как твоя {учёба|учитель,ученик,наука}?	Wie läuft dein Studium?	учёба = das Lernen, Studium.
+- {Учитесь|Учите,Изучайте,Научите} хорошо, дети!	Lernt fleißig, Kinder!	учиться = lernen (ohne Objekt).
+- Где ты {учила|училась,изучала,научила} немецкий?	Wo hast du Deutsch gelernt?	учить + Akkusativ: немецкий (язык).
+## -жи(в)- – leben
+Die Wurzel жи / жив bedeutet „leben“. Daraus: жить (leben, wohnen), жизнь (Leben), живой (lebendig), житель (Bewohner).
+Mit Vorsilben: прожить (eine Zeit verbringen), пережить (überstehen), выжить (überleben).
+| Wort | Deutsch | Bildung |
+| жить | leben, wohnen | Wurzel + -ть |
+| жизнь | Leben | Wurzel + -знь |
+| живой | lebendig | жив + -ой |
+| житель | Bewohner | -тель = Person |
+| прожить | verbringen, leben (eine Zeit) | про- = durch |
+| пережить | überstehen | пере- = darüber hinweg |
+| выжить | überleben | вы- = heraus |
+- Я {живу|жизнь,живой,житель} в Клагенфурте.	Ich wohne in Klagenfurt.	жить = leben, wohnen.
+- Такова {жизнь|жить,живой,житель}!	So ist das Leben!	жи + -знь → жизнь = Leben.
+- Рыба ещё {живая|жизнь,житель,живу}!	Der Fisch lebt noch!	жив + -ой → живой = lebendig.
+- Все {жители|жизни,живые,живу} города вышли на улицы.	Alle Bewohner der Stadt sind auf die Straße gegangen.	-тель = Person: der, der dort lebt.
+- Она {прожила|пережила,выжила,жила} в Вене десять лет.	Sie hat zehn Jahre in Wien gelebt.	про- = durch: eine ganze Zeit lang.
+- Мы {пережили|прожили,выжили,зажили} трудную зиму.	Wir haben einen harten Winter überstanden.	пере- = darüber hinweg: überstehen.
+- Все люди {выжили|прожили,пережили,зажили} после аварии.	Alle Menschen haben den Unfall überlebt.	вы- = heraus: überleben.
+- Как {жизнь|житель,живой,жить}? – Нормально!	Wie geht's? (Wie ist das Leben?) – Passt!	Как жизнь? = lockeres „Wie geht's?“.
+- Где {живут|жизнь,живые,жители} твои родители?	Wo wohnen deine Eltern?	жить → они живут.
+- Это {живая|жизнь,жительница,живут} музыка, не запись.	Das ist Livemusik, keine Aufnahme.	живой = lebendig, live.
+## -нос- – tragen
+Die Wurzel нос heißt „tragen“. Wie bei ходить geben Vorsilben die Richtung: приносить (bringen), уносить (wegtragen), выносить (hinaustragen), переносить (verschieben, übertragen).
+Das vollendete Gegenstück endet auf -нести: принести, унести, вынести.
+| Wort | Deutsch | Bildung |
+| носить / нести | tragen | Wurzel нос / нес |
+| приносить / принести | bringen | при- = her |
+| уносить / унести | wegtragen | у- = weg |
+| выносить / вынести | hinaustragen | вы- = hinaus |
+| переносить / перенести | verschieben, übertragen | пере- = hinüber |
+| относиться | sich verhalten zu | от- + -ся |
+- {Принеси|Унеси,Вынеси,Перенеси}, пожалуйста, воды.	Bring bitte Wasser.	при- = her: bringen.
+- {Вынеси|Принеси,Перенеси,Унеси} мусор, пожалуйста!	Bring bitte den Müll hinaus!	вы- = hinaus.
+- Ветер {унёс|принёс,вынес,перенёс} мою шляпу.	Der Wind hat meinen Hut weggetragen.	у- = weg.
+- Давай {перенесём|принесём,вынесем,унесём} встречу на завтра.	Verschieben wir das Treffen auf morgen.	пере- = hinüber: auf einen anderen Tag.
+- Она всегда {носит|несёт,приносит,выносит} очки.	Sie trägt immer eine Brille.	носить = (Kleidung, Brille) tragen, immer wieder.
+- Он {несёт|носит,уносит,переносит} тяжёлую сумку.	Er trägt gerade eine schwere Tasche.	нести = gerade jetzt in eine Richtung tragen.
+- Официант {принёс|унёс,вынес,перенёс} нам меню.	Der Kellner hat uns die Speisekarte gebracht.	при- = her: bringen.
+- Как ты {относишься|приносишь,выносишь,переносишь} к кошкам?	Was hältst du von Katzen?	от- + носиться = sich verhalten, stehen zu.
+- Я плохо {переношу|приношу,уношу,выношу} жару.	Ich vertrage die Hitze schlecht.	переносить = auch: vertragen, aushalten.
+- Не {уноси|приноси,выноси,переноси} мою чашку, я ещё пью!	Trag meine Tasse nicht weg, ich trinke noch!	у- = weg.
+## -говор- – sprechen
+Die Wurzel говор heißt „sprechen“. разговор ist ein Gespräch (раз- = auseinander, hin und her), договор ein Vertrag (до- = bis zum Ende: man spricht, bis man sich einig ist).
+Verben: говорить (sprechen), договориться (sich einigen), уговорить (überreden), разговаривать (sich unterhalten).
+| Wort | Deutsch | Bildung |
+| говорить | sprechen, sagen | Wurzel + -ить |
+| разговор / разговаривать | Gespräch / sich unterhalten | раз- = hin und her |
+| договор / договориться | Vertrag / sich einigen | до- = bis zum Ende |
+| уговорить | überreden | у- = jemanden umstimmen |
+| поговорить | ein bisschen reden | по- = kurz |
+| выговор | Aussprache, Rüge | вы- = heraus |
+- Ты {говоришь|разговор,договор,уговор} по-немецки?	Sprichst du Deutsch?	говорить = sprechen.
+- У нас был долгий {разговор|договор,выговор,приговор}.	Wir hatten ein langes Gespräch.	раз- = hin und her → Gespräch.
+- Давай {договоримся|уговорим,разговариваем,поговорили} на семь часов.	Machen wir sieben Uhr aus.	до- = bis zum Ende: sich einigen, etwas ausmachen.
+- Мы подписали {договор|разговор,выговор,уговор}.	Wir haben einen Vertrag unterschrieben.	до- + говор → договор = Vertrag.
+- Она {уговорила|договорила,поговорила,заговорила} меня пойти в кино.	Sie hat mich überredet, ins Kino zu gehen.	у- = jemanden umstimmen: überreden.
+- Нам надо {поговорить|уговорить,договорить,разговаривать}.	Wir müssen reden.	по- = (kurz) reden.
+- Они долго {разговаривали|договаривались,уговаривали,выговаривали} по телефону.	Sie haben lange telefoniert.	разговаривать = sich unterhalten.
+- У тебя хорошее {произношение|выговор,договор,разговор}, почти без акцента.	Du hast eine gute Aussprache, fast ohne Akzent.	Aussprache = произношение (выговор heißt meist „Rüge“).
+- Директор сделал ему {выговор|разговор,договор,уговор}.	Der Direktor hat ihm eine Rüge erteilt.	вы- = heraus: jemandem etwas „vorsagen“ → Rüge.
+- Мы {договорились|уговорили,поговорили,разговаривали}: встречаемся в шесть.	Wir haben es ausgemacht: Wir treffen uns um sechs.	договориться = sich einigen, ausmachen.

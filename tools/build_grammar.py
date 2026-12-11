@@ -8,7 +8,7 @@ import stress
 out_dir = sys.argv[1]
 stress.load(sys.argv[2])
 st = stress.text
-LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'P', 'V']
+LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'P', 'V', 'W']
 
 def build(src, dst):
     topics, problems, lvl = [], [], None
