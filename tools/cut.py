@@ -178,18 +178,37 @@ def cell_mask(c):
     n,lab,st,_=cv2.connectedComponentsWithStats(m,8);big=st[1:,4].max()
     return np.isin(lab,[k for k in range(1,n) if st[k,4]>0.01*big])
 
+ZOOM = {'kepka': 1.035}  # measured in img/hen.webp: the kepka hens are a bit smaller than on the other sheets (~143 vs 148 px wide)
+
+
+def is_green(cell):  # mint background asked from Gemini (#CDEFD8): easy to key, the hen is white
+    b, g, r = cell[:6, :6].reshape(-1, 3).mean(0); return g - r > 15 and g - b > 8
+
+
+def green_mask(cell):
+    """Hen on a light mint background: background = light and greenish (the dirndl is green too, but dark)."""
+    b, g, r = [cell[..., k].astype(int) for k in range(3)]
+    bg = (g - r > 12) & (g - b > 6) & (cell.max(2) > 175)
+    fg = cv2.morphologyEx((~bg).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(fg, 8)
+    return ndi.binary_fill_holes(lab == 1 + np.argmax(st[1:, 4]))
+
+
 def hens():
     """henne-<hat>.jpg: 12 hens per sheet (4×3) = the same hen in every outfit; cut with one common frame so the hen does not jump when clothes change."""
-    hats = ['0', 'ushanka', 'shlyapa', 'kokoshnik', 'korona', 'alpenhut']
+    hats = ['0', 'ushanka', 'shlyapa', 'kokoshnik', 'korona', 'alpenhut', 'kepka']
     combos = [(e, n, f) for e in ('0', 'ochki') for n in ('0', 'sharf', 'dirndl') for f in ('0', 'valenki')]
     cells = []
     for h in hats:
-        img = load(f'henne-{h}')
+        img = cv2.resize(load(f'henne-{h}'), (1152, 864), interpolation=cv2.INTER_AREA)  # newer Gemini sheets are 1200 × 896
         H, W = img.shape[:2]
         for i, (e, n, f) in enumerate(combos):
             r, c = divmod(i, 4)
             cell = img[r * H // 3:(r + 1) * H // 3, c * W // 4:(c + 1) * W // 4]
-            cells.append((f'hen/{h}-{e}-{n}-{f}', cell, cell_mask(cell)))
+            if h in ZOOM:  # Gemini drew this hen smaller: enlarge around the cell centre (there is room on the plain background)
+                z = cv2.resize(cell, None, fx=ZOOM[h], fy=ZOOM[h], interpolation=cv2.INTER_CUBIC)
+                y, x = (z.shape[0] - cell.shape[0]) // 2, (z.shape[1] - cell.shape[1]) // 2; cell = z[y:y + cell.shape[0], x:x + cell.shape[1]]
+            cells.append((f'hen/{h}-{e}-{n}-{f}', cell, green_mask(cell) if is_green(cell) else cell_mask(cell)))
     ys = [np.where(m)[0] for _, _, m in cells]; xs = [np.where(m)[1] for _, _, m in cells]
     y0, y1 = min(y.min() for y in ys), max(y.max() for y in ys)
     # each cell centred on its own hen horizontally, common height window
@@ -202,7 +221,7 @@ def hens():
         out.append(crop)
     # one sprite sheet (12 outfits per row, one row per hat) instead of 72 files: img/hen.webp
     ch, cw = 260, round(260 * max(c.shape[1] for c in out) / max(c.shape[0] for c in out))
-    sheet_img = np.zeros((ch * 6, cw * 12, 4), np.uint8)
+    sheet_img = np.zeros((ch * len(hats), cw * 12, 4), np.uint8)
     for i, c in enumerate(out):
         c = cv2.resize(c, (cw, ch), interpolation=cv2.INTER_AREA)
         r, k = divmod(i, 12); sheet_img[r * ch:(r + 1) * ch, k * cw:(k + 1) * cw] = c
