@@ -256,7 +256,7 @@ if pairs_file:
 
 # ---- part-of-speech drills: real Tatoeba sentences, the word blanked, other forms of it as answers ----
 # drills-<n|v|a|p|x>.json: the most frequent words of each part of speech (DRILL_N), in frequency order.
-DRILL_N = {'n': 1000, 'v': 500, 'a': 300, 'p': 1000, 'x': 500}  # 500 verbs, 300 adjectives, 500 adverbs/prepositions are enough up to about B1
+DRILL_N = {'n': 1000, 'v': 500, 'a': 300, 'p': 1000, 'x': 600}  # 500 verbs, 300 adjectives; x: 500 adverbs & co. once the prepositions are taken out (the site does that)
 def easy_examples(l, cap):
     # drill sentences: every other word among the `cap` most frequent ones, at most 8 words (no oceanography in Top 250)
     pick_ = []
