@@ -716,7 +716,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='45c7d0ca';
+const PV='782c783c';
 const DV='ff1d0800';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -731,7 +731,13 @@ setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-stLast<1200
 // свой ↔ мой/твой/наш/ваш (same form) and свой ↔ его/её/их: German „sein, mein …“ can be either in Russian
 const POSG=['свой мой твой наш ваш','своя моя твоя наша ваша','свое мое твое наше ваше','свои мои твои наши ваши','своего моего твоего нашего вашего','своей моей твоей нашей вашей','своему моему твоему нашему вашему','свою мою твою нашу вашу','своим моим твоим нашим вашим','своих моих твоих наших ваших','своими моими твоими нашими вашими','своем моем твоем нашем вашем'].map(g=>g.split(' '));
 const PREPV=[['с','со'],['в','во'],['к','ко'],['о','об','обо'],['из','изо'],['от','ото']]; // со своими / с его: the vowel follows the next word
-const eqTok=(a,b)=>a===b||PREPV.some(g=>g.includes(a)&&g.includes(b))||POSG.some(g=>g.includes(a)&&g.includes(b)&&(g[0]===a||g[0]===b))||(['его','ее','их'].includes(a)&&POSG.some(g=>g[0]===b))||(['его','ее','их'].includes(b)&&POSG.some(g=>g[0]===a));
+// Russian words that can both be right for one German word: whole words, and stems with the same endings (девушку = девочку)
+const SYNW=[['сейчас','теперь'],['здесь','тут'],['тоже','также'],['только','лишь'],['кто-то','кто-нибудь'],['что-то','что-нибудь'],['где-то','где-нибудь'],['когда-то','когда-нибудь'],['какой-то','какой-нибудь'],['папа','отец'],['мама','мать'],['привет','здравствуйте'],['пока','до свидания'],['спасибо','благодарю'],['да','ага'],['хорошо','ладно'],['но','однако'],['поэтому','потому'],['почти','чуть'],['сразу','тотчас']];
+const SYNS=[['девушк','девочк'],['красив','прекрасн'],['огромн','громадн'],['маленьк','небольш'],['мобильн','сотов'],['врач','доктор']]; // shortcut: only stems that decline alike; other synonyms → „Meine Antwort stimmt auch“
+// aspect pairs (same endings after the prefix): only past and infinitive count – present ≠ future (читаю ≠ прочитаю)
+const ASP=[['дела','сдела'],['чита','прочита'],['писа','написа'],['смотре','посмотре'],['звони','позвони'],['гото','пригото'],['виде','увиде'],['слыша','услыша'],['учи','выучи'],['жда','подожда'],['дума','подума'],['обеда','пообеда'],['ужина','поужина'],['завтрака','позавтрака'],['рисова','нарисова'],['игра','сыгра'],['пи','выпи'],['мы','помы'],['плати','заплати'],['строи','построи'],['пе','спе'],['ела','съела'],['ел','съел'],['ели','съели'],['есть','съесть']];
+const stemEq=(a,b,gs,past)=>gs.some(g=>g.some(x=>a.startsWith(x)&&g.some(y=>y!==x&&b.startsWith(y)&&a.slice(x.length)===b.slice(y.length)&&(!past||/^(л|ла|ло|ли|ть|ться|лся|лась|лись)?$/.test(a.slice(x.length))))));
+const eqTok=(a,b)=>a===b||SYNW.some(g=>g.includes(a)&&g.includes(b))||stemEq(a,b,SYNS)||stemEq(a,b,ASP,1)||PREPV.some(g=>g.includes(a)&&g.includes(b))||POSG.some(g=>g.includes(a)&&g.includes(b)&&(g[0]===a||g[0]===b))||(['его','ее','их'].includes(a)&&POSG.some(g=>g[0]===b))||(['его','ее','их'].includes(b)&&POSG.some(g=>g[0]===a));
 function sameSent(a,b,free){ // free: any word order
  const x=a.split(' '),y=b.split(' ');if(x.length!==y.length)return false;
  if(!free)return x.every((t,i)=>eqTok(t,y[i]));
@@ -2463,9 +2469,12 @@ function roundFill(Q,review){
  return out;
 }
 function close(){rate=.85;ov.hidden=true;document.body.style.overflow='';speechSynthesis?.cancel?.();renderHome();renderGram();renderSaved()}
+// a wrong option must really be wrong: no option whose meaning overlaps the right one (Hallo – Servus / Hallo, kennen – wissen, kennen)
+const mParts=s=>new Set(String(s||'').toLowerCase().replace(/\u0301/g,'').replace(/ё/g,'е').replace(/<[^>]+>|\([^)]*\)|·.*$/g,'').split(/[\/,;]|\s[–-]\s/).map(x=>x.trim().replace(/[!?.…«»"]/g,'')).filter(x=>x.length>1));
+const clash=(a,b,f)=>{const i=f===0?2:0,A=mParts(a[i]),B=mParts(b[i]);for(const x of A)if(B.has(x))return true;return f===0&&eqTok(n2(a[0]),n2(b[0]))};
 function opts(p,f){
  const out=[p],sib=p[4]?lesson.u.p.filter(x=>x[4]===p[4]):[]; // homonyms: the other meaning of the same word is always an option
- for(const q of [...sib,...shuf(lesson.u.p),...shuf(U.flatMap(u=>u.p))]){if(out.length>3)break;if(!out.some(o=>o[f]===q[f]))out.push(q)}
+ for(const q of [...sib,...shuf(lesson.u.p),...shuf(U.flatMap(u=>u.p))]){if(out.length>3)break;if(!out.some(o=>o[f]===q[f])&&(sib.includes(q)||!clash(p,q,f)))out.push(q)}
  return shuf(out);
 }
 function show(){
@@ -2489,7 +2498,7 @@ function show(){
   q.v='';const st=q.end?q.g[1].slice(0,q.end):'';q.ans=q.g[1].slice(q.end||0);
   h=`<p class="k">${q.pic?'Schreib die Präposition':q.end?'Ergänze die Endung':'Schreib das fehlende Wort'}</p>${q.pic?`<div class="pic">${q.pic}</div>`:''}<div class="gs">${esc(q.g[0]).replace('_',`${esc(st)}<span class="blank${q.end?' e':''}">&nbsp;</span>`)}</div><div class="gde">${esc(q.g[3])}</div>${q.g[5]?`<div class="ghint">Wort: ${esc(q.g[5])}</div>`:''}${typeBox()}`;
  }else if(q.t==='gap'){
-  q.o=shuf([q.g[1],...q.g[2]]);
+  q.o=shuf([q.g[1],...q.g[2].filter(x=>!eqTok(n2(x),n2(q.g[1])))]); // no second right answer among the options
   h=`<p class="k">${q.form?'Welche Form passt?':'Ergänze den Satz'}</p><div class="gs">${esc(q.g[0]).replace('_','<span class="blank">&nbsp;</span>')}</div><div class="gde">${esc(q.g[3])}</div>${q.g[5]?`<div class="ghint">Wort: ${esc(q.g[5])}</div>`:''}<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span>${i+1}</span><div>${esc(o)}</div></button>`).join('')}</div>`;
  }else if(q.t==='odd'){
   q.o=shuf(q.g[0]);
