@@ -51,7 +51,7 @@ def build(src, dst):
             if not any(t['lvl'] == l for t in topics): problems.append(f'level {l}: no topics')
     if len({t['id'] for t in topics}) != len(topics): problems.append('duplicate topic ids')
     for t in topics:
-        if len(t['ex']) != 10: problems.append(f'{t["id"]} {t["title"]}: {len(t["ex"])} exercises, need 10')
+        if not 10 <= len(t['ex']) <= 30: problems.append(f'{t["id"]} {t["title"]}: {len(t["ex"])} exercises, need 10–30')
         if t['table'] and len({len(r) for r in t['table']}) != 1: problems.append(f'{t["id"]} {t["title"]}: table rows differ in length')
     if problems:
         sys.exit(f'{src}:\n  ' + '\n  '.join(problems))

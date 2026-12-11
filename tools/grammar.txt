@@ -192,6 +192,111 @@ Bei männlichen Personen und Tieren ist der Akkusativ gleich dem Genitiv: я в�
 - {Ночью|Ночь,Ночи,В ночь} я сплю.	In der Nacht schlafe ich.	in der Nacht → ночью.
 - Какой сегодня {день|дня,дню,днём}?	Welcher Tag ist heute?	Nach какой → Nominativ.
 - Сегодня {четверг|четверга,четвергу,в четверг}.	Heute ist Donnerstag.	„Heute ist …“ → Nominativ.
+## Tageszeiten: утром, днём, вечером, ночью @A1-19
+Auf die Frage „Wann?“ (когда?) stehen die Tageszeiten im Instrumental – ganz ohne Präposition. Aus утро wird утром, aus вечер wird вечером. Ein в davor ist falsch: nicht „в утро“, sondern einfach утром.
+Die Form passt für einmalige und für regelmäßige Dinge: Утром я пью кофе = In der Früh (jeden Tag) trinke ich Kaffee. Mit сегодня, вчера, завтра wird es ein bestimmter Tag: сегодня утром = heute in der Früh, вчера вечером = gestern am Abend.
+Merkhilfe: Die Endung -ом / -ём kennst du vom Instrumental (с братом). день wird zu днём – das е fällt weg, und ё ist betont. ночь ist weiblich auf -ь und bekommt -ью: ночью.
+Für A1 reichen diese vier Wörter. днём heißt „tagsüber“ oder „zu Mittag, am Nachmittag“ – also die helle Zeit zwischen Früh und Abend.
+| Tageszeit | Wann? | Deutsch |
+| утро | утром | in der Früh, morgens |
+| день | днём | tagsüber, zu Mittag |
+| вечер | вечером | am Abend, abends |
+| ночь | ночью | in der Nacht, nachts |
+| + сегодня | сегодня утром | heute in der Früh |
+| + вчера | вчера вечером | gestern am Abend |
+- {Утром|Утро,Утра,В утро} я пью кофе.	In der Früh trinke ich Kaffee.	когда? → Instrumental ohne в: утром.
+- {Днём|День,Дня,В день} мы работаем в офисе.	Tagsüber arbeiten wir im Büro.	день → днём (е fällt weg).
+- {Вечером|Вечер,Вечера,В вечер} он смотрит телевизор.	Am Abend schaut er fern.	вечер → вечером.
+- {Ночью|Ночь,Ночи,В ночь} я сплю.	In der Nacht schlafe ich.	ночь (weiblich auf -ь) → ночью.
+- Сегодня {утром|утро,утра,утре} было холодно.	Heute in der Früh war es kalt.	сегодня + утром.
+- Вчера {вечером|вечер,вечера,вечере} мы были в кино.	Gestern am Abend waren wir im Kino.	вчера + вечером.
+- Ты работаешь {днём|день,дня,дне}?	Arbeitest du tagsüber?	день → днём.
+- Кошка {ночью|ночь,ночи,ночей} не спит, а играет.	Die Katze schläft in der Nacht nicht, sondern spielt.	ночь → ночью.
+- Что ты делаешь {вечером|вечер,вечера,вечеру}?	Was machst du am Abend?	когда? → вечером.
+- Завтра {утром|утро,утра,утру} я еду в Вену.	Morgen in der Früh fahre ich nach Wien.	завтра + утром.
+## Wochentage: в + Akkusativ @A1-20
+„Am Montag, am Mittwoch …“ – also an einem bestimmten Tag – heißt в + Akkusativ. Gefragt wird когда? (wann?).
+Männliche Tage (понедельник, вторник, четверг) und das sächliche воскресенье bleiben im Akkusativ gleich. Die weiblichen Tage auf -а – среда, пятница, суббота – ändern -а zu -у: в среду, в пятницу, в субботу.
+Vor вторник sagt man во statt в, weil „в вт-“ schwer auszusprechen ist: во вторник.
+Wochentage schreibt man klein. Merkhilfe: вторник kommt von второй (der zweite), четверг von четыре (vier), пятница von пять (fünf).
+| Wochentag | Geschlecht | am … |
+| понедельник | männlich | в понедельник |
+| вторник | männlich | во вторник |
+| среда | weiblich | в среду |
+| четверг | männlich | в четверг |
+| пятница | weiblich | в пятницу |
+| суббота | weiblich | в субботу |
+| воскресенье | sächlich | в воскресенье |
+- В {понедельник|понедельника,понедельнике,понедельнику} у меня урок русского языка.	Am Montag habe ich Russischunterricht.	männlich → bleibt gleich.
+- В {среду|среда,среде,среды} мы идём в кино.	Am Mittwoch gehen wir ins Kino.	среда → в среду (-а → -у).
+- В {субботу|суббота,субботе,субботы} Анна отдыхает дома.	Am Samstag ruht sich Anna zu Hause aus.	суббота → в субботу.
+- {Во|В,На,С} вторник я работаю дома.	Am Dienstag arbeite ich von zu Hause.	Vor вт- sagt man во.
+- В {четверг|четверга,четверге,четвергу} мы играем в теннис.	Am Donnerstag spielen wir Tennis.	männlich → bleibt gleich.
+- В {пятницу|пятница,пятнице,пятницы} я иду к врачу.	Am Freitag gehe ich zum Arzt.	пятница → в пятницу.
+- В {воскресенье|воскресенья,воскресенью,воскресеньем} магазины закрыты.	Am Sonntag sind die Geschäfte geschlossen.	sächlich → bleibt gleich.
+- Во {вторник|вторника,вторнике,вторнику} у Ма́кса день рождения.	Am Dienstag hat Max Geburtstag.	männlich → bleibt gleich: во вторник.
+- Давай встретимся в {субботу|суббота,субботе,субботой}!	Treffen wir uns am Samstag!	в + Akkusativ: -а → -у.
+- В {среду|среда,среде,средой} у нас нет уроков.	Am Mittwoch haben wir keinen Unterricht.	в среду.
+## Wochentag + Tageszeit @A1-21
+Beide Regeln lassen sich einfach kombinieren: zuerst der Tag mit в + Akkusativ, dann die Tageszeit im Instrumental ohne Präposition: в пятницу вечером = am Freitagabend.
+Die Reihenfolge ist fast immer: Tag – Tageszeit. Im Deutschen wird daraus oft ein Wort (Freitagabend, Sonntagnachmittag), im Russischen bleiben es zwei Wörter mit zwei verschiedenen Fällen.
+| Russisch | Deutsch |
+| в понедельник утром | am Montag in der Früh |
+| во вторник днём | am Dienstag tagsüber |
+| в среду вечером | am Mittwochabend |
+| в субботу ночью | am Samstag in der Nacht |
+- В пятницу {вечером|вечер,вечера,в вечер} мы идём в ресторан.	Am Freitagabend gehen wir ins Restaurant.	Tageszeit → Instrumental: вечером.
+- {Во|В,На,По} вторник утром я еду в Вену.	Am Dienstag in der Früh fahre ich nach Wien.	Vor вт- sagt man во.
+- В воскресенье {днём|день,дня,в день} они гуляют в парке.	Am Sonntagnachmittag gehen sie im Park spazieren.	день → днём.
+- В {субботу|суббота,субботе,субботы} утром я долго сплю.	Am Samstag in der Früh schlafe ich lange.	суббота → в субботу.
+- В понедельник {утром|утро,утра,в утро} у меня много работы.	Am Montag in der Früh habe ich viel Arbeit.	утро → утром.
+- В {среду|среда,среде,среды} вечером мы смотрим футбол.	Am Mittwochabend schauen wir Fußball.	среда → в среду.
+- В четверг {днём|день,дня,дне} я обедаю с мамой.	Am Donnerstag zu Mittag esse ich mit Mama.	день → днём.
+- В {пятницу|пятница,пятнице,пятницы} ночью шёл снег.	Am Freitag in der Nacht hat es geschneit.	пятница → в пятницу.
+- В субботу {вечером|вечер,вечеру,вечера} у нас гости.	Am Samstagabend haben wir Gäste.	вечер → вечером.
+- В {воскресенье|воскресенья,воскресенью,воскресеньем} утром мы завтракаем вместе.	Am Sonntag in der Früh frühstücken wir zusammen.	sächlich → bleibt gleich.
+## Monate: в + Präpositiv @A1-22
+„Im Jänner, im Mai …“ = в + Präpositiv. Gefragt wird когда? (wann?) oder в каком месяце? (in welchem Monat?).
+Alle Monate sind männlich und werden klein geschrieben. Die Endung ist -е: в марте, в августе. Monate auf -ь oder -й verlieren diesen Buchstaben, das -е tritt an seine Stelle: январь → в январе, май → в мае.
+Vor Monaten steht immer в, nie во (во gibt es nur vor вт-: во вторник).
+Die Monate von сентябрь bis февраль sind am Ende betont: в сентябре, в октябре, в ноябре, в декабре, в январе, в феврале.
+| Monat | im … | Monat | im … |
+| январь | в январе | июль | в июле |
+| февраль | в феврале | август | в августе |
+| март | в марте | сентябрь | в сентябре |
+| апрель | в апреле | октябрь | в октябре |
+| май | в мае | ноябрь | в ноябре |
+| июнь | в июне | декабрь | в декабре |
+- В {январе|январь,января,январю} в Австрии часто идёт снег.	Im Jänner schneit es in Österreich oft.	январь → в январе (-ь fällt weg).
+- Мой день рождения в {мае|май,мая,маю}.	Mein Geburtstag ist im Mai.	май → в мае (-й fällt weg).
+- В {августе|август,августа,августу} мы едем на море.	Im August fahren wir ans Meer.	август → в августе.
+- В {декабре|декабрь,декабря,декабрю} мы покупаем ёлку.	Im Dezember kaufen wir einen Christbaum.	декабрь → в декабре.
+- В {марте|март,марта,марту} начинается весна.	Im März beginnt der Frühling.	март → в марте.
+- В {июле|июль,июля,июлю} очень жарко.	Im Juli ist es sehr heiß.	июль → в июле.
+- В {сентябре|сентябрь,сентября,сентябрю} дети идут в школу.	Im September gehen die Kinder in die Schule.	сентябрь → в сентябре.
+- В {феврале|февраль,февраля,февралю} мы катаемся на лыжах.	Im Februar fahren wir Ski.	февраль → в феврале.
+- Мы поженились в {июне|июнь,июня,июню}.	Wir haben im Juni geheiratet.	июнь → в июне.
+- {В|Во,На,С} октябре часто идёт дождь.	Im Oktober regnet es oft.	Vor Monaten immer в.
+## Jahreszeiten: зимой, весной, летом, осенью @A1-23
+Genau wie die Tageszeiten stehen die Jahreszeiten auf die Frage „Wann?“ im Instrumental – ohne в: зимой, весной, летом, осенью. Nicht „в зиме“!
+Die Endungen: зима → зимой und весна → весной (weiblich auf -а → -ой), лето → летом (sächlich → -ом), осень → осенью (weiblich auf -ь → -ью, wie ночью).
+Mit этот, прошлый oder следующий steht beides im Instrumental: этой зимой (diesen Winter), прошлым летом (letzten Sommer), следующей весной (nächsten Frühling).
+| Jahreszeit | Wann? | Deutsch |
+| зима | зимой | im Winter |
+| весна | весной | im Frühling |
+| лето | летом | im Sommer |
+| осень | осенью | im Herbst |
+| Tageszeiten | утром, днём, вечером, ночью | gleiche Regel |
+- {Зимой|Зима,Зимы,В зиме} здесь очень холодно.	Im Winter ist es hier sehr kalt.	когда? → Instrumental ohne в: зимой.
+- {Весной|Весна,Весны,В весне} светит солнце и цветут деревья.	Im Frühling scheint die Sonne und die Bäume blühen.	весна → весной.
+- {Летом|Лето,Лета,В лете} дети не ходят в школу.	Im Sommer gehen die Kinder nicht in die Schule.	лето → летом.
+- {Осенью|Осень,Осени,В осени} часто идёт дождь.	Im Herbst regnet es oft.	осень → осенью.
+- Мы ездим в го́ры {зимой|зима,зиму,зиме}.	Im Winter fahren wir in die Berge.	зима → зимой.
+- {Летом|Лето,Летой,Летам} мы отдыхаем на озере.	Im Sommer erholen wir uns am See.	лето ist sächlich → -ом (nicht -ой).
+- {Осенью|Осеньой,Осенем,Осень} в парке очень красиво.	Im Herbst ist es im Park sehr schön.	осень → осенью (wie ночью).
+- Этой {зимой|зима,зиму,зимы} я учу русский.	Diesen Winter lerne ich Russisch.	этой зимой: beides Instrumental.
+- Прошлым {летом|лето,лета,лете} мы были в Италии.	Letzten Sommer waren wir in Italien.	прошлым летом: beides Instrumental.
+- {Весной|Весна,В весну,Весне} у меня день рождения.	Im Frühling habe ich Geburtstag.	весна → весной.
 ## Verneinung: не und нет @A1-7
 не steht vor dem Wort, das verneint wird: Я не знаю. нет heißt „nein“ oder „es gibt nicht“ – danach steht der Genitiv.
 | Russisch | Deutsch |
@@ -485,6 +590,93 @@ Wochentage: в + Akkusativ (в понедельник). Monate: в + Präpositiv
 - {Зимой|Зима,Зиму,Зиме} здесь холодно.	Im Winter ist es hier kalt.	зима → зимой.
 - {Ночью|Ночь,Ночи,Ночей} я сплю.	In der Nacht schlafe ich.	ночь → ночью.
 - Я свободна в {субботу|суббота,субботе,субботы}.	Ich habe am Samstag Zeit.	в + Akkusativ.
+## Von … bis: с … до + Genitiv @A2-13
+Für einen Zeitraum „von … bis“ verwendet man с + Genitiv und до + Genitiv: с понедельника до пятницы. Beides geht auch allein: с понедельника = ab Montag (oder: seit Montag), до субботы = bis Samstag.
+Achtung: Hier steht с (nicht в!) und der Genitiv – nicht der Akkusativ wie bei „am Montag“ (в понедельник).
+Genitiv der Wochentage: Männliche Tage bekommen -а (понедельника, вторника, четверга), воскресенье wird zu воскресенья. Weibliche Tage ändern -а zu -ы (среды, пятницы, субботы).
+Vor вторник und среда sagt man со statt с, weil sonst zu viele Konsonanten zusammenkommen: со вторника, со среды.
+Später hörst du auch с … по + Akkusativ (с понедельника по пятницу) – das heißt „bis einschließlich“. Für den Anfang reicht с … до.
+| Wochentag | ab … | bis … |
+| понедельник | с понедельника | до понедельника |
+| вторник | со вторника | до вторника |
+| среда | со среды | до среды |
+| четверг | с четверга | до четверга |
+| пятница | с пятницы | до пятницы |
+| суббота | с субботы | до субботы |
+| воскресенье | с воскресенья | до воскресенья |
+- Мы работаем с {понедельника|понедельник,понедельнику,понедельником} до пятницы.	Wir arbeiten von Montag bis Freitag.	с + Genitiv: понедельник → понедельника.
+- С {понедельника|понедельник,понедельнике,понедельнику} я начинаю новую работу.	Ab Montag fange ich eine neue Arbeit an.	с + Genitiv: -а.
+- Со {вторника|вторник,вторнике,вторнику} до четверга я в Вене.	Von Dienstag bis Donnerstag bin ich in Wien.	со вторника (со vor вт-).
+- Курс идёт со {вторника|вторник,вторнику,вторником} до субботы.	Der Kurs geht von Dienstag bis Samstag.	с + Genitiv: вторник → вторника.
+- Со {среды|среду,среда,среде} у нас новое расписание.	Ab Mittwoch haben wir einen neuen Stundenplan.	со среды: -а → -ы.
+- Со {среды|среду,среда,средой} до пятницы будет дождь.	Von Mittwoch bis Freitag wird es regnen.	со + Genitiv: среды.
+- С {четверга|четверг,четвергу,четверге} до воскресенья я в отпуске.	Von Donnerstag bis Sonntag bin ich auf Urlaub.	с + Genitiv: четверг → четверга.
+- Магазин закрыт с {четверга|четверг,четвергом,четвергу}.	Das Geschäft ist ab Donnerstag geschlossen.	с + Genitiv: -а.
+- С {пятницы|пятницу,пятница,пятнице} до понедельника мы в горах.	Von Freitag bis Montag sind wir in den Bergen.	с + Genitiv: пятница → пятницы.
+- С {пятницы|пятницу,пятнице,пятницей} я не работаю.	Ab Freitag arbeite ich nicht.	с + Genitiv: -ы.
+- С {субботы|субботу,суббота,субботе} до вторника у нас гости.	Von Samstag bis Dienstag haben wir Gäste.	с + Genitiv: суббота → субботы.
+- Бабушка у нас с {субботы|субботу,субботе,субботой}.	Oma ist seit Samstag bei uns.	с + Genitiv = seit / ab.
+- С {воскресенья|воскресенье,воскресенью,воскресеньем} до среды я болела.	Von Sonntag bis Mittwoch war ich krank.	с + Genitiv: воскресенье → воскресенья.
+- С {воскресенья|воскресенье,воскресенью,воскресеньях} я пью только чай.	Ab Sonntag trinke ich nur noch Tee.	с + Genitiv: -я.
+- Я буду в Вене до {субботы|субботу,суббота,субботе}.	Ich bin bis Samstag in Wien.	до + Genitiv: суббота → субботы.
+- Подожди до {субботы|субботу,суббота,субботой}!	Warte bis Samstag!	до + Genitiv: -ы.
+- Музей открыт со вторника до {пятницы|пятницу,пятница,пятнице}.	Das Museum ist von Dienstag bis Freitag geöffnet.	до + Genitiv: пятница → пятницы.
+- До {пятницы|пятницу,пятница,пятницей} я должна написать письмо.	Bis Freitag muss ich einen Brief schreiben.	до + Genitiv: -ы.
+- До {понедельника|понедельник,понедельнику,понедельнике}!	Bis Montag!	до + Genitiv: понедельник → понедельника.
+- Он в отпуске до {понедельника|понедельник,понедельником,понедельнику}.	Er ist bis Montag auf Urlaub.	до + Genitiv: -а.
+- До {вторника|вторник,вторнику,вторнике} я дома.	Bis Dienstag bin ich zu Hause.	до + Genitiv: вторник → вторника.
+- С субботы до {вторника|вторник,вторником,вторнику} идёт снег.	Von Samstag bis Dienstag schneit es.	до + Genitiv: -а.
+- До {среды|среду,среда,среде} у меня много работы.	Bis Mittwoch habe ich viel Arbeit.	до + Genitiv: среда → среды.
+- С понедельника до {среды|среду,среда,средой} мы на море.	Von Montag bis Mittwoch sind wir am Meer.	до + Genitiv: -ы.
+- До {четверга|четверг,четвергу,четверге} я ещё в Москве.	Bis Donnerstag bin ich noch in Moskau.	до + Genitiv: четверг → четверга.
+- С воскресенья до {четверга|четверг,четвергом,четвергу} я работаю утром.	Von Sonntag bis Donnerstag arbeite ich in der Früh.	до + Genitiv: -а.
+- До {воскресенья|воскресенье,воскресенью,воскресеньем} погода будет хорошая.	Bis Sonntag wird das Wetter schön.	до + Genitiv: воскресенье → воскресенья.
+- С пятницы до {воскресенья|воскресенье,воскресенью,воскресеньях} я у бабушки.	Von Freitag bis Sonntag bin ich bei Oma.	до + Genitiv: -я.
+## Montags, dienstags: по + Dativ Plural @A2-14
+„Montags, dienstags …“ – also jede Woche am selben Tag – heißt по + Dativ Plural: по понедельникам.
+Die Endung ist fast immer -ам: по средам, по пятницам. Nur воскресенье bekommt -ям: по воскресеньям.
+Vergleiche: в понедельник = am Montag (an einem bestimmten Montag, einmal). по понедельникам = montags (jeden Montag, regelmäßig). Dasselbe bedeutet каждый понедельник (jeden Montag).
+| Wochentag | am … (einmal) | …s (regelmäßig) |
+| понедельник | в понедельник | по понедельникам |
+| вторник | во вторник | по вторникам |
+| среда | в среду | по средам |
+| четверг | в четверг | по четвергам |
+| пятница | в пятницу | по пятницам |
+| суббота | в субботу | по субботам |
+| воскресенье | в воскресенье | по воскресеньям |
+- По {понедельникам|понедельник,понедельнику,понедельниках} музей закрыт.	Montags ist das Museum geschlossen.	regelmäßig → по + Dativ Plural: -ам.
+- По {вторникам|вторник,вторнику,вторниках} я играю в теннис.	Dienstags spiele ich Tennis.	по + Dativ Plural: вторникам.
+- По {средам|среду,среде,средах} у нас онла́йн-урок.	Mittwochs haben wir Online-Unterricht.	среда → по средам.
+- По {четвергам|четверг,четвергу,четвергах} я хожу в бассейн.	Donnerstags gehe ich ins Hallenbad.	по + Dativ Plural: четвергам.
+- По {пятницам|пятницу,пятнице,пятницах} мы едим пиццу.	Freitags essen wir Pizza.	пятница → по пятницам.
+- По {субботам|субботу,субботе,субботах} рынок открыт до обеда.	Samstags hat der Markt bis Mittag offen.	суббота → по субботам.
+- По {воскресеньям|воскресенье,воскресенью,воскресеньях} мы обедаем у бабушки.	Sonntags essen wir bei Oma zu Mittag.	воскресенье → по воскресеньям (-ям).
+- Обычно я работаю {по|в,на,с} субботам.	Normalerweise arbeite ich samstags.	regelmäßig → по.
+- {В|По,На,С} эту пятницу у меня день рождения.	Diesen Freitag habe ich Geburtstag.	ein bestimmter Tag → в + Akkusativ.
+- Мы ходим в театр по {воскресеньям|воскресенье,воскресенья,воскресеньями}.	Sonntags gehen wir ins Theater.	по + Dativ Plural: -ям.
+## Wie lange? Akkusativ ohne Präposition @A2-15
+Auf die Frage „Wie lange?“ (как долго? / сколько времени?) steht die Zeitangabe im Akkusativ – ohne Präposition: весь день (den ganzen Tag), одну неделю (eine Woche lang).
+Bei männlichen und sächlichen Wörtern sieht der Akkusativ aus wie der Nominativ: весь день, весь вечер, один год, всё лето. Weibliche Wörter auf -а ändern -а zu -у: всю неделю, одну минуту, всю зиму. Weibliche auf -ь bleiben gleich: всю ночь.
+Der wichtigste Unterschied: Wann? → зимой (Instrumental). Wie lange? → всю зиму (Akkusativ). Зимой я работаю = Im Winter arbeite ich. Всю зиму я работала = Den ganzen Winter habe ich gearbeitet.
+Bei einer Dauer steht meist das unvollendete Verb: мы работали весь день.
+| Wort | Wie lange? | Deutsch |
+| день | весь день | den ganzen Tag |
+| вечер | весь вечер | den ganzen Abend |
+| год | один год | ein Jahr (lang) |
+| лето | всё лето | den ganzen Sommer |
+| неделя | всю неделю | die ganze Woche |
+| зима | всю зиму | den ganzen Winter |
+| ночь | всю ночь | die ganze Nacht |
+- Мы работали весь {день|дня,днём,дне}.	Wir haben den ganzen Tag gearbeitet.	wie lange? → Akkusativ: весь день.
+- Она жила в Москве одну {неделю|неделя,недели,неделей}.	Sie hat eine Woche in Moskau gelebt.	неделя → одну неделю (-а → -у).
+- Он жил в Вене один {год|года,году,годом}.	Er hat ein Jahr in Wien gelebt.	männlich → bleibt gleich.
+- Ребёнок плакал всю {ночь|ночи,ночью,ночей}.	Das Kind hat die ganze Nacht geweint.	ночь (weiblich auf -ь) bleibt gleich.
+- Мы были на море всё {лето|летом,лета,лете}.	Wir waren den ganzen Sommer am Meer.	wie lange? → всё лето (nicht летом!).
+- Я ждала тебя весь {вечер|вечером,вечера,вечеру}.	Ich habe den ganzen Abend auf dich gewartet.	wie lange? → весь вечер.
+- Подожди одну {минуту|минута,минуты,минутой}!	Warte eine Minute!	минута → одну минуту.
+- Всю {зиму|зима,зимой,зимы} шёл снег.	Den ganzen Winter hat es geschneit.	wie lange? → всю зиму (wann? wäre зимой).
+- {Всю|Вся,Всей,Весь} неделю я болела.	Die ganze Woche war ich krank.	неделя ist weiblich → всю.
+- {Зимой|Зима,Зиму,В зиме} я обычно катаюсь на лыжах.	Im Winter fahre ich normalerweise Ski.	Wann? (regelmäßig) → Instrumental: зимой.
 ## Unregelmäßige Verben @A2-10
 Einige sehr häufige Verben sind unregelmäßig: есть (essen), дать (geben), ехать (fahren), жить, мочь. Ihre Formen lernt man am besten auswendig.
 | Person | есть (essen) | дать | ехать |
