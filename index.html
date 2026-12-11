@@ -718,7 +718,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='34886995';
+const PV='f4b2edf3';
 const DV='c001fce1';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1945,10 +1945,11 @@ const HS=[ // id, picture, Russian, German, price, slot
 const HSD=['balalayka','bliny','lozhka','pryanik','sacher','schnitzel','glocke','ski','girlyanda','gitara','proigryvatel','myach']; // one sheet img/hs/dinge.webp, 4 × 3 (tools/cut_dinge.py)
 for(const h of HS){const k=HSD.indexOf(h[0]);h[1]=k<0?`<img src="img/hs/${h[0]}.webp" alt="">`:`<span class="hsp" style="background-position:${k%4/3*100}% ${(k/4|0)/2*100}%"></span>`}
 const hsI=id=>HS.find(h=>h[0]===id),hsW=()=>WS().wear||={};
+const HROWS=['','ushanka','shlyapa','kokoshnik','korona','alpenhut']; // rows of img/hen.webp, same order as hats in tools/cut.py
 function hen(){ // one picture per outfit, all in img/hen.webp (rows: hats, columns: glasses × neck × boots – tools/cut.py)
  const w=hsW();
- const row=['','ushanka','shlyapa','kokoshnik','korona','alpenhut'].indexOf(w.head||''),col=(w.eyes?6:0)+({sharf:2,dirndl:4}[w.neck]||0)+(w.feet?1:0);
- return `<span class="hen" role="img" aria-label="Henne"><i class="hsvg" style="background-position:${col/11*100}% ${Math.max(0,row)/5*100}%"></i></span>`;
+ const row=HROWS.indexOf(w.head||''),col=(w.eyes?6:0)+({sharf:2,dirndl:4}[w.neck]||0)+(w.feet?1:0);
+ return `<span class="hen" role="img" aria-label="Henne"><i class="hsvg" style="background-position:${col/11*100}% ${Math.max(0,row)/(HROWS.length-1)*100}%"></i></span>`;
 }
 function wDecor(){return (WS().own||[]).map(hsI).filter(h=>h&&h[5]==='decor'&&!(WS().hide||[]).includes(h[0])).map(h=>h[6].map(([x,y])=>`<span class="wdec" style="left:${x}%;top:${my(y)}%">${h[1]}</span>`).join('')).join('')}
 let hsMsg='';
