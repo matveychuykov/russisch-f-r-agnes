@@ -6,7 +6,6 @@
 //  - mode "word": explains a dictionary word (usage, similar words, examples, typical mistakes), optional follow-up question
 //  - mode "practice": new gap exercises for the rules the learner got wrong
 //  - mode "translate": translates a short Russian message (from another account) into German
-//  - GET /news: Russian headlines from the RSS feeds of DW and BBC News Russian, with German translations; cached 30 min, no login needed
 // Setup (Cloudflare dashboard): Workers & Pages → Create → Worker → paste this file → Deploy,
 // then Settings → Variables and Secrets → add a Secret named GEMINI_KEY with the Google AI Studio key.
 // Only logged-in users of the site (Supabase accounts) can use it, so the key cannot be used by strangers.
@@ -17,8 +16,7 @@ const SBK = 'sb_publishable_w2egZiwDuWc-GY_reKtEoQ_I2Ij-q1P';
 const MODELS = ['gemini-flash-latest', 'gemini-3.5-flash', 'gemini-flash-lite-latest', 'gemini-2.5-flash'];
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
 
-const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Authorization, Content-Type', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS' };
-const FEEDS = [['DW', 'https://rss.dw.com/rdf/rss-ru-all'], ['BBC', 'https://feeds.bbci.co.uk/russian/rss.xml']];
+const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Authorization, Content-Type', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
 const str = (x, n) => String(x ?? '').replace(/<[^>]+>/g, '').slice(0, n);
 
@@ -55,40 +53,9 @@ async function gemini(env, prompt, temperature, models = MODELS) {
   return json({ error: `Gemini gerade nicht erreichbar – bitte gleich nochmal (${last}).` }, 503);
 }
 
-// headlines for the TV in the „Welt“ room: one RSS fetch and one Gemini call per 30 minutes at most (Cloudflare cache)
-const unxml = t => t.replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); // entities first: descriptions carry escaped HTML
-async function news(env, ctx) {
-  const key = new Request('https://news.cache/v1'), hit = await caches.default.match(key);
-  if (hit) return hit;
-  const items = [];
-  for (const [src, url] of FEEDS) {
-    try {
-      const x = await (await fetch(url, { signal: AbortSignal.timeout(8000) })).text();
-      let n = 0;
-      for (const m of x.matchAll(/<item\b[\s\S]*?<\/item>/g)) {
-        const tag = t => unxml((m[0].match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`)) || [])[1] || '');
-        const title = tag('title'), link = tag('link');
-        if (title && /^https:\/\/(www\.)?(dw\.com|bbc\.com|bbc\.co\.uk)\//.test(link)) { items.push({ src, title: title.slice(0, 200), link, desc: tag('description').slice(0, 300) }); if (++n === 8) break; }
-      }
-    } catch { /* one feed down: the other one still shows */ }
-  }
-  if (!items.length) return json({ error: 'Gerade keine Nachrichten erreichbar.' }, 502);
-  if (env.GEMINI_KEY) {
-    const t = await gemini(env, `Übersetze diese russischen Schlagzeilen ins Deutsche (kurz, sachlich, österreichisches Deutsch ist gut), in derselben Reihenfolge.
-${items.map((x, i) => `${i + 1}. ${x.title}`).join('\n')}
-Antworte nur mit JSON: {"de": ["...", "..."]}`, 0.2, ['gemini-flash-lite-latest', 'gemini-flash-latest', 'gemini-2.5-flash']);
-    if (!(t instanceof Response) && Array.isArray(t.de)) items.forEach((x, i) => { x.de = str(t.de[i], 250); });
-  }
-  const res = json({ items, at: Date.now() });
-  res.headers.set('Cache-Control', 'max-age=1800');
-  ctx.waitUntil(caches.default.put(key, res.clone()));
-  return res;
-}
-
 export default {
-  async fetch(req, env, ctx) {
+  async fetch(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
-    if (req.method === 'GET' && new URL(req.url).pathname === '/news') return news(env, ctx);
     if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
     if (!env.GEMINI_KEY) return json({ error: 'GEMINI_KEY fehlt im Worker' }, 500);
 

@@ -718,7 +718,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='88a586e6';
+const PV='a0d70a64';
 const DV='29d5c231';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1978,24 +1978,19 @@ function roomSay(o){
  b.style.left=o.x+'%';b.style.top=(o.y-12)+'%';b.innerHTML=`${esc(o.ru)}<small>${esc(o.de)}</small>`;b.onclick=()=>say(o.ru,.8);r.appendChild(b);
  setTimeout(()=>{b.isConnected&&b.remove();$('#when')?.classList.remove('walk')},2600);
 }
-// TV: real Russian headlines (DW, BBC News Russian) through the worker's /news; tap → open the whole article in the browser
-let NEWS=null,newsI=0,newsAsk=false;
+// TV: news for learners on NewsLingo (newslingo.online/russian, articles by level) – opens in the browser, the site has no feed to show here
+const NEWSU='https://newslingo.online/russian';let newsAsk=false;
 function wTv(){
- if(NEWS===null&&KI){NEWS='…';fetch(KI+'news').then(r=>r.json()).then(x=>{NEWS=x.items?.length?x:{error:x.error||'—'};wView?.k==='tv'&&wTv()}).catch(()=>{NEWS={error:'offline'};wView?.k==='tv'&&wTv()})}
- const it=NEWS?.items?.[newsI%NEWS.items.length],n=NEWS?.items?.length||0;
- const scr=it?`<b lang="ru">Но́вости</b><span>${esc(it.src)} · ${newsI%n+1}/${n}</span>`:`<b lang="ru">Но́вости</b><span lang="ru">${NEWS?.error?'нет сигна́ла':'загру́зка …'}</span>`;
- wEl.innerHTML=`<div class="wtop"><button data-wback="room" lang="ru">‹ Ко́мната</button></div><div class="tvv"><img src="img/room/tv.webp" alt=""><button class="tvs" data-tvn="1" aria-label="Nächste Nachricht">${scr}</button></div>
-  ${it?`<div class="card tvc"><p class="tvh" lang="ru">${esc(it.title)} <button class="spk" data-s="${esc(it.title)}" aria-label="Anhören">${I.spk}</button></p>${it.de?DE(esc(it.de)):''}
-   <div class="tvbtn"><button data-tvn="-1" aria-label="Vorige">◀</button><button class="main" data-tvask>${R('Чита́ть статью́','Artikel lesen')}</button><button data-tvn="1" aria-label="Nächste">▶</button></div>
-   ${newsAsk?`<div class="tvq"><p>${R('Хоти́те прочита́ть всю статью́ в интерне́те?','Möchtest du den ganzen Artikel im Internet lesen?')}</p><div class="tvbtn"><button data-tvno>${R('Нет','Nein')}</button><button class="main" data-tvgo>${R('Да','Ja')}</button></div><p class="hint">${R('Статья́ откро́ется на сайте','Der Artikel öffnet sich auf der Seite von')} ${esc(it.src==='BBC'?'BBC News Русская служба':'DW')}.</p></div>`:''}</div>
-   <p class="hint" style="text-align:center">${R('Настоя́щие но́вости – э́то тру́дно. Нажми́ на 🇦🇹, что́бы уви́деть перево́д.','Echte Nachrichten sind schwer. Tipp auf 🇦🇹 für die Übersetzung.')}</p>`
-  :`<p class="hint" style="text-align:center">${NEWS?.error?R('Сейча́с но́вости не загружа́ются. Попро́буй по́зже.','Die Nachrichten laden gerade nicht. Versuch es später.'):R('Загружа́ю но́вости …','Nachrichten werden geladen …')}</p>`}`;
+ wEl.innerHTML=`<div class="wtop"><button data-wback="room" lang="ru">‹ Ко́мната</button></div><div class="tvv"><img src="img/room/tv.webp" alt=""><button class="tvs" data-tvask aria-label="Nachrichten öffnen"><b lang="ru">Но́вости</b><span>NewsLingo</span></button></div>
+  <div class="card tvc"><p class="tvh" lang="ru">Но́вости для тех, кто у́чит ру́сский</p>${DE('Nachrichten für Russischlernende')}
+   <p class="hint">${R('Ка́ждый день – но́вые статьи́ по у́ровням: A1–A2, B1–B2 и C1.','Jeden Tag neue Artikel nach Niveau: A1–A2, B1–B2 und C1.')}</p>
+   ${newsAsk?`<div class="tvq"><p>${R('Хоти́те прочита́ть но́вости в интерне́те?','Möchtest du die Nachrichten im Internet lesen?')}</p><div class="tvbtn"><button data-tvno>${R('Нет','Nein')}</button><button class="main" data-tvgo>${R('Да','Ja')}</button></div><p class="hint">${R('Откро́ется сайт','Es öffnet sich die Seite')} newslingo.online.</p></div>`
+   :`<div class="tvbtn"><button class="main" data-tvask>${R('Смотре́ть но́вости','Nachrichten ansehen')}</button></div>`}</div>`;
 }
 function tvClick(e){
- const n=e.target.closest('[data-tvn]');if(n){const k=NEWS?.items?.length;if(k)newsI=(newsI+ +n.dataset.tvn+k)%k;newsAsk=false;wTv();return true}
  if(e.target.closest('[data-tvask]')){newsAsk=true;wTv();return true}
  if(e.target.closest('[data-tvno]')){newsAsk=false;wTv();return true}
- if(e.target.closest('[data-tvgo]')){const it=NEWS.items[newsI%NEWS.items.length];newsAsk=false;wTv();window.open(it.link,'_blank','noopener');return true}
+ if(e.target.closest('[data-tvgo]')){newsAsk=false;wTv();window.open(NEWSU,'_blank','noopener');return true}
  return false;
 }
 function wHshop(){
