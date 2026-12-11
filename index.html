@@ -496,7 +496,7 @@ body.ownkb #kbt{display:none}
   <article class="card next" id="next"></article>
   <h2 class="sec" lang="ru">Все те́мы</h2>
   <div class="units" id="units"></div>
-  <p class="src sup">🐞 Fehler gefunden oder eine Idee? Schreib an <a href="mailto:matvey.chuykov@gmail.com?subject=Russisch%20ok">matvey.chuykov@gmail.com</a></p>
+  <p class="src sup">🐞 Fehler gefunden oder eine Idee? Schreib an <a href="mailto:chuma.gang2005@gmail.com?subject=Russisch%20ok">chuma.gang2005@gmail.com</a></p>
  </section>
  <section class="tab" id="t-gram" hidden>
   <header class="hd"><div><h1>Grammatik</h1><p id="gcount">Von A1 bis B2</p></div></header>
@@ -719,7 +719,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='de6311ac';
+const PV='150fdd30';
 const DV='ac0645cd';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1110,7 +1110,7 @@ function cardClick(e){
 }
 let selAv='',pendPic=''; // avatar picked in the dialog, not saved yet ('pic' = own photo)
 let accLast='';
-const SUP=`<p class="src sup">🐞 Fehler gefunden oder eine Idee? Schreib an <a href="mailto:matvey.chuykov@gmail.com?subject=Russisch%20ok">matvey.chuykov@gmail.com</a></p>`; // support address, also under the topics on „Lernen“
+const SUP=`<p class="src sup">🐞 Fehler gefunden oder eine Idee? Schreib an <a href="mailto:chuma.gang2005@gmail.com?subject=Russisch%20ok">chuma.gang2005@gmail.com</a></p>`; // support address, also under the topics on „Lernen“
 function renderAcc(){ // keeps what was typed across re-renders (the password only within the same view)
  const typed=['#accn','#acce','#accp'].map(id=>$(id)?.value),view=AU?accView==='reset'?'reset':'acc':accView,same=view===accLast;accLast=view;
  renderAcc0();renderMsg();
@@ -1235,7 +1235,7 @@ function renderWeek(){
 $('#wk').onclick=e=>{if(e.target.closest('[data-wk]')){wkOpen=!wkOpen;renderWeek()}};
 // ---- messages between accounts (Supabase table „messages“, see tools/messages.sql): to someone's e-mail, visible only to them ----
 // contacts: S.msgTo = [{e: e-mail, n: name}] (older versions kept plain e-mails)
-const SUPE='matvey.chuykov@gmail.com'; // „Support“: in everyone's chat list from the start (not in Matvey's own)
+const SUPE='chuma.gang2005@gmail.com'; // „Support“ account: in everyone's chat list from the start (not in its own)
 const msC=()=>{const l=(S.msgTo||[]).map(x=>typeof x==='string'?{e:x,n:x.split('@')[0]}:x).filter(c=>c.e.toLowerCase()!==SUPE);
  return AU?.email?.toLowerCase()===SUPE?l:[{e:SUPE,n:'Support'},...l]};
 let msTo='',msDraft={},msNamed=false,msNoted=false;
