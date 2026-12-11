@@ -74,7 +74,7 @@ u.unk{text-decoration:underline dotted color-mix(in srgb,var(--acc) 70%,transpar
 .room .when{font-size:clamp(28px,8vw,46px);transform:translate(-50%,-100%)}
 .rwin{position:absolute;inset:0;pointer-events:none;overflow:hidden}.rwin.night{background:rgb(16 24 72/.55)}.rwin.evening{background:rgb(255 120 60/.18)}.rwin.morning{background:rgb(255 190 110/.12)}.rwin.fog{backdrop-filter:blur(2px);background-color:rgb(255 255 255/.35)}
 .rwin i{position:absolute;top:-5%;font-style:normal;color:#fff;font-size:11px;animation:rfall 6s linear infinite;left:0}.rwin.rain i{font-size:9px}@keyframes rfall{to{transform:translateY(560px)}}
-.hlph{display:flex;align-items:center;gap:8px;margin-bottom:10px}.hlph .seg{flex:1;margin:0}.hlph .wbx{position:static}#hlp{width:min(94vw,460px);height:min(82vh,680px)}#hb{border:0;background:none;font-size:20px;cursor:pointer;padding:4px 6px;margin-right:2px}.de.trd{font-size:20px;line-height:1.35}.cnote{margin:6px 2px 2px;line-height:1.45}.rsay{transform:translate(-50%,-100%)!important;z-index:200}.room .hsay{z-index:200}
+.hlph{display:flex;align-items:center;gap:8px;margin-bottom:10px}.hlph .seg{flex:1;margin:0}.hlph .wbx{position:static}#hlp{width:min(94vw,460px);height:min(82vh,680px)}#hb{border:0;background:none;font-size:20px;cursor:pointer;padding:4px 6px;margin-right:2px}.de.trd{font-size:20px;line-height:1.35}.twl li{position:relative}.twl .twd .r{color:var(--mut)}.twok{color:#2f9e44;font-weight:800;margin-left:auto;padding-left:8px}.twend{font-size:18px;font-weight:700;margin:6px 0 2px}.cnote{margin:6px 2px 2px;line-height:1.45}.rsay{transform:translate(-50%,-100%)!important;z-index:200}.room .hsay{z-index:200}
 .tvv{position:relative;width:min(80vw,380px);margin:10px auto}.tvv img{width:100%;display:block}.tvs{position:absolute;left:31%;top:32.5%;width:50%;height:38%;border-radius:14%;background:#1d2a3a;color:#fff;display:grid;place-content:center;text-align:center;gap:4px;box-shadow:inset 0 0 18px rgb(120 200 255/.35);animation:tvf 2.5s ease-in-out infinite}.tvs b{font-size:clamp(14px,4.5vw,22px)}.tvs span{font-size:clamp(10px,3vw,14px);opacity:.8}@keyframes tvf{50%{box-shadow:inset 0 0 24px rgb(120 200 255/.55)}}
 .books{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}.book{display:grid;gap:4px;justify-items:start;text-align:left;border:0;border-radius:16px;padding:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 12%,var(--bg)),var(--bg));box-shadow:inset 6px 0 0 color-mix(in srgb,var(--acc) 55%,transparent),0 2px 8px rgb(0 0 0/.08);cursor:pointer;font:inherit;color:inherit}.book i{font-style:normal;width:100%;display:grid;place-items:center;height:96px}.book i img{max-width:100%;max-height:96px;object-fit:contain}.book b{font-size:17px}.book small{color:var(--mut)}
 .refs{position:sticky;top:0;z-index:2;background:var(--bg);padding:4px 0 10px}.refs input{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px 16px;border-radius:14px;border:1px solid var(--sep);background:var(--card);color:var(--ink)}
@@ -716,7 +716,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='47057539';
+const PV='d7afebe3';
 const DV='bfcd99d8';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -765,7 +765,7 @@ const fixS=()=>{if(!Array.isArray(S.fold))S.fold=[];for(const f of S.fold)if(!Ar
  for(const k in S.errw||{})if(S.errw[k].neu&&S.errw[k].n<=1){delete S.errw[k];if(!S.learn.includes(k))S.learn.push(k)}delete S.fck;delete S.fcn}if(!S.err)S.err={};if(!S.errw)S.errw={};if(!S.runs)S.runs={};if(!S.ach)S.ach=[];if(!S.st)S.st={};if(!S.cnt)S.cnt={};if(!S.world)S.world={c:0,at:'cafe',open:['cafe','markt'],sc:{},best:{}}; // „Welt“: coins, where the chicken stands, unlocked places, scenes done, mini game records
  if(!S.srs)S.srs={}; // spaced repetition: word key → [due day, step]
  if(!S.seen)S.seen={}; // seen: rule explanations already shown // saved = „Wichtig“, rnd = „Random“
- if(!Array.isArray(S.known))S.known=[];if(!Array.isArray(S.learn))S.learn=[];normLists();
+ if(!Array.isArray(S.known))S.known=[];if(!S.tw||typeof S.tw!=='object')S.tw={};if(!Array.isArray(S.learn))S.learn=[];normLists();
 };
 // word lists: Random and „Kann ich schon“ are always also in Allgemein; „Möchte ich lernen“ never is (and never in Kann/Random)
 function putWord(k,c,on){
@@ -1545,7 +1545,7 @@ $('#gvb').onclick=closeTopic;
 $('#gram').addEventListener('input',e=>{if(e.target.id!=='refq')return;refQ=e.target.value;$('#refl').innerHTML=refList()}); // only the list changes: the keyboard stays open
 $('#gram').onclick=e=>{const gm=e.target.closest('[data-gm]');if(gm){S.gmode=gm.dataset.gm;save();return renderGram()}const rh=e.target.closest('[data-ref]');if(rh){const i=+rh.dataset.ref;refOpen=refOpen===i?-1:i;if(refQ){refQ='';}return renderGram()}
  const rsc=e.target.closest('.rtc');if(rsc)return say(rsc.dataset.s,.8);
- const tp=e.target.closest('[data-top]');if(tp)return practiceTop(tp.dataset.top);const w=e.target.closest('[data-wa]');if(w){const [k,i]=w.dataset.wa.split(':');return k==='f'?openTopic('V-'+(+i+1)):practiceWA(k,+i,w)}const b=e.target.closest('[data-g]');if(b)openTopic(b.dataset.g)};
+ const tp=e.target.closest('[data-top]');if(tp)return topPreview(tp.dataset.top);const w=e.target.closest('[data-wa]');if(w){const [k,i]=w.dataset.wa.split(':');return k==='f'?openTopic('V-'+(+i+1)):practiceWA(k,+i,w)}const b=e.target.closest('[data-g]');if(b)openTopic(b.dataset.g)};
 // ---- „Nachschlagen“: grammar tables and lists for quick lookup (search ignores stress marks and ё) ----
 const RT=(rows,cap)=>`<div class="rtw"><table class="rt">${cap?`<caption>${cap}</caption>`:''}${rows.map((r,i)=>`<tr>${r.map((c,j)=>{const tg=i===0||j===0?'th':'td',cy=/[а-яё]/i.test(c);return `<${tg}${cy&&i>0?` class="rtc" data-s="${esc(c.replace(/\(.*?\)|\/.*$/g,'').trim())}"`:''}>${c}</${tg}>`}).join('')}</tr>`).join('')}</table></div>`;
 const REF=[
@@ -1587,8 +1587,8 @@ function topHTML(){
  if(!TOP||!TOP.words.length)return '<p class="empty">Wird geladen …</p>';
  const kn=new Set(S.known),unit=(name,sub,c,ic,rs)=>{const n=rs.filter(r=>S.done['t-'+r.k]).length;
   return `<section class="card unit" style="--c:${c}"><header class="uh"><span class="ic">${ic}</span><div><h2>${name}</h2><p>${sub}</p></div><span class="cnt">${n}/${rs.length}</span></header><div class="rows">${rs.map(r=>{const d=S.done['t-'+r.k],k=r.ws.filter(w=>kn.has(nk(w[0]))).length;
-   return `<button class="row ${d?'done':'cur'}" data-top="${r.k}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${esc(r.b)}</b><small>${errN('t-'+r.k)?`<span class="eb">${errN('t-'+r.k)} Fehler</span> · `:''}${d?stars(d)+' · ':''}${r.ws.length} Wörter${k?` · ${k} kann ich schon`:''}</small></div>${chev}</button>`}).join('')}</div></section>`};
- return `<p class="hint">Die 2000 häufigsten Wörter – Substantive, Verben, Adjektive und kleine Wörter gemischt. Jede Runde: 20 Wörter, die du noch nicht kannst.</p><div class="units">`
+   return `<button class="row ${d?'done':'cur'}" data-top="${r.k}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${esc(r.b)}</b><small>${errN('t-'+r.k)?`<span class="eb">${errN('t-'+r.k)} Fehler</span> · `:''}${d?'✓ fertig · ':''}${r.ws.filter(twL).length}/${r.ws.length} Wörter gelernt</small></div>${chev}</button>`}).join('')}</div></section>`};
+ return `<p class="hint">Die 2000 häufigsten Wörter – Substantive, Verben, Adjektive und kleine Wörter gemischt. Jede Runde: 10 neue Wörter. Eine Lektion ist fertig, wenn alle Wörter gelernt sind.</p><div class="units">`
   +unit('Nach Themen','Essen, Familie, Stadt, Zeit …','#d6336c','🗂',topCats())+unit('Nach Häufigkeit','die häufigsten zuerst','#1c7ed6','#',topRows())+homHTML()+'</div>';
 }
 // homonyms (HOM): same spelling, other meaning – vocabulary, so they sit here and not under Wortarten
@@ -1596,10 +1596,19 @@ function homHTML(){const n=HOM.filter((r,i)=>S.done['w-h-'+i]).length;
  return `<section class="card unit" style="--c:#0ca678"><header class="uh"><span class="ic">≈</span><div><h2>Gleiche Wörter</h2><p>Gleich geschrieben, anders gemeint: ключ, за́мок, мука́ …</p></div><span class="cnt">${n}/${HOM.length}</span></header><div class="rows">${HOM.map((r,i)=>{const d=S.done['w-h-'+i];
   return `<button class="row ${d?'done':'cur'}" data-wa="h:${i}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${esc(r.t)}</b><small>${d?stars(d):r.d}${errTag('w-h-'+i)}</small></div>${chev}</button>`}).join('')}</div></section>`;
 }
+// word progress (S.tw: word key → correct answers): learned after 2 correct answers, or marked „Kann ich schon“
+const twL=w=>(S.tw?.[nk(w[0])]||0)>=2||S.known.includes(nk(w[0]));
+const topById=k=>[...topRows(),...topCats()].find(x=>x.k===k);
+function topPreview(k){ // all words of the lesson first, with meanings – then the rounds
+ const r=topById(k);if(!r)return;
+ const n=r.ws.filter(twL).length,left=r.ws.length-n,btn=`<button class="gstart" data-tstart="${k}">${left?'Runde starten · 10 neue Wörter':'Alles gelernt – wiederholen'}</button>`;
+ gv.style.setProperty('--c','#d6336c');gv.hidden=false;document.body.style.overflow='hidden';gv.scrollTop=0;
+ gvc.innerHTML=`<h2 class="wbig gt">${esc(r.b)}</h2><p class="gp">${n} von ${r.ws.length} Wörtern gelernt${left?` – noch etwa ${Math.ceil(left/10)} Runden`:''}. Schau dir die Wörter zuerst an: jede Runde übt 10, die du noch nicht kannst. Ein Wort gilt als gelernt, wenn du es zweimal richtig hattest.</p>${btn}<ul class="list twl">${r.ws.map(w=>{const l=twL(w);return `<li class="${l?'twd':''}"><button class="spk" data-s="${esc(w[0].replace(/\u0301/g,''))}" aria-label="Anhören">${I.spk}</button><div class="wt"><span class="r">${esc(w[0])}</span><small>${esc(w[1])}</small></div>${l?'<span class="twok" aria-label="gelernt">✓</span>':''}</li>`}).join('')}</ul>${btn}`;
+}
 function practiceTop(k){
- const r=[...topRows(),...topCats()].find(x=>x.k===k);if(!r)return;
- const kn=new Set(S.known),pool=r.ws.map(([acc,de])=>[acc,tl(acc.replace(/\u0301/g,'')),de]),fresh=pool.filter(w=>!kn.has(nk(w[0]))); // words not yet in „Kann ich schon“ first
- start(-1,{id:'t-'+k,title:`Top 2000 · ${r.b}`,u:{name:r.b,c:'#d6336c',p:pool},items:[...shuf(fresh),...shuf(pool.filter(w=>kn.has(nk(w[0]))))].slice(0,QN),extra:[]});
+ const r=topById(k);if(!r)return;
+ const pool=r.ws.map(([acc,de])=>[acc,tl(acc.replace(/\u0301/g,'')),de]),fresh=pool.filter(w=>!twL(w));
+ start(-1,{id:'t-'+k,title:`Wortschatz · ${r.b}`,u:{name:r.b,c:'#d6336c',p:pool},items:shuf(fresh.length?fresh:pool).slice(0,10),extra:[]});
 }
 // ---- part-of-speech drills (drills-<k>.json, built by tools/build_dict.py from Tatoeba sentences) ----
 const WA=[['n','Substantive','Fälle in echten Sätzen','#e8743b','S'],['v','Verben','Konjugation in echten Sätzen – und Vorsilben: прийти, уйти, перейти …','#3a86f0','V'],['a','Adjektive','Endungen in echten Sätzen','#8a6fe8','A'],['p','Pronomen','Personal-, Possessiv-, Frage-, Relativpronomen …','#2f9e68','P'],['r','Präpositionen','Bilder: wo, wohin, woher – und was sie heißen','#e0a100','П'],['x','Adverbien und Bindewörter','Was heißt …? очень, уже, потому что, если, тоже …','#b97a45','W']];
@@ -1662,7 +1671,7 @@ async function practiceWA(k,i,btn){
  const ex=shuf(part.map(ds=>pick(ds))).slice(0,k==='n'?25:QN).map(d=>gramEx({ru:d[0],ok:d[1],wr:d[2],full:d[0].replace('_',d[1]),de:d[3],rule:d[4],hint:d[4].split(' →')[0]}));
  start(-1,{id,title,u:{name:title,c:m[3],p:[]},items:[],extra:ex});
 }
-gvc.onclick=e=>{const tr=e.target.closest('[data-gtr]'),b=tr||e.target.closest('[data-gp]');if(!b)return;const t=topicById(b.dataset.gp||b.dataset.gtr);
+gvc.onclick=e=>{const ts=e.target.closest('[data-tstart]');if(ts){gv.hidden=true;return practiceTop(ts.dataset.tstart)}const sp=e.target.closest('[data-s]');if(sp)return say(sp.dataset.s,.8);const tr=e.target.closest('[data-gtr]'),b=tr||e.target.closest('[data-gp]');if(!b)return;const t=topicById(b.dataset.gp||b.dataset.gtr);
  gv.hidden=true;
  if(tr)return start(-1,{id:'gt-'+t.id,src:'g-'+t.id,title:'Übersetzen · '+t.title,u:{name:t.title,c:tLvC(t),p:[]},items:[],extra:shuf(t.ex.map(trEx))});
  start(-1,{id:'g-'+t.id,title:t.title,u:{name:t.title,c:tLvC(t),p:t.ex.filter(x=>x.b).map(x=>[x.full])},items:[],extra:gramMix(t.ex)})}; // p: spare tiles for sentence building
@@ -2593,6 +2602,7 @@ function check(){
   given:q.t==='odd'?q.o[picked][0]:q.t==='type'||q.t==='gapt'?q.v:q.t==='build'?q.sel.map(t=>t.t).join(' '):q.t==='gap'?q.o[picked]:q.o[picked]?.[q.f],
   correct:q.t==='odd'?q.g[1]:q.t==='gap'?q.g[1]:q.t==='gapt'?q.ans:q.f===2?q.p[2]:q.p[0],full:q.p[0],de:q.p[2],rule:q.p[3]||q.g?.[4]||''};
  if(ok){if(q.src)clearErr(q)}else recordErr(q,q.src||lesson.src||lesson.id);
+ if(ok&&lesson.id.startsWith('t-')&&q.p){const k=nk(q.p[0]);S.tw[k]=(S.tw[k]||0)+1}
  if(ok)good++;else{hp--;hpEl.textContent=hp;Q.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,src:q.src,form:q.form,tr:q.tr})} // wrong ones come back at the end
  ft.className=ok?'ok':'bad';
  fb.innerHTML=`<b>${typo?'Fast! Kleiner Tippfehler.':ok?pick(['Richtig!','Passt!','Super!','Genau!','Molodez!']):'Nicht ganz.'}</b><div class="sol"><strong>${q.p[0]}</strong> – ${q.p[2]}</div>${q.p[3]?`<p class="note">${q.p[3]}</p>`:''}${rxHtml(q,ok)}${mnote(q.p[0])}${!ok&&q.tr?`<p class="note">Deine Antwort: ${esc(q.v)}</p><button class="aiwhy" data-mine>✓ Meine Antwort stimmt auch</button>`:''}${!ok&&KI?'<button class="aiwhy" data-aiwhy>🤖 Warum ist das falsch?</button><div class="aiw" id="aiw"></div>':''}`;
@@ -2608,10 +2618,11 @@ function finish(w){
  state='end';win=w;delete S.runs[lesson.id];save();pb.style.width='100%';ft.className='';fb.innerHTML='';go.disabled=false;
  if(w){
   const stars=hp>=5?3:hp>=3?2:1,gain=10+good*2,t=ymd(new Date());
-  S.done[lesson.id]=Math.max(S.done[lesson.id]||0,stars);S.xp+=gain;stAdd(2,1);stAdd(3,gain);if(lesson.id.startsWith('err-'))S.cnt.ef=cnt('ef')+1;
+  const tr_=lesson.id.startsWith('t-')&&topById(lesson.id.slice(2)),tLeft=tr_?tr_.ws.filter(w=>!twL(w)).length:0;
+  if(!tLeft)S.done[lesson.id]=Math.max(S.done[lesson.id]||0,stars); // Wortschatz: done only when every word is learnedS.xp+=gain;stAdd(2,1);stAdd(3,gain);if(lesson.id.startsWith('err-'))S.cnt.ef=cnt('ef')+1;
   if(S.last!==t){S.streak=streakNow()+1;S.last=t}
   save();
-  ex.innerHTML=`<div class="end"><img class="huhn" src="img/ui/win.webp" alt="Die Henne jubelt" width="200" height="200"><h2>Geschafft!</h2><p>${title(lesson)}</p><div class="bigstars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div><div class="nums"><div><b>+${gain}</b>XP</div><div><b>${S.streak}</b>Tage Serie</div>${noHp()?`<div><b>${Math.max(0,5-hp)}</b>Fehler</div>`:`<div><b>${hp}</b>Herzen übrig</div>`}</div></div>`;
+  ex.innerHTML=`<div class="end"><img class="huhn" src="img/ui/win.webp" alt="Die Henne jubelt" width="200" height="200"><h2>Geschafft!</h2><p>${title(lesson)}</p>${tr_?`<p class="twend">${tr_.ws.length-tLeft} von ${tr_.ws.length} Wörtern gelernt</p>${tLeft?`<p class="hint">Noch ${tLeft} Wörter – die Lektion ist erst danach fertig.</p><button class="gstart" data-tnext="${lesson.id.slice(2)}">Nächste Runde · 10 Wörter</button>`:'<p class="hint">Lektion fertig!</p>'}`:`<div class="bigstars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>`}<div class="nums"><div><b>+${gain}</b>XP</div><div><b>${S.streak}</b>Tage Serie</div>${noHp()?`<div><b>${Math.max(0,5-hp)}</b>Fehler</div>`:`<div><b>${hp}</b>Herzen übrig</div>`}</div></div>`;
   go.textContent=gi0>=0&&gi0+1<L.length?'Nächste Lektion':'Fertig';
   if(!noHp())showAd('ads/win1.webp');
  }else{
@@ -2626,6 +2637,7 @@ go.onclick=()=>{
  if(state==='end'){if(!win)return start(gi0,gi0<0?lesson:null);if(gi0>=0&&gi0+1<L.length&&open(gi0+1)){renderHome();return start(gi0+1)}close()}
 };
 $('#x').onclick=close;
+ex.addEventListener('click',e=>{const t=e.target.closest('[data-tnext]');if(t&&state==='end')practiceTop(t.dataset.tnext)});
 fb.addEventListener('click',e=>{const b=e.target.closest('[data-aiwhy]');if(b)aiWhy(b);
  const m=e.target.closest('[data-mine]');if(m&&state==='next'){const q=Q[qi];Q.pop();hp++;good++;hpEl.textContent=hp;clearErr({...q,src:q.src||lesson.src||lesson.id});ft.className='ok';m.outerHTML='<p class="note">Gezählt als richtig. Russisch erlaubt oft mehrere Lösungen.</p>';go.textContent='Weiter'}}); // a free translation can be right in another way
 // ---- help during an exercise: dictionary and grammar tables ----
