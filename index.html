@@ -506,6 +506,13 @@ button:active:not(:disabled){transform:scale(.95);filter:brightness(1.06)}
 /* typography: no lone last words, even spacing around "Regeln dazu" */
 p,small,h1,h2,h3{text-wrap:pretty}#gcount{text-wrap:balance}
 .ilist{margin-bottom:30px}.ilist+.k{margin-bottom:12px}
+.fcb.kz .yes{font-size:16px;padding:0 6px;white-space:nowrap}
+.sva{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:3px;font-size:clamp(32px,9vw,44px);font-weight:800;margin:28px 0 12px}
+.sv{color:var(--ink);font-size:inherit;font-weight:800;border:2px solid var(--sep);background:var(--bg);border-radius:12px;min-width:44px;min-height:58px;padding:0 6px}
+.sv.sel{border-color:var(--lc);background:color-mix(in srgb,var(--lc) 14%,var(--bg))}
+.sv.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--bg))}
+.sv.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.kzq{color:var(--lc)}
 </style>
 </head>
 <body>
@@ -516,6 +523,7 @@ p,small,h1,h2,h3{text-wrap:pretty}#gcount{text-wrap:balance}
   </header>
   <section class="card wk" id="wk"></section><section class="card ach" id="ach"></section><article class="card pod rev" id="rev" hidden></article><div class="toast" id="toast" role="status"></div>
   <article class="card pod" id="pod"></article>
+  <article class="card pod" id="kurz"><div class="podh"><span>⚡ Kurz üben</span><small>1–2 Minuten</small></div><div class="fcb kz"><button class="yes" data-kz="acc">Betonung</button><button class="yes" data-kz="tab">Tabelle</button><button class="yes" data-kz="blitz">⏱ Blitz</button></div></article>
   <article class="card next" id="next"></article>
   <h2 class="sec">Alle Themen</h2>
   <div class="units" id="units"></div>
@@ -1885,6 +1893,47 @@ async function practiceSaved(btn){
  const cat=S.scat||'saved',lab=(WLs().find(x=>x[0]===cat)||['','Gemerkt'])[1];
  start(-1,{id:'saved-'+cat,title:lab+' · üben',u:{name:'Gemerkt',c:'#f0625a',p:[...items,...pad]},items:[],lead:shuf(items.map(p=>({t:'ru2de',p}))),extra:rest}); // meaning first, then the rest mixed
 }
+// ---- Kurz üben: Betonung, Tabelle, Blitz (60 s); words from her lists plus the 1500 most frequent ----
+const kzPool=()=>shuf([...new Set([...rvPool().map(k=>D[DK.get(k)-1]),...D.slice(0,1500)])].filter(w=>w&&!/[\s-]/.test(w.bare)));
+const accOk=w=>!/ё/i.test(w.bare)&&(w.acc.match(/́/g)||[]).length===1&&/[аеиоуыэюя]/i.test(w.acc[w.acc.indexOf('́')-1])&&(w.bare.match(/[аеиоуыэюя]/gi)||[]).length>1;
+const kzAcc=w=>({t:'acc',p:[w.acc,w.tr,w.de]});
+const KZG={m:'мой',f:'моя́',n:'моё'},KZA={vi:'unvollendet',vp:'vollendet'};
+// gap questions; g[6] = the word itself, so a mistake marks it (not мой or „vollendet“) in the dictionary
+const kzGen=w=>({t:'gap',g:[`_ ${w.acc}`,KZG[w.p],Object.values(KZG).filter(x=>x!==KZG[w.p]),w.de,'Geschlecht der Nomen',,w.acc],p:[KZG[w.p]+' '+w.acc,'',w.de,'Geschlecht: '+POSL[w.p].split(', ')[1]]});
+const kzAsp=w=>({t:'gap',g:[`${w.acc} ist _`,KZA[w.p],[KZA[w.p==='vi'?'vp':'vi']],w.de,'Verbalaspekt',,w.acc],p:[w.acc,'',w.de,'Verbalaspekt: '+KZA[w.p]]});
+// one table = one word's forms; each cell is a question that shows the table filled up to that cell (g[6] = {h: head, r: rows})
+function tabQs(w,f){
+ const one=x=>x&&x!=='-'?stress(x.split(',')[0].trim()):'',P=['я','ты','он / она','мы','вы','они'],H=['он','она','оно','они'];
+ let head,rows,cols; // rows: [label, question prompt]; cols: forms per column
+ if(f?.t==='n'&&f.sg&&f.pl){head=['','Singular','Plural'];rows=CASE.map(c=>[c[0],c[1]]);cols=[f.sg,f.pl]}
+ else if(f?.t==='v'&&f.pres&&f.past){head=['',w.p==='vp'?'Zukunft':'Präsens'];rows=[...P.map(x=>[x,x.split(' ')[0]]),...H.map(x=>[x+' (вчера́)','вчера́ '+x])];cols=[[...f.pres,...f.past]]}
+ else return [];
+ cols=cols.map(c=>c.map(one));
+ const cells=cols.flatMap((c,ci)=>c.map((x,ri)=>({ci,ri,x}))).filter(c=>c.x&&(c.ci||c.ri||f.t!=='n')); // the noun's Nominativ Singular is the given word
+ return cells.map((c,k)=>{
+  const later=new Set(cells.slice(k+1).map(d=>d.ci+'|'+d.ri)),col=cols[c.ci],r=rows.map((row,ri)=>[row[0],...cols.map((cc,ci)=>ci===c.ci&&ri===c.ri?'?':later.has(ci+'|'+ri)?'…':cc[ri]||'–')]);
+  const what=`${rows[c.ri][0]}${head.length>2?' '+head[c.ci+1]:''}`,end=stemLen({ok:c.x,wr:col.filter(x=>x&&x!==c.x)});
+  return {t:'gapt',g:[rows[c.ri][1]+' _',c.x,[],`${w.acc} – ${what}`,what,w.acc,{h:head,r}],p:[c.x,'',`${w.acc} – ${what}`,what],end};
+ });
+}
+const kzTbl=t=>tbl(t.h,t.r.map(r=>r.map(c=>c==='?'?'<b class="kzq">?</b>':esc(c))));
+async function kurz(k,btn){
+ if(!D?.length){loadDict();return toast('Das Wörterbuch lädt noch …')}
+ const pool=kzPool(),u={name:'Kurz üben',c:'#7950f2',p:[]},id='kurz-'+k;let c;
+ if(k==='acc')c={title:'Betonung',extra:pool.filter(accOk).slice(0,QN).map(kzAcc)};
+ else if(k==='blitz'){const g=pool.filter(w=>KZG[w.p]).slice(0,20).map(kzGen),a=pool.filter(w=>KZA[w.p]).slice(0,20).map(kzAsp),s=pool.filter(accOk).slice(0,20).map(kzAcc);
+  c={title:'Blitz · 60 Sekunden',extra:[...g,...a,...s],end:Date.now()+6e4}}
+ else{btn.disabled=true;const qs=[],ws=[];
+  for(const w of pool.filter(w=>/^(m|f|n|vi|vp)$/.test(w.p))){ // two tables ≈ one round of 20
+   if(qs.length>=QN||ws.length>=12)break;ws.push(w);
+   const f=await chunk(Math.floor((w.r-1)/500)).then(c=>c[(w.r-1)%500]).catch(()=>null),t=tabQs(w,f);if(t.length)qs.push(...t)}
+  btn.disabled=false;if(!qs.length)return toast('Tabellen laden gerade nicht – bitte später nochmal.');
+  c={title:'Tabelle',lead:qs}}
+ delete S.runs[id]; // always new words, never resume an old round
+ start(-1,{id,u,items:[],...c});
+ if(c.end){const t=setInterval(()=>{if(lesson.id!==id||ov.hidden||state==='end')return clearInterval(t);pb.style.width=Math.max(0,(lesson.end-Date.now())/600)+'%';if(Date.now()>lesson.end&&state==='ask')finish(true)},250)}
+}
+$('#kurz').onclick=e=>{const b=e.target.closest('[data-kz]');if(b)kurz(b.dataset.kz,b)};
 // „Möchte ich lernen“ trains with cards instead of the normal training: look at the word, flip, then ✓ (knew it → Kann ich schon) or ✕ (stays, goes to the back)
 let lFlip=false,lSess=null; // lSess: {n: cards in this round, i: answered, ok: knew}
 function learnCard(w){
@@ -2658,7 +2707,7 @@ function opts(p,f){
 }
 function show(){
  const q=Q[qi];picked=null;state='ask';keepRun();
- pb.style.width=(lesson.more?Math.min(good/QN,1):qi/Q.length)*100+'%';hpEl.textContent=hp;ov.classList.toggle('nohp',noHp());
+ pb.style.width=(lesson.end?Math.max(0,(lesson.end-Date.now())/6e4):lesson.more?Math.min(good/QN,1):qi/Q.length)*100+'%';hpEl.textContent=hp;ov.classList.toggle('nohp',noHp());
  ft.className='';fb.innerHTML='';go.textContent='Prüfen';go.disabled=true;
  let h='';
  if(q.t==='intro'){
@@ -2676,10 +2725,12 @@ function show(){
  }else if(q.t==='gapt'){
   // type the missing word, or only its ending (q.end = length of the shared stem)
   q.v='';const st=q.end?q.g[1].slice(0,q.end):'';q.ans=q.g[1].slice(q.end||0);
-  h=`<p class="k">${q.pic?'Schreib die Präposition':q.end?'Ergänze die Endung':'Schreib das fehlende Wort'}</p>${q.pic?`<div class="pic">${q.pic}</div>`:''}<div class="gs">${esc(q.g[0]).replace('_',`${esc(st)}<span class="blank${q.end?' e':''}">&nbsp;</span>`)}</div><div class="gde">${esc(q.g[3])}</div>${q.g[5]?`<div class="ghint">Wort: ${esc(q.g[5])}</div>`:''}${typeBox()}`;
+  h=`<p class="k">${q.pic?'Schreib die Präposition':q.end?'Ergänze die Endung':'Schreib das fehlende Wort'}</p>${q.g[6]?.h?kzTbl(q.g[6]):''}${q.pic?`<div class="pic">${q.pic}</div>`:''}<div class="gs">${esc(q.g[0]).replace('_',`${esc(st)}<span class="blank${q.end?' e':''}">&nbsp;</span>`)}</div><div class="gde">${esc(q.g[3])}</div>${q.g[5]?`<div class="ghint">Wort: ${esc(q.g[5])}</div>`:''}${typeBox()}`;
  }else if(q.t==='gap'){
   q.o=shuf([q.g[1],...q.g[2].filter(x=>!eqTok(n2(x),n2(q.g[1])))]); // no second right answer among the options
   h=`<p class="k">${q.form?'Welche Form passt?':'Ergänze den Satz'}</p><div class="gs">${esc(q.g[0]).replace('_','<span class="blank">&nbsp;</span>')}</div><div class="gde">${esc(q.g[3])}</div>${q.g[5]?`<div class="ghint">Wort: ${esc(q.g[5])}</div>`:''}<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span>${i+1}</span><div>${esc(o)}</div></button>`).join('')}</div>`;
+ }else if(q.t==='acc'){
+  h=`<p class="k">Wo liegt die Betonung?</p><div class="sva">${[...q.p[0].replace(/\u0301/g,'')].map((c,i)=>/[аеиоуыэюя]/i.test(c)?`<button class="sv" data-i="${i}">${c}</button>`:`<span>${c}</span>`).join('')}</div><div class="gde">${esc(q.p[2])}</div>`;
  }else if(q.t==='odd'){
   q.o=shuf(q.g[0]);
   h=`<p class="k">Was passt nicht dazu?</p><div class="odd">${q.o.map((o,i)=>`<button class="opt oddi" data-i="${i}"><i>${o[3]?`<img src="${o[3]}" alt="">`:o[1]}</i><div class="ow">${esc(o[0])}</div></button>`).join('')}</div>`;
@@ -2717,7 +2768,7 @@ ex.onclick=e=>{
  if(b.dataset.slow!==undefined){say(b.dataset.slow,.5);return}
  if(state!=='ask')return;
  const q=Q[qi];
- if(b.dataset.i!==undefined){ex.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));picked=+b.dataset.i;go.disabled=false}
+ if(b.dataset.i!==undefined){ex.querySelectorAll('.opt,.sv').forEach(x=>x.classList.toggle('sel',x===b));picked=+b.dataset.i;go.disabled=false}
  else if(b.dataset.b!==undefined){const t=q.bank[+b.dataset.b];if(t.used)return;t.used=true;q.sel.push(t);say(t.t);renderBuild()}
  else if(b.dataset.a!==undefined){q.sel.splice(+b.dataset.a,1)[0].used=false;renderBuild()}
  else if(b.dataset.k!==undefined)typeKey(b.dataset.k);
@@ -2768,7 +2819,7 @@ function rxHtml(q,ok){
 }
 // ---- mistakes: S.err[topic id] keeps the questions answered wrong, S.errw[word form] marks the word in the dictionary ----
 const errWord=q=>{if(q.t==='odd')return '';if(q.g&&/^[А-ЯЁ]/.test(q.g[1]||'')&&!q.g[0].trim().startsWith('_'))return ''; // names like Вене: no dictionary mark
- const n=nk(q.g?q.g[1]||'':q.p[0].trim().includes(' ')?'':q.p[0]).replace(/[^а-я-]/g,'');return n.length>1?n:''};
+ const n=nk(typeof q.g?.[6]==='string'?q.g[6]:q.g?q.g[1]||'':q.p[0].trim().includes(' ')?'':q.p[0]).replace(/[^а-я-]/g,'');return n.length>1?n:''};
 const qkey=q=>q.t+'|'+q.p[0];
 async function fxRanks(n){await fxLoad(n.codePointAt(0));return FXC[n.codePointAt(0)]?.get(n)||[]}
 function recordErr(q,id){
@@ -2818,12 +2869,13 @@ function check(){
  else if(q.t==='gapt'){ok=n2(q.v)===n2(q.ans)||!q.end&&eqTok(n2(q.v),n2(q.ans));if(!ok&&!q.end&&!q.pic&&n2(q.ans).length>4&&lev(n2(q.v),n2(q.ans))<=1)ok=typo=true;const bl=ex.querySelector('.blank');if(bl){bl.textContent=q.ans;bl.classList.add('fill')}} // endings count letter by letter: no typo tolerance
  else if(q.t==='odd'){ok=q.o[picked][0]===q.g[1];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');x.insertAdjacentHTML('beforeend',`<small>${esc(q.o[i][2])}</small>`);if(q.o[i][0]===q.g[1])x.classList.add('right');else if(i===picked)x.classList.add('wrong')})}
  else if(q.t==='build'){const a=n2(q.sel.map(t=>t.t).join(' '));ok=(q.alt||[q.p[0]]).some(x=>n2(x)===a)}
+ else if(q.t==='acc'){const r=q.p[0].indexOf('\u0301')-1;ok=picked===r;ex.querySelectorAll('.sv').forEach(x=>{x.classList.remove('sel');if(+x.dataset.i===r)x.classList.add('right');else if(+x.dataset.i===picked)x.classList.add('wrong')})}
  else if(q.t==='gap'){ok=q.o[picked]===q.g[1];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');if(q.o[i]===q.g[1])x.classList.add('right');else if(i===picked)x.classList.add('wrong')});const bl=ex.querySelector('.blank');if(bl){bl.textContent=q.g[1];bl.classList.add('fill')}}
  else{ok=q.o[picked][q.f]===q.p[q.f];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');if(q.o[i][q.f]===q.p[q.f])x.classList.add('right');else if(i===picked)x.classList.add('wrong')})}
  if(!ok)lastWrong={ // for „Warum?“ (AI explanation)
-  task:q.t==='odd'?'Welches Wort passt nicht: '+q.g[0].map(x=>x[0]).join(', '):q.t==='gap'||q.t==='gapt'?'Lücke füllen: '+q.g[0]:q.hear?'Diktat: gehört wurde '+q.p[0]:q.t==='type'||q.t==='build'?'Übersetze ins Russische: '+q.p[2]:q.t==='ru2de'?'Was bedeutet: '+q.p[0]:q.t==='hear'?'Hörverstehen, gehört: '+q.p[0]:'Wie sagt man auf Russisch: '+q.p[2],
-  given:q.t==='odd'?q.o[picked][0]:q.t==='type'||q.t==='gapt'?q.v:q.t==='build'?q.sel.map(t=>t.t).join(' '):q.t==='gap'?q.o[picked]:q.o[picked]?.[q.f],
-  correct:q.t==='odd'?q.g[1]:q.t==='gap'?q.g[1]:q.t==='gapt'?q.ans:q.f===2?q.p[2]:q.p[0],full:q.p[0],de:q.p[2],rule:q.p[3]||q.g?.[4]||''};
+  task:q.t==='acc'?'Wo liegt die Betonung: '+q.p[0].replace(/\u0301/g,''):q.t==='odd'?'Welches Wort passt nicht: '+q.g[0].map(x=>x[0]).join(', '):q.t==='gap'||q.t==='gapt'?'Lücke füllen: '+q.g[0]:q.hear?'Diktat: gehört wurde '+q.p[0]:q.t==='type'||q.t==='build'?'Übersetze ins Russische: '+q.p[2]:q.t==='ru2de'?'Was bedeutet: '+q.p[0]:q.t==='hear'?'Hörverstehen, gehört: '+q.p[0]:'Wie sagt man auf Russisch: '+q.p[2],
+  given:q.t==='acc'?(a=>a.slice(0,picked+1)+'\u0301'+a.slice(picked+1))(q.p[0].replace(/\u0301/g,'')):q.t==='odd'?q.o[picked][0]:q.t==='type'||q.t==='gapt'?q.v:q.t==='build'?q.sel.map(t=>t.t).join(' '):q.t==='gap'?q.o[picked]:q.o[picked]?.[q.f],
+  correct:q.t==='acc'?q.p[0]:q.t==='odd'?q.g[1]:q.t==='gap'?q.g[1]:q.t==='gapt'?q.ans:q.f===2?q.p[2]:q.p[0],full:q.p[0],de:q.p[2],rule:q.p[3]||q.g?.[4]||''};
  if(ok){if(q.src)clearErr(q)}else recordErr(q,q.src||lesson.src||lesson.id);
  if(ok&&lesson.more&&good+1===QN){S.done[lesson.id]=Math.max(S.done[lesson.id]||0,3);save();toast(`✓ ${QN} richtig – Lektion geschafft! Üb weiter, solange du willst.`)} // good is counted just below
  if(ok&&lesson.id.startsWith('t-')&&q.p){const k=nk(q.p[0]);S.tw[k]=(S.tw[k]||0)+1}
@@ -2841,12 +2893,12 @@ $('#adx').onclick=()=>{$('#ad').hidden=true};
 function finish(w){
  state='end';win=w;delete S.runs[lesson.id];save();pb.style.width='100%';ft.className='';fb.innerHTML='';go.disabled=false;
  if(w){
-  const stars=hp>=5?3:hp>=3?2:1,gain=10+good*2,t=ymd(new Date());
+  const stars=hp>=5?3:hp>=3?2:1,gain=10+good*2,t=ymd(new Date()),rec=lesson.end&&good>(S.blitz||0);if(rec)S.blitz=good;
   const tr_=lesson.id.startsWith('t-')&&topById(lesson.id.slice(2)),tLeft=tr_?tr_.ws.filter(w=>!twL(w)).length:0;
   if(!tLeft)S.done[lesson.id]=Math.max(S.done[lesson.id]||0,stars); // Wortschatz: done only when every word is learnedS.xp+=gain;stAdd(2,1);stAdd(3,gain);if(lesson.id.startsWith('err-'))S.cnt.ef=cnt('ef')+1;
   if(S.last!==t){S.streak=streakNow()+1;S.last=t}
   save();
-  ex.innerHTML=`<div class="end"><img class="huhn" src="img/ui/win.webp" alt="Die Henne jubelt" width="200" height="200"><h2>Geschafft!</h2><p>${title(lesson)}</p>${tr_?`<p class="twend">${tr_.ws.length-tLeft} von ${tr_.ws.length} Wörtern gelernt</p>${tLeft?`<p class="hint">Noch ${tLeft} Wörter – die Lektion ist erst danach fertig.</p><button class="gstart" data-tnext="${lesson.id.slice(2)}">Nächste Runde · 10 Wörter</button>`:'<p class="hint">Lektion fertig!</p>'}`:`<div class="bigstars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>`}<div class="nums"><div><b>+${gain}</b>XP</div><div><b>${S.streak}</b>Tage Serie</div>${noHp()?`<div><b>${Math.max(0,5-hp)}</b>Fehler</div>`:`<div><b>${hp}</b>Herzen übrig</div>`}</div></div>`;
+  ex.innerHTML=`<div class="end"><img class="huhn" src="img/ui/win.webp" alt="Die Henne jubelt" width="200" height="200"><h2>Geschafft!</h2><p>${title(lesson)}</p>${lesson.end?`<p class="twend">${good} richtig${rec?' – neuer Rekord!':` · Rekord: ${S.blitz}`}</p>`:''}${tr_?`<p class="twend">${tr_.ws.length-tLeft} von ${tr_.ws.length} Wörtern gelernt</p>${tLeft?`<p class="hint">Noch ${tLeft} Wörter – die Lektion ist erst danach fertig.</p><button class="gstart" data-tnext="${lesson.id.slice(2)}">Nächste Runde · 10 Wörter</button>`:'<p class="hint">Lektion fertig!</p>'}`:`<div class="bigstars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>`}<div class="nums"><div><b>+${gain}</b>XP</div><div><b>${S.streak}</b>Tage Serie</div>${noHp()?`<div><b>${Math.max(0,5-hp)}</b>Fehler</div>`:`<div><b>${hp}</b>Herzen übrig</div>`}</div></div>`;
   go.textContent=gi0>=0&&gi0+1<L.length?'Nächste Lektion':'Fertig';
   if(!noHp())showAd('ads/win1.webp');
  }else{
@@ -2857,7 +2909,7 @@ function finish(w){
 }
 go.onclick=()=>{
  if(state==='ask')return check();
- if(state==='next'){if(hp<=0&&!noHp())return finish(false);if(++qi>=Q.length){if(!lesson.more)return finish(true);Q.push(...lesson.more())}return show()} // more(): no rounds, practise until ✕
+ if(state==='next'){if(hp<=0&&!noHp())return finish(false);if(lesson.end&&Date.now()>lesson.end)return finish(true);if(++qi>=Q.length){if(!lesson.more)return finish(true);Q.push(...lesson.more())}return show()} // more(): no rounds, practise until ✕
  if(state==='end'){if(!win)return start(gi0,gi0<0?lesson:null);if(gi0>=0&&gi0+1<L.length&&open(gi0+1)){renderHome();return start(gi0+1)}close()}
 };
 $('#x').onclick=close;
