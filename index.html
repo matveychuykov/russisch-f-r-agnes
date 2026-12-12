@@ -56,7 +56,12 @@ small.de{display:block;font-size:11px;color:var(--mut);font-weight:500}.wpin sma
 u.unk{text-decoration:underline dotted color-mix(in srgb,var(--acc) 70%,transparent);text-underline-offset:4px}
 .msh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 10px 6px 18px}.msh b{flex:1;font-size:20px}.msh small{color:var(--mut)}
 .msrow{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;padding:10px 18px;cursor:pointer;border-top:1px solid var(--sep)}
-.msrow .msrt{flex:1;min-width:0}.frb{flex:none;border:1px solid var(--sep);background:var(--card);color:var(--ink);font:inherit;font-size:14px;padding:6px 10px;border-radius:999px;cursor:pointer}.frb.on{background:var(--ink);color:var(--bg)}
+.msrow .msrt{flex:1;min-width:0}
+.msav{position:relative}.msav[data-on]::after{content:'';position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#34c759;border:2px solid var(--bg);opacity:0;transition:opacity .3s}.msav[data-on].on::after{opacity:1}
+.msnm{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}.msnm small{font-size:12px;color:var(--mut,#888)}
+.e2f{padding:4px 18px 12px}.e2f .hint{margin:0 0 8px}.e2c{margin:0;padding:8px 18px;font-size:14px}.e2c b{letter-spacing:.06em}
+#accd button.danger{color:#d63a33}.aiwhy small{opacity:.7;font-weight:400}.rph{font-size:clamp(18px,5vw,30px);display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+#msgd.phone{border:10px solid #1c1c1e;border-radius:38px;box-shadow:0 20px 60px rgba(0,0,0,.35)}#msgd.phone.chat{width:min(94vw,400px);height:min(88dvh,760px);margin:auto;top:0;position:fixed;inset:0}.frb{flex:none;border:1px solid var(--sep);background:var(--card);color:var(--ink);font:inherit;font-size:14px;padding:6px 10px;border-radius:999px;cursor:pointer}.frb.on{background:var(--ink);color:var(--bg)}
 .msav{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 18%,var(--bg));font-weight:700}
 .msrt{flex:1;min-width:0;display:grid}.msrt small{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .msun{font-style:normal;background:var(--acc);color:#fff;border-radius:99px;min-width:22px;padding:2px 7px;text-align:center;font-size:13px;font-weight:700}
@@ -921,13 +926,13 @@ async function authCall(path,body,method='POST',tok){
 }
 async function signUp(name,email,pw){
  const j=await authCall('signup?redirect_to='+RED(),{email,password:pw,data:{name}});
- if(j?.access_token){setSession(j.access_token,j.refresh_token,j.expires_at);accMsg='';syncReady=false;pull(true,true)}
+ if(j?.access_token){setSession(j.access_token,j.refresh_token,j.expires_at);accMsg='';syncReady=false;pull(true,true);e2Unlock(pw).catch(()=>{})}
  else if(j){accMsg=j.identities&&!j.identities.length?'Diese E-Mail ist schon registriert – melde dich an.':`Fast geschafft! Wir haben dir eine E-Mail an ${email} geschickt. Tipp auf den Link darin, dann bist du angemeldet.`;if(j.identities&&!j.identities.length)accView='in'}
  renderAcc();
 }
 async function signIn(email,pw){
  const j=await authCall('token?grant_type=password',{email,password:pw});
- if(j?.access_token){setSession(j.access_token,j.refresh_token,j.expires_at);accMsg='';syncReady=false;pull(true,true)}
+ if(j?.access_token){setSession(j.access_token,j.refresh_token,j.expires_at);accMsg='';syncReady=false;pull(true,true);await e2Set(null);e2Unlock(pw).catch(()=>{})}
  renderAcc();
 }
 async function forgot(email){
@@ -1179,7 +1184,9 @@ function renderAcc0(){
   ${kbSet()}
   <hr><label for="accp">Passwort ändern</label>${pw('accp','Neues Passwort (mind. 6 Zeichen)','new-password')}
   <div class="btns"><button data-acc="setpw"${dis}>Passwort ändern</button></div>
-  <hr><div class="btns"><button data-acc="sync">Jetzt abgleichen</button><button data-acc="out">Abmelden</button></div><div class="btns"><button data-acc="close">Schließen</button></div>${SUP}`;return}
+  <hr><div class="btns"><button data-acc="sync">Jetzt abgleichen</button><button data-acc="out">Abmelden</button></div>
+  <hr><label>Meine Daten</label><div class="btns"><button data-acc="export"${dis}>Daten als JSON herunterladen</button></div><div class="btns"><button class="danger" data-acc="del"${dis}>Konto endgültig löschen</button></div>
+  <div class="btns"><button data-acc="close">Schließen</button></div>${SUP}`;return}
  const tabs=`<div class="tabs"><button data-acc="v-in" class="${accView==='in'?'on':''}">Anmelden</button><button data-acc="v-up" class="${accView==='up'?'on':''}">Registrieren</button></div>`;
  const intro=`<p class="note">Mit Konto ist dein Fortschritt auf allen Geräten gleich. Ohne Konto bleibt alles nur auf diesem Gerät.</p>`;
  b.innerHTML=accView==='up'?`${tabs}${intro}<label for="accn">Name</label><input id="accn" type="text" autocomplete="nickname" maxlength="30" placeholder="z. B. Agnes">
@@ -1220,10 +1227,32 @@ $('#accd').onclick=e=>{
   a==='in'?signIn(m,p):signUp(v('#accn'),m,p)}
  if(a==='prof'){const pic=selAv==='pic'?pendPic||S.pic:'';if(pic!==(S.pic||'')){S.pic=pic;save()} // photo travels with the progress row, not in the login token
   updUser({data:{name:v('#accn'),av:selAv==='pic'?AU.av||'':selAv}},'').then(j=>j&&$('#accd').close())}
- if(a==='setpw'){const p=$('#accp')?.value||'';if(p.length<6)return bad('Das Passwort braucht mindestens 6 Zeichen.');updUser({password:p},'Passwort geändert.')}
- if(a==='out'){AU=null;syncReady=false;dirty=false;keepAuth();accView='in';accMsg='Abgemeldet. Deine Daten bleiben auf diesem Gerät.';renderAcc()}
+ if(a==='setpw'){const p=$('#accp')?.value||'';if(p.length<6)return bad('Das Passwort braucht mindestens 6 Zeichen.');updUser({password:p},'Passwort geändert.').then(j=>j&&e2Rewrap(p))}
+ if(a==='out'){e2Set(null);RTW?.close();FR=[];MS=[];DEC={};AU=null;syncReady=false;dirty=false;keepAuth();accView='in';accMsg='Abgemeldet. Deine Daten bleiben auf diesem Gerät.';renderAcc()}
  if(a==='sync'){accMsg='';dirty?push():pull(false)}
+ if(a==='export')accExport();
+ if(a==='del')accDelete();
 };
+// ---- my data (DSGVO): everything the account holds as one JSON file; deleting removes it on the server (tools/chat2.sql: delete_me) ----
+async function accExport(){
+ accBusy=true;renderAcc();
+ try{const p=(await api('profiles?select=code,name,pub'))[0]||{};msAt=0;await msLoad(true);
+  const nm=id=>id===AU.uid?'ich':msNameOf(id),data={exportiert:new Date().toISOString(),
+   konto:{email:AU.email,name:AU.name||'',freundescode:frCode(p.code),oeffentlicher_schluessel:p.pub||null},
+   freunde:FR.map(f=>({name:f.name,status:{pending:f.mine?'Anfrage gesendet':'Anfrage erhalten',accepted:'befreundet',blocked:'blockiert'}[f.status]})),
+   nachrichten:MS.map(m=>({von:nm(m.from_id),an:nm(m.to_id),zeit:m.created_at,text:m.body,uebersetzung:m.de||null,gelesen:m.read_at})),
+   fortschritt:S};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='russisch-ok-daten.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);accMsg='Daten heruntergeladen.'}
+ catch(e){accMsg='Export hat nicht geklappt'+syncErr(e)+'.'}
+ accBusy=false;renderAcc();
+}
+async function accDelete(){
+ if(prompt(`Konto ${AU.email} endgültig löschen? Fortschritt (auch auf diesem Gerät), Freunde und Nachrichten sind dann weg – das lässt sich nicht rückgängig machen.\n\nZum Bestätigen LÖSCHEN eintippen:`)?.trim().toUpperCase()!=='LÖSCHEN')return;
+ accBusy=true;renderAcc();
+ try{await api('rpc/delete_me',{method:'POST',body:'{}'});await e2Set(null);RTW?.close();
+  for(const k of ['poyekhali','poyekhali-auth','poyekhali-msdraft','poyekhali-keys'])localStorage.removeItem(k);location.reload()}
+ catch(e){accBusy=false;accMsg='Löschen hat nicht geklappt'+syncErr(e)+' – bitte nochmal.';renderAcc()}
+}
 // ---- achievements („Erfolge“): checked after every save, each pays coins once ----
 const gDone=()=>Object.keys(S.done).filter(k=>k.startsWith('g-')).length,lDone=()=>L.filter(l=>S.done[l.id]).length,wc=()=>S.world,cnt=k=>S.cnt[k]||0;
 const ACH=[
@@ -1279,15 +1308,74 @@ function renderWeek(){
 $('#wk').onclick=e=>{if(e.target.closest('[data-wk]')){wkOpen=!wkOpen;renderWeek()}};
 // ---- messages between friends (Supabase, see tools/messages.sql and tools/friends.sql): friends are added by a 6-character code, never by e-mail ----
 // FR = my friends and requests from rpc my_friends: [{id, name, status: pending|accepted|blocked, mine: I asked / I blocked}]
-let FR=[],MYCODE='',msNoted=false;
+let FR=[],MYCODE='',msNoted=false,DEC={}; // DEC: decrypted messages by id
 const msC=()=>FR.filter(f=>f.status==='accepted').map(f=>({e:f.id,n:f.name||'?'})); // e = the friend's account id
 const frCode=c=>c?c.slice(0,3)+'-'+c.slice(3):'';
 async function frLoad(){try{FR=await api('rpc/my_friends')||[];if(!MYCODE)MYCODE=(await api('profiles?select=code'))[0]?.code||''}catch(e){if(e===404)msErr='In Supabase fehlt noch tools/friends.sql.'}}
 async function frDo(fn,body,ok){try{await api('rpc/'+fn,{method:'POST',body:JSON.stringify(body)});if(ok)toast(ok)}catch(e){toast(e===400?'Zu viele Versuche – bitte eine Minute warten.':'Das hat nicht geklappt.')}await frLoad();el0();renderMsg()}
 const el0=()=>{const el=$('#msg');if(el)el.dataset.chat=''}; // forces a full re-render
+// ---- end-to-end encryption (tools/chat2.sql): an ECDH P-256 key per account; every friend pair shares one AES-GCM key ----
+// The private key never leaves the browser in plain form: the account keeps it encrypted with the login password (PBKDF2), so the
+// same key opens the chats on every device after typing the password once. The database only ever sees ciphertext.
+const CS=crypto.subtle,te=t=>new TextEncoder().encode(t),b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const EC={name:'ECDH',namedCurve:'P-256'};
+let EK=null,EPUB='',EKEYS={}; // my private key, my public key (base64), pair keys by friend's public key
+const idb=(mode,f)=>new Promise((ok,no)=>{const r=indexedDB.open('poyekhali-e2e',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>no(r.error);
+ r.onsuccess=()=>{const t=r.result.transaction('k',mode),q=f(t.objectStore('k'));t.oncomplete=()=>{r.result.close();ok(q?.result)};t.onerror=()=>no(t.error)}});
+const e2Set=(priv,pub)=>{EK=priv;EPUB=pub;EKEYS={};return idb('readwrite',s=>priv?s.put({uid:AU.uid,priv,pub},'me'):s.delete('me')).catch(()=>{})};
+const e2Ready=(async()=>{try{const k=await idb('readonly',s=>s.get('me'));if(k&&AU&&k.uid===AU.uid){EK=k.priv;EPUB=k.pub}}catch(e){}})();
+const kek=async(pw,salt)=>CS.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},await CS.importKey('raw',te(pw),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+async function e2Wrap(pw){const s=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ return JSON.stringify({s:b64(s),iv:b64(iv),k:b64(await CS.encrypt({name:'AES-GCM',iv},await kek(pw,s),await CS.exportKey('pkcs8',EK)))})}
+async function e2Unlock(pw){ // after login, or when the chat asks for the password: open my key from the account, or make the first one
+ const p=(await api('profiles?select=pub,wkey'))[0]||{};let priv=null;
+ if(p.wkey&&p.pub)try{const w=JSON.parse(p.wkey);priv=await CS.importKey('pkcs8',await CS.decrypt({name:'AES-GCM',iv:unb64(w.iv)},await kek(pw,unb64(w.s)),unb64(w.k)),EC,true,['deriveKey'])}catch(e){} // password reset by e-mail: the old key is gone, a new one follows
+ if(priv)return e2Set(priv,p.pub);
+ const kp=await CS.generateKey(EC,true,['deriveKey']);await e2Set(kp.privateKey,b64(await CS.exportKey('raw',kp.publicKey)));
+ await api('profiles?id=eq.'+AU.uid,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({pub:EPUB,wkey:await e2Wrap(pw)})});
+ if(p.pub)toast('🔑 Neuer Chat-Schlüssel – ältere Nachrichten sind nicht mehr lesbar.');
+}
+const e2Rewrap=pw=>EK&&e2Wrap(pw).then(wkey=>api('profiles?id=eq.'+AU.uid,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({wkey})})).catch(()=>{}); // new password: same key, new lock
+const e2Pair=pub=>EKEYS[pub]||(EKEYS[pub]=CS.importKey('raw',unb64(pub),EC,false,[]).then(k=>CS.deriveKey({name:'ECDH',public:k},EK,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])));
+async function e2Enc(pub,o){const iv=crypto.getRandomValues(new Uint8Array(12)); // the sender's id is bound in, so a message cannot be passed off as coming from the other side
+ return {c:b64(await CS.encrypt({name:'AES-GCM',iv,additionalData:te(AU.uid)},await e2Pair(pub),te(JSON.stringify(o)))),iv:b64(iv)}}
+const e2Dec=async(pub,m)=>JSON.parse(new TextDecoder().decode(await CS.decrypt({name:'AES-GCM',iv:unb64(m.iv),additionalData:te(m.from_id)},await e2Pair(pub),unb64(m.c))));
+// safety code: the same 12 digits on both phones = nobody sits in between (compare in person or on the phone)
+const e2Code=async pub=>{const h=new Uint8Array(await CS.digest('SHA-256',te([EPUB,pub].sort().join(''))));return [0,1,2].map(i=>String(((h[i*3]<<16)|(h[i*3+1]<<8)|h[i*3+2])%10000).padStart(4,'0')).join(' ')};
+let SEEN={};try{SEEN=JSON.parse(localStorage.getItem('poyekhali-keys')||'{}')}catch(e){} // friend id → public key I saw last; a change gets a warning
+const seenSave=()=>{try{localStorage.setItem('poyekhali-keys',JSON.stringify(SEEN))}catch(e){}};
+const keyNew=f=>f?.pub&&SEEN[f.id]&&SEEN[f.id]!==f.pub;
+
+// ---- realtime (Supabase Realtime, private channel per friend pair, see can_chat in tools/chat2.sql): online, „schreibt …“, new message ----
+let RTW=null,RTref=0,RTtok='',RTon={},RTtyp={},RTjoin={};
+const rtTopic=id=>'realtime:c:'+[AU.uid,id].sort().join(':'),rtWho=t=>t.slice(11).split(':').find(x=>x!==AU?.uid);
+const rtSend=(topic,event,payload)=>{if(RTW?.readyState===1)RTW.send(JSON.stringify({topic,event,payload,ref:String(++RTref)}))};
+async function rtStart(){
+ if(RTW||!AU||document.visibilityState!=='visible')return;const t=await token().catch(()=>null);if(!t||RTW)return;RTtok=t;
+ const w=RTW=new WebSocket(SB.replace('https:','wss:')+'/realtime/v1/websocket?apikey='+SBK+'&vsn=1.0.0');
+ w.onopen=()=>{rtSync();w.hb=setInterval(async()=>{rtSend('phoenix','heartbeat',{});const t=await token().catch(()=>null);if(t&&t!==RTtok){RTtok=t;for(const tp in RTjoin)rtSend(tp,'access_token',{access_token:t})}},25000)};
+ w.onmessage=e=>{const m=JSON.parse(e.data),who=m.topic?.startsWith('realtime:c:')&&rtWho(m.topic),p=m.payload||{};if(!who)return;
+  if(m.event==='phx_reply'&&p.status==='ok'&&RTjoin[m.topic]===m.ref){RTjoin[m.topic]=true;rtSend(m.topic,'presence',{type:'presence',event:'track',payload:{}})}
+  else if(m.event==='presence_state'){RTon[who]=!!p[who];rtShow()}
+  else if(m.event==='presence_diff'){if(p.joins?.[who])RTon[who]=true;if(p.leaves?.[who])RTon[who]=false;rtShow()}
+  else if(m.event==='broadcast'&&p.event==='typing'){RTtyp[who]=Date.now();rtShow();setTimeout(rtShow,3100)}
+  else if(m.event==='broadcast'&&p.event==='msg')msLoad('poll')};
+ w.onclose=()=>{clearInterval(w.hb);if(RTW===w)RTW=null;RTjoin={};RTon={};rtShow();setTimeout(rtStart,5000)};
+}
+function rtSync(){ // a channel for every friend; joining is refused by the server for anyone else
+ for(const c of msC()){const tp=rtTopic(c.e);if(RTjoin[tp])continue;const ref=String(++RTref);RTjoin[tp]=ref;
+  if(RTW?.readyState===1)RTW.send(JSON.stringify({topic:tp,event:'phx_join',payload:{config:{broadcast:{self:false},presence:{key:AU.uid},private:true},access_token:RTtok},ref}))}
+}
+const rtCast=(id,event)=>RTjoin[rtTopic(id)]===true&&rtSend(rtTopic(id),'broadcast',{type:'broadcast',event,payload:{}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){rtStart();msSeen()}else RTW?.close()}); // hidden page = offline
+const rtState=id=>RTtyp[id]>Date.now()-3000?'schreibt …':RTon[id]?'online':'';
+function rtShow(){ // only the small online/typing marks, no re-render
+ document.querySelectorAll('[data-on]').forEach(x=>{x.classList.toggle('on',!!RTon[x.dataset.on])});
+ const sub=$('#mssub');if(sub&&msChat){const st=rtState(msChat);sub.textContent=st;sub.hidden=!st}
+}
 // chats: every message from or to me of the last MSDAYS days, grouped by the other person's e-mail
 const MSDAYS=3;
-let MS=[],msAt=0,msChat='',msErr='',msBusy=false,msTr={},msTap='',msGone=false,msDr={},msSig='',msTmp=[];
+let MS=[],msAt=0,msChat='',msErr='',msBusy=false,msTr={},msTap='',msDr={},msSig='',msTmp=[];
 try{msDr=JSON.parse(localStorage.getItem('poyekhali-msdraft')||'{}')}catch(x){}
 const msDrSave=()=>{try{localStorage.setItem('poyekhali-msdraft',JSON.stringify(msDr))}catch(x){}}; // drafts survive re-renders and reloads
 const msMine=m=>AU&&m.from_id===AU.uid,msWho=m=>msMine(m)?m.to_id:m.from_id;
@@ -1296,17 +1384,24 @@ async function msLoad(force){
  if(!AU||msBusy)return;if(!force&&Date.now()-msAt<60000)return;msAt=Date.now();const user=force===true;
  if(S.msgTo){delete S.msgTo;save()} // contacts used to be stored as e-mail addresses in the synced progress
  const since=new Date(Date.now()-MSDAYS*864e5).toISOString();
- if(!msGone){msGone=true;api('messages?created_at=lt.'+since,{method:'DELETE',headers:{Prefer:'return=minimal'}}).catch(()=>{})} // older ones are deleted (allowed by tools/messages-chat.sql)
  try{msErr='';await frLoad();MS=(await api(`messages?select=*&or=(to_id.eq.${AU.uid},from_id.eq.${AU.uid})&created_at=gte.${since}&order=created_at.asc&limit=300`)).filter(m=>msC().some(c=>c.e===msWho(m))); // only chats with friends (not blocked)
+  await e2Ready;for(const m of MS)if(m.c){if(DEC[m.id]){Object.assign(m,DEC[m.id]);continue}const f=FR.find(x=>x.id===msWho(m));
+   try{if(!EK||!f?.pub)throw 0;const o=await e2Dec(f.pub,m);DEC[m.id]={body:String(o.b||''),de:o.d||null}}catch(e){DEC[m.id]=EK?{body:'🔒 Nicht lesbar – mit einem älteren Schlüssel verschlüsselt.',bad:1}:{body:'🔒 Verschlüsselt',bad:1}}Object.assign(m,DEC[m.id]);if(!EK)delete DEC[m.id]}
+  rtStart();rtSync();
   const un=msUn();if(un.length&&!msNoted){msNoted=true;try{if(!sessionStorage.getItem('poyekhali-msnote')){sessionStorage.setItem('poyekhali-msnote','1');toast(`✉️ ${un.length===1?'Neue Nachricht von '+msNameOf(un[0].from_id):un.length+' neue Nachrichten'} – tipp oben auf ✉️`)}}catch(x){}}}
  catch(e){msErr=msErr||(e===404||e===400?'In Supabase fehlt noch die Tabelle „messages“ (SQL aus tools/messages.sql ausführen).':'')}
- if(msChat)msRead(msChat);
+ msSeen();
  const sig=MS.map(m=>m.id+(m.read_at?'r':'')).join()+msErr+JSON.stringify(FR);if(sig===msSig&&!user)return;msSig=sig;
  renderMsg(true);
 }
-async function msRead(e){ // opening a chat marks its messages as read
- const un=msOf(e).filter(m=>!msMine(m)&&!m.read_at);if(!un.length)return;const at=new Date().toISOString();un.forEach(m=>m.read_at=at);
- try{await api(`messages?id=in.(${un.map(m=>m.id).join(',')})`,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({read_at:at})})}catch(x){}
+// read receipts: a message counts as read once it was on the screen of the open chat (not just because the chat opened)
+let msRd=new Set(),msRdT=0;
+const msObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&document.visibilityState==='visible'){msRd.add(e.target.dataset.un);msObs.unobserve(e.target)}clearTimeout(msRdT);msRdT=setTimeout(msReadNow,400)},{threshold:.6});
+function msSeen(){msObs.disconnect();document.querySelectorAll('#msbox [data-un]').forEach(x=>msObs.observe(x))}
+async function msReadNow(){
+ const ids=[...msRd].filter(id=>MS.some(m=>m.id===id&&!m.read_at));msRd.clear();if(!ids.length)return;const at=new Date().toISOString();
+ MS.forEach(m=>{if(ids.includes(m.id))m.read_at=at});const s=msUn().length,bd=$('#abadge');if(bd){bd.hidden=!s;bd.textContent=s}
+ try{await api(`messages?id=in.(${ids.join(',')})`,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({read_at:at})});const m=MS.find(x=>x.id===ids[0]);if(m)rtCast(m.from_id,'msg')}catch(x){} // the sender's ✓✓ updates at once
 }
 setInterval(()=>{if(AU&&msChat&&$('#msgd').open&&document.visibilityState==='visible')msPoll()},10000); // an open chat refreshes itself
 const msPoll=()=>msLoad('poll'); // re-renders only when something changed
@@ -1315,9 +1410,9 @@ const msNameOf=e=>FR.find(f=>f.id===e)?.name||'?';
 function msBubbles(e){
  const ms=msOf(e);if(!ms.length)return `<p class="hint msempty">Noch keine Nachrichten. Nachrichten bleiben ${MSDAYS} Tage gespeichert.</p>`;
  return ms.map(m=>{const me=msMine(m),tr=m.de||msTr[m.id],open=msTap===m.id;
-  return `<div class="mb ${me?'me':'they'}"><button class="mbt" data-mstap="${m.id}" lang="ru">${esc(m.body)}</button>${open?`<div class="mbx">${tr?`<p>${esc(tr)}</p>`:KI&&!me?`<button class="aiwhy" data-msai="${m.id}">🤖 Übersetzen lassen</button>`:''}<div class="msgb"><button class="spk" data-s="${esc(m.body)}" aria-label="Anhören">${I.spk}</button><button data-mswords="${m.id}">Wörter merken</button></div></div>`:''}<small>${m.fail?'⚠️ nicht gesendet':m.tmp?'⏳ wird gesendet …':msTime(m.created_at)+(me?(m.read_at?' · ✓✓ gelesen':' · ✓ gesendet'):'')}</small></div>`}).join('');
+  return `<div class="mb ${me?'me':'they'}"${!me&&!m.read_at?` data-un="${m.id}"`:''}><button class="mbt" data-mstap="${m.id}" lang="ru">${esc(m.body)}</button>${open?`<div class="mbx">${tr?`<p>${esc(tr)}</p>`:KI&&!me&&!m.bad?`<button class="aiwhy" data-msai="${m.id}">🤖 Übersetzen lassen <small>(Text geht an Google)</small></button>`:''}<div class="msgb"><button class="spk" data-s="${esc(m.body)}" aria-label="Anhören">${I.spk}</button><button data-mswords="${m.id}">Wörter merken</button></div></div>`:''}<small>${m.fail?'⚠️ nicht gesendet':m.tmp?'⏳ wird gesendet …':msTime(m.created_at)+(me?(m.read_at?' · ✓✓ gelesen':' · ✓ gesendet'):'')}</small></div>`}).join('');
 }
-const msBox=(down)=>{const box=$('#msbox');if(!box)return false;const end=down||box.scrollHeight-box.scrollTop-box.clientHeight<60,y=box.scrollTop;box.innerHTML=msBubbles(msChat);box.scrollTop=end?box.scrollHeight:y;return true}; // only the bubbles, scroll stays where it was
+const msBox=(down)=>{const box=$('#msbox');if(!box)return false;const end=down||box.scrollHeight-box.scrollTop-box.clientHeight<60,y=box.scrollTop;box.innerHTML=msBubbles(msChat);box.scrollTop=end?box.scrollHeight:y;msSeen();return true}; // only the bubbles, scroll stays where it was
 function renderMsg(){
  const un=msUn(),bd=$('#abadge');$('#msgb').hidden=!AU;if(bd){bd.hidden=!AU||!un.length;bd.textContent=un.length}
  const el=$('#msg');if(!el||!AU)return;
@@ -1327,51 +1422,65 @@ function renderMsg(){
  if(!msChat){
   const cs=msC().map(c=>({...c,last:msOf(c.e).at(-1)}));
   cs.sort((a,b)=>(b.last?.created_at||'').localeCompare(a.last?.created_at||''));
-  el.dataset.chat='';el.innerHTML=`<div class="msh"><b>✉️ Nachrichten</b><small>bleiben ${MSDAYS} Tage</small><button class="msbk" data-msclose aria-label="Schließen">✕</button></div>`+cs.map(c=>{const n=msOf(c.e).filter(m=>!msMine(m)&&!m.read_at).length,d=msDr[c.e]?.b;
-   return `<button class="msrow" data-mschat="${esc(c.e)}"><span class="msav">${esc((c.n||'?')[0].toUpperCase())}</span><span class="msrt"><b>${esc(c.n)}</b><small>${d?'✏️ Entwurf: '+esc(d):c.last?(msMine(c.last)?'Du: ':'')+esc(c.last.body):'Noch keine Nachricht'}</small></span>${n?`<em class="msun">${n}</em>`:''}</button>`}).join('')
+  el.dataset.chat='';el.innerHTML=`<div class="msh"><b>✉️ Nachrichten</b><small>🔒 ${MSDAYS} Tage</small><button class="msbk" data-msclose aria-label="Schließen">✕</button></div>`
+   +(EK?'':`<form class="e2f" data-e2form><p class="hint">🔒 Eure Chats sind Ende-zu-Ende-verschlüsselt. Gib einmal dein Passwort ein, um sie auf diesem Gerät zu öffnen.</p><div class="msin"><input id="e2pw" type="password" autocomplete="current-password" placeholder="Passwort" aria-label="Passwort"><button class="mssend" aria-label="Entsperren"${e2Busy?' disabled':''}>🔓</button></div></form>`)+cs.map(c=>{const n=msOf(c.e).filter(m=>!msMine(m)&&!m.read_at).length,d=msDr[c.e]?.b;
+   return `<button class="msrow" data-mschat="${esc(c.e)}"><span class="msav" data-on="${esc(c.e)}">${esc((c.n||'?')[0].toUpperCase())}</span><span class="msrt"><b>${esc(c.n)}</b><small>${d?'✏️ Entwurf: '+esc(d):c.last?(msMine(c.last)?'Du: ':'')+esc(c.last.body):'Noch keine Nachricht'}</small></span>${n?`<em class="msun">${n}</em>`:''}</button>`}).join('')
    +FR.filter(f=>f.status!=='accepted').map(f=>{const [t,sub,btn]=f.status==='blocked'?[f.name,'blockiert','Freigeben']:f.mine?['Anfrage gesendet','wartet auf Antwort','Zurückziehen']:[f.name,'fragt an','Ablehnen'];
     return `<div class="msrow"><span class="msav">${f.status==='blocked'?'🚫':'?'}</span><span class="msrt"><b>${esc(t||'?')}</b><small>${sub}</small></span>${f.status==='pending'&&!f.mine?`<button class="frb on" data-fra="${f.id}">Annehmen</button>`:''}<button class="frb" data-frd="${f.id}">${btn}</button></div>`}).join('')
    +`<button class="msrow msnew" data-frnew aria-expanded="${frOpen}"><span class="msav">＋</span><span class="msrt"><b>Freund hinzufügen</b><small>Dein Code: <b>${frCode(MYCODE)||'…'}</b></small></span></button>`
    +(frOpen?`<form class="frstrip" data-frform><label class="frbx"><input id="frcode" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="9" aria-label="Code des Freundes, 6 Zeichen">${[0,1,2,3,4,5].map(k=>(k===3?'<i>–</i>':'')+'<span class="frc"></span>').join('')}</label><button class="mssend" aria-label="Anfrage senden">➤</button></form><p class="hint frhint">Ihr könnt erst schreiben, wenn beide einverstanden sind – deine E-Mail sieht niemand.</p>`:'')+(msErr?`<p class="hint" style="padding:0 18px 12px">${esc(msErr)}</p>`:'');
-  return}
- const dr=msDr[msChat]||{},a=document.activeElement?.id;
- el.innerHTML=`<div class="mschv"><div class="mschd"><button class="msbk" data-msback aria-label="Zurück">←</button><span class="msav sm">${esc((msNameOf(msChat)||'?')[0].toUpperCase())}</span><b>${esc(msNameOf(msChat))}</b><button class="msbk" data-frb aria-label="Blockieren" title="Blockieren">🚫</button></div>`
+  return rtShow()}
+ const dr=msDr[msChat]||{},a=document.activeElement?.id,fr=FR.find(x=>x.id===msChat);if(fr?.pub&&!SEEN[fr.id]){SEEN[fr.id]=fr.pub;seenSave()}
+ el.innerHTML=`<div class="mschv"><div class="mschd"><button class="msbk" data-msback aria-label="Zurück">←</button><span class="msav sm" data-on="${esc(msChat)}">${esc((msNameOf(msChat)||'?')[0].toUpperCase())}</span><span class="msnm"><b>${esc(msNameOf(msChat))}</b><small id="mssub" hidden></small></span><button class="msbk" data-e2code aria-label="Sicherheitscode" title="Sicherheitscode">🔒</button><button class="msbk" data-frb aria-label="Blockieren" title="Blockieren">🚫</button></div>`
+  +(msSafe?`<p class="hint e2c">Sicherheitscode mit ${esc(msNameOf(msChat))}: <b>${msSafe}</b><br>Vergleicht ihn, wenn ihr euch seht oder telefoniert. Gleich = niemand liest mit.</p>`:'')
+  +(keyNew(fr)?`<p class="wfb e2c">⚠️ ${esc(msNameOf(msChat))} hat einen neuen Schlüssel (neues Passwort?). Vergleicht den Sicherheitscode. <button class="frb" data-e2ok>Verstanden</button></p>`:'')
   +`<div class="msbox" id="msbox">${msBubbles(msChat)}</div><form class="msgf" data-msform>${msErr?`<p class="wfb">${esc(msErr)}</p>`:''}
    <div class="msderow"${dr.d||msDeOpen?'':' hidden'}><input id="msde" placeholder="Übersetzung (freiwillig), z. B. Du bist super!" value="${esc(dr.d||'')}"></div>
    <div class="msin"><button type="button" class="msdet${dr.d||msDeOpen?' on':''}" data-msdet aria-label="Übersetzung dazuschreiben" title="Übersetzung dazuschreiben">🇦🇹</button><textarea id="msbody" rows="1" lang="ru" placeholder="Напиши́ по-ру́сски…" enterkeyhint="send">${esc(dr.b||'')}</textarea><button class="mssend" aria-label="Senden" ${msBusy?'disabled':''}>➤</button></div></form>`+'</div>';
- msGrow();const b=$('#msbox');if(b)b.scrollTop=b.scrollHeight;if(a&&$('#'+a))$('#'+a).focus();msFit();
+ msGrow();const b=$('#msbox');if(b)b.scrollTop=b.scrollHeight;if(a&&$('#'+a))$('#'+a).focus();msFit();msSeen();rtShow();
 }
-let msDeOpen=false,frOpen=false;
+let msDeOpen=false,frOpen=false,msSafe='',e2Busy=false;
 const frBoxes=()=>{const i=$('#frcode');if(!i)return;const v=i.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);i.value=v;document.querySelectorAll('.frc').forEach((b,k)=>{b.textContent=v[k]||'';b.classList.toggle('cur',k===Math.min(v.length,5))})};
 const msGrow=()=>{const t=$('#msbody');if(!t)return;t.style.height='auto';t.style.height=Math.min(t.scrollHeight,120)+'px'}; // grows up to ~5 lines
 const msFit=()=>{const d=$('#msgd'),vv=window.visualViewport;if(!d?.open||!vv)return;d.style.setProperty('--vvh',vv.height+'px');d.style.setProperty('--vvt',vv.offsetTop+'px');const b=$('#msbox');if(b&&document.activeElement?.id==='msbody')b.scrollTop=b.scrollHeight}; // the chat sits above the phone keyboard
 if(window.visualViewport){visualViewport.addEventListener('resize',msFit);visualViewport.addEventListener('scroll',msFit)}
-async function msSend(){ // only from an open chat with a friend
- const to=msChat,body=$('#msbody').value.trim(),de=$('#msde').value.trim();
+async function e2Ask(pw){ // the chat asks for the password once per device
+ if(!pw||e2Busy)return;e2Busy=true;msErr='';el0();renderMsg();
+ try{const r=await fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify({email:AU.email,password:pw})});
+  if(!r.ok)throw r.status===400?'Passwort falsch.':'Keine Verbindung.';const j=await r.json();setSession(j.access_token,j.refresh_token,j.expires_at);await e2Unlock(pw);DEC={};msSig='';e2Busy=false;return msLoad(true)}
+ catch(e){msErr=typeof e==='string'?e:'Das hat nicht geklappt.'}
+ e2Busy=false;el0();renderMsg();
+}
+async function msSend(){ // only from an open chat with a friend, always end-to-end encrypted
+ const to=msChat,body=$('#msbody').value.trim(),de=$('#msde').value.trim(),f=FR.find(x=>x.id===to);
  if(!body)return;
+ if(!EK){msErr='Erst oben das Passwort eingeben – dann sind deine Chats auf diesem Gerät entschlüsselt.';el0();return renderMsg()}
+ if(!f?.pub){msErr=msNameOf(to)+' muss „Russisch ok“ einmal mit den Nachrichten öffnen, dann könnt ihr verschlüsselt schreiben.';el0();return renderMsg()}
  const tmp={id:'tmp'+Date.now(),tmp:1,from_id:AU.uid,to_id:to,body,de:de||null,created_at:new Date().toISOString()};
  msTmp.push(tmp);delete msDr[to];msDrSave();$('#msbody').value='';$('#msde').value='';msDeOpen=false;$('.msderow').hidden=true;$('.msdet')?.classList.remove('on');msGrow();msBox(true); // shows at once, keyboard stays open
  msErr='';
- try{await api('messages',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({to_id:to,body:body.slice(0,1000),de:de.slice(0,1000)||null})}); // sender and name come from the account (tools/friends.sql)
-  await msLoad(true);msTmp=msTmp.filter(m=>m!==tmp);msBox(true);return}
- catch(e){msErr=e===404||e===400?'In Supabase fehlt noch tools/friends.sql.':e===401||e===403?'Senden nicht erlaubt – seid ihr noch befreundet?':'Senden hat nicht geklappt – Text steht wieder im Feld.'}
+ try{await api('messages',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({to_id:to,...await e2Enc(f.pub,{b:body.slice(0,1000),d:de.slice(0,1000)||null})})}); // sender comes from the account (tools/friends.sql)
+  rtCast(to,'msg');await msLoad(true);msTmp=msTmp.filter(m=>m!==tmp);msBox(true);return}
+ catch(e){msErr=e===404||e===400?'In Supabase fehlt noch tools/chat2.sql.':e===401||e===403?'Senden nicht erlaubt – seid ihr noch befreundet?':'Senden hat nicht geklappt – Text steht wieder im Feld.'}
  msTmp=msTmp.filter(m=>m!==tmp);
  if($('#msbody')&&!$('#msbody').value){$('#msbody').value=body;$('#msde').value=de;msDr[to]={b:body,d:de};msDrSave();msGrow()} // nothing typed is lost
  el0();renderMsg();
 }
-$('#msgd').addEventListener('submit',e=>{e.preventDefault();if(e.target.closest('[data-msform]'))msSend();else if(e.target.closest('[data-frform]')){const c=$('#frcode').value.replace(/[^A-Za-z0-9]/g,'');if(c.length!==6)return toast('Der Code hat 6 Zeichen.');frOpen=false;frDo('friend_request',{c},'Wenn es den Code gibt, ist die Anfrage jetzt unterwegs.');$('#frcode').value=''}});
+$('#msgd').addEventListener('submit',e=>{e.preventDefault();if(e.target.closest('[data-e2form]'))return e2Ask($('#e2pw').value);if(e.target.closest('[data-msform]'))msSend();else if(e.target.closest('[data-frform]')){const c=$('#frcode').value.replace(/[^A-Za-z0-9]/g,'');if(c.length!==6)return toast('Der Code hat 6 Zeichen.');frOpen=false;frDo('friend_request',{c},'Wenn es den Code gibt, ist die Anfrage jetzt unterwegs.');$('#frcode').value=''}});
 $('#msgd').addEventListener('keydown',e=>{if(e.target.id==='msbody'&&e.key==='Enter'&&!e.shiftKey&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();msSend()}}); // computer: Enter sends, Shift+Enter = new line
-$('#msgd').addEventListener('input',e=>{const id=e.target.id;if(id==='frcode')return frBoxes();if(id==='msbody')msGrow();if(!['msbody','msde'].includes(id))return;
+$('#msgd').addEventListener('input',e=>{const id=e.target.id;if(id==='frcode')return frBoxes();if(id==='msbody'){msGrow();if(Date.now()-msTyp>2000){msTyp=Date.now();rtCast(msChat,'typing')}}if(!['msbody','msde'].includes(id))return;
  {const k=msChat;msDr[k]={b:$('#msbody').value,d:$('#msde').value};if(!msDr[k].b&&!msDr[k].d)delete msDr[k]}msDrSave()});
-let msOv='';
+let msOv='',msTyp=0;
 $('#msgb').onclick=()=>{msChat='';msErr='';$('#msg').dataset.chat='';renderMsg();$('#msgd').showModal();document.activeElement?.blur();msOv=document.body.style.overflow;document.body.style.overflow=document.documentElement.style.overflow='hidden';msFit();msLoad(true)};
-$('#msgd').addEventListener('close',()=>{frOpen=false;document.body.style.overflow=msOv;document.documentElement.style.overflow='';msChat='';renderMsg()});
+$('#msgd').addEventListener('close',()=>{frOpen=false;$('#msgd').classList.remove('phone');document.body.style.overflow=msOv;document.documentElement.style.overflow='';msChat='';renderMsg()});
 $('#msgd').addEventListener('click',async e=>{
  if(e.target===$('#msgd'))return $('#msgd').close(); // tap on the backdrop
  const t=e.target,d=t.closest('button')?.dataset||{};
  if('msclose' in d)return $('#msgd').close();
- if(d.mschat){msChat=d.mschat;msErr='';msTap='';msDeOpen=false;msRead(msChat).then(()=>{const s=msUn().length,bd=$('#abadge');if(bd){bd.hidden=!s;bd.textContent=s}});renderMsg();msLoad('poll');return}
+ if(d.mschat){msChat=d.mschat;msErr='';msTap='';msDeOpen=false;msSafe='';renderMsg();msLoad('poll');return}
  if('msback' in d){msChat='';msErr='';return renderMsg()}
+ if('e2code' in d){const f=FR.find(x=>x.id===msChat);msSafe=msSafe?'':!EK?'erst Passwort eingeben':!f?.pub?'noch kein Schlüssel':await e2Code(f.pub);el0();return renderMsg()}
+ if('e2ok' in d){const f=FR.find(x=>x.id===msChat);SEEN[f.id]=f.pub;seenSave();el0();return renderMsg()}
  if('frnew' in d){frOpen=!frOpen;msErr='';renderMsg();if(frOpen)$('#frcode').focus();return}
  if(d.fra)return frDo('friend_accept',{o:d.fra},'Ihr könnt jetzt schreiben.');
  if(d.frd)return frDo('friend_remove',{o:d.frd});
@@ -2018,6 +2127,7 @@ const ROOM=[
  {id:'map',x:81,y:43,w:13,go:'map',ru:'ка́рта',de:'Karte'},
  {id:'desk',x:26,y:66,w:25,go:'pc',ru:'компью́тер',de:'Computer'},
  {id:'tv',x:83,y:69,w:15,go:'tv',ru:'телеви́зор',de:'Fernseher'},
+ {id:'phone',x:35,y:67,w:4,go:'phone',html:'<span class="rph">📱</span>',ru:'телефо́н',de:'Handy'},
  {id:'samovar',x:73,y:81,w:14,ru:'самова́р',de:'Samowar'},
  {id:'basket',x:38,y:86,w:16,go:'hshop',ru:'корзи́нка для ку́рицы',de:'Körbchen für die Henne'},
  {id:'chair',x:20,y:88,w:22,ru:'кре́сло',de:'Fauteuil'},
@@ -2048,7 +2158,8 @@ function roomTap(id){
   if(o.go==='hshop'){wView={k:'hshop'};hsMsg='';return wHshop()}
   if(o.go==='map'){wView={k:'map'};return wMap()}
   if(o.go==='pc'){wView={k:'shop',id:'pc',i:0,log:[]};return wShop()}
-  if(o.go==='tv'){wView={k:'tv'};return wTv()}},700);
+  if(o.go==='tv'){wView={k:'tv'};return wTv()}
+  if(o.go==='phone'){if(!AU)return toast('📱 Melde dich oben an, dann kannst du mit Freunden schreiben.');$('#msgd').classList.add('phone');$('#msgb').onclick()}},700);
 }
 function roomSay(o){
  const r=$('#wmap');r.querySelector('.hsay')?.remove();const b=document.createElement('button');b.className='hsay open rsay';
