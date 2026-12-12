@@ -518,6 +518,15 @@ p,small,h1,h2,h3{text-wrap:pretty}#gcount{text-wrap:balance}
 #gv,#rv,#wv{animation:push .3s cubic-bezier(.2,.8,.2,1)}@keyframes push{from{opacity:.4;transform:translateX(30%)}}
 #ov{animation:sheet .32s cubic-bezier(.2,.8,.2,1)}@keyframes sheet{from{opacity:.4;transform:translateY(12%)}}
 @media (prefers-reduced-motion:reduce){.tab,#gv,#rv,#wv,#ov,#upd{animation:none}}
+/* Freund hinzufügen: small inline strip with 6 code boxes instead of a whole chat screen */
+.frstrip{display:flex;align-items:center;gap:10px;padding:2px 18px 6px;animation:tabin .2s ease-out}
+.frbx{position:relative;flex:1;display:flex;align-items:center;gap:5px;cursor:text}
+.frbx input{position:absolute;inset:0;width:100%;opacity:0;font-size:16px;border:0;padding:0}
+.frbx i{font-style:normal;color:var(--mut)}
+.frc{flex:1;max-width:42px;height:46px;display:grid;place-items:center;border-radius:10px;background:var(--card);font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 1.5px var(--sep)}
+.frbx:focus-within .frc.cur{box-shadow:inset 0 0 0 2px var(--acc)}
+.frhint{padding:0 18px 12px;margin:0;font-size:13px}
+.msnew[aria-expanded=true]{border-bottom:0}
 </style>
 </head>
 <body>
@@ -754,7 +763,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='03865041';
+const PV='b2de5296';
 const DV='f78c0800';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1291,7 +1300,7 @@ async function msLoad(force){
  try{msErr='';await frLoad();MS=(await api(`messages?select=*&or=(to_id.eq.${AU.uid},from_id.eq.${AU.uid})&created_at=gte.${since}&order=created_at.asc&limit=300`)).filter(m=>msC().some(c=>c.e===msWho(m))); // only chats with friends (not blocked)
   const un=msUn();if(un.length&&!msNoted){msNoted=true;try{if(!sessionStorage.getItem('poyekhali-msnote')){sessionStorage.setItem('poyekhali-msnote','1');toast(`✉️ ${un.length===1?'Neue Nachricht von '+msNameOf(un[0].from_id):un.length+' neue Nachrichten'} – tipp oben auf ✉️`)}}catch(x){}}}
  catch(e){msErr=msErr||(e===404||e===400?'In Supabase fehlt noch die Tabelle „messages“ (SQL aus tools/messages.sql ausführen).':'')}
- if(msChat&&msChat!=='new')msRead(msChat);
+ if(msChat)msRead(msChat);
  const sig=MS.map(m=>m.id+(m.read_at?'r':'')).join()+msErr+JSON.stringify(FR);if(sig===msSig&&!user)return;msSig=sig;
  renderMsg(true);
 }
@@ -1313,7 +1322,7 @@ function renderMsg(){
  const un=msUn(),bd=$('#abadge');$('#msgb').hidden=!AU;if(bd){bd.hidden=!AU||!un.length;bd.textContent=un.length}
  const el=$('#msg');if(!el||!AU)return;
  $('#msgd').classList.toggle('chat',!!msChat);
- if(msChat&&msChat!=='new'&&el.dataset.chat===msChat&&$('#msbody')&&msBox())return; // same chat open: never rebuild the form (keyboard stays, no flicker)
+ if(msChat&&el.dataset.chat===msChat&&$('#msbody')&&msBox())return; // same chat open: never rebuild the form (keyboard stays, no flicker)
  el.dataset.chat=msChat;
  if(!msChat){
   const cs=msC().map(c=>({...c,last:msOf(c.e).at(-1)}));
@@ -1322,18 +1331,18 @@ function renderMsg(){
    return `<button class="msrow" data-mschat="${esc(c.e)}"><span class="msav">${esc((c.n||'?')[0].toUpperCase())}</span><span class="msrt"><b>${esc(c.n)}</b><small>${d?'✏️ Entwurf: '+esc(d):c.last?(msMine(c.last)?'Du: ':'')+esc(c.last.body):'Noch keine Nachricht'}</small></span>${n?`<em class="msun">${n}</em>`:''}</button>`}).join('')
    +FR.filter(f=>f.status!=='accepted').map(f=>{const [t,sub,btn]=f.status==='blocked'?[f.name,'blockiert','Freigeben']:f.mine?['Anfrage gesendet','wartet auf Antwort','Zurückziehen']:[f.name,'fragt an','Ablehnen'];
     return `<div class="msrow"><span class="msav">${f.status==='blocked'?'🚫':'?'}</span><span class="msrt"><b>${esc(t||'?')}</b><small>${sub}</small></span>${f.status==='pending'&&!f.mine?`<button class="frb on" data-fra="${f.id}">Annehmen</button>`:''}<button class="frb" data-frd="${f.id}">${btn}</button></div>`}).join('')
-   +`<button class="msrow msnew" data-mschat="new"><span class="msav">＋</span><span class="msrt"><b>Freund hinzufügen</b><small>mit seinem/ihrem Code</small></span></button>`+(msErr?`<p class="hint" style="padding:0 18px 12px">${esc(msErr)}</p>`:'');
+   +`<button class="msrow msnew" data-frnew aria-expanded="${frOpen}"><span class="msav">＋</span><span class="msrt"><b>Freund hinzufügen</b><small>Dein Code: <b>${frCode(MYCODE)||'…'}</b></small></span></button>`
+   +(frOpen?`<form class="frstrip" data-frform><label class="frbx"><input id="frcode" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="9" aria-label="Code des Freundes, 6 Zeichen">${[0,1,2,3,4,5].map(k=>(k===3?'<i>–</i>':'')+'<span class="frc"></span>').join('')}</label><button class="mssend" aria-label="Anfrage senden">➤</button></form><p class="hint frhint">Ihr könnt erst schreiben, wenn beide einverstanden sind – deine E-Mail sieht niemand.</p>`:'')+(msErr?`<p class="hint" style="padding:0 18px 12px">${esc(msErr)}</p>`:'');
   return}
- const nw=msChat==='new',dr=msDr[msChat]||{},a=document.activeElement?.id;
- el.innerHTML=`<div class="mschv"><div class="mschd"><button class="msbk" data-msback aria-label="Zurück">←</button><span class="msav sm">${nw?'＋':esc((msNameOf(msChat)||'?')[0].toUpperCase())}</span><b>${nw?'Freund hinzufügen':esc(msNameOf(msChat))}</b>${nw?'':'<button class="msbk" data-frb aria-label="Blockieren" title="Blockieren">🚫</button>'}</div>`
-  +(nw?`<div class="msbox"><p class="hint msempty">Dein Code: <b>${frCode(MYCODE)||'…'}</b><br>Gib ihn nur Leuten, mit denen du schreiben willst. Ihr könnt erst schreiben, wenn beide einverstanden sind – deine E-Mail sieht niemand.</p></div>
-   <form class="msgf" data-frform>${msErr?`<p class="wfb">${esc(msErr)}</p>`:''}<div class="msin"><input id="frcode" placeholder="Code, z. B. ABC-234" autocomplete="off" autocapitalize="characters" maxlength="9" aria-label="Code"><button class="mssend" aria-label="Anfrage senden">➤</button></div></form>`
-  :`<div class="msbox" id="msbox">${msBubbles(msChat)}</div><form class="msgf" data-msform>${msErr?`<p class="wfb">${esc(msErr)}</p>`:''}
+ const dr=msDr[msChat]||{},a=document.activeElement?.id;
+ el.innerHTML=`<div class="mschv"><div class="mschd"><button class="msbk" data-msback aria-label="Zurück">←</button><span class="msav sm">${esc((msNameOf(msChat)||'?')[0].toUpperCase())}</span><b>${esc(msNameOf(msChat))}</b><button class="msbk" data-frb aria-label="Blockieren" title="Blockieren">🚫</button></div>`
+  +`<div class="msbox" id="msbox">${msBubbles(msChat)}</div><form class="msgf" data-msform>${msErr?`<p class="wfb">${esc(msErr)}</p>`:''}
    <div class="msderow"${dr.d||msDeOpen?'':' hidden'}><input id="msde" placeholder="Übersetzung (freiwillig), z. B. Du bist super!" value="${esc(dr.d||'')}"></div>
-   <div class="msin"><button type="button" class="msdet${dr.d||msDeOpen?' on':''}" data-msdet aria-label="Übersetzung dazuschreiben" title="Übersetzung dazuschreiben">🇦🇹</button><textarea id="msbody" rows="1" lang="ru" placeholder="Напиши́ по-ру́сски…" enterkeyhint="send">${esc(dr.b||'')}</textarea><button class="mssend" aria-label="Senden" ${msBusy?'disabled':''}>➤</button></div></form>`)+'</div>';
+   <div class="msin"><button type="button" class="msdet${dr.d||msDeOpen?' on':''}" data-msdet aria-label="Übersetzung dazuschreiben" title="Übersetzung dazuschreiben">🇦🇹</button><textarea id="msbody" rows="1" lang="ru" placeholder="Напиши́ по-ру́сски…" enterkeyhint="send">${esc(dr.b||'')}</textarea><button class="mssend" aria-label="Senden" ${msBusy?'disabled':''}>➤</button></div></form>`+'</div>';
  msGrow();const b=$('#msbox');if(b)b.scrollTop=b.scrollHeight;if(a&&$('#'+a))$('#'+a).focus();msFit();
 }
-let msDeOpen=false;
+let msDeOpen=false,frOpen=false;
+const frBoxes=()=>{const i=$('#frcode');if(!i)return;const v=i.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);i.value=v;document.querySelectorAll('.frc').forEach((b,k)=>{b.textContent=v[k]||'';b.classList.toggle('cur',k===Math.min(v.length,5))})};
 const msGrow=()=>{const t=$('#msbody');if(!t)return;t.style.height='auto';t.style.height=Math.min(t.scrollHeight,120)+'px'}; // grows up to ~5 lines
 const msFit=()=>{const d=$('#msgd'),vv=window.visualViewport;if(!d?.open||!vv)return;d.style.setProperty('--vvh',vv.height+'px');d.style.setProperty('--vvt',vv.offsetTop+'px');const b=$('#msbox');if(b&&document.activeElement?.id==='msbody')b.scrollTop=b.scrollHeight}; // the chat sits above the phone keyboard
 if(window.visualViewport){visualViewport.addEventListener('resize',msFit);visualViewport.addEventListener('scroll',msFit)}
@@ -1350,19 +1359,20 @@ async function msSend(){ // only from an open chat with a friend
  if($('#msbody')&&!$('#msbody').value){$('#msbody').value=body;$('#msde').value=de;msDr[to]={b:body,d:de};msDrSave();msGrow()} // nothing typed is lost
  el0();renderMsg();
 }
-$('#msgd').addEventListener('submit',e=>{e.preventDefault();if(e.target.closest('[data-msform]'))msSend();else if(e.target.closest('[data-frform]')){const c=$('#frcode').value.replace(/[^A-Za-z0-9]/g,'');if(c.length!==6)return toast('Der Code hat 6 Zeichen.');frDo('friend_request',{c},'Wenn es den Code gibt, ist die Anfrage jetzt unterwegs.');$('#frcode').value=''}});
+$('#msgd').addEventListener('submit',e=>{e.preventDefault();if(e.target.closest('[data-msform]'))msSend();else if(e.target.closest('[data-frform]')){const c=$('#frcode').value.replace(/[^A-Za-z0-9]/g,'');if(c.length!==6)return toast('Der Code hat 6 Zeichen.');frOpen=false;frDo('friend_request',{c},'Wenn es den Code gibt, ist die Anfrage jetzt unterwegs.');$('#frcode').value=''}});
 $('#msgd').addEventListener('keydown',e=>{if(e.target.id==='msbody'&&e.key==='Enter'&&!e.shiftKey&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();msSend()}}); // computer: Enter sends, Shift+Enter = new line
-$('#msgd').addEventListener('input',e=>{const id=e.target.id;if(id==='msbody')msGrow();if(!['msbody','msde'].includes(id))return;
+$('#msgd').addEventListener('input',e=>{const id=e.target.id;if(id==='frcode')return frBoxes();if(id==='msbody')msGrow();if(!['msbody','msde'].includes(id))return;
  {const k=msChat;msDr[k]={b:$('#msbody').value,d:$('#msde').value};if(!msDr[k].b&&!msDr[k].d)delete msDr[k]}msDrSave()});
 let msOv='';
 $('#msgb').onclick=()=>{msChat='';msErr='';$('#msg').dataset.chat='';renderMsg();$('#msgd').showModal();document.activeElement?.blur();msOv=document.body.style.overflow;document.body.style.overflow=document.documentElement.style.overflow='hidden';msFit();msLoad(true)};
-$('#msgd').addEventListener('close',()=>{document.body.style.overflow=msOv;document.documentElement.style.overflow='';msChat='';renderMsg()});
+$('#msgd').addEventListener('close',()=>{frOpen=false;document.body.style.overflow=msOv;document.documentElement.style.overflow='';msChat='';renderMsg()});
 $('#msgd').addEventListener('click',async e=>{
  if(e.target===$('#msgd'))return $('#msgd').close(); // tap on the backdrop
  const t=e.target,d=t.closest('button')?.dataset||{};
  if('msclose' in d)return $('#msgd').close();
- if(d.mschat){msChat=d.mschat;msErr='';msTap='';msDeOpen=false;if(msChat!=='new')msRead(msChat).then(()=>{const s=msUn().length,bd=$('#abadge');if(bd){bd.hidden=!s;bd.textContent=s}});renderMsg();msLoad('poll');return}
+ if(d.mschat){msChat=d.mschat;msErr='';msTap='';msDeOpen=false;msRead(msChat).then(()=>{const s=msUn().length,bd=$('#abadge');if(bd){bd.hidden=!s;bd.textContent=s}});renderMsg();msLoad('poll');return}
  if('msback' in d){msChat='';msErr='';return renderMsg()}
+ if('frnew' in d){frOpen=!frOpen;msErr='';renderMsg();if(frOpen)$('#frcode').focus();return}
  if(d.fra)return frDo('friend_accept',{o:d.fra},'Ihr könnt jetzt schreiben.');
  if(d.frd)return frDo('friend_remove',{o:d.frd});
  if('frb' in d){if(!confirm(msNameOf(msChat)+' blockieren? Ihr könnt euch dann nicht mehr schreiben.'))return;const o=msChat;msChat='';return frDo('friend_block',{o},'Blockiert.')}
