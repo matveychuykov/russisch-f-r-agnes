@@ -782,7 +782,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='195a534c';
+const PV='e528caa0';
 const DV='68e25d84';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -3069,12 +3069,24 @@ const hlp=$('#hlp');let hM='d';
 function hRender(){
  const q=$('#hq').value.trim(),hr=$('#hr');$('#hq').placeholder=hM==='d'?'Deutsch oder Russisch, auch privet …':'Suchen: Dativ, мне, Zahlen …';
  hlp.querySelectorAll('[data-hm]').forEach(b=>b.setAttribute('aria-selected',b.dataset.hm===hM));
- if(hM==='t'){refQ=q;hr.innerHTML=refAll(true);return}
+ if(hM==='t'){refQ=q;hr.innerHTML=(q?'':curRules())+refAll(true);return}
  if(D===null)loadDict();
  if(!D||!D.length){hr.innerHTML=`<p class="hint">${D===false?'Wörterbuch konnte nicht geladen werden.':'Wörterbuch wird geladen …'}</p>`;if(D!==false)setTimeout(()=>hlp.open&&hRender(),500);return}
  if(!q){hr.innerHTML='<p class="hint">Such ein Wort auf Deutsch oder Russisch.</p>';return}
  const l0=lvl;lvl='';const res=search(q).slice(0,15);lvl=l0; // the dictionary tab's level chip must not hide words here
  hr.innerHTML=res.length?`<ul class="list">${res.map(w=>`<li><button class="spk" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button><div class="wt"><span class="r">${esc(w.acc)}</span><small>${esc(w.de.split(/;\s*/).slice(0,3).join('; '))}</small></div></li>`).join('')}</ul>`:'<p class="hint">Nichts gefunden.</p>';
+}
+// the rules for the exercise on screen come first: its grammar topic (in a grammar run) and the general rules (RX) its rule text points to – never the solution itself
+function curRules(){
+ const q=!ov.hidden&&Q[qi];if(!q||!lesson)return '';
+ const id=String(lesson.id||'').replace(/^gt?-/,''),t=/^gt?-/.test(lesson.id||'')&&(topicById(id)||(PRON||[]).find(x=>x.id===id));
+ const k=[],add=x=>{if(x&&RX[x]&&!k.includes(x))k.push(x)};
+ for(const[re,x]of RXR)if(re.test(nk((q.p&&q.p[3])||'')))add(x);
+ add(why(q)?.k);add(RXT[lesson.u?.name]);if(q.t==='build')add('wordorder');
+ const tb=t&&t.table.length?tbl(t.table[0].map(esc),t.table.slice(1).map(r=>r.map(esc))).replace('class="ft"','class="ft wrap"'):'';
+ const h=(t?`<section class="refc open"><div class="refh"><b>${esc(t.title)}</b></div><div class="refb">${t.text.map(p=>`<p>${esc(p)}</p>`).join('')}${tb}</div></section>`:'')
+  +k.map(x=>`<section class="refc open"><div class="refh"><b>${RX[x][0]}</b></div><div class="refb">${RX[x][1]}</div></section>`).join('');
+ return h?`<h2 class="sec">Gerade geübt</h2>${h}`:'';
 }
 $('#hb').onclick=()=>{$('#hq').value='';hlp.showModal();hRender()};
 $('#hq').oninput=hRender;
