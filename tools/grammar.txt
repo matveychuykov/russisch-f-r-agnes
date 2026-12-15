@@ -3,7 +3,7 @@
 #   "- Satz mit {richtig|falsch1,falsch2,falsch3}<TAB>Deutsch<TAB>Regel" = Übung.
 #   "- > Satz | andere erlaubte Wortstellung<TAB>Deutsch<TAB>Regel" = Satz aus Wörtern bauen.
 #   "- ? Satz<TAB>richtige Bedeutung<TAB>falsch|falsch<TAB>Regel" = Wer tut was? Satz lesen, Bedeutung wählen.
-= A1
+= A0
 ## Lesen 1: Buchstaben wie im Deutschen @A1-32
 Das russische Alphabet (кириллица) hat 33 Buchstaben. Die gute Nachricht: Fünf davon sehen aus wie im Deutschen und klingen auch so: А = a, К = k, М = m, О = o, Т = t.
 Vorsicht bei den „falschen Freunden“ – sie sehen deutsch aus, klingen aber anders: В = w, Н = n, Р = r (gerollt), С = s (immer scharf wie in „Haus“), У = u, Х = ch (wie in „Bach“), Е = je.
@@ -108,6 +108,7 @@ Das Härtezeichen ъ ist selten. Es trennt eine Vorsilbe vom j-Laut danach: по
 - Это наш {сад|сат,сод,сяд}.	Das ist unser Garten („ssat“).	д am Wortende klingt wie t.
 - Это мой {брат|брать,прат,брад}.	Das ist mein Bruder („brat“).	брат = Bruder, брать (mit ь) = nehmen.
 - Сегодня {вторник|фторник,вторнек,фтарник}.	Heute ist Dienstag („ftórnik“).	в vor т klingt wie f – geschrieben wird в.
+= A1
 ## Geschlecht der Nomen @A1-1
 Russische Nomen sind männlich, weiblich oder sächlich. Fast immer verrät es die Endung, und Wörter wie мой (mein) passen sich daran an.
 Wörter auf -ь können männlich oder weiblich sein (день m., ночь f.) – die muss man sich merken. Männer bleiben männlich, auch mit -а: папа, дедушка.

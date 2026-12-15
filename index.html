@@ -782,8 +782,8 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='e528caa0';
-const DV='68e25d84';
+const PV='43478921';
+const DV='3e1e8a47';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1717,13 +1717,13 @@ async function showWord(r){
 }
 // ---- grammar tab (grammar.json, built from tools/grammar.txt) ----
 let GR=null;
-const LVN={A1:'Anfänger',A2:'Grundlagen',B1:'Mittelstufe',B2:'Gute Mittelstufe',C1:'Feinschliff: Lesen',C2:'Feinschliff: Stil'};
-const LVC={A1:'#2f9e68',A2:'#1f8f86',B1:'#3a7ee0',B2:'#5b63e0',C1:'#8a5fd8',C2:'#a8509f'};
+const LVN={A0:'Lesen lernen',A1:'Anfänger',A2:'Grundlagen',B1:'Mittelstufe',B2:'Gute Mittelstufe',C1:'Feinschliff: Lesen',C2:'Feinschliff: Stil'};
+const LVC={A0:'#74b816',A1:'#2f9e68',A2:'#1f8f86',B1:'#3a7ee0',B2:'#5b63e0',C1:'#8a5fd8',C2:'#a8509f'};
 function renderGram(){
  if($('#t-gram').hidden)return;
  if(!GR){$('#gram').innerHTML='<p class="empty">Wird geladen …</p>';fetch('grammar.json?v='+DV).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(g=>{GR=g;renderGram();if(wantTopic){openTopic(wantTopic);wantTopic=null}}).catch(()=>{$('#gram').innerHTML='<p class="empty">Grammatik konnte nicht geladen werden.</p>'});return}
  const done=GR.filter(t=>S.done['g-'+t.id]).length;
- $('#gcount').textContent=S.gmode==='ref'?'Deine gelernten Regeln, dazu Tabellen zum Nachschauen':S.gmode==='top'?'Die 2000 häufigsten Wörter und Wörter mit zwei Bedeutungen':S.gmode==='wa'?'Substantive, Verben, Adjektive, Pronomen und mehr':`${GR.length} Themen von A1 bis B2, dazu Feinschliff · ${done} geschafft`;
+ $('#gcount').textContent=S.gmode==='ref'?'Deine gelernten Regeln, dazu Tabellen zum Nachschauen':S.gmode==='top'?'Die 2000 häufigsten Wörter und Wörter mit zwei Bedeutungen':S.gmode==='wa'?'Substantive, Verben, Adjektive, Pronomen und mehr':`${GR.length} Themen von A0 bis B2, dazu Feinschliff · ${done} geschafft`;
  const seg=`<div class="seg" role="tablist">${[['lv','Niveau'],['wa','Wortarten'],['top','Wortschatz'],['ref','Regeln']].map(([m,l])=>`<button role="tab" aria-selected="${S.gmode===m||(!S.gmode&&m==='lv')}" data-gm="${m}">${l}</button>`).join('')}</div>`;
  if(S.gmode==='top'&&!TOP){TOP={cats:[],words:[]};fetch('top2000.json?v='+DV).then(r=>r.json()).then(x=>{TOP=x;renderGram()}).catch(()=>{})}
  if(S.gmode==='wa'&&!PRON){fetch('pronouns.json?v='+DV).then(r=>r.json()).then(x=>{PRON=x;renderGram()}).catch(()=>{PRON=[]})}

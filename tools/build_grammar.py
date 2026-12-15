@@ -8,7 +8,7 @@ import stress
 out_dir = sys.argv[1]
 stress.load(sys.argv[2])
 st = stress.text
-LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'P', 'V', 'W']
+LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'P', 'V', 'W']
 
 def build(src, dst):
     topics, problems, lvl = [], [], None
@@ -54,7 +54,7 @@ def build(src, dst):
         else:
             topics[-1]['text'].append(st(ln.strip()))
     if src == 'grammar.txt':
-        for l in LEVELS[:6]:
+        for l in LEVELS[:7]:
             if not any(t['lvl'] == l for t in topics): problems.append(f'level {l}: no topics')
     if len({t['id'] for t in topics}) != len(topics): problems.append('duplicate topic ids')
     for t in topics:
