@@ -283,7 +283,7 @@ Personen: учитель (Lehrer, -тель = Person), ученик (Schüler, -
 - Он {изучает|учится,учит,выучит} историю России.	Er studiert die Geschichte Russlands.	из- = gründlich: erforschen, studieren.
 - Как твоя {учёба|учитель,ученик,наука}?	Wie läuft dein Studium?	учёба = das Lernen, Studium.
 - {Учитесь|Учите,Изучайте,Научите} хорошо, дети!	Lernt fleißig, Kinder!	учиться = lernen (ohne Objekt).
-- Где ты {учила|училась,изучала,научила} немецкий?	Wo hast du Deutsch gelernt?	учить + Akkusativ: немецкий (язык).
+- Где ты {учила|училась,научила,учится} немецкий?	Wo hast du Deutsch gelernt?	учить + Akkusativ: немецкий (язык).
 ## -жи(в)- – leben
 Die Wurzel жи / жив bedeutet „leben“. Daraus: жить (leben, wohnen), жизнь (Leben), живой (lebendig), житель (Bewohner).
 Mit Vorsilben: прожить (eine Zeit verbringen), пережить (überstehen), выжить (überleben).
@@ -299,7 +299,7 @@ Mit Vorsilben: прожить (eine Zeit verbringen), пережить (überste
 - Такова {жизнь|жить,живой,житель}!	So ist das Leben!	жи + -знь → жизнь = Leben.
 - Рыба ещё {живая|жизнь,житель,живу}!	Der Fisch lebt noch!	жив + -ой → живой = lebendig.
 - Все {жители|жизни,живые,живу} города вышли на улицы.	Alle Bewohner der Stadt sind auf die Straße gegangen.	-тель = Person: der, der dort lebt.
-- Она {прожила|пережила,выжила,жила} в Вене десять лет.	Sie hat zehn Jahre in Wien gelebt.	про- = durch: eine ganze Zeit lang.
+- Она {прожила|пережила,выжила,зажила} в Вене десять лет.	Sie hat zehn Jahre in Wien gelebt.	про- = durch: eine ganze Zeit lang.
 - Мы {пережили|прожили,выжили,зажили} трудную зиму.	Wir haben einen harten Winter überstanden.	пере- = darüber hinweg: überstehen.
 - Все люди {выжили|прожили,пережили,зажили} после аварии.	Alle Menschen haben den Unfall überlebt.	вы- = heraus: überleben.
 - Как {жизнь|житель,живой,жить}? – Нормально!	Wie geht's? (Wie ist das Leben?) – Passt!	Как жизнь? = lockeres „Wie geht's?“.

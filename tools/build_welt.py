@@ -253,7 +253,7 @@ P = [
  dict(id='party', ru='День рожде́ния', name='Geburtstagsparty', icon='🎉', cost=110, lvl='B1', x=30, y=88,
   who='Ди́ма', role='Gastgeber der Party', persona='Dima, 24, feiert Geburtstag in seiner Wohnung in Moskau. Locker und lustig, duzt alle, benutzt etwas Jugendslang (класс, круто, го), fragt nach Musik, Essen und bringt Trinksprüche.',
   scene=[
-   ['О, привет! Проходи, раздевайся! Ты, наверное, подруга Кати?', 'Oh, hallo! Komm rein, leg ab! Du bist sicher Katjas Freundin?', [
+   ['О, привет! Проходи, раздевайся! Ты, наверное, подруга Ка́ти?', 'Oh, hallo! Komm rein, leg ab! Du bist sicher Katjas Freundin?', [
      ['Да, привет! С днём рождения!', 1, ''],
      ['Да, с днём рождением!', 0, 'Fester Ausdruck: с днём рождения (Genitiv).'],
      ['Нет, я подруга Кате.', 0, '„Freundin von Katja“ → Genitiv: подруга Кати.']]],
@@ -331,7 +331,7 @@ Q = [
     ['Спасибо, не стоило!', 1, ''], ['Пожалуйста, всегда рада помочь.', 1, ''], ['Спасибо, я рад.', 0, 'Als Frau: я рада.']]]]),
  dict(id='konsp', title='Конспе́кт для Ди́мы', de='Mitschrift für Dima', reward=50, steps=[
   ['party', 'Слушай, ты же учишься с Машей? Попроси у неё конспект по истории, у меня завтра экзамен!', 'Hör mal, du studierst doch mit Mascha? Bitte sie um die Mitschrift in Geschichte, ich habe morgen Prüfung!', [
-    ['Хорошо, попрошу!', 1, ''], ['Ладно, попрошу у Маши.', 1, ''], ['Хорошо, попрошу у Маша.', 0, 'у + Genitiv: у Маши.']]],
+    ['Хорошо, попрошу!', 1, ''], ['Ладно, попрошу у Ма́ши.', 1, ''], ['Хорошо, попрошу у Маша.', 0, 'у + Genitiv: у Маши.']]],
   ['uni', 'Конспект для Димы? Опять он всё пропустил! Ладно, держи.', 'Die Mitschrift für Dima? Schon wieder hat er alles verpasst! Na gut, hier.', [
     ['Спасибо! Я верну завтра.', 1, ''], ['Спасибо, ты лучшая!', 1, ''], ['Спасибо, я вернусь завтра.', 0, 'вернуться = selbst zurückkommen; etwas zurückgeben = вернуть: я верну.']]],
   ['party', 'Ты меня спасла! С меня шоколадка.', 'Du hast mich gerettet! Ich schulde dir eine Schokolade.', [
