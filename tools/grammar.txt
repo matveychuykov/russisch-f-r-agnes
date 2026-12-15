@@ -2,6 +2,7 @@
 #   "= A1" Niveau, "## Titel" Thema ("## Titel @A1-3" behält die Id = Fortschritt beim Verschieben), Textzeilen = Erklärung, "| a | b |" = Tabelle (erste Zeile = Kopf),
 #   "- Satz mit {richtig|falsch1,falsch2,falsch3}<TAB>Deutsch<TAB>Regel" = Übung.
 #   "- > Satz | andere erlaubte Wortstellung<TAB>Deutsch<TAB>Regel" = Satz aus Wörtern bauen.
+#   "- ? Satz<TAB>richtige Bedeutung<TAB>falsch|falsch<TAB>Regel" = Wer tut was? Satz lesen, Bedeutung wählen.
 = A1
 ## Lesen 1: Buchstaben wie im Deutschen @A1-32
 Das russische Alphabet (кириллица) hat 33 Buchstaben. Die gute Nachricht: Fünf davon sehen aus wie im Deutschen und klingen auch so: А = a, К = k, М = m, О = o, Т = t.
@@ -327,6 +328,30 @@ Achtung: Männer mit -а am Ende (папа, дедушка, Дима) gehen wie 
 - Позови {Таню|Таня,Тани,Таней}.	Ruf Tanja.	weiblich auf -я → -ю.
 - Закрой {дверь|двери,дверью,дверя}.	Mach die Tür zu.	weiblich auf -ь → bleibt gleich.
 - Я встретила {друга|друг,другу,другом} в парке.	Ich habe einen Freund im Park getroffen.	männlich + lebendig → -а.
+## Wer tut was? Nominativ oder Akkusativ @A1-36
+Im Russischen ist die Wortstellung frei: Wer etwas tut, zeigt die Endung – nicht die Stelle im Satz. Маму любит папа heißt „Papa liebt Mama“, obwohl Mama vorne steht.
+Fast alle Lernenden halten das erste Nomen automatisch für den, der etwas tut. Genau das trainiert diese Übung ab: Lies jeden Satz bis zum Ende und schau auf die Endungen, bevor du antwortest.
+Die Signale: -у / -ю bei Wörtern auf -а / -я (маму, Таню) und -а / -я bei männlichen Personen und Tieren (брата, кота) bedeuten Akkusativ – mit dieser Person passiert etwas. Die Grundform (мама, брат) ist der, der etwas tut. Auch Pronomen helfen: меня, его, её sind Akkusativ.
+Warum stellt man um? Vorne steht das Bekannte, hinten das Neue. Маму любит папа antwortet auf „Wer liebt Mama?“ – Papa.
+| Satz | Bedeutung | Signal |
+| Папа любит маму. | Papa liebt Mama. | маму = Akkusativ |
+| Маму любит папа. | Papa liebt Mama. | маму = Akkusativ |
+| Брата ждёт сестра. | Die Schwester wartet auf den Bruder. | брата = Akkusativ |
+| Его любит она. | Sie liebt ihn. | его = Akkusativ |
+- ? Маму любит папа.	Papa liebt Mama.	Mama liebt Papa.	маму = Akkusativ (-у): Mama wird geliebt. папа (Grundform) liebt.
+- ? Папу любит мама.	Mama liebt Papa.	Papa liebt Mama.	папу = Akkusativ (-у): Papa wird geliebt.
+- ? Папа любит маму.	Papa liebt Mama.	Mama liebt Papa.	папа (Grundform) liebt, маму = Akkusativ.
+- ? Брата ждёт сестра.	Die Schwester wartet auf den Bruder.	Der Bruder wartet auf die Schwester.	брата = Akkusativ (männlich, lebendig: -а).
+- ? Сестру ждёт брат.	Der Bruder wartet auf die Schwester.	Die Schwester wartet auf den Bruder.	сестру = Akkusativ (-у).
+- ? Кошку видит собака.	Der Hund sieht die Katze.	Die Katze sieht den Hund.	кошку = Akkusativ, собака (Grundform) sieht.
+- ? Кошка видит собаку.	Die Katze sieht den Hund.	Der Hund sieht die Katze.	собаку = Akkusativ, кошка (Grundform) sieht.
+- ? Анну знает Иван.	Iwan kennt Anna.	Anna kennt Iwan.	Анну = Akkusativ (-у).
+- ? Ивана знает Анна.	Anna kennt Iwan.	Iwan kennt Anna.	Ивана = Akkusativ (männlich, lebendig: -а).
+- ? Кота ищет девочка.	Das Mädchen sucht den Kater.	Der Kater sucht das Mädchen.	кота = Akkusativ (Tiere sind lebendig: -а).
+- ? Собаку кормит мальчик.	Der Bub füttert den Hund.	Der Hund füttert den Buben.	собаку = Akkusativ (-у).
+- ? Бабушку ждёт внучка.	Die Enkelin wartet auf die Oma.	Die Oma wartet auf die Enkelin.	бабушку = Akkusativ (-у), внучка (Grundform) wartet.
+- ? Его любит она.	Sie liebt ihn.	Er liebt sie.	его = Akkusativ, она (Grundform) liebt.
+- ? Меня ищет мама.	Mama sucht mich.	Ich suche Mama.	меня = Akkusativ: mich sucht man.
 ## Fragewörter @A1-6
 где = wo, куда = wohin, откуда = woher, когда = wann, почему = warum, зачем = wozu, как = wie, сколько = wie viel.
 | Frage | Deutsch | Antwort |
@@ -1054,6 +1079,31 @@ Merkhilfe: у, из, от, без, нет → Genitiv; к, по, звонить,
 - Я иду к {другу|друг,друга,другом}.	Ich gehe zu einem Freund.	к + Dativ: -у.
 - Я из {Москвы|Москва,Москву,Москве}.	Ich komme aus Moskau.	из + Genitiv: -а → -ы.
 - Мне нравится {Вена|Вену,Вене,Веной}.	Mir gefällt Wien.	Bei нравиться ist das, was gefällt, das Subjekt → Nominativ.
+## Wer tut was? Alle Fälle @A2-17
+Auch Dativ, Instrumental und Genitiv zeigen, wer nicht der Handelnde ist. Маме звонит дочка heißt „Die Tochter ruft Mama an“ – маме ist Dativ (wem?).
+Bei нравиться ist es umgekehrt wie bei „mögen“: Wer mag, steht im Dativ, das Gemochte im Nominativ. Учителю нравится ученик heißt „Der Lehrer mag den Schüler“.
+Ein zweites Signal ist das Verb: Es passt in Person und Zahl zu dem, der handelt. Дире́ктора ждут гости – ждут ist Mehrzahl, also warten die Gäste.
+Lies jeden Satz bis zum Ende, bevor du antwortest. Die Person in der Grundform (Nominativ) handelt – egal, wo sie steht.
+| Satz | Bedeutung | Signal |
+| Маме звонит дочка. | Die Tochter ruft Mama an. | маме = Dativ |
+| С мамой гуляет дочка. | Die Tochter geht mit Mama spazieren. | с мамой = Instrumental |
+| Учителю нравится ученик. | Der Lehrer mag den Schüler. | учителю = Dativ |
+| Дире́ктора ждут гости. | Die Gäste warten auf den Direktor. | ждут = Mehrzahl |
+- ? Маме звонит дочка.	Die Tochter ruft Mama an.	Mama ruft die Tochter an.	маме = Dativ (wem?): Mama wird angerufen.
+- ? Брату помогает сестра.	Die Schwester hilft dem Bruder.	Der Bruder hilft der Schwester.	брату = Dativ: dem Bruder wird geholfen.
+- ? Сестре помогает брат.	Der Bruder hilft der Schwester.	Die Schwester hilft dem Bruder.	сестре = Dativ, брат (Grundform) hilft.
+- ? Подруге пишет Анна.	Anna schreibt ihrer Freundin.	Die Freundin schreibt Anna.	подруге = Dativ: der Freundin wird geschrieben.
+- ? С мамой гуляет дочка.	Die Tochter geht mit Mama spazieren.	Mama geht mit der Tochter spazieren.	с мамой = Instrumental (mit wem?), дочка (Grundform) geht.
+- ? У сестры живёт брат.	Der Bruder wohnt bei der Schwester.	Die Schwester wohnt beim Bruder.	у сестры = Genitiv (bei wem?), брат (Grundform) wohnt.
+- ? Учителю нравится ученик.	Der Lehrer mag den Schüler.	Der Schüler mag den Lehrer.	нравиться: wer mag, steht im Dativ (учителю).
+- ? Ученику нравится учитель.	Der Schüler mag den Lehrer.	Der Lehrer mag den Schüler.	ученику = Dativ: der Schüler mag.
+- ? Ей нравится он.	Sie mag ihn.	Er mag sie.	ей = Dativ: ihr gefällt er.
+- ? Ему нравится она.	Er mag sie.	Sie mag ihn.	ему = Dativ: ihm gefällt sie.
+- ? Девочке подарил книгу папа.	Papa hat dem Mädchen ein Buch geschenkt.	Das Mädchen hat Papa ein Buch geschenkt.	девочке = Dativ (wem?), папа (Grundform) schenkt.
+- ? Мне позвонила подруга.	Eine Freundin hat mich angerufen.	Ich habe eine Freundin angerufen.	мне = Dativ: mich ruft man an; позвонила passt zu подруга.
+- ? Бабушке пишет внук.	Der Enkel schreibt der Oma.	Die Oma schreibt dem Enkel.	бабушке = Dativ, внук (Grundform) schreibt.
+- ? Дире́ктора ждут гости.	Die Gäste warten auf den Direktor.	Der Direktor wartet auf die Gäste.	ждут ist Mehrzahl → гости warten; директора = Akkusativ.
+- ? Маму встретили дети.	Die Kinder haben Mama abgeholt.	Mama hat die Kinder abgeholt.	встретили ist Mehrzahl → дети; маму = Akkusativ.
 = B1
 ## Verbalaspekt @B1-1
 Fast jedes Verb hat zwei Formen. Unvollendet: Vorgang, Dauer, Wiederholung, Gewohnheit. Vollendet: einmaliges, abgeschlossenes Ergebnis.

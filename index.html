@@ -782,8 +782,8 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='4801c001';
-const DV='4e57dfc4';
+const PV='6b81179c';
+const DV='e48c095a';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1737,6 +1737,7 @@ function renderGram(){
 // mix: half multiple choice, the rest typed – the ending only when all forms share a stem (Вен|е, Вен|у …)
 const stemLen=x=>{if(/[\s-]/.test(x.ok))return 0;let n=x.ok.length;for(const w of x.wr){let i=0;while(i<n&&i<w.length&&x.ok[i].toLowerCase()===w[i].toLowerCase())i++;n=i}return n>=2&&x.ok.length-n<=4&&x.ok.length>n?n:0};
 function gramEx(x){
+ if(x.w)return {t:'gap',who:1,g:[x.full,x.ok,x.wr,'',x.rule],p:[x.full,'',x.de,x.rule]}; // Wer tut was?: read the sentence, pick the meaning
  if(x.b)return {t:'build',p:[x.full,'',x.de,x.rule],alt:x.alt}; // sentence building: any listed word order counts
  // typing the whole word needs to know which word: only with a hint (the dictionary form); otherwise just the ending
  const n=stemLen(x),k=pick(['gap',x.hint?'word':'end','end',x.hint?'word':'end']); // writing first: 3 of 4 typed
@@ -1745,7 +1746,7 @@ function gramEx(x){
 }
 // translate the whole sentence from German, no options: q.tr = free word order and small typos count, alt = other correct versions
 const trEx=x=>({t:'type',tr:1,p:[x.full,'',x.de,x.rule],alt:x.alt});
-const gramMix=ex=>ex.map((x,i)=>i%5<2?trEx(x):gramEx(x)); // 4 of 10 written in full
+const gramMix=ex=>ex.map((x,i)=>i%5<2&&!x.w?trEx(x):gramEx(x)); // 4 of 10 written in full
 const gv=$('#gv'),gvc=$('#gvc');
 function openTopic(id){
  const t=topicById(id);if(!t)return;
@@ -2866,7 +2867,7 @@ function show(){
   h=`<p class="k">${q.pic?'Schreib die Präposition':q.end?'Ergänze die Endung':'Schreib das fehlende Wort'}</p>${q.pic?`<div class="pic">${q.pic}</div>`:''}<div class="gs">${esc(q.g[0]).replace('_',`${esc(st)}<span class="blank${q.end?' e':''}">&nbsp;</span>`)}</div><div class="gde">${esc(q.g[3])}</div>${q.g[5]?`<div class="ghint">Wort: ${esc(q.g[5])}</div>`:''}${typeBox()}`;
  }else if(q.t==='gap'){
   q.o=shuf([q.g[1],...q.g[2].filter(x=>!eqTok(n2(x),n2(q.g[1])))]); // no second right answer among the options
-  h=`<p class="k">${q.form?'Welche Form passt?':'Ergänze den Satz'}</p><div class="gs">${esc(q.g[0]).replace('_','<span class="blank">&nbsp;</span>')}</div><div class="gde">${esc(q.g[3])}</div>${q.g[5]?`<div class="ghint">Wort: ${esc(q.g[5])}</div>`:''}<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span>${i+1}</span><div>${esc(o)}</div></button>`).join('')}</div>`;
+  h=q.who?`<p class="k">Wer tut was? Lies bis zum Ende und achte auf die Endungen</p><div class="say"><button class="spk" data-s="${esc(q.g[0])}" aria-label="Anhören">${I.spk}</button><div><div class="ru">${esc(q.g[0])}</div></div></div><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span>${i+1}</span><div>${esc(o)}</div></button>`).join('')}</div>`:`<p class="k">${q.form?'Welche Form passt?':'Ergänze den Satz'}</p><div class="gs">${esc(q.g[0]).replace('_','<span class="blank">&nbsp;</span>')}</div><div class="gde">${esc(q.g[3])}</div>${q.g[5]?`<div class="ghint">Wort: ${esc(q.g[5])}</div>`:''}<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span>${i+1}</span><div>${esc(o)}</div></button>`).join('')}</div>`;
  }else if(q.t==='odd'){
   q.o=shuf(q.g[0]);
   h=`<p class="k">Was passt nicht dazu?</p><div class="odd">${q.o.map((o,i)=>`<button class="opt oddi" data-i="${i}"><i>${o[3]?`<img src="${o[3]}" alt="">`:o[1]}</i><div class="ow">${esc(o[0])}</div></button>`).join('')}</div>`;

@@ -34,6 +34,13 @@ def build(src, dst):
             if len(parts) != 3 or any(bag(x) != bag(alts[0]) for x in alts):
                 problems.append(f'line {n}: needs "> Satz | andere Wortstellung<TAB>Deutsch<TAB>Regel", same words in every variant'); continue
             topics[-1]['ex'].append({'b': 1, 'full': st(alts[0]), 'alt': [st(x) for x in alts], 'de': parts[1], 'rule': st(parts[2])})
+        elif ln.startswith('- ? '):  # Wer tut was?: read the Russian sentence, pick the German meaning
+            parts = ln[4:].split('\t')
+            if len(parts) != 4 or not parts[2].strip():
+                problems.append(f'line {n}: needs "? Satz<TAB>richtige Bedeutung<TAB>falsch|falsch<TAB>Regel"'); continue
+            wrong = [w.strip() for w in parts[2].split('|')]
+            if parts[1] in wrong: problems.append(f'line {n}: wrong meaning equals the right one'); continue
+            topics[-1]['ex'].append({'w': 1, 'full': st(parts[0]), 'ok': parts[1], 'wr': wrong, 'de': parts[1], 'rule': st(parts[3])})
         elif ln.startswith('- '):
             parts = ln[2:].split('\t')
             m = re.search(r'\{([^|}]+)\|([^}]+)\}', parts[0]) if len(parts) == 3 else None
