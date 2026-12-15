@@ -29,11 +29,9 @@ self.addEventListener('fetch', e => {
     // the page: network first, past the HTTP cache (GitHub Pages allows 10 min), so a new version shows at once;
     // the cached copy when offline or the network hangs
     e.respondWith(within(fetch(r.url, { cache: 'no-cache' }), 4000).then(res => put('index.html', res)).catch(() => caches.match('index.html').then(m => m || fetch(r))));
-  } else if (u.origin === location.origin && u.searchParams.has('v')) {
-    // versioned data never changes: cache first
-    e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => put(r, res))));
   } else {
-    // images, fonts: from the cache, refreshed in the background
+    // data, images, fonts: from the cache, refreshed in the background.
+    // Versioned data too: right after a deploy the CDN can still hand out the old file under the new ?v=, and pure cache-first would keep it forever.
     e.respondWith(caches.match(r).then(m => { const net = fetch(r).then(res => put(r, res)).catch(() => m); return m || net; }));
   }
 });
