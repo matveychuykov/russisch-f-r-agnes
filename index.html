@@ -782,7 +782,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='ddce1e5f';
+const PV='0de1d8a5';
 const DV='68e25d84';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -2034,7 +2034,7 @@ async function practiceSaved(btn){
   rest.push(...shuf(formEx(w,fs[i])).slice(0,2));
   const F=formsOf(w,fs[i]),x=shuf(SENT.filter(x=>!used.has(x)&&sentOK(x)&&toks(x.full).some(t=>F.has(t))))[0];if(x){used.add(x);rest.push(sentEx(x,'gap'))}});
  const cat=S.scat||'saved',lab=(WLs().find(x=>x[0]===cat)||['','Gemerkt'])[1];
- start(-1,{id:'saved-'+cat,title:lab+' · üben',u:{name:'Gemerkt',c:'#f0625a',p:[...items,...pad]},items:[],lead:shuf(items.map(p=>({t:'ru2de',p}))),extra:rest,ero:(x=>x&&[x.full,'',x.de])([...used].find(x=>x.need)) /* only B1+ sentences (tagged need): no copying at beginner level */}); // meaning first, then the rest mixed
+ start(-1,{id:'saved-'+cat,title:lab+' · üben',u:{name:'Gemerkt',c:'#f0625a',p:[...items,...pad]},items:[],lead:shuf(items.map(p=>({t:'ru2de',p}))),extra:rest,ero:(x=>x&&[x.full,'',x.de])([...used][0]||pick(SENT.filter(sentOK)))}); // meaning first, then the rest mixed
 }
 // „Möchte ich lernen“ trains with cards instead of the normal training: look at the word, flip, then ✓ (knew it → Kann ich schon) or ✕ (stays, goes to the back)
 let lFlip=false,lSess=null; // lSess: {n: cards in this round, i: answered, ok: knew}
@@ -2826,7 +2826,7 @@ function start(gi,custom){
  const gram=(lesson.g||[]).filter(g=>known(g[4])).map(g=>({t:'gap',g,p:[g[0].replace('_',g[1]),'',g[3],g[4]]}));
  const odd=!custom||lesson.id.startsWith('saved-')?[oddQ((lesson.u.p||[]).concat(it).map(p=>p[0]))]:[];
  const intro=custom?[]:[{t:'intro'}]; // Lernen: look at the new words and the rules first
- const ero=custom?lesson.ero:null; // Lernen is beginner level: no copying whole sentences
+ const ph=x=>x.filter(p=>p[0].includes(' ')),ero=custom?lesson.ero:lesson.noType?null:shuf(ph(it))[0]||shuf(ph(L.filter(x=>x.u===lesson.u&&x!==lesson&&S.done[x.id]).flatMap(x=>x.items)))[0];
  Q=[...intro,...first,...(lesson.lead||[]),...shuf([...second,...gram,...odd,...(lesson.extra||[])]),...eroQs(ero)]; qi=0;hp=5;good=0; // lead: fixed opening questions
  Q.push(...roundFill(Q,custom?[]:L.filter(x=>x.u===lesson.u&&x!==lesson&&S.done[x.id]).flatMap(x=>x.items)));
  ov.style.setProperty('--lc',lesson.u.c);ov.hidden=false;document.body.style.overflow='hidden';show();
