@@ -182,28 +182,6 @@ Wie мой passen sich auch твой (dein), наш (unser) und ваш (euer / I
 - Где моё окно? Вот {оно|он,она,они}.	Wo ist mein Fenster? Da ist es.	окно ist sächlich → оно.
 - Где мои ключи? Вот {они|он,она,оно}.	Wo sind meine Schlüssel? Da sind sie.	Mehrzahl → они.
 - Мама, {ты|вы,он,они} дома?	Mama, bist du zu Hause?	In der Familie sagt man ты.
-## Pronomen in den Fällen @A1-27
-Auch я, ты, он … ändern sich je nach Fall. Für A1 brauchst du vor allem drei Formen: wen? (Akkusativ), wem? (Dativ) und die Form nach у (haben).
-Gute Nachricht: Akkusativ und Genitiv sind bei Pronomen gleich – меня, тебя, его, её, нас, вас, их. Darum heißt es я люблю тебя (wen?) und у тебя есть (haben) mit derselben Form.
-Nach einer Präposition bekommen он, она, они ein н- vorne: у него, к ней, с ними. Ohne Präposition gibt es kein н-: его, ей, им.
-| Nominativ | wen? / у | wem? | о … (über) |
-| я | меня | мне | обо мне |
-| ты | тебя | тебе | о тебе |
-| он | его / у него | ему / к нему | о нём |
-| она | её / у неё | ей / к ней | о ней |
-| мы | нас | нам | о нас |
-| вы | вас | вам | о вас |
-| они | их / у них | им / к ним | о них |
-- Я люблю {тебя|ты,тебе,тобой}.	Ich liebe dich.	wen? → тебя.
-- Позвони {мне|меня,я,мной} завтра.	Ruf mich morgen an.	звонить кому? → мне (Dativ!).
-- У {него|его,ему,он} есть собака.	Er hat einen Hund.	nach у: него (mit н-).
-- Я вижу {её|ей,она,неё}.	Ich sehe sie.	wen? → её (ohne Präposition kein н-).
-- Дай {нам|нас,мы,нами} ключи.	Gib uns die Schlüssel.	дать кому? → нам.
-- Мы говорили о {вас|вам,вы,вами}.	Wir haben über Sie gesprochen.	о + Präpositiv: о вас.
-- Я иду к {ней|ей,её,она}.	Ich gehe zu ihr.	nach к: ней (mit н-).
-- Как {вас|вам,вы,ваш} зовут?	Wie heißen Sie?	wörtlich „Wie nennt man Sie?“ → вас.
-- Скажи {им|их,они,ним}, что я приду.	Sag ihnen, dass ich komme.	сказать кому? → им.
-- У {меня|мне,я,мной} нет времени.	Ich habe keine Zeit.	у + меня.
 ## Verben im Präsens @A1-3
 Russische Verben haben im Präsens zwei Muster: die e-Konjugation (делать) und die i-Konjugation (говорить). Die Endung zeigt die Person.
 | Person | делать (e) | говорить (i) |
@@ -302,7 +280,7 @@ Bei männlichen Personen und Tieren ist der Akkusativ gleich dem Genitiv: я в�
 - Я люблю {музыку|музыка,музыке,музыкой}.	Ich mag Musik.	-а → -у.
 - Я читаю {газету|газета,газете,газетой}.	Ich lese die Zeitung.	-а → -у.
 - Я ем {суп|супом,супе,супу}.	Ich esse Suppe.	männliche Sache bleibt gleich.
-- Я вижу {брата|брат,брату,братом}.	Ich sehe meinen Bruder.	belebt männlich: Akkusativ = Genitiv.
+- Я вижу {брата|брат,брату,братом}.	Ich sehe meinen Bruder.	männlich + lebendig → -а.
 - Мы смотрим {фильм|фильма,фильму,фильмом}.	Wir schauen einen Film.	männliche Sache bleibt gleich.
 - Позови {маму|мама,маме,мамой}.	Ruf Mama.	-а → -у.
 - Я жду {подругу|подруга,подруге,подругой}.	Ich warte auf meine Freundin.	-а → -у.
@@ -437,12 +415,12 @@ Für 12 Uhr zu Mittag und um Mitternacht hört man oft genauer: двенадца
 - Уже десять {часов|часа,час,часу}.	Es ist schon zehn Uhr.	5–12 → часов.
 - Сейчас четыре {часа|часов,час,часам}.	Es ist vier Uhr.	2–4 → часа.
 - Сейчас {двенадцать|двадцать,два,двести} часов.	Es ist zwölf Uhr.	12 → двенадцать (два + надцать).
-- Сколько {времени|время,временем,времена}? – Семь часов.	Wie spät ist es? – Sieben Uhr.	Сколько времени? (Genitiv).
+- Сколько {времени|время,временем,времена}? – Семь часов.	Wie spät ist es? – Sieben Uhr.	Сколько времени? ist eine feste Frage.
 - Сейчас {одиннадцать|один,одна,одиннадцатый} часов.	Es ist elf Uhr.	11 → одиннадцать.
 ## Um wie viel Uhr? в + Uhrzeit @A1-30
 „Um … Uhr“ heißt в + Uhrzeit: в два часа, в пять часов. Die Uhrzeit selbst bleibt genau gleich wie bei „Es ist …“ – nur в kommt davor.
 Um ein Uhr sagt man в час. Gefragt wird: Во сколько? (Um wie viel Uhr?) – во, weil „в ск-“ schwer auszusprechen ist.
-Mit Tageszeit: в семь часов утра (um sieben in der Früh), в восемь часов вечера (um acht am Abend). утра, дня, вечера, ночи stehen hier im Genitiv – anders als утром, вечером ohne Uhrzeit.
+Mit Tageszeit: в семь часов утра (um sieben in der Früh), в восемь часов вечера (um acht am Abend). Nach einer Uhrzeit heißt es утра, дня, вечера, ночи – merk dir diese Formen einfach so. Ohne Uhrzeit bleibt es утром, вечером.
 | Russisch | Deutsch |
 | Во сколько? | Um wie viel Uhr? |
 | в час | um eins |
@@ -456,8 +434,8 @@ Mit Tageszeit: в семь часов утра (um sieben in der Früh), в во
 - Встретимся в {час|часа,часов,первый}.	Treffen wir uns um eins.	um 1 Uhr → в час.
 - {Во|В,На,С} сколько ты обедаешь?	Um wie viel Uhr isst du zu Mittag?	Во сколько? (во vor ск-).
 - Магазин открывается в девять {часов|часа,час,часам}.	Das Geschäft sperrt um neun Uhr auf.	5–12 → часов.
-- Поезд уходит в семь часов {утра|утро,утром,утру}.	Der Zug fährt um sieben in der Früh.	Uhrzeit + утра (Genitiv).
-- Мы ужинаем в восемь часов {вечера|вечер,вечером,вечеру}.	Wir essen um acht am Abend.	Uhrzeit + вечера (Genitiv).
+- Поезд уходит в семь часов {утра|утро,утром,утру}.	Der Zug fährt um sieben in der Früh.	nach der Uhrzeit: утра (in der Früh).
+- Мы ужинаем в восемь часов {вечера|вечер,вечером,вечеру}.	Wir essen um acht am Abend.	nach der Uhrzeit: вечера (am Abend).
 - Позвони мне в {четыре|четырёх,четвёртый,четыреста} часа.	Ruf mich um vier an.	в + Zahl: четыре bleibt gleich.
 - Я ложусь спать в одиннадцать {часов|часа,час,часу}.	Ich gehe um elf Uhr schlafen.	11 → часов.
 ## Tageszeiten: утром, днём, вечером, ночью @A1-19
@@ -567,7 +545,7 @@ Mit этот, прошлый oder следующий steht beides im Instrumenta
 - {Весной|Весна,В весну,Весне} у меня день рождения.	Im Frühling habe ich Geburtstag.	весна → весной.
 ## Zeitangaben – Überblick @A1-16
 Hier steht alles auf einen Blick, was du für „Wann?“ und „Wie lange?“ brauchst. Jede Regel hat ein eigenes Thema mit ausführlicher Erklärung – dieses Thema mischt alles zum Wiederholen.
-Tageszeiten und Jahreszeiten: Instrumental ohne Präposition (утром, зимой). Wochentage: в + Akkusativ (в среду). Monate: в + Präpositiv (в мае). Von … bis: с … до + Genitiv. Regelmäßig: по + Dativ Plural (по средам). Dauer: Akkusativ ohne Präposition (всю неделю).
+Tageszeiten und Jahreszeiten: Instrumental ohne Präposition (утром, зимой). Wochentage: в + Akkusativ (в среду). Monate: в + Präpositiv (в мае). In A2 kommen noch dazu: von … bis (с … до), regelmäßig (по средам) und die Dauer (всю неделю).
 | Frage | Form | Beispiel |
 | wann? (Tageszeit) | Instrumental | утром, вечером |
 | wann? (Tag) | в + Akkusativ | в пятницу |
@@ -575,36 +553,19 @@ Tageszeiten und Jahreszeiten: Instrumental ohne Präposition (утром, зим
 | wann? (Uhrzeit) | в + Uhrzeit | в три часа |
 | wann? (Monat) | в + Präpositiv | в мае |
 | wann? (Jahreszeit) | Instrumental | зимой |
-| von … bis | с … до + Genitiv | с понедельника до пятницы |
-| …s (regelmäßig) | по + Dativ Plural | по субботам |
-| wie lange? | Akkusativ | всю неделю |
+| von … bis (kommt in A2) | с … до + Genitiv | с понедельника до пятницы |
+| …s, regelmäßig (kommt in A2) | по + Dativ Plural | по субботам |
+| wie lange? (kommt in A2) | Akkusativ | всю неделю |
 - {Вечером|Вечер,В вечер,Вечера} я читаю.	Am Abend lese ich.	Tageszeit → Instrumental ohne в.
 - Мы едем в Вену в {четверг|четверга,четвергу,четверге}.	Wir fahren am Donnerstag nach Wien.	Tag → в + Akkusativ.
 - Мой брат родился в {апреле|апрель,апреля,апрелю}.	Mein Bruder ist im April geboren.	Monat → в + Präpositiv.
 - {Летом|Лето,В лето,Летой} мы живём на даче.	Im Sommer wohnen wir auf der Datscha.	Jahreszeit → Instrumental.
 - В субботу {утром|утро,утра,в утро} мы идём на рынок.	Am Samstag in der Früh gehen wir auf den Markt.	Tag + Tageszeit.
-- Музей открыт со {вторника|вторник,вторнику,вторнике} до воскресенья.	Das Museum hat von Dienstag bis Sonntag offen.	с … до + Genitiv.
-- По {средам|среда,среду,среды} у меня йога.	Mittwochs habe ich Yoga.	regelmäßig → по + Dativ Plural.
+- В {мае|май,мая,маю} у нас отпуск.	Im Mai haben wir Urlaub.	Monat → в + Präpositiv.
+- Мы встречаемся в {пятницу|пятница,пятнице,пятницы} вечером.	Wir treffen uns am Freitagabend.	Tag → в + Akkusativ, Tageszeit → вечером.
 - Мы гуляли весь {день|днём,дня,дне}.	Wir sind den ganzen Tag spazieren gegangen.	wie lange? → Akkusativ.
 - {Ночью|Ночь,Ночи,В ночь} идёт снег.	In der Nacht schneit es.	Tageszeit → Instrumental.
 - Урок начинается в два {часа|часов,час,часу}.	Der Unterricht beginnt um zwei Uhr.	в + Uhrzeit, 2–4 → часа.
-## Verneinung: не und нет @A1-7
-не steht vor dem Wort, das verneint wird: Я не знаю. нет heißt „nein“ oder „es gibt nicht“ – danach steht der Genitiv.
-| Russisch | Deutsch |
-| Я не понимаю. | Ich verstehe nicht. |
-| Нет, спасибо. | Nein, danke. |
-| У меня нет времени. | Ich habe keine Zeit. |
-| Это не мой телефон. | Das ist nicht mein Handy. |
-- Я {не|нет,ни,но} знаю.	Ich weiß es nicht.	vor dem Verb → не.
-- {Нет|Не,Ни,Но}, спасибо.	Nein, danke.	nein → нет.
-- У меня {нет|не,ни,но} машины.	Ich habe kein Auto.	es gibt nicht → нет + Genitiv.
-- Это {не|нет,ни,но} мой дом.	Das ist nicht mein Haus.	verneint ein Wort → не.
-- Здесь нет {банка|банк,банку,банком}.	Hier gibt es keine Bank.	нет + Genitiv.
-- Сегодня нет {дождя|дождь,дождю,дождём}.	Heute regnet es nicht.	нет + Genitiv.
-- Он {не|нет,ни,но} говорит по-русски.	Er spricht kein Russisch.	не + Verb.
-- У нас нет {молока|молоко,молоку,молоком}.	Wir haben keine Milch.	нет + Genitiv.
-- Ты придёшь? – {Нет|Не,Ни,Но}, не приду.	Kommst du? – Nein, ich komme nicht.	Antwort „nein“ → нет.
-- Я {не|нет,ни,но} люблю кофе.	Ich mag keinen Kaffee.	не + Verb.
 ## Adjektive im Nominativ @A1-8
 Adjektive enden auf -ый / -ий / -ой (männlich), -ая / -яя (weiblich), -ое / -ее (sächlich), -ые / -ие (Mehrzahl). Nach г, к, х, ж, ш, ч, щ steht -и statt -ы.
 | | новый | хороший |
@@ -658,6 +619,46 @@ Adjektive beschreiben ein Nomen: хороший день. Adverbien auf -о besc
 - Мы {были|был,была,было} в кино.	Wir waren im Kino.	Mehrzahl: были.
 - У меня {есть|был,будет,быть} вопрос.	Ich habe eine Frage.	jetzt: есть.
 - Завтра у меня {будет|есть,был,была} экзамен.	Morgen habe ich eine Prüfung.	Zukunft: будет.
+## Verneinung: не und нет @A1-7
+не steht vor dem Wort, das verneint wird: Я не знаю. нет heißt „nein“ oder „es gibt nicht“ – danach steht der Genitiv.
+| Russisch | Deutsch |
+| Я не понимаю. | Ich verstehe nicht. |
+| Нет, спасибо. | Nein, danke. |
+| У меня нет времени. | Ich habe keine Zeit. |
+| Это не мой телефон. | Das ist nicht mein Handy. |
+- Я {не|нет,ни,но} знаю.	Ich weiß es nicht.	vor dem Verb → не.
+- {Нет|Не,Ни,Но}, спасибо.	Nein, danke.	nein → нет.
+- У меня {нет|не,ни,но} машины.	Ich habe kein Auto.	es gibt nicht → нет + Genitiv.
+- Это {не|нет,ни,но} мой дом.	Das ist nicht mein Haus.	verneint ein Wort → не.
+- Здесь нет {банка|банк,банку,банком}.	Hier gibt es keine Bank.	нет + Genitiv.
+- Сегодня нет {дождя|дождь,дождю,дождём}.	Heute regnet es nicht.	нет + Genitiv.
+- Он {не|нет,ни,но} говорит по-русски.	Er spricht kein Russisch.	не + Verb.
+- У нас нет {молока|молоко,молоку,молоком}.	Wir haben keine Milch.	нет + Genitiv.
+- Ты придёшь? – {Нет|Не,Ни,Но}, не приду.	Kommst du? – Nein, ich komme nicht.	Antwort „nein“ → нет.
+- Я {не|нет,ни,но} люблю кофе.	Ich mag keinen Kaffee.	не + Verb.
+## Pronomen in den Fällen @A1-27
+Auch я, ты, он … ändern sich je nach Fall. Bis jetzt kennst du drei Stellen, an denen das passiert: wen? (Akkusativ), nach у (у меня есть) und nach о (über, Präpositiv).
+Gute Nachricht: Die Form für „wen?“ und die Form nach у sind gleich – меня, тебя, его, её, нас, вас, их. Darum heißt es я люблю тебя und у тебя есть mit derselben Form.
+Nach einer Präposition bekommen он, она, они ein н- vorne: у него, у неё, у них. Ohne Präposition gibt es kein н-: я вижу его.
+Für „wem?“ (мне, тебе, ему …) gibt es später ein eigenes Thema: den Dativ in A2.
+| Nominativ | wen? | bei у | о … (über) |
+| я | меня | у меня | обо мне |
+| ты | тебя | у тебя | о тебе |
+| он | его | у него | о нём |
+| она | её | у неё | о ней |
+| мы | нас | у нас | о нас |
+| вы | вас | у вас | о вас |
+| они | их | у них | о них |
+- Я люблю {тебя|ты,тебе,тобой}.	Ich liebe dich.	wen? → тебя.
+- Мама ищет {нас|мы,нам,нами}.	Mama sucht uns.	wen? → нас.
+- У {него|его,ему,он} есть собака.	Er hat einen Hund.	nach у: него (mit н-).
+- Я вижу {её|ей,она,неё}.	Ich sehe sie.	wen? → её (ohne Präposition kein н-).
+- Ты знаешь {его|он,ему,него}?	Kennst du ihn?	wen? → его (ohne Präposition kein н-).
+- Мы говорили о {вас|вам,вы,вами}.	Wir haben über Sie gesprochen.	о + Präpositiv: о вас.
+- Мы говорим о {нём|него,ему,он}.	Wir reden über ihn.	о + Präpositiv: о нём.
+- Как {вас|вам,вы,ваш} зовут?	Wie heißen Sie?	wörtlich „Wie nennt man Sie?“ → вас.
+- У {них|их,им,они} большая квартира.	Sie haben eine große Wohnung.	nach у: них (mit н-).
+- У {меня|мне,я,мной} нет времени.	Ich habe keine Zeit.	у + меня.
 ## Wollen, können, mögen @A1-10
 хотеть (wollen), мочь (können) und любить (mögen) stehen oft mit Infinitiv: Я хочу спать. Я могу помочь. Я люблю читать.
 | Person | хотеть | мочь | любить |
@@ -1142,6 +1143,24 @@ Adjektive passen sich in Geschlecht, Zahl und Fall an ihr Nomen an. Die wichtigs
 - Мы говорили о {новом|новый,новая,новым} фильме.	Wir sprachen über den neuen Film.	Präpositiv männlich: -ом.
 - У неё {красивые|красивый,красивая,красивое} глаза.	Sie hat schöne Augen.	Mehrzahl: -ые.
 - Я живу с {хорошей|хорошая,хорошую,хороший} подругой.	Ich wohne mit einer guten Freundin.	Instrumental weiblich: -ей.
+## Genitiv Plural @B1-10
+Der Genitiv Plural ist die schwierigste Form: männlich meist -ов / -ев, weiblich und sächlich meist ohne Endung (книга → книг, окно → окон), Wörter auf -ь und nach ж, ш, ч, щ: -ей.
+| Nominativ | Genitiv Plural | Regel |
+| стол | столов | männlich → -ов |
+| книга | книг | -а → keine Endung |
+| окно | окон | -о → keine Endung (+ Vokal) |
+| ночь | ночей | -ь → -ей |
+| врач | врачей | nach ч → -ей |
+- У меня много {книг|книга,книги,книгам}.	Ich habe viele Bücher.	-а → keine Endung.
+- Здесь пять {столов|стол,стола,столы}.	Hier sind fünf Tische.	männlich → -ов.
+- Сколько у тебя {друзей|друзья,друг,друга}?	Wie viele Freunde hast du?	друзья → друзей.
+- В доме десять {окон|окна,окно,окном}.	Das Haus hat zehn Fenster.	-о → keine Endung.
+- Мы не спали несколько {ночей|ночи,ночь,ночью}.	Wir haben mehrere Nächte nicht geschlafen.	-ь → -ей.
+- В больнице много {врачей|врачи,врач,врача}.	Im Krankenhaus gibt es viele Ärzte.	nach ч → -ей.
+- Я купила шесть {яблок|яблоки,яблоко,яблока}.	Ich habe sechs Äpfel gekauft.	-о → keine Endung.
+- Сколько у вас {детей|дети,ребёнок,ребёнка}?	Wie viele Kinder haben Sie?	дети → детей.
+- У нас нет {денег|деньги,деньгам,деньгами}.	Wir haben kein Geld.	деньги → денег.
+- Здесь много {людей|люди,людям,людьми}.	Hier sind viele Leute.	люди → людей.
 ## Zahlen und Fälle @B1-4
 Nach 1 steht der Nominativ Singular, nach 2, 3, 4 der Genitiv Singular, ab 5 der Genitiv Plural. Entscheidend ist die letzte Ziffer: 21 wie 1, 22 wie 2 – aber 11 bis 14 wie 5.
 | Zahl | Jahr | Stunde | Minute |
@@ -1247,24 +1266,6 @@ Viele Verben brauchen eine bestimmte Präposition: думать о, играть
 - Позвони мне, {когда|хотя,поэтому,потому что} придёшь домой.	Ruf mich an, wenn du nach Hause kommst.	wenn (Zeit) → когда.
 - Я учу русский, {потому что|поэтому,хотя,но} люблю тебя.	Ich lerne Russisch, weil ich dich liebe.	weil → потому что.
 - Он устал, {поэтому|потому что,хотя,если} пошёл спать.	Er war müde, deshalb ging er schlafen.	deshalb → поэтому.
-## Genitiv Plural @B1-10
-Der Genitiv Plural ist die schwierigste Form: männlich meist -ов / -ев, weiblich und sächlich meist ohne Endung (книга → книг, окно → окон), Wörter auf -ь und nach ж, ш, ч, щ: -ей.
-| Nominativ | Genitiv Plural | Regel |
-| стол | столов | männlich → -ов |
-| книга | книг | -а → keine Endung |
-| окно | окон | -о → keine Endung (+ Vokal) |
-| ночь | ночей | -ь → -ей |
-| врач | врачей | nach ч → -ей |
-- У меня много {книг|книга,книги,книгам}.	Ich habe viele Bücher.	-а → keine Endung.
-- Здесь пять {столов|стол,стола,столы}.	Hier sind fünf Tische.	männlich → -ов.
-- Сколько у тебя {друзей|друзья,друг,друга}?	Wie viele Freunde hast du?	друзья → друзей.
-- В доме десять {окон|окна,окно,окном}.	Das Haus hat zehn Fenster.	-о → keine Endung.
-- Мы не спали несколько {ночей|ночи,ночь,ночью}.	Wir haben mehrere Nächte nicht geschlafen.	-ь → -ей.
-- В больнице много {врачей|врачи,врач,врача}.	Im Krankenhaus gibt es viele Ärzte.	nach ч → -ей.
-- Я купила шесть {яблок|яблоки,яблоко,яблока}.	Ich habe sechs Äpfel gekauft.	-о → keine Endung.
-- Сколько у вас {детей|дети,ребёнок,ребёнка}?	Wie viele Kinder haben Sie?	дети → детей.
-- У нас нет {денег|деньги,деньгам,деньгами}.	Wir haben kein Geld.	деньги → денег.
-- Здесь много {людей|люди,людям,людьми}.	Hier sind viele Leute.	люди → людей.
 ## Doppelte Verneinung @C1-4
 Im Russischen bleiben mehrere Verneinungen stehen: Я никогда ничего не говорил. Nach einer Verneinung steht oft der Genitiv: нет времени, не было денег.
 | Deutsch | Russisch | Beispiel |
@@ -1359,16 +1360,16 @@ Vor -к- ändert sich oft der Konsonant: к → ч, г → ж (рука → ру
 - {Мамочка|Мамчик,Мамко,Мамишко}, я тебя очень люблю!	Mami, ich hab dich sehr lieb!	мама → мамочка (-очка klingt zärtlich).
 ## Satzbau: Nebensätze @B1-11
 Nebensätze werden immer mit Komma abgetrennt. Anders als im Deutschen wandert das Verb nicht ans Ende – die Wortstellung bleibt wie im Hauptsatz.
-Typische Bindewörter: что (dass), потому что (weil), когда (wenn, als), если (falls), чтобы (damit, um zu), который (der, die, das).
+Typische Bindewörter: что (dass), потому что (weil), когда (wenn, als), если (falls), пока (während). чтобы, который und ли (ob) bekommen in B2 eigene Themen.
 - > Я знаю, что ты прав.	Ich weiß, dass du recht hast.	Nach что normale Wortstellung, kein Verb am Ende.
 - > Я не пришёл, потому что болел.	Ich bin nicht gekommen, weil ich krank war.	потому что + ganz normaler Satz.
 - > Когда я был маленьким, я жил в деревне.	Als ich klein war, wohnte ich auf dem Land.	Der когда-Satz kann vorne stehen.
 - > Если будет дождь, мы останемся до́ма. | Мы останемся до́ма, если будет дождь.	Wenn es regnet, bleiben wir zu Hause.	если + Zukunft, nicht Präsens wie im Deutschen.
-- > Я учу русский, чтобы говорить с тобой.	Ich lerne Russisch, um mit dir zu sprechen.	чтобы + Infinitiv bei gleichem Subjekt.
-- > Это девушка, которая живёт рядом.	Das ist das Mädchen, das nebenan wohnt.	которая richtet sich nach девушка, das Verb folgt direkt.
+- > Я думаю, что он придёт.	Ich glaube, dass er kommt.	Nach что normale Wortstellung.
+- > Мы гуляли, потому что была хорошая погода.	Wir sind spazieren gegangen, weil das Wetter schön war.	потому что + ganz normaler Satz.
 - > Скажи, где ты сейчас.	Sag, wo du gerade bist.	Indirekte Frage: Fragewort + normale Wortstellung.
-- > Я не знаю, придёт ли он.	Ich weiß nicht, ob er kommt.	„ob“ = ли direkt nach dem Verb.
-- > Мама хочет, чтобы я позвонил.	Mama will, dass ich anrufe.	Anderes Subjekt: чтобы + Vergangenheitsform.
+- > Когда ты придёшь, позвони мне. | Позвони мне, когда ты придёшь.	Ruf mich an, wenn du kommst.	когда + Zukunft, nicht Präsens wie im Deutschen.
+- > Если хочешь, я тебе помогу. | Я тебе помогу, если хочешь.	Wenn du willst, helfe ich dir.	Der если-Satz kann vorne oder hinten stehen.
 - > Пока ты спал, я приготовил завтрак.	Während du geschlafen hast, habe ich Frühstück gemacht.	пока = während.
 ## Fälle mit Adjektiven @B1-12
 Adjektive und Wörter wie мой, этот stehen immer im selben Fall wie ihr Nomen. Die Endungen sind für männlich und sächlich gleich – außer im Nominativ und Akkusativ.

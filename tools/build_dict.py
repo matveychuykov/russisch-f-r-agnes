@@ -103,13 +103,19 @@ for line in open(os.path.join(os.path.dirname(__file__), 'slang.tsv'), encoding=
     bare = acc.replace("'", '')
     if de == '=': mark_slang.add(bare.lower().replace('ё', 'е')); continue  # word already in OpenRussian: keep it, just label it Slang
     if bare.lower().replace('ё', 'е') not in have: words.append((acc, pos, de, '', bare, 'slang', {'translations_de': de}))
+# word groups that are one word in German (день рождения = Geburtstag), tools/phrases.tsv, with their own level
+for line in open(os.path.join(os.path.dirname(__file__), 'phrases.tsv'), encoding='utf-8'):
+    if line.startswith('#') or not line.strip(): continue
+    acc, pos, de, lvl = line.rstrip('\n').split('\t')
+    bare = acc.replace("'", '')
+    if bare.lower().replace('ё', 'е') not in have: words.append((acc, pos, de, '', bare, 'phrase', {'translations_de': de, 'lvl': lvl}))
 N = len(words)
 
 with open(f'{out_dir}/dict.tsv', 'w', encoding='utf-8') as f:
     for acc, pos, de, extra, bare, name, row in words:
         if "'" not in acc: acc = stress.word(acc).replace(stress.ACUTE, "'")  # homographs settled by MANUAL
         acc = stress.mono(acc)
-        f.write('\t'.join([acc, pos, de, extra] + (['S'] if name == 'slang' or bare.lower().replace('ё', 'е') in mark_slang or not strip(de) else [])) + '\n')  # only vulgar meanings → Slang
+        f.write('\t'.join([acc, pos, de, extra] + (['S'] if name == 'slang' or bare.lower().replace('ё', 'е') in mark_slang or not strip(de) else [row['lvl']] if name == 'phrase' else [])) + '\n')  # only vulgar meanings → Slang
 
 
 # ---- everyday sentences (tools/sentences.txt) -> <site-dir>/sentences.json ----
@@ -164,7 +170,10 @@ for k, v in CLOSED.items():
         form2lemma.setdefault(norm_k(x), k)
 
 sents, problems = [], []
+need = ''  # "#need A2-6": the following sentences only appear after that grammar topic is done
 for ln in open(os.path.join(os.path.dirname(__file__), 'sentences.txt'), encoding='utf-8'):
+    if ln.startswith('#need'):
+        need = ln.split()[1] if len(ln.split()) > 1 else ''; continue
     if not ln.strip() or ln.startswith('#'):
         continue
     ru, de, rule = ln.rstrip('\n').split('\t')
@@ -203,7 +212,7 @@ for ln in open(os.path.join(os.path.dirname(__file__), 'sentences.txt'), encodin
     toks = [norm_k(t) for t in re.findall(r'[А-Яа-яЁё-]+', full)]
     lems = sorted({form2lemma[t] for t in toks if t in form2lemma} | {norm_k(lemma)})
     st = stress.text
-    sents.append({'ru': st(ru[:m.start()] + '_' + ru[m.end():]), 'ok': st(ok), 'wr': [st(x) for x in wrong[:6]], 'full': st(full), 'de': de, 'rule': st(rule), 'lems': lems})
+    sents.append({'ru': st(ru[:m.start()] + '_' + ru[m.end():]), 'ok': st(ok), 'wr': [st(x) for x in wrong[:6]], 'full': st(full), 'de': de, 'rule': st(rule), 'lems': lems, **({'need': need} if need else {})})
 
 if problems:
     sys.exit('sentences.txt:\n  ' + '\n  '.join(problems))

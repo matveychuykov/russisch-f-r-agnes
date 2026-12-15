@@ -782,8 +782,8 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='6b81179c';
-const DV='e48c095a';
+const PV='ddce1e5f';
+const DV='68e25d84';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1539,7 +1539,7 @@ function loadDict(){
  if(D!==null)return;D=[];
  fetch('dict.tsv?v='+DV).then(r=>{if(!r.ok)throw r.status;return r.text()}).then(t=>{
   D=t.trim().split('\n').map((l,i)=>{const [a,p,de,pt,fl]=l.split('\t'),bare=a.replace(/'/g,''),dl=de.toLowerCase(),tr=tl(bare);
-   return{acc:a.replace(/'/g,'́'),bare,k:bare.toLowerCase().replace(/ё/g,'е'),tr,f:fz(tr),p,de,dl,dw:dl.split(/[^a-zäöüß]+/).filter(Boolean),pt:pt==='-'?'':pt,r:i+1,lv:fl==='S'?'Slang':LV.find(x=>i+1<=x[0])[1]}}); // S = youth slang from tools/slang.tsv
+   return{acc:a.replace(/'/g,'́'),bare,k:bare.toLowerCase().replace(/ё/g,'е'),tr,f:fz(tr),p,de,dl,dw:dl.split(/[^a-zäöüß]+/).filter(Boolean),pt:pt==='-'?'':pt,r:i+1,lv:fl==='S'?'Slang':/^[ABC][12]$/.test(fl)?fl:LV.find(x=>i+1<=x[0])[1]}}); // S = youth slang from tools/slang.tsv; A1 … C2 = word groups from tools/phrases.tsv
   DK=new Map(D.map(w=>[w.k,w.r]));renderDict();renderSaved();renderRev();renderPod();route()}).catch(()=>{D=false;renderDict()});
 }
 // inflected forms (книги → книга) from fx/<code point>.tsv, one file per first letter, loaded on demand
@@ -1558,7 +1558,7 @@ function search(q){
  for(const w of D){
   if(lvl&&w.lv!==lvl)continue;let s=-1;
   if(cyr){if(w.k===n)s=0;else if(FH.has(w.r))s=.5;else if(w.k.startsWith(n))s=1;else if(n.length>2&&w.k.includes(n))s=3}
-  else{if(w.dw.includes(n))s=0;else if(w.f===nf)s=.2;else if(w.dw.some(x=>x.startsWith(n))||(nf.length>2&&w.f.startsWith(nf)))s=1;else if(n.length>3&&w.dl.includes(n))s=3}
+  else{if(w.dw.includes(n))s=w.dw[0]===n?0:.1;else if(w.f===nf)s=.2;else if(w.dw.some(x=>x.startsWith(n))||(nf.length>2&&w.f.startsWith(nf)))s=1;else if(n.length>3&&w.dl.includes(n))s=3}
   if(s>=0)res.push([s,w]);
  }
  return res.sort((a,b)=>a[0]-b[0]||a[1].r-b[1].r).map(x=>x[1]);
@@ -1581,7 +1581,7 @@ function renderDict(){
  else if(!D||!D.length)h+='<p class="empty">Wörterbuch wird geladen …</p>';
  else{
   // several words at once: split at commas, otherwise at spaces; only the best hit per word (the word itself)
-  const toks=q?(/[,;]/.test(q)?q.split(/[,;]+/):q.split(/\s+/)).map(t=>t.trim()).filter(Boolean):[];
+  const toks=q?(/[,;]/.test(q)?q.split(/[,;]+/):DK.has(ql.replace(/ё/g,'е').replace(/\u0301/g,''))?[q]:q.split(/\s+/)).map(t=>t.trim()).filter(Boolean):[]; // день рождения: a known word group stays one search
   if(toks.length>1){
    const seen=new Set(),fh=new Set();let n=0;
    const parts=toks.map(t=>{const r=search(t).filter(w=>!seen.has(w.r)).slice(0,1);FH.forEach(x=>fh.add(x));r.forEach(w=>seen.add(w.r));n+=r.length;const tk=t.toLowerCase().replace(/ё/g,'е');
@@ -1746,7 +1746,16 @@ function gramEx(x){
 }
 // translate the whole sentence from German, no options: q.tr = free word order and small typos count, alt = other correct versions
 const trEx=x=>({t:'type',tr:1,p:[x.full,'',x.de,x.rule],alt:x.alt});
-const gramMix=ex=>ex.map((x,i)=>i%5<2&&!x.w?trEx(x):gramEx(x)); // 4 of 10 written in full
+// a rule text like „с + Instrumental“ needs that grammar topic: such exercises only come once the topic is done
+const NEED=[[/Genitiv (Mehrzahl|Plural)/,'B1-10'],[/Zukunft|vollendet/,'A2-5'],[/Instrumental/,'A2-4'],[/Dativ/,'A2-3'],[/(у|нет) \+ Genitiv|у (меня|тебя|вас) (\(?есть)/,'A1-9'],[/Genitiv/,'A2-2'],[/Vergangenheit/,'A2-1'],[/Imperativ|Verbot/,'B1-3'],[/Zeitspanne|через|назад/,'B1-8'],
+ [/wohin|woher/,'A2-7'],[/ехать|идти|zu Fuß|Verkehrsmittel/,'A2-6'],[/нрав/,'A2-11'],[/Präpositiv/,'A1-4'],[/Akkusativ/,'A1-5'],[/Wochentag/,'A1-20'],[/го́?да|лет\b|2–4|ab 5/i,'A1-15'],[/(я|ты|он) буд|бу́?дешь|будет/,'A1-9'],
+ [/→ (мой|моя|моё|мои|твой|твоя|твоё|наш|ваш)(?![а-я])/,'A1-13'],[/Nominativ (männlich|weiblich|sächlich|Mehrzahl)|^ *(weiblich|sächlich) *$|-(ый|ий|ой|ая|яя|ое|ее|ые|ие)(?![а-я])/,'A1-8'],[/Adverb|Form auf -о/,'A1-17'],[/Infinitiv|хочу|мочь/,'A1-10'],
+ [/-Form|Endung|(я|ты|мы|вы|он|они) → |^(я|ты|мы|вы|он|она|они) [а-я]+\.?$/,'A1-3'],[/Mehrzahl/,'A1-2']];
+// every case named in „Dativ / Präpositiv Singular“ must be done; Nominativ alone never needs a topic
+const known=r=>(r||'').replace(/\u0301/g,'').split('/').every(x=>{const t=NEED.find(([k])=>k.test(x));return !t||!!S.done['g-'+t[1]]});
+const sentOK=x=>x.need?!!S.done['g-'+x.need]:known(x.rule);
+const BEG=l=>/^A/.test(l||''); // A1/A2: no whole sentences to write or copy
+const gramMix=(ex,lvl)=>ex.map((x,i)=>i%5<2&&!x.w&&!BEG(lvl)?trEx(x):gramEx(x)); // from B1: 4 of 10 written in full
 const gv=$('#gv'),gvc=$('#gvc');
 function openTopic(id){
  const t=topicById(id);if(!t)return;
@@ -1886,7 +1895,7 @@ function formLine(f){ // the most useful forms, for the word list
  return '';
 }
 function formQs(acc,f){ // typed exercises on other forms of one word
- if(!f)return [];const lem=acc,de=(f.de||'').split(/[;,]/)[0],Q_=[],add=(gap,ok,label)=>{ok=f1(ok);if(ok)Q_.push({t:'gapt',g:[gap,ok,[],`${de} – ${label}`,`${lem} → ${ok}: ${label}`,lem],p:[gap.replace('_',ok),'',`${de} – ${label}`,`${lem} → ${ok}: ${label}`],end:0})};
+ if(!f)return [];const lem=acc,de=(f.de||'').split(/[;,]/)[0],Q_=[],add=(gap,ok,label)=>{ok=f1(ok);if(ok&&known(label))Q_.push({t:'gapt',g:[gap,ok,[],`${de} – ${label}`,`${lem} → ${ok}: ${label}`,lem],p:[gap.replace('_',ok),'',`${de} – ${label}`,`${lem} → ${ok}: ${label}`],end:0})};
  if(f.t==='v'){const P=['я','ты','он','мы','вы','они'],k=Math.floor(Math.random()*6);
   if(f.pres&&new Set(f.pres).size>1)add(`${P[k]} _`,f.pres[k],`${P[k]}-Form`);
   if(f.past)add(`Вчера́ она́ _ …`,f.past[1],'Vergangenheit, weiblich')}
@@ -1974,7 +1983,8 @@ async function practiceWA(k,i,btn){
  if(k==='x'||k==='r'){const isP=([acc])=>PREPS.has(acc.replace(/'/g,'')),src=k==='r'?DR.x.slice(0,500).filter(isP):DR.x.filter(x=>!isP(x)&&!KONJS.has(x[0].replace(/'/g,''))).slice(a,b); // prepositions from the 500 most frequent words; adverbs: 500 without prepositions and conjunctions
   const tup=([acc,de])=>[acc.replace(/'/g,'\u0301'),tl(acc.replace(/'/g,'')),de],pool=src.map(tup);
   return start(-1,{id,title,u:{name:title,c:m[3],p:pool},items:shuf(pool).slice(0,QN),extra:[],noType:1,lead:k==='r'?[{t:'intro',ref:['Präpositionen und ihre Fälle']}]:[],more:()=>shuf(pool).slice(0,QN).map(p=>mkQ(pick(['ru2de','de2ru','hear']),p))})}
- const batch=()=>shuf(part.map(ds=>pick(ds))).slice(0,QN).map(d=>gramEx({ru:d[0],ok:d[1],wr:d[2],full:d[0].replace('_',d[1]),de:d[3],rule:d[4],hint:d[4].split(' →')[0]})),ex=batch();
+ const kn=part.map(ds=>ds.filter(d=>known(d[4]))).filter(ds=>ds.length),src=kn.length?kn:part; // only cases already done – if none, all
+ const batch=()=>shuf(src.map(ds=>pick(ds))).slice(0,QN).map(d=>gramEx({ru:d[0],ok:d[1],wr:d[2],full:d[0].replace('_',d[1]),de:d[3],rule:d[4],hint:d[4].split(' →')[0]})),ex=batch();
  const words=part.map(ds=>{const m_=ds[0][4].match(/^(.+?) \((.+?)\) →/);return m_?[m_[1],m_[2]]:null}).filter(Boolean); // lemma (meaning) from the rule text
  const ref={n:['Substantive: Endungen Singular','Substantive: Endungen Plural'],v:['Verben: Gegenwart','Aspekt: imperfektiv / perfektiv'],a:['Adjektive: Endungen'],p:['Personalpronomen in allen Fällen']}[k];
  start(-1,{id,title,u:{name:title,c:m[3],p:[]},items:[],lead:ref?[{t:'intro',ref,words:k==='n'?null:words}]:[],extra:ex,more:batch});
@@ -1985,7 +1995,7 @@ gvc.onclick=e=>{if(aspClick(e))return;const td=e.target.closest('[data-tdik]');i
  const ts=e.target.closest('[data-tstart]');if(ts){gv.hidden=true;return practiceTop(ts.dataset.tstart)}const sp=e.target.closest('[data-s]');if(sp)return say(sp.dataset.s,.8);const tr=e.target.closest('[data-gtr]'),b=tr||e.target.closest('[data-gp]');if(!b)return;const t=topicById(b.dataset.gp||b.dataset.gtr);
  gv.hidden=true;
  if(tr)return start(-1,{id:'gt-'+t.id,src:'g-'+t.id,title:'Übersetzen · '+t.title,u:{name:t.title,c:tLvC(t),p:[]},items:[],extra:shuf(t.ex.map(trEx))});
- start(-1,{id:'g-'+t.id,title:t.title,u:{name:t.title,c:tLvC(t),p:t.ex.filter(x=>x.b).map(x=>[x.full])},items:[],extra:gramMix(t.ex),ero:(x=>[x.full,'',x.de])(pick(t.ex))})}; // p: spare tiles for sentence building
+ start(-1,{id:'g-'+t.id,title:t.title,u:{name:t.title,c:tLvC(t),p:t.ex.filter(x=>x.b).map(x=>[x.full])},items:[],extra:gramMix(t.ex,t.lvl),ero:BEG(t.lvl)?null:(x=>[x.full,'',x.de])(pick(t.ex))})}; // p: spare tiles for sentence building
 
 // ---- saved words ----
 // Everyday sentences (sentences.json, built from tools/sentences.txt): gap = pick the right form, build = order the words.
@@ -2022,9 +2032,9 @@ async function practiceSaved(btn){
  ws.forEach((w,i)=>{const p=items[i];
   rest.push({t:pick(['de2ru','hear']),p});if(!w.bare.includes(' '))rest.push({t:'type',p});
   rest.push(...shuf(formEx(w,fs[i])).slice(0,2));
-  const F=formsOf(w,fs[i]),x=shuf(SENT.filter(x=>!used.has(x)&&toks(x.full).some(t=>F.has(t))))[0];if(x){used.add(x);rest.push(sentEx(x,'gap'))}});
+  const F=formsOf(w,fs[i]),x=shuf(SENT.filter(x=>!used.has(x)&&sentOK(x)&&toks(x.full).some(t=>F.has(t))))[0];if(x){used.add(x);rest.push(sentEx(x,'gap'))}});
  const cat=S.scat||'saved',lab=(WLs().find(x=>x[0]===cat)||['','Gemerkt'])[1];
- start(-1,{id:'saved-'+cat,title:lab+' · üben',u:{name:'Gemerkt',c:'#f0625a',p:[...items,...pad]},items:[],lead:shuf(items.map(p=>({t:'ru2de',p}))),extra:rest,ero:(x=>x&&[x.full,'',x.de])([...used][0]||pick(SENT))}); // meaning first, then the rest mixed
+ start(-1,{id:'saved-'+cat,title:lab+' · üben',u:{name:'Gemerkt',c:'#f0625a',p:[...items,...pad]},items:[],lead:shuf(items.map(p=>({t:'ru2de',p}))),extra:rest,ero:(x=>x&&[x.full,'',x.de])([...used].find(x=>x.need)) /* only B1+ sentences (tagged need): no copying at beginner level */}); // meaning first, then the rest mixed
 }
 // „Möchte ich lernen“ trains with cards instead of the normal training: look at the word, flip, then ✓ (knew it → Kann ich schon) or ✕ (stays, goes to the back)
 let lFlip=false,lSess=null; // lSess: {n: cards in this round, i: answered, ok: knew}
@@ -2813,10 +2823,10 @@ function start(gi,custom){
  if(run&&run.qi<run.Q.length&&(run.hp>0||noHp())){({Q,qi,hp,good}=run);ov.style.setProperty('--lc',lesson.u.c);ov.hidden=false;document.body.style.overflow='hidden';return show()}
  const first=custom?[]:it.map(p=>({t:'ru2de',p,neu:true}));
  const second=shuf(it).map(p=>mkQ(pick(lesson.noType?['ru2de','de2ru','hear']:p[0].includes(' ')?['de2ru','hear','build','type','dik']:['de2ru','hear','type','dik']),p));
- const gram=(lesson.g||[]).map(g=>({t:'gap',g,p:[g[0].replace('_',g[1]),'',g[3],g[4]]}));
+ const gram=(lesson.g||[]).filter(g=>known(g[4])).map(g=>({t:'gap',g,p:[g[0].replace('_',g[1]),'',g[3],g[4]]}));
  const odd=!custom||lesson.id.startsWith('saved-')?[oddQ((lesson.u.p||[]).concat(it).map(p=>p[0]))]:[];
  const intro=custom?[]:[{t:'intro'}]; // Lernen: look at the new words and the rules first
- const ph=x=>x.filter(p=>p[0].includes(' ')),ero=custom?lesson.ero:lesson.noType?null:shuf(ph(it))[0]||shuf(ph(L.filter(x=>x.u===lesson.u&&x!==lesson&&S.done[x.id]).flatMap(x=>x.items)))[0];
+ const ero=custom?lesson.ero:null; // Lernen is beginner level: no copying whole sentences
  Q=[...intro,...first,...(lesson.lead||[]),...shuf([...second,...gram,...odd,...(lesson.extra||[])]),...eroQs(ero)]; qi=0;hp=5;good=0; // lead: fixed opening questions
  Q.push(...roundFill(Q,custom?[]:L.filter(x=>x.u===lesson.u&&x!==lesson&&S.done[x.id]).flatMap(x=>x.items)));
  ov.style.setProperty('--lc',lesson.u.c);ov.hidden=false;document.body.style.overflow='hidden';show();
