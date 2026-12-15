@@ -541,7 +541,8 @@ p,small,h1,h2,h3{text-wrap:pretty}#gcount{text-wrap:balance}
 #tabm .tm button+button{box-shadow:0 -.5px 0 var(--sep)}
 #tabm .tm .grp{margin-top:8px;position:relative;overflow:visible}#tabm .tm .grp::before{content:'';position:absolute;left:-6px;right:-6px;top:-8px;height:7px;background:light-dark(rgb(0 0 0/.06),rgb(0 0 0/.35))}
 #tabm .tm button:hover,#tabm .tm button:focus-visible{background:color-mix(in srgb,var(--acc) 12%,transparent);outline:0}
-.wk,.ach,.pod,.next,#t-learn h2,#t-gram h2,#wmap,.wbon,.wact{scroll-margin-top:12px}
+.wk,.ach,.pod,.next,#t-learn h2,#t-gram h2,.wbon,.wact button{scroll-margin-top:12px}
+.tab.tmpre{position:absolute;left:-200vw;top:0;width:min(100vw,600px);visibility:hidden;pointer-events:none;animation:none}
 @keyframes tmpop{from{opacity:0;transform:scale(.6)}}@keyframes tmfade{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){#tabm,#tabm .tm{animation:none}}
 </style>
@@ -781,7 +782,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='d959b2fe';
+const PV='d19d8f49';
 const DV='4e57dfc4';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -2737,14 +2738,21 @@ function showTab(tab,keepHash){
 }
 document.querySelector('.tabbar').onclick=e=>{const b=e.target.closest('[data-tab]');if(tmLong){tmLong=false;return}if(b){showTab(b.dataset.tab);scrollTo(0,0)}};
 // long press on a tab (like iPhone): menu with what is in that tab; right click does the same on a computer
-const TM={learn:'.wk,.ach,.pod,.next,h2:not(.sec)',welt:'#wmap,.wbon,.wact',gram:'.seg button,h2',saved:'.seg button,.chips button',dict:'#q,#chips .chip'};
-let tmEls=[],tmT=0,tmLong=false,tmAt=0,tmXY=null;
+const TM={learn:'.wk,.ach,.pod,.next,h2:not(.sec)',welt:'.wbon,.wact button',gram:'.seg button,h2',saved:'.seg button,.chips button',dict:'#q,#chips .chip'};
+let tmEls=[],tmT=0,tmLong=false,tmAt=0,tmXY=null,tmTab='';
+const TMR={gram:()=>renderGram(),saved:()=>renderSaved(),welt:()=>renderWelt()};
+function tmItems(t){ // read another tab's content without showing it: laid out off screen for a moment
+ const sec=$('#t-'+t),pre=t!==curTab,q=()=>[...sec.querySelectorAll(TM[t])].filter(e=>e.offsetParent);
+ if(pre){sec.classList.add('tmpre');sec.hidden=false}
+ let els=q();if(!els.length&&pre&&TMR[t]){TMR[t]();els=q()}
+ if(pre){sec.hidden=true;sec.classList.remove('tmpre');if(t==='welt')wStop()}
+ return els}
 function tabMenu(b,n=0){
- const t=b.dataset.tab;if(!n){showTab(t);navigator.vibrate?.(10)}
- tmEls=[...$('#t-'+t).querySelectorAll(TM[t])].filter(e=>e.offsetParent);
+ const t=b.dataset.tab;tmTab=t;if(!n)navigator.vibrate?.(10);
+ tmEls=tmItems(t);
  if(!tmEls.length)return n<10&&setTimeout(()=>tabMenu(b,n+1),150); // Welt and Grammatik load their content on first open
  const tx=x=>{if(!x)return'';const c=x.cloneNode(true);c.querySelectorAll('small').forEach(s=>s.before(' · '));return c.textContent.trim().replace(/\s+/g,' ').slice(0,44)},
-  lab=e=>e.id==='q'?'🔍 Suchen':e.id==='wmap'?'🏠 Zimmer':e.matches('.next')?'▶️ '+tx(e.querySelector('h3')):e.matches('.pod')?'🃏 '+tx(e.querySelector('.podh span')):tx(e.matches('button,h2')?e:e.querySelector('.achh span,b,h3')||e);
+  lab=e=>e.id==='q'?'🔍 Suchen':e.matches('.next')?'▶️ '+tx(e.querySelector('h3')):e.matches('.pod')?'🃏 '+tx(e.querySelector('.podh span')):tx(e.matches('h2')||e.matches('button')&&!e.querySelector('b')?e:e.querySelector('.achh span,b,h3')||e);
  const m=$('#tabm'),tm=m.firstChild,r=b.getBoundingClientRect();
  const grp=e=>e.tagName==='H2'?'h':e.closest('.seg,.chips')?.className||'x'; // iOS-style band between groups
  tm.innerHTML=tmEls.map((e,i)=>`<button role="menuitem" data-tm="${i}"${i&&grp(e)!==grp(tmEls[i-1])?' class="grp"':''}>${esc(lab(e))}</button>`).join('');
@@ -2763,7 +2771,9 @@ document.addEventListener('selectstart',e=>{if(!$('#tabm').hidden||e.target.clos
 document.addEventListener('pointerup',()=>{if(!$('#tabm').hidden)getSelection()?.removeAllRanges()});
 tb.addEventListener('contextmenu',e=>{e.preventDefault();const b=e.target.closest('[data-tab]');if(b&&e.button===2)tabMenu(b)}); // no "save image" menu on the icons
 $('#tabm').addEventListener('click',e=>{if(Date.now()-tmAt<400)return; // the finger lifting after the long press is no choice
- const i=e.target.closest('[data-tm]')?.dataset.tm;tmClose();if(i===undefined)return;const el=tmEls[i];
+ const i=e.target.closest('[data-tm]')?.dataset.tm;tmClose();if(i===undefined)return;
+ if(tmTab!==curTab){showTab(tmTab);scrollTo(0,0)}
+ const el=[...$('#t-'+tmTab).querySelectorAll(TM[tmTab])].filter(e=>e.offsetParent)[i];if(!el)return;
  if(el.id==='q')el.focus();else if(el.matches('button'))el.click();else el.scrollIntoView({behavior:'smooth',block:'start'})});
 $('#tabm').addEventListener('keydown',e=>{if(e.key==='Escape')tmClose()});
 // on-screen keyboard for dictionary search
