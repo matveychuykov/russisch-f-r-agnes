@@ -225,7 +225,7 @@ u.unk{text-decoration:underline dotted color-mix(in srgb,var(--acc) 70%,transpar
 .rtools{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}.rtools button{border:0;background:var(--card);color:var(--ink);font-weight:700;font-size:15px;border-radius:12px;padding:10px 14px;min-height:44px}
 .aic button[disabled]{opacity:.6}
 .dkb{display:flex;gap:10px;margin-top:14px}.dkgo{flex:1;border:0;border-radius:16px;padding:15px;font:inherit;font-weight:700;font-size:17px;background:var(--acc);color:#fff;cursor:pointer}.dkgo.sec{background:none;color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
-.eroq{font-size:21px;letter-spacing:.03em;line-height:1.5;margin:10px 0 2px}.dkt{min-height:64px;white-space:pre-wrap;font-size:20px}.dkin{width:100%;font:inherit;font-size:19px;resize:vertical;box-sizing:border-box}.dkres{background:var(--bg);border-radius:16px;padding:14px 16px;margin:6px 0 14px}.dkyou{color:var(--mut);margin:0 0 8px}.dkref{font-size:20px;line-height:1.5;margin:0 0 6px}.dk2{color:#2b8a3e}.dk1{color:#b7791f;background:#fff3bf;border-radius:4px}.dk0{color:#e03131;text-decoration:underline wavy;text-underline-offset:4px}
+.eroq{font-size:22px;letter-spacing:.03em;line-height:1.5;margin:4px 0 8px}.dkt{min-height:64px;white-space:pre-wrap;font-size:20px}.dkin{width:100%;font:inherit;font-size:19px;resize:vertical;box-sizing:border-box}.dkres{background:var(--bg);border-radius:16px;padding:14px 16px;margin:6px 0 14px}.dkyou{color:var(--mut);margin:0 0 8px}.dkref{font-size:20px;line-height:1.5;margin:0 0 6px}.dk2{color:#2b8a3e}.dk1{color:#b7791f;background:#fff3bf;border-radius:4px}.dk0{color:#e03131;text-decoration:underline wavy;text-underline-offset:4px}
 .odd{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opt.oddi{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:16px 8px}.oddi i{font-style:normal;font-size:40px;line-height:1}.oddi .ow{font-size:19px;font-weight:700}.oddi small{font-size:13px;color:var(--mut);font-weight:500}
 .oddi i img{width:68px;height:68px;object-fit:contain;display:block}.achi i img{width:52px;height:52px;object-fit:contain;display:block}.tabbar button img{width:28px;height:28px;object-fit:contain;filter:grayscale(1);opacity:.55;transition:.15s}.tabbar button.on img{filter:none;opacity:1;transform:scale(1.08)}.huhn{object-fit:contain}
 .aiwd{margin:6px 0 4px}.aiwt{font-size:15px;line-height:1.55;background:color-mix(in srgb,#7b2ff7 6%,var(--bg));border-radius:14px;padding:12px 14px}.aiq{font-weight:700;font-size:15px;margin:12px 0 6px}
@@ -556,7 +556,6 @@ p,small,h1,h2,h3{text-wrap:pretty}#gcount{text-wrap:balance}
   <section class="card wk" id="wk"></section><section class="card ach" id="ach"></section><article class="card pod rev" id="rev" hidden></article><div class="toast" id="toast" role="status"></div>
   <article class="card pod" id="pod"></article>
   <article class="card next" id="next"></article>
-  <div class="card prac"><div><b>🧩 Sätze einprägen</b><small>5 Sätze aus deinen Lektionen: abschreiben – dann verschwinden die Endungen, dann alles bis auf die Anfangsbuchstaben, zuletzt aus dem Gedächtnis</small></div><button id="eroL">Los</button></div>
   <h2 class="sec">Alle Themen</h2>
   <div class="units" id="units"></div>
   <p class="src sup">🐞 Fehler gefunden oder eine Idee? Schreib an <a href="mailto:chuma.gang2005@gmail.com?subject=Russisch%20ok">chuma.gang2005@gmail.com</a></p>
@@ -783,7 +782,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='0515ce1a';
+const PV='4801c001';
 const DV='4e57dfc4';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1753,7 +1752,7 @@ function openTopic(id){
  history.replaceState(null,'','#g-'+id);
  gv.style.setProperty('--c',tLvC(t));gv.hidden=false;document.body.style.overflow='hidden';gv.scrollTop=0;
  const tb=t.table.length?tbl(t.table[0].map(esc),t.table.slice(1).map(r=>r.map(esc))).replace('class="ft"','class="ft wrap"'):''; // grammar tables wrap, no sideways scrolling on phones
- gvc.innerHTML=`<div class="wmeta" style="margin-top:4px"><span class="lv lv-${t.lvl}">${t.lvl==='V'?'Verb':t.lvl==='W'?'Wurzel':t.lvl}</span><span>${tLvN(t)}</span></div><h2 class="wbig gt">${esc(t.title)}</h2>${t.text.map(p=>`<p class="gp">${esc(p)}</p>`).join('')}${tb}<h3 class="wsec">Beispiel</h3><div class="gex"><strong>${esc(t.ex[0].full)}</strong><span>${esc(t.ex[0].de)}</span></div><button class="gstart" data-gp="${t.id}">${S.runs['g-'+t.id]?`Weitermachen · ${S.runs['g-'+t.id].qi} von ${S.runs['g-'+t.id].Q.length}`:t.ex.length+' Übungen starten'}</button><button class="gstart gtr" data-gtr="${t.id}">✍️ Alle Sätze selbst übersetzen</button><button class="gstart gtr" data-gero="${t.id}">🧩 Sätze einprägen</button>`;
+ gvc.innerHTML=`<div class="wmeta" style="margin-top:4px"><span class="lv lv-${t.lvl}">${t.lvl==='V'?'Verb':t.lvl==='W'?'Wurzel':t.lvl}</span><span>${tLvN(t)}</span></div><h2 class="wbig gt">${esc(t.title)}</h2>${t.text.map(p=>`<p class="gp">${esc(p)}</p>`).join('')}${tb}<h3 class="wsec">Beispiel</h3><div class="gex"><strong>${esc(t.ex[0].full)}</strong><span>${esc(t.ex[0].de)}</span></div><button class="gstart" data-gp="${t.id}">${S.runs['g-'+t.id]?`Weitermachen · ${S.runs['g-'+t.id].qi} von ${S.runs['g-'+t.id].Q.length}`:t.ex.length+' Übungen starten'}</button><button class="gstart gtr" data-gtr="${t.id}">✍️ Alle Sätze selbst übersetzen</button>`;
 }
 function closeTopic(){gv.hidden=true;document.body.style.overflow='';history.replaceState(null,'','#grammatik');renderGram()}
 $('#gvb').onclick=closeTopic;
@@ -1825,7 +1824,7 @@ const twL=w=>(S.tw?.[nk(w[0])]||0)>=2||S.known.includes(nk(w[0]));
 const topById=k=>[...topRows(),...topCats()].find(x=>x.k===k);
 function topPreview(k){ // all words of the lesson first, with meanings – then the rounds
  const r=topById(k);if(!r)return;
- const n=r.ws.filter(twL).length,left=r.ws.length-n,btn=`<button class="gstart" data-tstart="${k}">${left?'Runde starten · 10 neue Wörter':'Alles gelernt – wiederholen'}</button><button class="gstart gtr" data-tdik="${k}">🎧 Diktat: hören und schreiben</button><button class="gstart gtr" data-tero="${k}">🧩 Sätze einprägen</button>`;
+ const n=r.ws.filter(twL).length,left=r.ws.length-n,btn=`<button class="gstart" data-tstart="${k}">${left?'Runde starten · 10 neue Wörter':'Alles gelernt – wiederholen'}</button><button class="gstart gtr" data-tdik="${k}">🎧 Diktat: hören und schreiben</button>`;
  gv.style.setProperty('--c','#d6336c');gv.hidden=false;document.body.style.overflow='hidden';gv.scrollTop=0;
  gvc.innerHTML=`<h2 class="wbig gt">${esc(r.b)}</h2><p class="gp">${n} von ${r.ws.length} Wörtern gelernt${left?` – noch etwa ${Math.ceil(left/10)} Runden`:''}. Schau dir die Wörter zuerst an: jede Runde übt 10, die du noch nicht kannst. Ein Wort gilt als gelernt, wenn du es zweimal richtig hattest.</p>${btn}<ul class="list twl">${r.ws.map(w=>{const l=twL(w);return `<li class="${l?'twd':''}"><button class="spk" data-s="${esc(w[0].replace(/\u0301/g,''))}" aria-label="Anhören">${I.spk}</button><div class="wt"><span class="r">${esc(w[0])}</span><small>${esc(w[1])}</small><small class="fml" data-fml="${esc(w[0])}"></small></div>${l?'<span class="twok" aria-label="gelernt">✓</span>':''}</li>`}).join('')}</ul>${btn}`;
  if(D===null)loadDict();if(D&&D.length)for(const el of gvc.querySelectorAll('[data-fml]'))wFormsOf(el.dataset.fml).then(f=>{el.textContent=formLine(f)}); // forms arrive file by file
@@ -1982,12 +1981,10 @@ async function practiceWA(k,i,btn){
 gvc.addEventListener('input',e=>{if(e.target.id==='aspq'){aspQ=e.target.value;$('#aspl').innerHTML=aspList()}});
 gvc.onclick=e=>{if(aspClick(e))return;const td=e.target.closest('[data-tdik]');if(td){gv.hidden=true;const r=topById(td.dataset.tdik),pool=r.ws.map(([a,d])=>[a,tl(a.replace(/\u0301/g,'')),d]),ln=pool.filter(twL);
  return start(-1,{id:'td-'+td.dataset.tdik,title:`Diktat · ${r.b}`,u:{name:r.b,c:'#d6336c',p:pool},items:[],extra:shuf(ln.length>=10?ln:pool).slice(0,QN).map(p=>mkQ('dik',p))})} // learned words first: you write what you already know
- const ge=e.target.closest('[data-gero]');if(ge){const t=topicById(ge.dataset.gero);return eroStart(ge,null,shuf(t.ex),/^[ABC]\d$/.test(t.lvl)?t.lvl:'')}
- const te=e.target.closest('[data-tero]');if(te)return eroStart(te,topById(te.dataset.tero).ws.map(w=>nk(w[0])));
  const ts=e.target.closest('[data-tstart]');if(ts){gv.hidden=true;return practiceTop(ts.dataset.tstart)}const sp=e.target.closest('[data-s]');if(sp)return say(sp.dataset.s,.8);const tr=e.target.closest('[data-gtr]'),b=tr||e.target.closest('[data-gp]');if(!b)return;const t=topicById(b.dataset.gp||b.dataset.gtr);
  gv.hidden=true;
  if(tr)return start(-1,{id:'gt-'+t.id,src:'g-'+t.id,title:'Übersetzen · '+t.title,u:{name:t.title,c:tLvC(t),p:[]},items:[],extra:shuf(t.ex.map(trEx))});
- start(-1,{id:'g-'+t.id,title:t.title,u:{name:t.title,c:tLvC(t),p:t.ex.filter(x=>x.b).map(x=>[x.full])},items:[],extra:gramMix(t.ex)})}; // p: spare tiles for sentence building
+ start(-1,{id:'g-'+t.id,title:t.title,u:{name:t.title,c:tLvC(t),p:t.ex.filter(x=>x.b).map(x=>[x.full])},items:[],extra:gramMix(t.ex),ero:(x=>[x.full,'',x.de])(pick(t.ex))})}; // p: spare tiles for sentence building
 
 // ---- saved words ----
 // Everyday sentences (sentences.json, built from tools/sentences.txt): gap = pick the right form, build = order the words.
@@ -2026,7 +2023,7 @@ async function practiceSaved(btn){
   rest.push(...shuf(formEx(w,fs[i])).slice(0,2));
   const F=formsOf(w,fs[i]),x=shuf(SENT.filter(x=>!used.has(x)&&toks(x.full).some(t=>F.has(t))))[0];if(x){used.add(x);rest.push(sentEx(x,'gap'))}});
  const cat=S.scat||'saved',lab=(WLs().find(x=>x[0]===cat)||['','Gemerkt'])[1];
- start(-1,{id:'saved-'+cat,title:lab+' · üben',u:{name:'Gemerkt',c:'#f0625a',p:[...items,...pad]},items:[],lead:shuf(items.map(p=>({t:'ru2de',p}))),extra:rest}); // meaning first, then the rest mixed
+ start(-1,{id:'saved-'+cat,title:lab+' · üben',u:{name:'Gemerkt',c:'#f0625a',p:[...items,...pad]},items:[],lead:shuf(items.map(p=>({t:'ru2de',p}))),extra:rest,ero:(x=>x&&[x.full,'',x.de])([...used][0]||pick(SENT))}); // meaning first, then the rest mixed
 }
 // „Möchte ich lernen“ trains with cards instead of the normal training: look at the word, flip, then ✓ (knew it → Kann ich schon) or ✕ (stays, goes to the back)
 let lFlip=false,lSess=null; // lSess: {n: cards in this round, i: answered, ok: knew}
@@ -2577,21 +2574,6 @@ async function aiText(){
  catch(e){aiErr=typeof e==='string'?e:'Keine Verbindung zur KI.'}
  aiBusy=false;renderTexts();
 }
-// ---- own task „Sätze einprägen“: runs in the text overlay with a made-up text of 5 everyday sentences ----
-// words: lemmas whose sentences come first (Gemerkt, a Lernen lesson); ex: a grammar topic's own sentences instead
-async function eroStart(btn,words,ex,lvl=''){
- let ss;
- if(ex)ss=ex.slice(0,5).map(x=>[x.full,x.de]);
- else{btn.disabled=true;
-  if(!SENT)SENT=await fetch('sentences.json?v='+DV).then(r=>r.json()).catch(()=>[]);
-  btn.disabled=false;if(!SENT.length)return;
-  const mine=new Set(words);ss=[...shuf(SENT.filter(x=>x.lems.some(l=>mine.has(l)))),...shuf(SENT)].filter((x,i,a)=>a.findIndex(y=>y.full===x.full)===i).slice(0,5).map(x=>[x.full,x.de])}
- const back=!gv.hidden;gv.hidden=true; // back: return to the open topic / lesson afterwards
- rvText={solo:1,back,title:'Sätze einprägen',lvl,s:ss};
- rvDk={i:0,v:'',res:[],chk:null,ero:1,r:1};rvShelf=false;rv.hidden=false;document.body.style.overflow='hidden';renderTexts();
-}
-$('#eroL').onclick=e=>{const ph=L.flatMap(l=>l.items.filter(p=>p[0].includes(' ')).map(p=>({full:p[0],de:p[2],d:!!S.done[l.id]})));
- eroStart(e.currentTarget,null,[...shuf(ph.filter(x=>x.d)),...shuf(ph.filter(x=>!x.d))])}; // Lernen: phrases of finished lessons first
 // ---- dictation inside a text: hear a sentence, write it, compare word by word ----
 let rvDk=null;
 const dkS=()=>rvText.s.map(([ru,de])=>[ru.replace(/\*/g,''),de]);
@@ -2604,38 +2586,32 @@ function dkCmp(typed,ref){ // marks every word of the reference: 2 right, 1 smal
  while(i<a.length&&j<b.length){const n=near(a[i],b[j]);if(n&&L[i][j]===L[i+1][j+1]+1){m[j]=n;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
  return {m,extra:Math.max(0,a.length-m.filter(Boolean).length)};
 }
-// Einprägen: round 1 copy, 2 = ~30 % of each word's end hidden, 3 = only first letters, 4 = from memory (words of 1–2 letters stay)
-const eroMask=(s,r)=>r>3?'':s.replace(/\u0301/g,'').replace(/[А-Яа-яЁё]+/g,w=>{if(w.length<3)return w;const h=r===2?Math.max(1,Math.round(w.length*.3)):w.length-1;return w.slice(0,w.length-h)+'_'.repeat(h)});
-const EROH=['','Lies den Satz und schreib ihn ab.','Ein Teil der Endungen fehlt – schreib den ganzen Satz.','Nur die Anfangsbuchstaben sind noch da.','Jetzt aus dem Gedächtnis – nur die Übersetzung hilft.'];
 const dkPlay=slow=>{const st=dkS()[rvDk.i];if(st)say(slow?st[0].replace(/[,.!?;:]/g,'').split(/\s+/).join(', '):st[0],slow?.3:.6)};
 function renderDk(){
  const d=rvDk,ss=dkS(),st=ss[d.i];
  if(!st){const ok=d.res.filter(r=>r===1).length,pct=Math.round(d.res.reduce((a,b)=>a+b,0)/ss.length*100);
-  rvc.innerHTML=`<div class="wmeta" style="margin-top:4px">${rvText.lvl?`<span class="lv lv-${rvText.lvl}">${rvText.lvl}</span>`:''}<span>${d.ero?'🧩 Einprägen':'✍️ Diktat'}</span></div><h2 class="wbig gt">${esc(rvText.title)}</h2>
-   <div class="card wrew"><h2>Fertig!</h2><p>${ok} von ${ss.length} Sätzen ${d.ero?'aus dem Gedächtnis ':''}fehlerfrei · ${pct} % der Wörter richtig</p><div class="dkb"><button class="dkgo sec" data-dkagain>Nochmal</button><button class="dkgo" data-dkend>${rvText.solo?'Schließen':'Zum Text'}</button></div></div>`;return}
+  rvc.innerHTML=`<div class="wmeta" style="margin-top:4px"><span class="lv lv-${rvText.lvl}">${rvText.lvl}</span><span>✍️ Diktat</span></div><h2 class="wbig gt">${esc(rvText.title)}</h2>
+   <div class="card wrew"><h2>Fertig!</h2><p>${ok} von ${ss.length} Sätzen fehlerfrei · ${pct} % der Wörter richtig</p><div class="dkb"><button class="dkgo sec" data-dkagain>Nochmal</button><button class="dkgo" data-dkend>Zum Text</button></div></div>`;return}
  const c=d.chk;let wi=0;
  const marked=c?esc(st[0]).replace(/[А-Яа-яЁёA-Za-z0-9\u0301]+(?:-[А-Яа-яЁёA-Za-z0-9\u0301]+)*/g,w=>dkW(w).length?`<span class="dk${c.m[wi++]??0}">${w}</span>`:w):'';
- rvc.innerHTML=`<div class="wmeta" style="margin-top:4px">${rvText.lvl?`<span class="lv lv-${rvText.lvl}">${rvText.lvl}</span>`:''}<span>${d.ero?`🧩 Einprägen · Satz ${d.i+1} von ${ss.length} · Runde ${d.r} von 4`:`✍️ Diktat · Satz ${d.i+1} von ${ss.length}`}</span></div><h2 class="wbig gt">${esc(rvText.title)}</h2>
-  ${d.ero?`${d.r===1?'<div class="rtools"><button data-dkplay>▶ Anhören</button></div>':''}<p class="hint">${EROH[d.r]} Groß- und Kleinschreibung, Satzzeichen und Betonungszeichen zählen nicht.</p>${c?'':`<p class="eroq" lang="ru">${esc(d.r===1?st[0]:eroMask(st[0],d.r))}</p><p class="rde" style="display:block">${esc(st[1])}</p>`}`
-  :`<div class="rtools"><button data-dkplay>▶ Anhören</button><button data-dkslow>🐢 Langsam</button></div>
-  <p class="hint">Hör zu und schreib den Satz auf Russisch. Groß- und Kleinschreibung, Satzzeichen und Betonungszeichen zählen nicht.</p>`}
+ rvc.innerHTML=`<div class="wmeta" style="margin-top:4px"><span class="lv lv-${rvText.lvl}">${rvText.lvl}</span><span>✍️ Diktat · Satz ${d.i+1} von ${ss.length}</span></div><h2 class="wbig gt">${esc(rvText.title)}</h2>
+  <div class="rtools"><button data-dkplay>▶ Anhören</button><button data-dkslow>🐢 Langsam</button></div>
+  <p class="hint">Hör zu und schreib den Satz auf Russisch. Groß- und Kleinschreibung, Satzzeichen und Betonungszeichen zählen nicht.</p>
   ${c?`<div class="dkres"><p class="dkyou">Du: ${esc(d.v)||'<i>(leer)</i>'}</p><p class="dkref">${marked}</p><p class="rde" style="display:block">${esc(st[1])}</p>
      <p class="hint">${c.m.every(x=>x)?(c.m.every(x=>x===2)?'Perfekt! 🎉':'Fast – kleine Tippfehler sind gelb.'):'Rot = fehlt oder falsch geschrieben.'}${c.extra?` · ${c.extra} Wort${c.extra>1?'e':''} zu viel`:''}</p></div>
-     <div class="dkb">${d.ero&&!(c.m.every(x=>x===2)&&!c.extra)?'<button class="dkgo sec" data-dkrep>Nochmal</button>':''}<button class="dkgo" data-dknext>${d.ero&&d.r<4?`Runde ${d.r+1}`:d.i+1<ss.length?'Weiter':'Ergebnis'}</button></div>`
+     <div class="dkb"><button class="dkgo" data-dknext>${d.i+1<ss.length?'Weiter':'Ergebnis'}</button></div>`
    :`${KBM==='own'?`<textarea class="typed dkin" id="dkin" lang="ru" rows="3" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Auf Russisch schreiben …">${esc(d.v)}</textarea>`:`<div class="typed dkt" id="dkt">${esc(d.v)}</div>${kbd(true)}`}
      <div class="dkb"><button class="dkgo" data-dkchk>Prüfen</button></div>`}`;
- if(!c&&!d.played&&!d.ero){d.played=1;setTimeout(()=>rvDk===d&&dkPlay(),250)}
+ if(!c&&!d.played){d.played=1;setTimeout(()=>rvDk===d&&dkPlay(),250)}
 }
 function dkClick(e){
  const d=rvDk,t=e.target;
  if(t.closest('[data-dkplay]')){dkPlay();return true}
  if(t.closest('[data-dkslow]')){dkPlay(true);return true}
  const k=t.closest('.key[data-k]');if(k){dkKey(k.dataset.k);return true}
- if(t.closest('[data-dkchk]')){if($('#dkin'))d.v=$('#dkin').value.trim();const st=dkS()[d.i];d.chk=dkCmp(d.v,st[0]);if(!d.ero||d.r===4)d.res[d.i]=d.chk.m.every(x=>x===2)&&!d.chk.extra?1:d.chk.m.reduce((a,b)=>a+(b?1:0),0)/Math.max(1,d.chk.m.length);renderDk();return true}
- if(t.closest('[data-dkrep]')){d.v='';d.chk=null;renderDk();return true}
- if(t.closest('[data-dknext]')){if(d.ero&&d.r<4)d.r++;else{d.i++;d.r=1}d.v='';d.chk=null;d.played=0;renderDk();rv.scrollTop=0;return true}
- if(t.closest('[data-dkagain]')){rvDk={i:0,v:'',res:[],chk:null,ero:d.ero,r:1};renderDk();return true}
- if(t.closest('[data-dkend]')&&rvText.solo){$('#rvb').click();return true}
+ if(t.closest('[data-dkchk]')){if($('#dkin'))d.v=$('#dkin').value.trim();const st=dkS()[d.i];d.chk=dkCmp(d.v,st[0]);d.res[d.i]=d.chk.m.every(x=>x===2)&&!d.chk.extra?1:d.chk.m.reduce((a,b)=>a+(b?1:0),0)/Math.max(1,d.chk.m.length);renderDk();return true}
+ if(t.closest('[data-dknext]')){d.i++;d.v='';d.chk=null;d.played=0;renderDk();rv.scrollTop=0;return true}
+ if(t.closest('[data-dkagain]')){rvDk={i:0,v:'',res:[],chk:null};renderDk();return true}
  if(t.closest('[data-dkend]')){rvDk=null;renderTexts();return true}
  return false;
 }
@@ -2681,7 +2657,7 @@ function renderTexts(){
 }
 rvc.addEventListener('input',e=>{if(e.target.id!=='txmx')return;S.txMax=+e.target.value;e.target.previousElementSibling.querySelector('b').textContent='Unbekannte Wörter: '+(S.txMax>=100?'egal':'höchstens '+S.txMax+' %')});
 rvc.addEventListener('change',e=>{if(e.target.id!=='txmx')return;save();const y=rv.scrollTop;renderTexts();rv.scrollTop=y});
-$('#rvb').onclick=()=>{if(rvText?.solo){const b=rvText.back;rvDk=rvText=null;rv.hidden=true;if(b)gv.hidden=false;else document.body.style.overflow='';speechSynthesis?.cancel?.();return}if(rvDk){rvDk=null;speechSynthesis?.cancel?.();renderTexts()}else if(rvText&&!rvShelf){rvText=null;renderTexts()}else{rvShelf=false;rvText=null;if(wView?.k==='shelf')wShelf();rv.hidden=true;document.body.style.overflow='';speechSynthesis?.cancel?.()}};
+$('#rvb').onclick=()=>{if(rvDk){rvDk=null;speechSynthesis?.cancel?.();renderTexts()}else if(rvText&&!rvShelf){rvText=null;renderTexts()}else{rvShelf=false;rvText=null;if(wView?.k==='shelf')wShelf();rv.hidden=true;document.body.style.overflow='';speechSynthesis?.cancel?.()}};
 rvc.onclick=e=>{
  const al=e.target.closest('[data-ailvl]');if(al){aiLvl=al.dataset.ailvl;return renderTexts()}
  const tl2=e.target.closest('[data-txlv]');if(tl2){S.txLvl=tl2.dataset.txlv;save();return renderTexts()}
@@ -2733,7 +2709,7 @@ function renderSaved(){
  const list=S[c].map(k=>D[DK.get(k)-1]).filter(Boolean);
  if(c==='learn'&&lSess){$('#saved').innerHTML=seg+learnCard(list[0]);return}
   if(c==='learn'){$('#saved').innerHTML=seg+`<div class="card prac"><div><b>Möchte ich lernen · üben</b><small>Karten: Wort ansehen, umdrehen, ✓ gewusst oder ✕ noch nicht</small></div><button data-lstart>Üben</button></div><ul class="list">${list.map(w=>wrow(w)).join('')}</ul>`;return}
- $('#saved').innerHTML=seg+(c==='saved'&&list.length?`<div class="card prac"><div><b>Texte lesen & Diktate schreiben</b><small>Kurze Texte mit deinen Wörtern – lesen, anhören oder als Diktat schreiben</small></div><button data-texts>Öffnen</button></div>`:'')+(c==='saved'?`<div class="card prac"><div><b>🧩 Sätze einprägen</b><small>5 Alltagssätze, deine Wörter zuerst: abschreiben – dann verschwinden die Endungen, dann alles bis auf die Anfangsbuchstaben, zuletzt aus dem Gedächtnis</small></div><button data-erostart>Los</button></div>`:'')+(list.length>=3?`<div class="card prac"><div><b>${lab} · üben</b><small>${Math.min(5,list.length)} Wörter: Bedeutung, schreiben, Formen und ein Satz pro Wort</small></div><button id="prac">Üben</button></div>`:`<p class="hint">Ab 3 gemerkten Wörtern kannst du sie hier üben.</p>`)+`<ul class="list">${list.map(w=>wrow(w)).join('')}</ul>`;
+ $('#saved').innerHTML=seg+(c==='saved'&&list.length?`<div class="card prac"><div><b>Texte lesen & Diktate schreiben</b><small>Kurze Texte mit deinen Wörtern – lesen, anhören oder als Diktat schreiben</small></div><button data-texts>Öffnen</button></div>`:'')+(list.length>=3?`<div class="card prac"><div><b>${lab} · üben</b><small>${Math.min(5,list.length)} Wörter: Bedeutung, schreiben, Formen und ein Satz pro Wort</small></div><button id="prac">Üben</button></div>`:`<p class="hint">Ab 3 gemerkten Wörtern kannst du sie hier üben.</p>`)+`<ul class="list">${list.map(w=>wrow(w)).join('')}</ul>`;
 }
 $('#saved').addEventListener('submit',e=>{if(!e.target.closest('[data-foldf]'))return;e.preventDefault();const n=$('#fn').value.trim().slice(0,24),em=$('#fe')?firstEmoji($('#fe').value)||'📁':'';if(!n)return;
  if(fEdit==='new'){const id='f'+Date.now().toString(36);S.fold.push({id,n,e:em});S[id]=[];S.scat=S.wcat=id}else{const f=S.fold.find(x=>x.id===fEdit);if(f){f.n=n;f.e=em}else{S.wln={...(S.wln||{}),[fEdit]:n}}}
@@ -2743,7 +2719,7 @@ $('#saved').onclick=e=>{if(learnClick(e))return;if(e.target.closest('[data-bulk]
   if('fnew' in d)fEdit='new';else if('fcancel' in d)fEdit=null;
   else if('fdel' in d){const id=fEdit;S.fold=S.fold.filter(f=>f.id!==id);delete S[id];S.foldDel=[...new Set([...(S.foldDel||[]),id])];fEdit=null;S.scat=S.wcat='saved';save();toast('Ordner gelöscht – die Wörter bleiben im Wörterbuch')}
   else fEdit=d.fren;
-  renderSaved();if(fEdit)setTimeout(()=>$('#fn')?.focus(),30);return}if(e.target.closest('[data-aipr]'))return aiPractice();if(e.target.closest('[data-texts]'))return openTexts();if(e.target.closest('[data-erostart]'))return eroStart(e.target.closest('[data-erostart]'),S.saved);const rm=e.target.closest('[data-erm]');if(rm)return removeErrWord(+rm.dataset.erm);const er=e.target.closest('[data-err]');if(er)return practiceErr(er.dataset.err);const sc=e.target.closest('[data-sc]');if(sc){lSess=null;S.scat=sc.dataset.sc;if(S.scat!=='err')S.wcat=S.scat;save();return renderSaved()}const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const b=e.target.closest('[data-s]');if(b)return say(b.dataset.s);if(e.target.closest('#prac'))return practiceSaved(e.target.closest('#prac'));
+  renderSaved();if(fEdit)setTimeout(()=>$('#fn')?.focus(),30);return}if(e.target.closest('[data-aipr]'))return aiPractice();if(e.target.closest('[data-texts]'))return openTexts();const rm=e.target.closest('[data-erm]');if(rm)return removeErrWord(+rm.dataset.erm);const er=e.target.closest('[data-err]');if(er)return practiceErr(er.dataset.err);const sc=e.target.closest('[data-sc]');if(sc){lSess=null;S.scat=sc.dataset.sc;if(S.scat!=='err')S.wcat=S.scat;save();return renderSaved()}const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const b=e.target.closest('[data-s]');if(b)return say(b.dataset.s);if(e.target.closest('#prac'))return practiceSaved(e.target.closest('#prac'));
  const w=e.target.closest('[data-w]');if(w)openWord(+w.dataset.w)};
 $('#chips').onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;lvl=b.dataset.lv;more=0;renderDict()};
 $('#t-learn').onclick=e=>{if(cardClick(e))return;const s=e.target.closest('[data-s]');if(s)return say(s.dataset.s,.65);const b=e.target.closest('button[data-l]');if(b&&!b.disabled)start(+b.dataset.l)};
@@ -2839,17 +2815,22 @@ function start(gi,custom){
  const gram=(lesson.g||[]).map(g=>({t:'gap',g,p:[g[0].replace('_',g[1]),'',g[3],g[4]]}));
  const odd=!custom||lesson.id.startsWith('saved-')?[oddQ((lesson.u.p||[]).concat(it).map(p=>p[0]))]:[];
  const intro=custom?[]:[{t:'intro'}]; // Lernen: look at the new words and the rules first
- Q=[...intro,...first,...(lesson.lead||[]),...shuf([...second,...gram,...odd,...(lesson.extra||[])])]; qi=0;hp=5;good=0; // lead: fixed opening questions
+ const ph=x=>x.filter(p=>p[0].includes(' ')),ero=custom?lesson.ero:lesson.noType?null:shuf(ph(it))[0]||shuf(ph(L.filter(x=>x.u===lesson.u&&x!==lesson&&S.done[x.id]).flatMap(x=>x.items)))[0];
+ Q=[...intro,...first,...(lesson.lead||[]),...shuf([...second,...gram,...odd,...(lesson.extra||[])]),...eroQs(ero)]; qi=0;hp=5;good=0; // lead: fixed opening questions
  Q.push(...roundFill(Q,custom?[]:L.filter(x=>x.u===lesson.u&&x!==lesson&&S.done[x.id]).flatMap(x=>x.items)));
  ov.style.setProperty('--lc',lesson.u.c);ov.hidden=false;document.body.style.overflow='hidden';show();
 }
 // a round has QN questions: short lessons are filled up with words from earlier lessons of the topic, then with the same questions again (words in another exercise type)
 const QN=20;
 const mkQ=(t,p)=>t==='dik'?{t:'type',hear:1,p}:{t,p}; // dik = dictation: hear the Russian, type it
+// Wort-Erosion: one sentence typed 4 times in a row – copy it, ~30 % of each word's end hidden, only first letters, from memory (words of 1–2 letters stay)
+const eroMask=(s,r)=>s.replace(/\u0301/g,'').replace(/[А-Яа-яЁё]+/g,w=>{if(w.length<3)return w;const h=r===2?Math.max(1,Math.round(w.length*.3)):w.length-1;return w.slice(0,w.length-h)+'_'.repeat(h)});
+const EROK=['','Lies und schreib ab','Ein paar Buchstaben fehlen – schreib den ganzen Satz','Nur noch die Anfangsbuchstaben – schreib den ganzen Satz','Jetzt aus dem Gedächtnis'];
+const eroQs=p=>p?[1,2,3,4].map(r=>({t:'type',ero:r,p})):[];
 function roundFill(Q,review){
  const out=[],vt=lesson.noType?['ru2de','de2ru','hear']:['de2ru','hear','ru2de','type','dik'];
  for(const p of shuf(review)){if(Q.length+out.length>=QN)break;out.push(mkQ(pick(p[0].includes(' ')?['de2ru','hear','build']:vt),p))}
- const base=Q.filter(q=>q.t!=='odd'&&q.t!=='intro'&&!q.neu);let k=0;
+ const base=Q.filter(q=>q.t!=='odd'&&q.t!=='intro'&&!q.neu&&!q.ero);let k=0;
  while(base.length&&Q.length+out.length<QN){const q=base[k%base.length];out.push(q.p&&['ru2de','de2ru','hear','type','build'].includes(q.t)?mkQ(pick(q.t==='build'?['build','hear']:vt.filter(t=>t!==q.t)),q.p):{...q});k++;if(k%base.length===0)shuf(base)}
  return out;
 }
@@ -2892,7 +2873,7 @@ function show(){
  }else if(q.t==='type'){
   q.v='';
   if(q.hear)setTimeout(()=>say(q.p[0]),250);
-  h=q.hear?`<p class="k">Hör zu und schreib, was du hörst</p><div class="dikb"><button class="spk big" data-s="${esc(q.p[0])}" aria-label="Nochmal anhören">${I.spk}</button><button class="slow" data-slow="${esc(q.p[0])}" aria-label="Langsam anhören">🐢</button></div>${typeBox()}`:q.tr?`<p class="k">Übersetze den ganzen Satz</p><div class="de trd">${esc(q.p[2])}</div><p class="hint">Kein Wort parat? 📖 oben hilft.</p>${typeBox()}`:`<p class="k">Schreib es auf Russisch</p><div class="de">${q.p[2]}</div>${typeBox()}`;
+  h=q.ero?`<p class="k">🧩 ${EROK[q.ero]} · ${q.ero}/4</p>${q.ero<4?`<div class="eroq" lang="ru">${esc(q.ero===1?q.p[0]:eroMask(q.p[0],q.ero))}</div>`:''}<div class="de">${q.p[2]}</div>${typeBox()}`:q.hear?`<p class="k">Hör zu und schreib, was du hörst</p><div class="dikb"><button class="spk big" data-s="${esc(q.p[0])}" aria-label="Nochmal anhören">${I.spk}</button><button class="slow" data-slow="${esc(q.p[0])}" aria-label="Langsam anhören">🐢</button></div>${typeBox()}`:q.tr?`<p class="k">Übersetze den ganzen Satz</p><div class="de trd">${esc(q.p[2])}</div><p class="hint">Kein Wort parat? 📖 oben hilft.</p>${typeBox()}`:`<p class="k">Schreib es auf Russisch</p><div class="de">${q.p[2]}</div>${typeBox()}`;
  }else{
   q.f=q.t==='de2ru'?0:2;q.o=opts(q.p,q.f);
   const head=q.t==='ru2de'?`<p class="k">${q.neu?'<em>Neu</em>':''}${q.p[4]?'Was bedeutet das markierte Wort?':'Was bedeutet das?'}</p><div class="say"><button class="spk" data-s="${esc(q.p[0])}" aria-label="Anhören">${I.spk}</button><div><div class="ru">${q.p[0]}</div></div></div>`
