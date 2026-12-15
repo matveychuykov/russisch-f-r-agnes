@@ -782,7 +782,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='0de1d8a5';
+const PV='195a534c';
 const DV='68e25d84';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -824,7 +824,9 @@ const setKBM=m=>{KBM=m;try{localStorage.setItem('poyekhali-kb',m)}catch(e){};doc
 const typeBox=()=>KBM==='own'?'<input class="typed" id="tin" lang="ru" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Auf Russisch tippen …" aria-label="Antwort">':'<div class="typed" id="typed"></div>'+kbd(true);
 const kbd=hint=>`<div class="kb">${KB.map(r=>`<div class="kr">${r.map(k=>`<button class="key" data-k="${k[1]}" data-c="${k[0]}"><small>${k[2]}</small>${k[1]}</button>`).join('')}</div>`).join('')}<div class="kr"><button class="key" data-k="-" data-c="Minus" aria-label="Bindestrich">-</button><button class="key sp" data-k=" " data-c="Space">Leerzeichen</button><button class="key bs" data-k="⌫" data-c="Backspace" aria-label="Löschen">⌫</button></div></div>${hint?'<p class="kbh">Deine Tastatur geht auch: Die kleinen Buchstaben zeigen, welche Taste du drückst.</p>':''}`;
 let rate=.85; // .65 in lessons up to B1, see slowFor()
-const say=(t,r=rate)=>{try{const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>|\u0301/g,''));u.lang='ru-RU';u.rate=r;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+// only the Russian is read aloud: German notes like „(Mehrzahl)“ or „Akk.“ are dropped
+const sayTxt=t=>t.replace(/<[^>]+>|\u0301/g,'').replace(/\([^)]*[A-Za-zÄÖÜäöüß][^)]*\)/g,'').replace(/[A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß.-]*/g,'').replace(/\s+([,.!?;:])/g,'$1').replace(/^[\s,;:–-]+|[\s,;:–-]+$/g,'').replace(/\s{2,}/g,' ');
+const say=(t,r=rate)=>{try{t=sayTxt(t);if(!/[А-Яа-яЁё]/.test(t))return;const u=new SpeechSynthesisUtterance(t);u.lang='ru-RU';u.rate=r;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
 const I={
  dice:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 2.5h10A4.5 4.5 0 0 1 21.5 7v10a4.5 4.5 0 0 1-4.5 4.5H7A4.5 4.5 0 0 1 2.5 17V7A4.5 4.5 0 0 1 7 2.5Zm1.5 4.4a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Zm3.5 3.5a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Zm3.5 3.5a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Z"/></svg>',
  diceo:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><g fill="currentColor" stroke="none"><circle cx="8.5" cy="8.5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="15.5" cy="15.5" r="1.6"/></g></svg>',
