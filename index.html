@@ -887,7 +887,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='436063a5';
+const PV='a490f09e';
 const DV='3e1e8a47';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -2957,8 +2957,8 @@ function close(){rate=.85;ov.hidden=true;document.body.style.overflow='';speechS
 const mParts=s=>new Set(String(s||'').toLowerCase().replace(/\u0301/g,'').replace(/ё/g,'е').replace(/<[^>]+>|\([^)]*\)|·.*$/g,'').split(/[\/,;]|\s[–-]\s/).map(x=>x.trim().replace(/[!?.…«»"]/g,'')).filter(x=>x.length>1));
 const clash=(a,b,f)=>{const i=f===0?2:0,A=mParts(a[i]),B=mParts(b[i]);for(const x of A)if(B.has(x))return true;return f===0&&eqTok(n2(a[0]),n2(b[0]))};
 function opts(p,f){
- const out=[p],sib=p[4]?lesson.u.p.filter(x=>x[4]===p[4]):[]; // homonyms: the other meaning of the same word is always an option
- for(const q of [...sib,...shuf(lesson.u.p),...shuf(U.flatMap(u=>u.p))]){if(out.length>3)break;if(!out.some(o=>o[f]===q[f])&&(sib.includes(q)||!clash(p,q,f)))out.push(q)}
+ const out=[p],sib=p[4]?lesson.u.p.filter(x=>x[4]===p[4]):[]; // homonyms: only the other meanings of the same word, no unrelated fillers
+ for(const q of p[4]?sib:[...shuf(lesson.u.p),...shuf(U.flatMap(u=>u.p))]){if(out.length>3)break;if(!out.some(o=>o[f]===q[f])&&(sib.includes(q)||!clash(p,q,f)))out.push(q)}
  return shuf(out);
 }
 function show(){
