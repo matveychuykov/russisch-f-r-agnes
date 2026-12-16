@@ -893,7 +893,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='1f368249';
+const PV='cd312b76';
 const DV='ecde0498';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1860,7 +1860,7 @@ function gramEx(x){
  if(x.w)return {t:'gap',who:1,g:[x.full,x.ok,x.wr,'',x.rule],p:[x.full,'',x.de,x.rule]}; // Wer tut was?: read the sentence, pick the meaning
  if(x.b)return {t:'build',p:[x.full,'',x.de,x.rule],alt:x.alt}; // sentence building: any listed word order counts
  if(x.fx)return {t:'fix',bad:x.bad,idx:x.idx,g:[x.ru,x.ok,x.wr,x.de,x.rule],p:[x.full,'',x.de,x.rule]}; // find the wrong word, then pick the right form
- if(x.fm)return {t:'gapt',form:1,g:[x.task+' → _',x.ok,[],'',x.rule],p:[x.ok,'',x.task,x.rule],alt:x.alt,end:0}; // build the form yourself
+ if(x.fm)return {t:'gapt',form:1,g:[x.task+' = _',x.ok,[],'',x.rule],p:[x.ok,'',x.task,x.rule],alt:x.alt,end:0}; // build the form yourself
  if(x.fr)return {t:'type',fr:1,p:[x.full,'',x.de,x.rule],alt:x.alt}; // own answer: several right ones
  // typing the whole word needs to know which word: only with a hint (the dictionary form); otherwise just the ending
  const n=stemLen(x),k=pick(['gap',x.hint?'word':'end','end',x.hint?'word':'end']); // writing first: 3 of 4 typed
@@ -1887,11 +1887,11 @@ const tStat=t=>S.done['g-'+t.id]?2:tParts(t)||STG.some(k=>S.runs[`g-${t.id}-${k}
 const pbar=p=>`<span class="pbar"><i style="width:${p}%"></i></span>`,gRes=id=>S.gres?.[id]?` · bestes Ergebnis ${S.gres[id].best} %`:'';
 function stageStart(t,k){
  const xs=t.ex.filter(x=>String(x.s)===(k==='t'?'t':k.slice(1)));gv.hidden=true;
- start(-1,{id:`g-${t.id}-${k}`,src:'g-'+t.id,topic:t.id,test:k==='t',noFill:1,title:`${t.title} · ${STN[k]}`,u:{name:t.title,c:tLvC(t),p:t.ex.filter(x=>x.b).map(x=>[x.full])},items:[],extra:gramMix(xs,t.lvl)});
+ start(-1,{id:`g-${t.id}-${k}`,src:'g-'+t.id,topic:t.id,distr:t.ex.flatMap(x=>x.wr||[]).filter(x=>!x.includes(' ')),test:k==='t',noFill:1,title:`${t.title} · ${STN[k]}`,u:{name:t.title,c:tLvC(t),p:t.ex.filter(x=>x.b).map(x=>[x.full])},items:[],extra:gramMix(xs,t.lvl)});
 }
 function levelTest(lv){
  const xs=shuf(GR.filter(t=>t.lvl===lv&&staged(t)).flatMap(t=>t.ex.filter(x=>x.s==='t'))).slice(0,20);if(!xs.length)return;
- start(-1,{id:'lt-'+lv,lvTest:lv,test:1,noFill:1,title:`Abschlusstest ${lv}`,u:{name:'Abschlusstest '+lv,c:LVC[lv],p:[]},items:[],extra:xs.map(gramEx)});
+ start(-1,{id:'lt-'+lv,lvTest:lv,distr:xs.flatMap(x=>x.wr||[]).filter(x=>!x.includes(' ')),test:1,noFill:1,title:`Abschlusstest ${lv}`,u:{name:'Abschlusstest '+lv,c:LVC[lv],p:[]},items:[],extra:xs.map(gramEx)});
 }
 function lessonHTML(t){
  const st=tStat(t),tb=t.table.length?tbl(t.table[0].map(esc),t.table.slice(1).map(r=>r.map(esc))).replace('class="ft"','class="ft wrap"'):'';
@@ -2995,7 +2995,7 @@ function roundFill(Q,review){
  while(base.length&&Q.length+out.length<QN){const q=base[k%base.length];out.push(q.p&&['ru2de','de2ru','hear','type','build'].includes(q.t)?mkQ(pick(q.t==='build'?['build','hear']:vt.filter(t=>t!==q.t)),q.p):{...q});k++;if(k%base.length===0)shuf(base)}
  return out;
 }
-function close(){rate=.85;ov.hidden=true;document.body.style.overflow='';speechSynthesis?.cancel?.();renderHome();renderGram();renderSaved()}
+function close(){rate=.85;ov.hidden=true;document.body.style.overflow='';speechSynthesis?.cancel?.();renderHome();renderGram();renderSaved();if(lesson?.topic&&!$('#t-gram').hidden)openTopic(lesson.topic)} // a grammar stage ends back on its lesson
 // a wrong option must really be wrong: no option whose meaning overlaps the right one (Hallo – Servus / Hallo, kennen – wissen, kennen)
 const mParts=s=>new Set(String(s||'').toLowerCase().replace(/\u0301/g,'').replace(/ё/g,'е').replace(/<[^>]+>|\([^)]*\)|·.*$/g,'').split(/[\/,;]|\s[–-]\s/).map(x=>x.trim().replace(/[!?.…«»"]/g,'')).filter(x=>x.length>1));
 const clash=(a,b,f)=>{const i=f===0?2:0,A=mParts(a[i]),B=mParts(b[i]);for(const x of A)if(B.has(x))return true;return f===0&&eqTok(n2(a[0]),n2(b[0]))};
@@ -3018,7 +3018,9 @@ function show(){
  }
  if(q.t==='build'){
   const w=norm(q.p[0]).split(' ');
-  const extra=shuf([...new Set(lesson.u.p.flatMap(p=>norm(p[0]).split(' ')))].filter(x=>!w.some(y=>n2(y)===n2(x)))).slice(0,2); // no "Без" next to "без"
+  const notIn=x=>!w.some(y=>n2(y)===n2(x)),near=x=>w.some(y=>n2(y).slice(0,3)===n2(x).slice(0,3)); // no "Без" next to "без"
+  const fm=shuf([...new Set((lesson.distr||[]).filter(notIn))]),oth=shuf([...new Set(lesson.u.p.flatMap(p=>norm(p[0]).split(' ')))].filter(notIn));
+  const extra=[...fm.filter(near).slice(0,2)];for(const x of [...fm,...oth,...shuf(U.flatMap(u=>u.p.map(p=>p[0])).filter(x=>!x.includes(' ')))])if(extra.length<3&&notIn(x)&&!extra.includes(x))extra.push(x); // wrong forms of the sentence's own words first
   q.bank=shuf(w.concat(extra)).map(t=>({t,used:false}));q.sel=[];
   h=`<p class="k">Übersetze ins Russische</p><div class="de">${q.p[2]}</div><div class="ans" id="ans"></div><div class="bank" id="bank"></div>`;
  }else if(q.t==='fix'){
@@ -3026,7 +3028,7 @@ function show(){
  }else if(q.t==='gapt'){
   // type the missing word, or only its ending (q.end = length of the shared stem)
   q.v='';const st=q.end?q.g[1].slice(0,q.end):'';q.ans=q.g[1].slice(q.end||0);
-  h=`<p class="k">${q.form?'Bilde die richtige Form':q.pic?'Schreib die Präposition':q.end?'Ergänze die Endung':'Schreib das fehlende Wort'}</p>${q.pic?`<div class="pic">${q.pic}</div>`:''}<div class="gs">${esc(q.g[0]).replace('_',`${esc(st)}<span class="blank${q.end?' e':''}">&nbsp;</span>`)}</div><div class="gde">${esc(q.g[3])}</div>${q.g[5]?`<div class="ghint">Wort: ${esc(q.g[5])}</div>`:''}${typeBox()}`;
+  h=`<p class="k">${q.form?(q.g[1].trim().includes(' ')?`Bilde die richtige Form – schreib alle ${q.g[1].trim().split(/\s+/).length===2?'beide':q.g[1].trim().split(/\s+/).length} Wörter`:'Bilde die richtige Form – schreib das Wort'):q.pic?'Schreib die Präposition':q.end?'Ergänze die Endung':'Schreib das fehlende Wort'}</p>${q.pic?`<div class="pic">${q.pic}</div>`:''}<div class="gs">${esc(q.g[0]).replace('_',`${esc(st)}<span class="blank${q.end?' e':''}">&nbsp;</span>`)}</div><div class="gde">${esc(q.g[3])}</div>${q.form?`<div class="ghint">${q.g[1].trim().includes(' ')?'Schreib die ganze Wortgruppe, nicht nur ein Wort. Beispiel: книга → dein = <b>твоя книга</b>':'Schreib nur das gesuchte Wort in der richtigen Form.'}</div>`:''}${q.g[5]?`<div class="ghint">Wort: ${esc(q.g[5])}</div>`:''}${typeBox()}`;
  }else if(q.t==='gap'){
   q.o=shuf([q.g[1],...q.g[2].filter(x=>!eqTok(n2(x),n2(q.g[1])))]); // no second right answer among the options
   h=q.who?`<p class="k">Wer tut was? Lies bis zum Ende und achte auf die Endungen</p><div class="say"><button class="spk" data-s="${esc(q.g[0])}" aria-label="Anhören">${I.spk}</button><div><div class="ru">${esc(q.g[0])}</div></div></div><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span>${i+1}</span><div>${esc(o)}</div></button>`).join('')}</div>`:`<p class="k">${q.form?'Welche Form passt?':'Ergänze den Satz'}</p><div class="gs">${esc(q.g[0]).replace('_','<span class="blank">&nbsp;</span>')}</div><div class="gde">${esc(q.g[3])}</div>${q.g[5]?`<div class="ghint">Wort: ${esc(q.g[5])}</div>`:''}<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span>${i+1}</span><div>${esc(o)}</div></button>`).join('')}</div>`;
