@@ -110,23 +110,53 @@ Das Härtezeichen ъ ist selten. Es trennt eine Vorsilbe vom j-Laut danach: по
 - Сегодня {вторник|фторник,вторнек,фтарник}.	Heute ist Dienstag („ftórnik“).	в vor т klingt wie f – geschrieben wird в.
 = A1
 ## Geschlecht der Nomen @A1-1
+Kurz: Ist ein Wort männlich, weiblich oder sächlich? Meist zeigt es die Endung.
+Ziel: das Geschlecht eines Nomens an der Endung erkennen
+Ziel: мой, моя, моё und мои richtig wählen
+Ziel: die Ausnahmen папа, дедушка und Wörter auf -ь kennen
+Warum: Vom Geschlecht hängen mein/dein, Adjektive und später die Fallendungen ab. Wer es sicher erkennt, macht viele Fehler gar nicht erst.
 Russische Nomen sind männlich, weiblich oder sächlich. Fast immer verrät es die Endung, und Wörter wie мой (mein) passen sich daran an.
 Wörter auf -ь können männlich oder weiblich sein (день m., ночь f.) – die muss man sich merken. Männer bleiben männlich, auch mit -а: папа, дедушка.
+Anders als im Deutschen: Das Geschlecht passt oft nicht. der Tisch – стол (m), aber die Tür – дверь (f), das Mädchen – девочка (f).
 | Geschlecht | Endung | Beispiel | mein |
 | männlich | Konsonant, -й | дом, чай | мой |
 | weiblich | -а, -я | мама, неделя | моя |
 | sächlich | -о, -е | окно, море | моё |
 | Mehrzahl | -ы, -и, -а | дома́, книги | мои |
+Bsp: Это мой дом.	Das ist mein Haus.
+Bsp: Это моя мама.	Das ist meine Mama.
+Bsp: Это моё окно.	Das ist mein Fenster.
+Bsp: Это мой папа.	Das ist mein Papa.
+Bsp: Где мои книги?	Wo sind meine Bücher?
+Fehler: Это моя папа.	Это мой папа.	папа endet auf -а, ist aber ein Mann – also männlich: мой.
+Fehler: Это мой книга.	Это моя книга.	книга endet auf -а → weiblich: моя.
+Fehler: Это мой окно.	Это моё окно.	окно endet auf -о → sächlich: моё.
+### Stufe 1
 - Это {мой|моя,моё,мои} дом.	Das ist mein Haus.	дом endet auf Konsonant → männlich.
 - Это {моя|мой,моё,мои} сестра.	Das ist meine Schwester.	-а → weiblich.
-- Где {моё|мой,моя,мои} письмо?	Wo ist mein Brief?	-о → sächlich.
+- Это {моё|мой,моя,мои} окно.	Das ist mein Fenster.	окно endet auf -о → sächlich.
 - Это {мой|моя,моё,мои} папа.	Das ist mein Papa.	Männer bleiben männlich, auch mit -а.
-- {Моя|Мой,Моё,Мои} семья большая.	Meine Familie ist groß.	-я → weiblich.
 - Где {мои|мой,моя,моё} ключи?	Wo sind meine Schlüssel?	Mehrzahl → мои.
+### Stufe 2
+- Где {моё|мой,моя,мои} письмо?	Wo ist mein Brief?	-о → sächlich.
+- {Моя|Мой,Моё,Мои} семья большая.	Meine Familie ist groß.	-я → weiblich.
+- {Мой|Моя,Моё,Мои} дедушка живёт в деревне.	Mein Opa wohnt auf dem Land.	дедушка ist ein Mann → мой.
 - {Мой|Моя,Моё,Мои} день рождения в мае.	Mein Geburtstag ist im Mai.	день ist männlich (Wörter auf -ь merken).
 - Какое {красивое|красивый,красивая,красивые} море!	Was für ein schönes Meer!	-е → sächlich → -ое.
-- Это {моё|мой,моя,мои} окно.	Das ist mein Fenster.	окно endet auf -о → sächlich.
-- {Мой|Моя,Моё,Мои} дедушка живёт в деревне.	Mein Opa wohnt auf dem Land.	дедушка ist ein Mann → мой.
+### Stufe 3
+- ! Это {моя>мой|моё,мои} брат.	Das ist mein Bruder.	брат ist männlich → мой.
+- ! Где {мой>моя|моё,мои} машина?	Wo ist mein Auto?	машина endet auf -а → weiblich: моя.
+- ! {Мой>Моё|Моя,Мои} кафе очень маленькое.	Mein Café ist sehr klein.	кафе endet auf -е → sächlich: моё.
+- = мама → mein	моя мама	мама endet auf -а → weiblich: моя.
+- = чай → mein	мой чай	чай endet auf -й → männlich: мой.
+- > Это моя подруга.	Das ist meine Freundin.	подруга ist weiblich → моя.
+### Test
+- Это {моя|мой,моё,мои} книга.	Das ist mein Buch.	книга endet auf -а → weiblich.
+- Это {мой|моя,моё,мои} стол.	Das ist mein Tisch.	стол endet auf Konsonant → männlich.
+- Где {моё|мой,моя,мои} яблоко?	Wo ist mein Apfel?	яблоко endet auf -о → sächlich.
+- {Мой|Моя,Моё,Мои} дядя врач.	Mein Onkel ist Arzt.	дядя ist ein Mann → мой.
+- ! Это {мой>моя|моё,мои} ночь.	Das ist meine Nacht.	ночь ist weiblich (Wörter auf -ь merken): моя.
+- = море → mein	моё море	море endet auf -е → sächlich: моё.
 ## Mehrzahl @A1-2
 Die meisten Nomen bilden die Mehrzahl auf -ы oder -и. Nach г, к, х, ж, ш, ч, щ steht immer -и. Sächliche Nomen bekommen -а / -я.
 Einige wichtige Wörter sind unregelmäßig: друг → друзья, брат → братья, человек → люди, ребёнок → дети.

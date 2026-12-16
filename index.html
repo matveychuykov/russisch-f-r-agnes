@@ -465,6 +465,12 @@ body.ownkb #kbt{display:none}
 .ru b,.opt b,.sol b{color:var(--lc);text-decoration:underline;text-underline-offset:4px}
 .erm{color:var(--bad);font-size:18px;font-weight:700}
 .eb{color:var(--bad);font-weight:700;white-space:nowrap}
+.pbar{display:block;height:5px;border-radius:3px;background:var(--sep);margin-top:6px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--c,var(--acc))}
+.gdesc{font-size:17px;margin:6px 0 4px}.glist{margin:4px 0 8px;padding-left:22px}.glist li{margin:3px 0}.gmeta{color:var(--mut);font-size:14px;margin:6px 0}
+.gerr{border:1px solid var(--sep);border-radius:14px;padding:10px 12px;margin:8px 0}.gerr span{display:block}.gerr .gb{color:var(--bad);text-decoration:line-through}.gerr .gg{color:var(--ok,#2f9e44);font-weight:600}.gerr small{display:block;color:var(--mut);margin-top:4px}
+.gstage{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:0 18px}.gstage small{font-weight:600;opacity:.9}
+.gstage.done{background:color-mix(in srgb,var(--c) 70%,#000)}
+.fixs .tile.right{border-color:var(--ok,#2f9e44)}.fixs .tile.wrong{border-color:var(--bad)}.fixs .tile s{color:var(--bad)}.fixs .tile.sel{border-color:var(--acc)}
 .why{margin:6px 0 0;font-size:15px}
 .rx{margin-top:10px;background:var(--card);border-radius:12px;padding:10px 12px;max-height:38vh;overflow:auto;font-size:15px}
 .rx summary{font-weight:700;cursor:pointer;color:var(--acc)}
@@ -1824,6 +1830,12 @@ async function showWord(r){
 let GR=null;
 const LVN={A0:'Lesen lernen',A1:'Anfänger',A2:'Grundlagen',B1:'Mittelstufe',B2:'Gute Mittelstufe',C1:'Feinschliff: Lesen',C2:'Feinschliff: Stil'};
 const LVC={A0:'#74b816',A1:'#2f9e68',A2:'#1f8f86',B1:'#3a7ee0',B2:'#5b63e0',C1:'#8a5fd8',C2:'#a8509f'};
+// end of a level: final test over all its lessons, and all its mistakes in one round
+const lvErr=lv=>Object.keys(S.err).filter(k=>k.startsWith('g-')&&topicById(k.slice(2))?.lvl===lv);
+function lvExtra(lv,ts){
+ if(!ts.some(staged))return '';const ne=lvErr(lv).reduce((a,k)=>a+errN(k),0),d=S.done['lt-'+lv];
+ return `<p class="rsub">Wiederholen und testen</p>${ne?`<button class="row cur" data-lerr="${lv}"><span class="st">🔁</span><div><b>Fehler wiederholen</b><small>${ne} Aufgaben aus ${lv}, die noch nicht sitzen</small></div>${chev}</button>`:''}<button class="row ${d?'done':'cur'}" data-lt="${lv}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):'🏁'}</span><div><b>Abschlusstest ${lv}</b><small>20 Aufgaben aus allen Lektionen · ab 80 % bestanden${gRes('lt-'+lv)}</small></div>${chev}</button>`;
+}
 function renderGram(){
  if($('#t-gram').hidden)return;
  if(!GR){$('#gram').innerHTML='<p class="empty">Wird geladen …</p>';fetch('grammar.json?v='+DV).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(g=>{GR=g;renderGram();if(wantTopic){openTopic(wantTopic);wantTopic=null}}).catch(()=>{$('#gram').innerHTML='<p class="empty">Grammatik konnte nicht geladen werden.</p>'});return}
@@ -1839,13 +1851,17 @@ function renderGram(){
    return `<button class="row ${d?'done':'cur'}" data-wa="f:${i}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${esc(t.title)}</b><small>${d?stars(d):'Erklärung + 10 Übungen'}${errTag('g-'+t.id)}</small></div>${chev}</button>`}).join(''):''}</div>`}</section>`}).join('')}</div>`;
  $('#gram').innerHTML=seg+(S.gmode==='ref'?refHTML():S.gmode==='top'?topHTML():S.gmode==='wa'?wa:`<div class="units">`+Object.keys(LVN).map(lv=>{const ts=GR.filter(t=>t.lvl===lv),n=ts.filter(t=>S.done['g-'+t.id]).length;
   return `${lv==='C1'?`<p class="hint cnote">💬 Mit B2 kommst du im Alltag gut zurecht. C1 und C2 schafft man nicht mit einer App allein – dafür braucht es viel Reden und Zuhören: Gespräche, Filme, Bücher. Die Themen hier helfen beim Lesen und Verstehen.</p>`:''}<section class="card unit${waOpen===lv?' open':''}" style="--c:${LVC[lv]}"><button class="uh wah" data-wao="${lv}" aria-expanded="${waOpen===lv}"><span class="ic">${lv}</span><div><h2>${LVN[lv]}</h2><p>${ts.length} Themen</p></div><span class="cnt">${n}/${ts.length}</span>${chev}</button>${waOpen!==lv?'':`<div class="rows">${ts.map(t=>{const d=S.done['g-'+t.id];
-   return `<button class="row ${d?'done':'cur'}" data-g="${t.id}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${esc(t.title)}</b><small>${d?stars(d):t.ex.length+' Übungen'}${errTag('g-'+t.id)}</small></div>${chev}</button>`}).join('')}</div>`}</section>`}).join('')+'</div>');
+   if(staged(t))return `<button class="row ${d?'done':'cur'}" data-g="${t.id}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div style="flex:1"><b>${esc(t.title)}</b>${t.desc?`<small>${esc(t.desc)}</small><br>`:''}<small>⏱ ${tMin(t)} Min · ${STATN[tStat(t)]}${errTag('g-'+t.id)}</small>${pbar(tPct(t))}</div>${chev}</button>`;
+   return `<button class="row ${d?'done':'cur'}" data-g="${t.id}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${esc(t.title)}</b><small>${d?stars(d):t.ex.length+' Übungen'}${errTag('g-'+t.id)}</small></div>${chev}</button>`}).join('')}${lvExtra(lv,ts)}</div>`}</section>`}).join('')+'</div>');
 }
 // mix: half multiple choice, the rest typed – the ending only when all forms share a stem (Вен|е, Вен|у …)
 const stemLen=x=>{if(/[\s-]/.test(x.ok))return 0;let n=x.ok.length;for(const w of x.wr){let i=0;while(i<n&&i<w.length&&x.ok[i].toLowerCase()===w[i].toLowerCase())i++;n=i}return n>=2&&x.ok.length-n<=4&&x.ok.length>n?n:0};
 function gramEx(x){
  if(x.w)return {t:'gap',who:1,g:[x.full,x.ok,x.wr,'',x.rule],p:[x.full,'',x.de,x.rule]}; // Wer tut was?: read the sentence, pick the meaning
  if(x.b)return {t:'build',p:[x.full,'',x.de,x.rule],alt:x.alt}; // sentence building: any listed word order counts
+ if(x.fx)return {t:'fix',bad:x.bad,idx:x.idx,g:[x.ru,x.ok,x.wr,x.de,x.rule],p:[x.full,'',x.de,x.rule]}; // find the wrong word, then pick the right form
+ if(x.fm)return {t:'gapt',form:1,g:[x.task+' → _',x.ok,[],'',x.rule],p:[x.ok,'',x.task,x.rule],alt:x.alt,end:0}; // build the form yourself
+ if(x.fr)return {t:'type',fr:1,p:[x.full,'',x.de,x.rule],alt:x.alt}; // own answer: several right ones
  // typing the whole word needs to know which word: only with a hint (the dictionary form); otherwise just the ending
  const n=stemLen(x),k=pick(['gap',x.hint?'word':'end','end',x.hint?'word':'end']); // writing first: 3 of 4 typed
  const g=[x.ru,x.ok,shuf(x.wr).slice(0,3),x.de,x.rule,x.hint],p=[x.full,'',x.de,x.rule];
@@ -1864,19 +1880,45 @@ const sentOK=x=>x.need?!!S.done['g-'+x.need]:known(x.rule);
 const BEG=l=>/^A/.test(l||''); // A1/A2: no whole sentences to write or copy
 const gramMix=(ex,lvl)=>ex.map((x,i)=>i%5<2&&!x.w&&!BEG(lvl)?trEx(x):gramEx(x)); // from B1: 4 of 10 written in full
 const gv=$('#gv'),gvc=$('#gvc');
+// staged lessons (A1 first): Stufe 1–3 + Abschlusstest; done = test passed (≥ 80 %)
+const STG=['s1','s2','s3','t'],STN={s1:'Stufe 1 · Grundlagen',s2:'Stufe 2 · Anwendung',s3:'Stufe 3 · Vertiefung',t:'Abschlusstest'},STATN=['Nicht begonnen','In Bearbeitung','Abgeschlossen'];
+const staged=t=>t.ex.some(x=>x.s),tMin=t=>t.min||Math.round(5+t.ex.length*.6),tParts=t=>STG.filter(k=>S.done[`g-${t.id}-${k}`]).length;
+const tStat=t=>S.done['g-'+t.id]?2:tParts(t)||STG.some(k=>S.runs[`g-${t.id}-${k}`])||S.runs['g-'+t.id]?1:0,tPct=t=>S.done['g-'+t.id]?100:Math.round(tParts(t)/4*100);
+const pbar=p=>`<span class="pbar"><i style="width:${p}%"></i></span>`,gRes=id=>S.gres?.[id]?` · bestes Ergebnis ${S.gres[id].best} %`:'';
+function stageStart(t,k){
+ const xs=t.ex.filter(x=>String(x.s)===(k==='t'?'t':k.slice(1)));gv.hidden=true;
+ start(-1,{id:`g-${t.id}-${k}`,src:'g-'+t.id,topic:t.id,test:k==='t',noFill:1,title:`${t.title} · ${STN[k]}`,u:{name:t.title,c:tLvC(t),p:t.ex.filter(x=>x.b).map(x=>[x.full])},items:[],extra:gramMix(xs,t.lvl)});
+}
+function levelTest(lv){
+ const xs=shuf(GR.filter(t=>t.lvl===lv&&staged(t)).flatMap(t=>t.ex.filter(x=>x.s==='t'))).slice(0,20);if(!xs.length)return;
+ start(-1,{id:'lt-'+lv,lvTest:lv,test:1,noFill:1,title:`Abschlusstest ${lv}`,u:{name:'Abschlusstest '+lv,c:LVC[lv],p:[]},items:[],extra:xs.map(gramEx)});
+}
+function lessonHTML(t){
+ const st=tStat(t),tb=t.table.length?tbl(t.table[0].map(esc),t.table.slice(1).map(r=>r.map(esc))).replace('class="ft"','class="ft wrap"'):'';
+ const bsp=(t.bsp||t.ex.filter(x=>x.s===1).slice(0,3).map(x=>[x.full,x.de]));
+ const stage=k=>{const id=`g-${t.id}-${k}`,d=S.done[id],run=S.runs[id],n=t.ex.filter(x=>String(x.s)===(k==='t'?'t':k.slice(1))).length;
+  return `<button class="gstart gstage${d?' done':''}" data-gst="${k}"><span>${d?'✓ ':''}${STN[k]}</span><small>${run?`weiter · ${run.qi} von ${run.Q.length}`:S.gres?.[id]?S.gres[id].best+' %':n+' Aufgaben'}</small></button>`};
+ return `<p class="gdesc">${esc(t.desc||'')}</p>${t.goals?`<h3 class="wsec">Lernziele</h3><ul class="glist">${t.goals.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`:''}${t.why?`<p class="gp"><b>Warum ist das wichtig?</b> ${esc(t.why)}</p>`:''}
+ <p class="gmeta">⏱ ca. ${tMin(t)} Minuten · ${STATN[st]} · ${tPct(t)} %</p>${pbar(tPct(t))}
+ <h3 class="wsec">Theorie</h3>${t.text.map(p=>`<p class="gp">${esc(p)}</p>`).join('')}${tb}
+ <h3 class="wsec">Beispiele</h3>${bsp.map(([r,d])=>`<div class="gex"><button class="spk" data-s="${esc(r)}" aria-label="Anhören">${I.spk}</button><strong lang="ru">${esc(r)}</strong><span>${esc(d)}</span></div>`).join('')}
+ ${t.err?`<h3 class="wsec">Typische Fehler</h3>${t.err.map(([f,r,e])=>`<div class="gerr"><span class="gb" lang="ru">✗ ${esc(f)}</span><span class="gg" lang="ru">✓ ${esc(r)}</span><small>${esc(e)}</small></div>`).join('')}`:''}
+ <h3 class="wsec">Übungen</h3>${['s1','s2','s3'].map(stage).join('')}
+ <h3 class="wsec">Abschlusstest</h3><p class="gmeta">Ab 80 % richtig ist die Lektion abgeschlossen.</p>${stage('t')}${errN('g-'+t.id)?`<button class="gstart gtr" data-gerr="${t.id}">🔁 ${errN('g-'+t.id)} Fehler wiederholen</button>`:''}`;
+}
 function openTopic(id){
  const t=topicById(id);if(!t)return;
  history.replaceState(null,'','#g-'+id);
  gv.style.setProperty('--c',tLvC(t));gv.hidden=false;document.body.style.overflow='hidden';gv.scrollTop=0;
  const tb=t.table.length?tbl(t.table[0].map(esc),t.table.slice(1).map(r=>r.map(esc))).replace('class="ft"','class="ft wrap"'):''; // grammar tables wrap, no sideways scrolling on phones
- gvc.innerHTML=`<div class="wmeta" style="margin-top:4px"><span class="lv lv-${t.lvl}">${t.lvl==='V'?'Verb':t.lvl==='W'?'Wurzel':t.lvl}</span><span>${tLvN(t)}</span></div><h2 class="wbig gt">${esc(t.title)}</h2>${t.text.map(p=>`<p class="gp">${esc(p)}</p>`).join('')}${tb}<h3 class="wsec">Beispiel</h3><div class="gex"><strong>${esc(t.ex[0].full)}</strong><span>${esc(t.ex[0].de)}</span></div><button class="gstart" data-gp="${t.id}">${S.runs['g-'+t.id]?`Weitermachen · ${S.runs['g-'+t.id].qi} von ${S.runs['g-'+t.id].Q.length}`:t.ex.length+' Übungen starten'}</button><button class="gstart gtr" data-gtr="${t.id}">✍️ Alle Sätze selbst übersetzen</button>`;
+ gvc.innerHTML=`<div class="wmeta" style="margin-top:4px"><span class="lv lv-${t.lvl}">${t.lvl==='V'?'Verb':t.lvl==='W'?'Wurzel':t.lvl}</span><span>${tLvN(t)}</span></div><h2 class="wbig gt">${esc(t.title)}</h2>${staged(t)?lessonHTML(t):`${t.text.map(p=>`<p class="gp">${esc(p)}</p>`).join('')}${tb}<h3 class="wsec">Beispiel</h3><div class="gex"><strong>${esc(t.ex[0].full)}</strong><span>${esc(t.ex[0].de)}</span></div><button class="gstart" data-gp="${t.id}">${S.runs['g-'+t.id]?`Weitermachen · ${S.runs['g-'+t.id].qi} von ${S.runs['g-'+t.id].Q.length}`:t.ex.length+' Übungen starten'}</button><button class="gstart gtr" data-gtr="${t.id}">✍️ Alle Sätze selbst übersetzen</button>`}`;gvc.dataset.t=t.id;
 }
 function closeTopic(){gv.hidden=true;document.body.style.overflow='';history.replaceState(null,'','#grammatik');renderGram()}
 $('#gvb').onclick=closeTopic;
 $('#gram').addEventListener('input',e=>{if(e.target.id!=='refq')return;refQ=e.target.value;$('#refl').innerHTML=refAll()}); // only the list changes: the keyboard stays open
 $('#gram').onclick=e=>{const gm=e.target.closest('[data-gm]');if(gm){S.gmode=gm.dataset.gm;save();return renderGram()}const rh=e.target.closest('[data-ref]');if(rh){const i=+rh.dataset.ref;refOpen=refOpen===i?-1:i;if(refQ){refQ='';}return renderGram()}const ro=e.target.closest('[data-rxo]');if(ro){rxOpen=rxOpen===ro.dataset.rxo?'':ro.dataset.rxo;refQ='';return renderGram()}
  const rsc=e.target.closest('.rtc');if(rsc)return say(rsc.dataset.s,.8);
- const tp=e.target.closest('[data-top]');if(tp)return topPreview(tp.dataset.top);if(e.target.closest('[data-asp]'))return openAsp();const wo=e.target.closest('[data-wao]');if(wo){waOpen=waOpen===wo.dataset.wao?'':wo.dataset.wao;renderGram();return $(`[data-wao="${wo.dataset.wao}"]`)?.scrollIntoView({block:'nearest'})}const w=e.target.closest('[data-wa]');if(w){const [k,i]=w.dataset.wa.split(':');return k==='f'?openTopic('V-'+(+i+1)):k==='w'?openTopic('W-'+(+i+1)):practiceWA(k,+i,w)}const b=e.target.closest('[data-g]');if(b)openTopic(b.dataset.g)};
+ const tp=e.target.closest('[data-top]');if(tp)return topPreview(tp.dataset.top);if(e.target.closest('[data-asp]'))return openAsp();const wo=e.target.closest('[data-wao]');if(wo){waOpen=waOpen===wo.dataset.wao?'':wo.dataset.wao;renderGram();return $(`[data-wao="${wo.dataset.wao}"]`)?.scrollIntoView({block:'nearest'})}const w=e.target.closest('[data-wa]');if(w){const [k,i]=w.dataset.wa.split(':');return k==='f'?openTopic('V-'+(+i+1)):k==='w'?openTopic('W-'+(+i+1)):practiceWA(k,+i,w)}const lt=e.target.closest('[data-lt]');if(lt)return levelTest(lt.dataset.lt);const le=e.target.closest('[data-lerr]');if(le)return practiceErr('lv:'+le.dataset.lerr);const b=e.target.closest('[data-g]');if(b)openTopic(b.dataset.g)};
 // ---- „Nachschlagen“: grammar tables and lists for quick lookup (search ignores stress marks and ё) ----
 const RT=(rows,cap)=>`<div class="rtw"><table class="rt">${cap?`<caption>${cap}</caption>`:''}${rows.map((r,i)=>`<tr>${r.map((c,j)=>{const tg=i===0||j===0?'th':'td',cy=/[а-яё]/i.test(c);return `<${tg}${cy&&i>0?` class="rtc" data-s="${esc(c.replace(/\(.*?\)|\/.*$/g,'').trim())}"`:''}>${c}</${tg}>`}).join('')}</tr>`).join('')}</table></div>`;
 const REF=[
@@ -2099,6 +2141,7 @@ async function practiceWA(k,i,btn){
 gvc.addEventListener('input',e=>{if(e.target.id==='aspq'){aspQ=e.target.value;$('#aspl').innerHTML=aspList()}});
 gvc.onclick=e=>{if(aspClick(e))return;const td=e.target.closest('[data-tdik]');if(td){gv.hidden=true;const r=topById(td.dataset.tdik),pool=r.ws.map(([a,d])=>[a,tl(a.replace(/\u0301/g,'')),d]),ln=pool.filter(twL);
  return start(-1,{id:'td-'+td.dataset.tdik,title:`Diktat · ${r.b}`,u:{name:r.b,c:'#d6336c',p:pool},items:[],extra:shuf(ln.length>=10?ln:pool).slice(0,QN).map(p=>mkQ('dik',p))})} // learned words first: you write what you already know
+ const gs=e.target.closest('[data-gst]');if(gs)return stageStart(topicById(gvc.dataset.t),gs.dataset.gst);const ge=e.target.closest('[data-gerr]');if(ge){gv.hidden=true;return practiceErr('g-'+ge.dataset.gerr)}
  const ts=e.target.closest('[data-tstart]');if(ts){gv.hidden=true;return practiceTop(ts.dataset.tstart)}const sp=e.target.closest('[data-s]');if(sp)return say(sp.dataset.s,.8);const tr=e.target.closest('[data-gtr]'),b=tr||e.target.closest('[data-gp]');if(!b)return;const t=topicById(b.dataset.gp||b.dataset.gtr);
  gv.hidden=true;
  if(tr)return start(-1,{id:'gt-'+t.id,src:'g-'+t.id,title:'Übersetzen · '+t.title,u:{name:t.title,c:tLvC(t),p:[]},items:[],extra:shuf(t.ex.map(trEx))});
@@ -2935,7 +2978,7 @@ function start(gi,custom){
  const intro=custom?[]:[{t:'intro'}]; // Lernen: look at the new words and the rules first
  const ph=x=>x.filter(p=>p[0].includes(' ')),ero=custom?lesson.ero:lesson.noType?null:shuf(ph(it))[0]||shuf(ph(L.filter(x=>x.u===lesson.u&&x!==lesson&&S.done[x.id]).flatMap(x=>x.items)))[0];
  Q=[...intro,...first,...(lesson.lead||[]),...shuf([...second,...gram,...odd,...(lesson.extra||[])]),...eroQs(ero)]; qi=0;hp=5;good=0; // lead: fixed opening questions
- Q.push(...roundFill(Q,custom?[]:L.filter(x=>x.u===lesson.u&&x!==lesson&&S.done[x.id]).flatMap(x=>x.items)));
+ if(!lesson.noFill)Q.push(...roundFill(Q,custom?[]:L.filter(x=>x.u===lesson.u&&x!==lesson&&S.done[x.id]).flatMap(x=>x.items))); // grammar stages: each exercise once
  ov.style.setProperty('--lc',lesson.u.c);ov.hidden=false;document.body.style.overflow='hidden';show();
 }
 // a round has QN questions: short lessons are filled up with words from earlier lessons of the topic, then with the same questions again (words in another exercise type)
@@ -2978,10 +3021,12 @@ function show(){
   const extra=shuf([...new Set(lesson.u.p.flatMap(p=>norm(p[0]).split(' ')))].filter(x=>!w.some(y=>n2(y)===n2(x)))).slice(0,2); // no "Без" next to "без"
   q.bank=shuf(w.concat(extra)).map(t=>({t,used:false}));q.sel=[];
   h=`<p class="k">Übersetze ins Russische</p><div class="de">${q.p[2]}</div><div class="ans" id="ans"></div><div class="bank" id="bank"></div>`;
+ }else if(q.t==='fix'){
+  h=`<p class="k">Fehler finden: Tippe auf das falsche Wort</p><div class="de">${esc(q.p[2])}</div><div class="bank fixs" lang="ru">${q.bad.split(' ').map((w,i)=>`<button class="tile" data-x="${i}">${esc(w)}</button>`).join('')}</div>`;
  }else if(q.t==='gapt'){
   // type the missing word, or only its ending (q.end = length of the shared stem)
   q.v='';const st=q.end?q.g[1].slice(0,q.end):'';q.ans=q.g[1].slice(q.end||0);
-  h=`<p class="k">${q.pic?'Schreib die Präposition':q.end?'Ergänze die Endung':'Schreib das fehlende Wort'}</p>${q.pic?`<div class="pic">${q.pic}</div>`:''}<div class="gs">${esc(q.g[0]).replace('_',`${esc(st)}<span class="blank${q.end?' e':''}">&nbsp;</span>`)}</div><div class="gde">${esc(q.g[3])}</div>${q.g[5]?`<div class="ghint">Wort: ${esc(q.g[5])}</div>`:''}${typeBox()}`;
+  h=`<p class="k">${q.form?'Bilde die richtige Form':q.pic?'Schreib die Präposition':q.end?'Ergänze die Endung':'Schreib das fehlende Wort'}</p>${q.pic?`<div class="pic">${q.pic}</div>`:''}<div class="gs">${esc(q.g[0]).replace('_',`${esc(st)}<span class="blank${q.end?' e':''}">&nbsp;</span>`)}</div><div class="gde">${esc(q.g[3])}</div>${q.g[5]?`<div class="ghint">Wort: ${esc(q.g[5])}</div>`:''}${typeBox()}`;
  }else if(q.t==='gap'){
   q.o=shuf([q.g[1],...q.g[2].filter(x=>!eqTok(n2(x),n2(q.g[1])))]); // no second right answer among the options
   h=q.who?`<p class="k">Wer tut was? Lies bis zum Ende und achte auf die Endungen</p><div class="say"><button class="spk" data-s="${esc(q.g[0])}" aria-label="Anhören">${I.spk}</button><div><div class="ru">${esc(q.g[0])}</div></div></div><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span>${i+1}</span><div>${esc(o)}</div></button>`).join('')}</div>`:`<p class="k">${q.form?'Welche Form passt?':'Ergänze den Satz'}</p><div class="gs">${esc(q.g[0]).replace('_','<span class="blank">&nbsp;</span>')}</div><div class="gde">${esc(q.g[3])}</div>${q.g[5]?`<div class="ghint">Wort: ${esc(q.g[5])}</div>`:''}<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span>${i+1}</span><div>${esc(o)}</div></button>`).join('')}</div>`;
@@ -2991,7 +3036,7 @@ function show(){
  }else if(q.t==='type'){
   q.v='';
   if(q.hear)setTimeout(()=>say(q.p[0]),250);
-  h=q.ero?`<p class="k">🧩 ${EROK[q.ero]} · ${q.ero}/4</p>${q.ero<4?`<div class="eroq" lang="ru">${esc(q.ero===1?q.p[0]:eroMask(q.p[0],q.ero))}</div>`:''}<div class="de">${q.p[2]}</div>${typeBox()}`:q.hear?`<p class="k">Hör zu und schreib, was du hörst</p><div class="dikb"><button class="spk big" data-s="${esc(q.p[0])}" aria-label="Nochmal anhören">${I.spk}</button><button class="slow" data-slow="${esc(q.p[0])}" aria-label="Langsam anhören">🐢</button></div>${typeBox()}`:q.tr?`<p class="k">Übersetze den ganzen Satz</p><div class="de trd">${esc(q.p[2])}</div><p class="hint">Kein Wort parat? 📖 oben hilft.</p>${typeBox()}`:`<p class="k">Schreib es auf Russisch</p><div class="de">${q.p[2]}</div>${typeBox()}`;
+  h=q.ero?`<p class="k">🧩 ${EROK[q.ero]} · ${q.ero}/4</p>${q.ero<4?`<div class="eroq" lang="ru">${esc(q.ero===1?q.p[0]:eroMask(q.p[0],q.ero))}</div>`:''}<div class="de">${q.p[2]}</div>${typeBox()}`:q.hear?`<p class="k">Hör zu und schreib, was du hörst</p><div class="dikb"><button class="spk big" data-s="${esc(q.p[0])}" aria-label="Nochmal anhören">${I.spk}</button><button class="slow" data-slow="${esc(q.p[0])}" aria-label="Langsam anhören">🐢</button></div>${typeBox()}`:q.fr?`<p class="k">Antworte auf Russisch – mit deinem eigenen Satz</p><div class="de trd">${esc(q.p[2])}</div><p class="hint">Es gibt mehrere richtige Antworten.</p>${typeBox()}`:q.tr?`<p class="k">Übersetze den ganzen Satz</p><div class="de trd">${esc(q.p[2])}</div><p class="hint">Kein Wort parat? 📖 oben hilft.</p>${typeBox()}`:`<p class="k">Schreib es auf Russisch</p><div class="de">${q.p[2]}</div>${typeBox()}`;
  }else{
   q.f=q.t==='de2ru'?0:2;q.o=opts(q.p,q.f);
   const head=q.t==='ru2de'?`<p class="k">${q.neu?'<em>Neu</em>':''}${q.p[4]?'Was bedeutet das markierte Wort?':'Was bedeutet das?'}</p><div class="say"><button class="spk" data-s="${esc(q.p[0])}" aria-label="Anhören">${I.spk}</button><div><div class="ru">${q.p[0]}</div></div></div>`
@@ -3022,7 +3067,8 @@ ex.onclick=e=>{
  if(b.dataset.slow!==undefined){say(b.dataset.slow,.5);return}
  if(state!=='ask')return;
  const q=Q[qi];
- if(b.dataset.i!==undefined){ex.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));picked=+b.dataset.i;go.disabled=false}
+ if(b.dataset.x!==undefined){ex.querySelectorAll('[data-x]').forEach(x=>x.classList.toggle('sel',x===b));picked=+b.dataset.x;go.disabled=false}
+ else if(b.dataset.i!==undefined){ex.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));picked=+b.dataset.i;go.disabled=false}
  else if(b.dataset.b!==undefined){const t=q.bank[+b.dataset.b];if(t.used)return;t.used=true;q.sel.push(t);say(t.t);renderBuild()}
  else if(b.dataset.a!==undefined){q.sel.splice(+b.dataset.a,1)[0].used=false;renderBuild()}
  else if(b.dataset.k!==undefined)typeKey(b.dataset.k);
@@ -3079,7 +3125,7 @@ async function fxRanks(n){await fxLoad(n.codePointAt(0));return FXC[n.codePointA
 function recordErr(q,id){
  if(!id||id==='err-*')return;
  const e=S.err[id]||={title:title(lesson).replace(/^Fehler · /,''),name:lesson.u.name,c:lesson.u.c,qs:[]};
- if(!e.qs.some(x=>qkey(x)===qkey(q)))e.qs.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,tr:q.tr,hear:q.hear});
+ if(!e.qs.some(x=>qkey(x)===qkey(q)))e.qs.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,tr:q.tr,hear:q.hear,bad:q.bad,idx:q.idx,fr:q.fr,form:q.form});
  e.qs=e.qs.slice(-30);e.at=Date.now();
  const w=errWord(q);if(w){const x=S.errw[w]||={n:0,r:[]};x.n++;if(!x.r.length)fxRanks(w).then(r=>{x.r=r;save()})}
  save();
@@ -3108,33 +3154,43 @@ async function aiPractice(){
  catch(e){aiPrBusy=false;aiPrErr=typeof e==='string'?e:'Keine Verbindung zur KI.';renderSaved()}
 }
 function practiceErr(id){
- const all=id==='*',ids=all?Object.keys(S.err):[id];if(!ids.length||!S.err[ids[0]])return;
+ const lv=id.startsWith('lv:')&&id.slice(3),all=id==='*'||!!lv,ids=lv?lvErr(lv):id==='*'?Object.keys(S.err):[id];if(!ids.length||!S.err[ids[0]])return;
  const qs=shuf(ids.flatMap(k=>S.err[k].qs.map(q=>({...q,src:k})))).slice(0,all?12:30),e=S.err[ids[0]];
  let fill=[],l=null;
  if(!all){const t=id.startsWith('g-')&&topicById(id.slice(2)),p=id.startsWith('w-p-')&&PRON?.[+id.slice(4)];l=L.find(x=>x.id===id);
   fill=t?t.ex.map(gramEx):p?p.ex.map(gramEx):l?[...(l.g||[]).map(g=>({t:'gap',g,p:[g[0].replace('_',g[1]),'',g[3],g[4]]})),...l.items.map(p=>({t:'de2ru',p}))]:[];
   fill=shuf(fill.filter(f=>!qs.some(q=>q.p[0]===f.p[0]))).slice(0,Math.max(0,10-qs.length))}
- start(-1,{id:'err-'+id,src:all?'':id,title:all?'Alle Fehler':'Fehler · '+e.title,u:{name:all?'Fehler':e.name,c:all?'#e03131':e.c,p:l?l.u.p:[]},items:[],extra:shuf([...qs,...fill])});
+ start(-1,{id:'err-'+id,src:all?'':id,title:lv?'Fehler · '+lv:all?'Alle Fehler':'Fehler · '+e.title,u:{name:all?'Fehler':e.name,c:all?'#e03131':e.c,p:l?l.u.p:[]},items:[],extra:shuf([...qs,...fill])});
+}
+// after a mistake in a grammar lesson: what was chosen, and one more simple example of the same rule
+function fbMore(q){
+ const t=topicById(lesson.topic);if(!t)return '';
+ const mine=q.t==='fix'?q.bad.split(' ')[picked]:q.t==='gap'?q.o?.[picked]:q.t==='gapt'?q.v:'',right=q.t==='fix'?q.bad.split(' ')[q.idx]:q.t==='gapt'?q.ans:q.t==='gap'?q.g[1]:'';
+ const own=mine&&right?(q.t==='fix'?`<p class="note">Du hast «${esc(mine)}» angetippt – falsch war «${esc(right)}», richtig ist «${esc(q.g[1])}».</p>`:`<p class="note">Du hast «${esc(mine)}» gewählt – richtig ist «${esc(right)}».</p>`):'';
+ const pool=(t.bsp||[]).concat(t.ex.filter(x=>!x.s||x.s===1).map(x=>[x.full,x.de])).filter(b=>b[0]!==q.p[0]),b=pool.length?pick(pool):null;
+ return own+(b?`<p class="note">Noch ein Beispiel: <b lang="ru">${esc(b[0])}</b> – ${esc(b[1])}</p>`:'');
 }
 function check(){
  const q=Q[qi];let ok,typo=false;if($('#tin'))$('#tin').readOnly=true;
- if(q.t==='type'){const a=n3(q.v),xs=(q.alt||[q.p[0]]).map(n3);ok=xs.some(x=>sameSent(a,x,!!q.tr));
+ if(q.t==='type'){const a=n3(q.v),al=q.alt||[q.p[0]],xs=al.filter(x=>!x.startsWith('/')).map(n3);ok=xs.some(x=>sameSent(a,x,!!(q.tr||q.fr)))||al.some(x=>x.startsWith('/')&&new RegExp(x.slice(1,-1),'i').test(nk(q.v).replace(/[.!?]+$/,'').trim()));
   if(!ok&&xs[0].length>4&&Math.min(...xs.map(x=>lev(a,x)))<=(q.tr?Math.max(1,Math.floor(xs[0].length/15)):1))ok=typo=true}
- else if(q.t==='gapt'){ok=n2(q.v)===n2(q.ans)||!q.end&&eqTok(n2(q.v),n2(q.ans));if(!ok&&!q.end&&!q.pic&&n2(q.ans).length>4&&lev(n2(q.v),n2(q.ans))<=1)ok=typo=true;const bl=ex.querySelector('.blank');if(bl){bl.textContent=q.ans;bl.classList.add('fill')}} // endings count letter by letter: no typo tolerance
+ else if(q.t==='gapt'){ok=n2(q.v)===n2(q.ans)||!q.end&&eqTok(n2(q.v),n2(q.ans))||(q.alt||[]).some(a=>n2(a)===n2(q.v));if(!ok&&!q.end&&!q.pic&&n2(q.ans).length>4&&lev(n2(q.v),n2(q.ans))<=1)ok=typo=true;const bl=ex.querySelector('.blank');if(bl){bl.textContent=q.ans;bl.classList.add('fill')}} // endings count letter by letter: no typo tolerance
  else if(q.t==='odd'){ok=q.o[picked][0]===q.g[1];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');x.insertAdjacentHTML('beforeend',`<small>${esc(q.o[i][2])}</small>`);if(q.o[i][0]===q.g[1])x.classList.add('right');else if(i===picked)x.classList.add('wrong')})}
+ else if(q.t==='fix'){ok=picked===q.idx;ex.querySelectorAll('[data-x]').forEach((x,i)=>{x.classList.remove('sel');if(i===q.idx){x.classList.add('right');x.innerHTML=`<s>${esc(q.bad.split(' ')[i])}</s> → ${esc(q.g[1])}`}else if(i===picked)x.classList.add('wrong')});
+  if(!q.fol)Q.splice(qi+1,0,{t:'gap',g:q.g,p:q.p,src:q.src,form:1})} // then: which form is right?
  else if(q.t==='build'){const a=n2(q.sel.map(t=>t.t).join(' '));ok=(q.alt||[q.p[0]]).some(x=>n2(x)===a)}
  else if(q.t==='gap'){ok=q.o[picked]===q.g[1];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');if(q.o[i]===q.g[1])x.classList.add('right');else if(i===picked)x.classList.add('wrong')});const bl=ex.querySelector('.blank');if(bl){bl.textContent=q.g[1];bl.classList.add('fill')}}
  else{ok=q.o[picked][q.f]===q.p[q.f];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');if(q.o[i][q.f]===q.p[q.f])x.classList.add('right');else if(i===picked)x.classList.add('wrong')})}
  if(!ok)lastWrong={ // for „Warum?“ (AI explanation)
-  task:q.t==='odd'?'Welches Wort passt nicht: '+q.g[0].map(x=>x[0]).join(', '):q.t==='gap'||q.t==='gapt'?'Lücke füllen: '+q.g[0]:q.hear?'Diktat: gehört wurde '+q.p[0]:q.t==='type'||q.t==='build'?'Übersetze ins Russische: '+q.p[2]:q.t==='ru2de'?'Was bedeutet: '+q.p[0]:q.t==='hear'?'Hörverstehen, gehört: '+q.p[0]:'Wie sagt man auf Russisch: '+q.p[2],
-  given:q.t==='odd'?q.o[picked][0]:q.t==='type'||q.t==='gapt'?q.v:q.t==='build'?q.sel.map(t=>t.t).join(' '):q.t==='gap'?q.o[picked]:q.o[picked]?.[q.f],
-  correct:q.t==='odd'?q.g[1]:q.t==='gap'?q.g[1]:q.t==='gapt'?q.ans:q.f===2?q.p[2]:q.p[0],full:q.p[0],de:q.p[2],rule:q.p[3]||q.g?.[4]||''};
+  task:q.t==='fix'?'Finde das falsche Wort: '+q.bad:q.t==='odd'?'Welches Wort passt nicht: '+q.g[0].map(x=>x[0]).join(', '):q.t==='gap'||q.t==='gapt'?'Lücke füllen: '+q.g[0]:q.hear?'Diktat: gehört wurde '+q.p[0]:q.t==='type'||q.t==='build'?'Übersetze ins Russische: '+q.p[2]:q.t==='ru2de'?'Was bedeutet: '+q.p[0]:q.t==='hear'?'Hörverstehen, gehört: '+q.p[0]:'Wie sagt man auf Russisch: '+q.p[2],
+  given:q.t==='fix'?q.bad.split(' ')[picked]:q.t==='odd'?q.o[picked][0]:q.t==='type'||q.t==='gapt'?q.v:q.t==='build'?q.sel.map(t=>t.t).join(' '):q.t==='gap'?q.o[picked]:q.o[picked]?.[q.f],
+  correct:q.t==='fix'?q.bad.split(' ')[q.idx]+' (richtig: '+q.g[1]+')':q.t==='odd'?q.g[1]:q.t==='gap'?q.g[1]:q.t==='gapt'?q.ans:q.f===2?q.p[2]:q.p[0],full:q.p[0],de:q.p[2],rule:q.p[3]||q.g?.[4]||''};
  if(ok){if(q.src)clearErr(q)}else recordErr(q,q.src||lesson.src||lesson.id);
  if(ok&&lesson.more&&good+1===QN){S.done[lesson.id]=Math.max(S.done[lesson.id]||0,3);save();toast(`✓ ${QN} richtig – Lektion geschafft! Üb weiter, solange du willst.`)} // good is counted just below
  if(ok&&lesson.id.startsWith('t-')&&q.p){const k=nk(q.p[0]);S.tw[k]=(S.tw[k]||0)+1}
- if(ok)good++;else{hp--;hpEl.textContent=hp;Q.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,src:q.src,form:q.form,tr:q.tr,hear:q.hear})} // wrong ones come back at the end
+ if(ok)good++;else{hp--;hpEl.textContent=hp;Q.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,src:q.src,form:q.form,tr:q.tr,hear:q.hear,bad:q.bad,idx:q.idx,fr:q.fr,fol:q.t==='fix'?1:0})} // wrong ones come back at the end
  ft.className=ok?'ok':'bad';
- fb.innerHTML=`<b>${typo?'Fast! Kleiner Tippfehler.':ok?pick(['Richtig!','Passt!','Super!','Genau!','Molodez!']):'Nicht ganz.'}</b><div class="sol"><strong>${q.p[0]}</strong> – ${q.p[2]}</div>${q.p[3]?`<p class="note">${q.p[3]}</p>`:''}${rxHtml(q,ok)}${mnote(q.p[0])}${!ok&&q.tr?`<p class="note">Deine Antwort: ${esc(q.v)}</p><button class="aiwhy" data-mine>✓ Meine Antwort stimmt auch</button>`:''}${!ok&&KI?'<button class="aiwhy" data-aiwhy>🤖 Warum ist das falsch?</button><div class="aiw" id="aiw"></div>':''}`;
+ fb.innerHTML=`<b>${typo?'Fast! Kleiner Tippfehler.':ok?pick(['Richtig!','Passt!','Super!','Genau!','Molodez!']):'Nicht ganz.'}</b><div class="sol"><strong>${q.p[0]}</strong> – ${q.p[2]}</div>${q.p[3]?`<p class="note">${q.p[3]}</p>`:''}${!ok&&lesson.topic?fbMore(q):''}${rxHtml(q,ok)}${mnote(q.p[0])}${!ok&&(q.tr||q.fr)?`<p class="note">Deine Antwort: ${esc(q.v)}</p><button class="aiwhy" data-mine>✓ Meine Antwort stimmt auch</button>`:''}${!ok&&KI?'<button class="aiwhy" data-aiwhy>🤖 Warum ist das falsch?</button><div class="aiw" id="aiw"></div>':''}`;
  say(q.p[0]);state='next';go.textContent=hp<=0&&!noHp()?'Ergebnis':'Weiter';go.disabled=false;
 }
 // lost all hearts in Lernen → a "commercial break", closable after 3 s; a passed Lernen lesson shows ads/win1
@@ -3148,10 +3204,13 @@ function finish(w){
  if(w){
   const stars=hp>=5?3:hp>=3?2:1,gain=10+good*2,t=ymd(new Date());
   const tr_=lesson.id.startsWith('t-')&&topById(lesson.id.slice(2)),tLeft=tr_?tr_.ws.filter(w=>!twL(w)).length:0;
-  if(!tLeft)S.done[lesson.id]=Math.max(S.done[lesson.id]||0,stars); // Wortschatz: done only when every word is learnedS.xp+=gain;stAdd(2,1);stAdd(3,gain);if(lesson.id.startsWith('err-'))S.cnt.ef=cnt('ef')+1;
+  const miss=Math.max(0,5-hp),n0=Math.max(1,Q.length-miss),pct=Math.round(Math.max(0,n0-miss)/n0*100),passed=!lesson.test||pct>=80; // first-try score: every mistake came back once at the end
+  if(lesson.topic||lesson.lvTest){const r=S.gres||={},o=r[lesson.id]||{};r[lesson.id]={best:Math.max(o.best||0,pct),last:pct,at:Date.now()}}
+  if(!tLeft&&passed)S.done[lesson.id]=Math.max(S.done[lesson.id]||0,stars);
+  if(lesson.test&&lesson.topic&&passed)S.done['g-'+lesson.topic]=Math.max(S.done['g-'+lesson.topic]||0,stars); // the final test completes the lesson // Wortschatz: done only when every word is learnedS.xp+=gain;stAdd(2,1);stAdd(3,gain);if(lesson.id.startsWith('err-'))S.cnt.ef=cnt('ef')+1;
   if(S.last!==t){S.streak=streakNow()+1;S.last=t}
   save();
-  ex.innerHTML=`<div class="end"><img class="huhn" src="img/ui/win.webp" alt="Die Henne jubelt" width="200" height="200"><h2>Geschafft!</h2><p>${title(lesson)}</p>${tr_?`<p class="twend">${tr_.ws.length-tLeft} von ${tr_.ws.length} Wörtern gelernt</p>${tLeft?`<p class="hint">Noch ${tLeft} Wörter – die Lektion ist erst danach fertig.</p><button class="gstart" data-tnext="${lesson.id.slice(2)}">Nächste Runde · 10 Wörter</button>`:'<p class="hint">Lektion fertig!</p>'}`:`<div class="bigstars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>`}<div class="nums"><div><b>+${gain}</b>XP</div><div><b>${S.streak}</b>Tage Serie</div>${noHp()?`<div><b>${Math.max(0,5-hp)}</b>Fehler</div>`:`<div><b>${hp}</b>Herzen übrig</div>`}</div></div>`;
+  ex.innerHTML=`<div class="end"><img class="huhn" src="img/ui/win.webp" alt="Die Henne jubelt" width="200" height="200"><h2>${passed?'Geschafft!':'Noch nicht bestanden'}</h2><p>${title(lesson)}</p>${lesson.topic||lesson.lvTest?`<p class="twend">${pct} % beim ersten Versuch richtig${lesson.test?passed?' – bestanden ✓':' – zum Bestehen brauchst du 80 %':''}</p>${lesson.test&&!passed?'<p class="hint">Wiederhole die Stufen oder deine Fehler und versuch es dann nochmal.</p>':''}`:''}${tr_?`<p class="twend">${tr_.ws.length-tLeft} von ${tr_.ws.length} Wörtern gelernt</p>${tLeft?`<p class="hint">Noch ${tLeft} Wörter – die Lektion ist erst danach fertig.</p><button class="gstart" data-tnext="${lesson.id.slice(2)}">Nächste Runde · 10 Wörter</button>`:'<p class="hint">Lektion fertig!</p>'}`:`<div class="bigstars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>`}<div class="nums"><div><b>+${gain}</b>XP</div><div><b>${S.streak}</b>Tage Serie</div>${noHp()?`<div><b>${Math.max(0,5-hp)}</b>Fehler</div>`:`<div><b>${hp}</b>Herzen übrig</div>`}</div></div>`;
   go.textContent=gi0>=0&&gi0+1<L.length?'Nächste Lektion':'Fertig';
   if(!noHp())showAd('ads/win1.webp');
  }else{
@@ -3184,7 +3243,7 @@ function hRender(){
 // the rules for the exercise on screen come first: its grammar topic (in a grammar run) and the general rules (RX) its rule text points to – never the solution itself
 function curRules(){
  const q=!ov.hidden&&Q[qi];if(!q||!lesson)return '';
- const id=String(lesson.id||'').replace(/^gt?-/,''),t=/^gt?-/.test(lesson.id||'')&&(topicById(id)||(PRON||[]).find(x=>x.id===id));
+ const id=lesson.topic||String(lesson.id||'').replace(/^gt?-/,''),t=(lesson.topic||/^gt?-/.test(lesson.id||''))&&(topicById(id)||(PRON||[]).find(x=>x.id===id));
  const k=[],add=x=>{if(x&&RX[x]&&!k.includes(x))k.push(x)};
  for(const[re,x]of RXR)if(re.test(nk((q.p&&q.p[3])||'')))add(x);
  add(why(q)?.k);add(RXT[lesson.u?.name]);if(q.t==='build')add('wordorder');

@@ -14,7 +14,7 @@ def build(src, dst):
     topics, problems, lvl = [], [], None
     for n, ln in enumerate(open(os.path.join(os.path.dirname(__file__), src), encoding='utf-8'), 1):
         ln = ln.rstrip('\n')
-        if not ln.strip() or (ln.startswith('#') and not ln.startswith('## ')):
+        if not ln.strip() or (ln.startswith('#') and not ln.startswith(('## ', '### '))):
             continue
         if ln.startswith('= '):
             lvl = ln[2:].strip(); assert lvl in LEVELS, ln
@@ -24,7 +24,24 @@ def build(src, dst):
                 k = 1
                 while any(t['id'] == f'{lvl}-{k}' for t in topics) or f' @{lvl}-{k}' in open(os.path.join(os.path.dirname(__file__), src), encoding='utf-8').read(): k += 1
                 tid = f'{lvl}-{k}'
-            topics.append({'lvl': lvl, 'id': tid, 'title': title.strip(), 'text': [], 'table': [], 'ex': []})
+            topics.append({'lvl': lvl, 'id': tid, 'title': title.strip(), 'text': [], 'table': [], 'ex': []}); stage = 0
+        elif ln.startswith('### '):  # "### Stufe 1" … "### Stufe 3", "### Test": the exercises below belong to it
+            h = ln[4:].strip(); stage = 't' if h == 'Test' else int(h.split()[-1]) if h.startswith('Stufe ') and h.split()[-1] in '123' else None
+            if stage is None: problems.append(f'line {n}: "### Stufe 1/2/3" or "### Test"'); stage = 0
+        elif re.match(r'(Kurz|Ziel|Warum|Zeit|Bsp|Fehler): ', ln):  # lesson parts: short description, goals, why, minutes, examples, typical mistakes
+            k, v = ln.split(': ', 1); t = topics[-1]
+            if k == 'Kurz': t['desc'] = st(v)
+            elif k == 'Warum': t['why'] = st(v)
+            elif k == 'Zeit': t['min'] = int(v)
+            elif k == 'Ziel': t.setdefault('goals', []).append(st(v))
+            elif k == 'Bsp':
+                x = v.split('\t')
+                if len(x) != 2: problems.append(f'line {n}: "Bsp: Russisch<TAB>Deutsch"'); continue
+                t.setdefault('bsp', []).append([st(x[0]), x[1]])
+            else:
+                x = v.split('\t')
+                if len(x) != 3: problems.append(f'line {n}: "Fehler: falsch<TAB>richtig<TAB>Erklärung"'); continue
+                t.setdefault('err', []).append([st(x[0]), st(x[1]), st(x[2])])
         elif ln.startswith('|'):
             topics[-1]['table'].append([st(c.strip()) for c in ln.strip().strip('|').split('|')])
         elif ln.startswith('- > '):
@@ -33,14 +50,33 @@ def build(src, dst):
             bag = lambda x: sorted(re.sub(r'[?!.,]', '', x).lower().split())
             if len(parts) != 3 or any(bag(x) != bag(alts[0]) for x in alts):
                 problems.append(f'line {n}: needs "> Satz | andere Wortstellung<TAB>Deutsch<TAB>Regel", same words in every variant'); continue
-            topics[-1]['ex'].append({'b': 1, 'full': st(alts[0]), 'alt': [st(x) for x in alts], 'de': parts[1], 'rule': st(parts[2])})
+            topics[-1]['ex'].append({'b': 1, 'full': st(alts[0]), 'alt': [st(x) for x in alts], 'de': parts[1], 'rule': st(parts[2]), 's': stage})
+        elif ln.startswith('- ! '):  # Fehlerkorrektur: "Satz mit {falsch>richtig|andere falsche}" – tap the wrong word, then pick the right form
+            parts = ln[4:].split('\t')
+            m = re.search(r'\{([^>|}]+)>([^|}]+)\|([^}]+)\}', parts[0]) if len(parts) == 3 else None
+            if not m: problems.append(f'line {n}: needs "! Satz mit {{falsch>richtig|falsch2,falsch3}}<TAB>Deutsch<TAB>Regel"'); continue
+            pre, post, bad, ok = parts[0][:m.start()], parts[0][m.end():], m.group(1).strip(), m.group(2).strip()
+            wr = [bad] + [w.strip() for w in m.group(3).split(',') if w.strip() != bad]
+            if ok in wr or ' ' in bad: problems.append(f'line {n}: the wrong word must be one word and differ from the right one'); continue
+            topics[-1]['ex'].append({'fx': 1, 'bad': st(pre + bad + post), 'idx': len(pre.split()), 'ru': st(pre + '_' + post), 'ok': st(ok), 'wr': [st(w) for w in wr],
+                                     'full': st(pre + ok + post), 'de': parts[1], 'rule': st(parts[2]), 's': stage})
+        elif ln.startswith('- = '):  # Formenbildung: "Aufgabe<TAB>Lösung|andere richtige Lösung<TAB>Regel"
+            parts = ln[4:].split('\t')
+            if len(parts) != 3: problems.append(f'line {n}: needs "= Aufgabe<TAB>Lösung<TAB>Regel"'); continue
+            sol = [st(x.strip()) for x in parts[1].split('|')]
+            topics[-1]['ex'].append({'fm': 1, 'task': st(parts[0]), 'ok': sol[0], 'alt': sol, 'full': sol[0], 'de': st(parts[0]), 'rule': st(parts[2]), 's': stage})
+        elif ln.startswith('- ~ '):  # Freie Antwort: "Aufgabe auf Deutsch<TAB>Musterantwort|weitere|/regex/<TAB>Regel"
+            parts = ln[4:].split('\t')
+            if len(parts) != 3: problems.append(f'line {n}: needs "~ Aufgabe<TAB>Musterantwort|…<TAB>Regel"'); continue
+            sol = [x.strip() for x in parts[1].split('|')]
+            topics[-1]['ex'].append({'fr': 1, 'full': st(sol[0]), 'alt': [x if x.startswith('/') else st(x) for x in sol], 'de': parts[0], 'rule': st(parts[2]), 's': stage})
         elif ln.startswith('- ? '):  # Wer tut was?: read the Russian sentence, pick the German meaning
             parts = ln[4:].split('\t')
             if len(parts) != 4 or not parts[2].strip():
                 problems.append(f'line {n}: needs "? Satz<TAB>richtige Bedeutung<TAB>falsch|falsch<TAB>Regel"'); continue
             wrong = [w.strip() for w in parts[2].split('|')]
             if parts[1] in wrong: problems.append(f'line {n}: wrong meaning equals the right one'); continue
-            topics[-1]['ex'].append({'w': 1, 'full': st(parts[0]), 'ok': parts[1], 'wr': wrong, 'de': parts[1], 'rule': st(parts[3])})
+            topics[-1]['ex'].append({'w': 1, 'full': st(parts[0]), 'ok': parts[1], 'wr': wrong, 'de': parts[1], 'rule': st(parts[3]), 's': stage})
         elif ln.startswith('- '):
             parts = ln[2:].split('\t')
             m = re.search(r'\{([^|}]+)\|([^}]+)\}', parts[0]) if len(parts) == 3 else None
@@ -50,7 +86,7 @@ def build(src, dst):
             if ok in wrong or len(wrong) < 2 or len(set(wrong)) != len(wrong):
                 problems.append(f'line {n}: distractors must differ from the answer and from each other'); continue
             topics[-1]['ex'].append({'ru': st(parts[0][:m.start()] + '_' + parts[0][m.end():]), 'ok': st(ok), 'wr': [st(w) for w in wrong],
-                                     'full': st(parts[0][:m.start()] + ok + parts[0][m.end():]), 'de': parts[1], 'rule': st(parts[2])})
+                                     'full': st(parts[0][:m.start()] + ok + parts[0][m.end():]), 'de': parts[1], 'rule': st(parts[2]), 's': stage})
         else:
             topics[-1]['text'].append(st(ln.strip()))
     if src == 'grammar.txt':
@@ -58,7 +94,14 @@ def build(src, dst):
             if not any(t['lvl'] == l for t in topics): problems.append(f'level {l}: no topics')
     if len({t['id'] for t in topics}) != len(topics): problems.append('duplicate topic ids')
     for t in topics:
-        if not 10 <= len(t['ex']) <= 30: problems.append(f'{t["id"]} {t["title"]}: {len(t["ex"])} exercises, need 10–30')
+        staged = any(x['s'] for x in t['ex'])
+        if staged:
+            for k in (1, 2, 3, 't'):
+                if not any(x['s'] == k for x in t['ex']): problems.append(f'{t["id"]} {t["title"]}: no exercises in {"Test" if k == "t" else "Stufe " + str(k)}')
+            if any(not x['s'] for x in t['ex']): problems.append(f'{t["id"]} {t["title"]}: exercises before "### Stufe 1"')
+        for x in t['ex']:
+            if not x['s']: del x['s']
+        if not 10 <= len(t['ex']) <= (60 if staged else 30): problems.append(f'{t["id"]} {t["title"]}: {len(t["ex"])} exercises, need 10–30')
         if t['table'] and len({len(r) for r in t['table']}) != 1: problems.append(f'{t["id"]} {t["title"]}: table rows differ in length')
     if problems:
         sys.exit(f'{src}:\n  ' + '\n  '.join(problems))
