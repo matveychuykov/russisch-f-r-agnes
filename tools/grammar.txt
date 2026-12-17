@@ -4507,43 +4507,93 @@ Fehler: со новым подругой	с новой подругой	Adjektiv
 - Я знаю {этого|этот,этому,этим} молодого человека.	Ich kenne diesen jungen Mann.	Akkusativ lebendig: этого.
 - Мы говорили о {последней|последняя,последнюю,последним} книге.	Wir haben über das letzte Buch geredet.	Präpositiv weiblich: -ей.
 - Это машина {моего|мой,моему,моим} старшего брата.	Das ist das Auto meines älteren Bruders.	Genitiv: моего.
-- ! Он гуляет с {свой>своей|свою,своя} маленькой дочкой.	Er geht mit seiner kleinen Tochter spazieren.	Instrumental weiblich: своей.
+- ! Он гуляет со {свой>своей|свою,своя} маленькой дочкой.	Er geht mit seiner kleinen Tochter spazieren.	Instrumental weiblich: своей.
 - > Я купила подарок для моей младшей сестры.	Ich habe ein Geschenk für meine jüngere Schwester gekauft.	для + Genitiv.
 = B2
 ## Konjunktiv mit бы @B2-1
+Kurz: Konjunktiv: Vergangenheitsform + бы – Wünsche, höfliche Bitten, irreale Bedingungen.
+Ziel: den Konjunktiv mit бы bilden
+Ziel: irreale Bedingungen mit если бы ausdrücken
+Ziel: höfliche Bitten mit бы formulieren
+Warum: Wenn ich Zeit hätte … An deiner Stelle würde ich … – ohne бы kannst du nicht über Mögliches und Gewünschtes sprechen.
 Konjunktiv = Vergangenheitsform + бы. So drückt man Wünsche, höfliche Bitten und irreale Bedingungen aus (если бы …, то …).
 | Deutsch | Russisch |
 | ich würde gehen | я бы пошёл / пошла |
 | wenn ich Zeit hätte | если бы у меня было время |
 | ich hätte gern | я бы хотел / хотела |
+Bsp: Я бы хотела кофе.	Ich hätte gern einen Kaffee.
+Bsp: Если бы у меня было время, я бы пришёл.	Wenn ich Zeit hätte, würde ich kommen.
+Bsp: На твоём месте я бы позвонил ей.	An deiner Stelle würde ich sie anrufen.
+Fehler: Если бы у меня будет время …	Если бы у меня было время …	Nach бы immer die Vergangenheitsform.
+Fehler: Если бы я знал, я скажу.	Если бы я знал, я бы сказал.	бы in beiden Satzteilen.
+### Stufe 1
 - Я бы {хотела|хочу,хотеть,хочешь} кофе.	Ich hätte gern einen Kaffee.	бы + Vergangenheit.
 - Если бы у меня {было|будет,есть,быть} время, я бы пришёл.	Wenn ich Zeit hätte, würde ich kommen.	если бы + Vergangenheit.
 - На твоём месте я бы {позвонил|позвоню,позвонить,звоню} ей.	An deiner Stelle würde ich sie anrufen.	бы + Vergangenheit.
 - Мы бы {поехали|поедем,поехать,едем} на море, но идёт дождь.	Wir würden ans Meer fahren, aber es regnet.	бы + Vergangenheit (Mehrzahl).
 - Ты {бы|ли,же,не} мог мне помочь?	Könntest du mir helfen?	höfliche Bitte: бы.
+### Stufe 2
 - Если бы я {знал|знаю,знать,узнаю}, я бы сказал.	Wenn ich es gewusst hätte, hätte ich es gesagt.	если бы + Vergangenheit.
 - Я бы {поехала|поеду,поехать,еду} с тобой.	Ich würde mit dir fahren.	бы + Vergangenheit.
 - Если бы погода была лучше, мы бы {гуляли|гуляем,гулять,погуляем}.	Wenn das Wetter besser wäre, würden wir spazieren gehen.	бы + Vergangenheit.
 - Я бы на твоём месте не {волновался|волнуюсь,волноваться,волнуйся}.	An deiner Stelle würde ich mir keine Sorgen machen.	бы + Vergangenheit.
 - Что бы ты {сделал|сделаешь,сделать,делаешь} с миллионом?	Was würdest du mit einer Million machen?	бы + Vergangenheit.
+### Stufe 3
+- ! Если бы я {знаю>знал|знать,узнаю} адрес, я бы зашёл.	Wenn ich die Adresse wüsste, würde ich vorbeikommen.	nach бы → Vergangenheit.
+- ! Я бы {поеду>поехала|поехать,еду} с вами, но я работаю.	Ich würde mit euch fahren, aber ich arbeite.	бы + Vergangenheit.
+- > Ты бы не мог мне помочь?	Könntest du mir nicht helfen?	höfliche Bitte mit бы.
+- ~ Was würdest du mit einer Million machen? Antworte mit бы.	Я бы купила дом.|/^я бы [а-я ,]+$/	я бы + Vergangenheit.
+- T Если бы Маша жила в Москве, она бы каждый день ходила в театр. Но она живёт в маленьком городе, где театра нет. Поэтому она ездит в Москву раз в месяц.	Wie oft geht Mascha wirklich ins Theater?	einmal im Monat|jeden Tag|nie	если бы = nur gedacht, nicht wirklich.
+### Test
+- Я бы {купил|куплю,купить,покупаю} эту машину, но у меня нет денег.	Ich würde dieses Auto kaufen, aber ich habe kein Geld.	бы + Vergangenheit.
+- Если бы ты {позвонил|позвонишь,позвонить,звонишь}, я бы пришла.	Wenn du angerufen hättest, wäre ich gekommen.	если бы + Vergangenheit.
+- Что бы вы {посоветовали|посоветуете,посоветовать,советуете}?	Was würden Sie empfehlen?	höflich: бы + Vergangenheit.
+- ! Если бы погода {будет>была|есть,быть} хорошая, мы бы пошли гулять.	Wenn das Wetter schön wäre, würden wir spazieren gehen.	nach бы → Vergangenheit.
+- > Я бы хотела поговорить с вами.	Ich würde gern mit Ihnen sprechen.	höflicher Wunsch.
 ## Relativsätze mit который @B2-2
+Kurz: который – Relativsätze; der Fall von который hängt vom Nebensatz ab.
+Ziel: который im richtigen Geschlecht und Fall bilden
+Ziel: Präposition + который verwenden (в котором, с которым)
+Warum: Mit Relativsätzen beschreibst du Menschen und Dinge genauer – das brauchst du in jedem längeren Text.
 который verbindet Sätze wie das deutsche „der, die, das“. Geschlecht und Zahl kommen vom Bezugswort, der Fall von seiner Rolle im Nebensatz.
 | Beispiel | Fall |
 | Это друг, который живёт в Москве. | Nominativ |
 | Это девушка, которую я люблю. | Akkusativ |
 | Это дом, в котором я живу. | Präpositiv |
 | Это люди, с которыми я работаю. | Instrumental |
+Bsp: Это фильм, который я люблю.	Das ist der Film, den ich liebe.
+Bsp: Город, в котором я живу, красивый.	Die Stadt, in der ich wohne, ist schön.
+Bsp: Люди, с которыми я работаю, очень милые.	Die Leute, mit denen ich arbeite, sind sehr nett.
+Fehler: Девушка, который я видел …	Девушка, которую я видел …	Geschlecht vom Bezugswort (девушка → weiblich), Fall vom Nebensatz (видеть кого → Akkusativ).
+Fehler: Дом, где который я живу …	Дом, в котором я живу …	Präposition vor который.
+### Stufe 1
 - Это фильм, {который|которая,которое,которые} я люблю.	Das ist der Film, den ich liebe.	фильм männlich, Akkusativ unbelebt = Nominativ.
 - Это девушка, {которую|которая,которой,который} я встретил вчера.	Das ist das Mädchen, das ich gestern getroffen habe.	weiblich, Akkusativ: -ую.
 - Город, в {котором|который,которого,которым} я живу, очень красивый.	Die Stadt, in der ich wohne, ist sehr schön.	в + Präpositiv: котором.
 - Люди, с {которыми|которые,которых,которым} я работаю, очень милые.	Die Leute, mit denen ich arbeite, sind sehr nett.	с + Instrumental Mehrzahl: которыми.
 - Друг, {которому|который,которого,которым} я позвонил, не ответил.	Der Freund, den ich angerufen habe, hat nicht abgehoben.	звонить кому? → Dativ.
+### Stufe 2
 - Книга, {которая|которую,которой,который} лежит на столе, моя.	Das Buch, das auf dem Tisch liegt, gehört mir.	Subjekt, weiblich: которая.
 - Это мой друг, {который|которая,которое,которые} живёт в Москве.	Das ist mein Freund, der in Moskau wohnt.	Subjekt, männlich: который.
 - Где книга, {которую|которая,которой,который} я тебе дал?	Wo ist das Buch, das ich dir gegeben habe?	weiblich, Akkusativ: которую.
 - Это кафе, в {котором|который,которое,которым} мы познакомились.	Das ist das Café, in dem wir uns kennengelernt haben.	в + Präpositiv: котором.
 - Девушка, с {которой|которая,которую,который} я говорил, из Австрии.	Das Mädchen, mit dem ich gesprochen habe, ist aus Österreich.	с + Instrumental weiblich: которой.
+### Stufe 3
+- ! Это друг, {который>которому|которого,которым} я всё рассказал.	Das ist der Freund, dem ich alles erzählt habe.	рассказать кому → Dativ.
+- ! Книга, {который>которую|которая,которой} ты читаешь, интересная.	Das Buch, das du liest, ist interessant.	книга (weiblich), читать что → Akkusativ.
+- > Это город, в котором я родилась.	Das ist die Stadt, in der ich geboren bin.	в + Präpositiv: в котором.
+- T Вчера я встретила женщину, которая работала с моей мамой двадцать лет назад. Она рассказала мне историю, которую я никогда не слышала.	Woher kennt die Frau die Mutter?	sie hat vor 20 Jahren mit ihr gearbeitet|sie ist ihre Nachbarin|sie ist ihre Schwester	которая работала = die gearbeitet hat.
+### Test
+- Это парк, в {котором|который,которого,которым} мы гуляли.	Das ist der Park, in dem wir spazieren waren.	в + Präpositiv.
+- Где девушка, {которой|которая,которую,который} ты звонил?	Wo ist das Mädchen, das du angerufen hast?	звонить кому → Dativ.
+- Дети, {которые|который,которых,которым} играют в парке, мои.	Die Kinder, die im Park spielen, sind meine.	Subjekt, Mehrzahl → которые.
+- ! Это человек, о {который>котором|которого,которым} я тебе говорил.	Das ist der Mensch, von dem ich dir erzählt habe.	о + Präpositiv.
+- > Я нашла ключи, которые потеряла.	Ich habe die Schlüssel gefunden, die ich verloren hatte.	Akkusativ Mehrzahl = которые.
 ## Bewegung mit Vorsilben @B2-3
+Kurz: Bewegungsverben mit Vorsilben: при- (an), у- (weg), в- (hinein), вы- (hinaus), за- (vorbei), пере- (hinüber).
+Ziel: die Bedeutung der Vorsilben bei идти und ехать kennen
+Ziel: passende Präpositionen dazu wählen (в / из, к / от, через)
+Warum: Kommen, gehen, eintreten, aussteigen, vorbeischauen, umziehen – mit Vorsilben wird aus einem Verb ein ganzer Wortschatz.
 Vorsilben geben die Richtung an: при- ankommen, у- weggehen, в- hineingehen, вы- hinausgehen, пере- hinüber, за- kurz vorbeischauen.
 | Vorsilbe | zu Fuß | Bedeutung |
 | при- | прийти | ankommen |
@@ -4552,83 +4602,193 @@ Vorsilben geben die Richtung an: при- ankommen, у- weggehen, в- hineingehen
 | вы- | выйти | hinausgehen |
 | пере- | перейти | überqueren |
 | за- | зайти | vorbeischauen |
+Bsp: Он пришёл домой.	Er ist nach Hause gekommen.
+Bsp: Он ушёл на работу.	Er ist in die Arbeit gegangen (weg).
+Bsp: Я выйду на следующей остановке.	Ich steige an der nächsten Haltestelle aus.
+Bsp: Мы переехали в новую квартиру.	Wir sind in eine neue Wohnung umgezogen.
+Fehler: Он вышел из комнаты в коридор (= hineingegangen).	Он вошёл в комнату.	hinein → в-, hinaus → вы-.
+Fehler: Я зайду тебе в семь.	Я зайду за тобой в семь.	jemanden abholen → зайти за + Instrumental.
+### Stufe 1
 - Он уже {ушёл|пришёл,вошёл,зашёл}.	Er ist schon weggegangen.	у- = weg.
 - Когда ты {придёшь|уйдёшь,выйдешь,перейдёшь} домой?	Wann kommst du nach Hause?	при- = ankommen.
 - {Перейдите|Выйдите,Войдите,Уйдите} улицу на светофоре.	Überqueren Sie die Straße bei der Ampel.	пере- = hinüber.
 - Можно {войти|выйти,уйти,прийти}?	Darf ich reinkommen?	в- = hinein.
 - Я {выйду|войду,приду,уйду} на следующей остановке.	Ich steige bei der nächsten Haltestelle aus.	вы- = hinaus.
+### Stufe 2
 - {Зайди|Уйди,Выйди,Перейди} ко мне после работы.	Schau nach der Arbeit bei mir vorbei.	за- = kurz vorbeischauen.
 - Когда ты {приедешь|уедешь,выедешь,переедешь}?	Wann kommst du (mit dem Zug) an?	при- = ankommen.
 - Мы {переехали|приехали,уехали,выехали} в новую квартиру.	Wir sind in eine neue Wohnung umgezogen.	пере- = umziehen.
 - Она {вышла|вошла,пришла,зашла} из дома в восемь.	Sie ist um acht aus dem Haus gegangen.	вы- = hinaus.
 - Я {зайду|выйду,уйду,перейду} за тобой в семь.	Ich hole dich um sieben ab.	зайти за кем = abholen.
+### Stufe 3
+- ! Она {вошла>вышла|пришла,ушла} из магазина с большой сумкой.	Sie kam mit einer großen Tasche aus dem Geschäft.	hinaus → вы-.
+- ! Мы {приехали>переехали|уехали,выехали} в Вену два года назад.	Wir sind vor zwei Jahren nach Wien umgezogen.	umziehen → пере-.
+- > Зайди ко мне вечером.	Schau am Abend bei mir vorbei.	vorbeischauen → за-.
+- T Утром Андрей вышел из дома в семь часов. По дороге он зашёл в кафе за кофе. Потом он перешёл улицу и вошёл в офис ровно в восемь.	Wo hat Andrei Kaffee geholt?	in einem Café auf dem Weg|im Büro|zu Hause	зайти = kurz hineingehen.
+### Test
+- Когда вы {приедете|уедете,переедете,выедете} к нам в гости?	Wann kommt ihr uns besuchen?	ankommen → при-.
+- {Перейди|Выйди,Войди,Уйди} на другую сторону улицы.	Geh auf die andere Straßenseite.	hinüber → пере-.
+- Он {ушёл|пришёл,вошёл,зашёл} и не попрощался.	Er ist gegangen und hat sich nicht verabschiedet.	weg → у-.
+- ! Можно {выйти>войти|уйти,перейти}? – Да, заходите.	Darf ich reinkommen? – Ja, kommen Sie herein.	hinein → в-.
+- > Я выхожу на следующей остановке.	Ich steige an der nächsten Haltestelle aus.	aussteigen → вы-.
 ## Kurzformen @B2-4
+Kurz: Kurzformen: рад, готов, занят, должен, прав – nur als Aussage nach dem Subjekt.
+Ziel: Kurzformen nach Geschlecht und Zahl bilden
+Ziel: wissen, welche Wörter nur als Kurzform vorkommen (рад, должен)
+Warum: Ich bin froh, bereit, beschäftigt, du hast recht – genau diese Formen hörst du ständig.
 Manche Adjektive haben Kurzformen, die nur nach dem Subjekt stehen: рад, готов, занят, должен, согласен, прав. Sie richten sich nach Geschlecht und Zahl.
 | männlich | weiblich | Mehrzahl |
 | рад | рада | рады |
 | готов | готова | готовы |
 | занят | занята | заняты |
 | должен | должна | должны |
+Bsp: Я рада тебя видеть.	Ich freue mich, dich zu sehen.
+Bsp: Ужин готов.	Das Abendessen ist fertig.
+Bsp: Вы правы.	Sie haben recht.
+Fehler: Я радая.	Я рада.	рад gibt es nur als Kurzform.
+Fehler: Мама занятая сейчас.	Мама сейчас занята.	Aussage über Zustand → Kurzform.
+### Stufe 1
 - Она очень {рада|рад,рады,радый} тебя видеть.	Sie freut sich sehr, dich zu sehen.	weiblich: рада.
 - Мы {готовы|готов,готова,готовые}.	Wir sind bereit.	Mehrzahl: готовы.
 - Мама сейчас {занята|занят,заняты,занятой}.	Mama ist gerade beschäftigt.	weiblich: занята.
 - Он {должен|должна,должны,должно} работать завтра.	Er muss morgen arbeiten.	männlich: должен.
 - Вы {правы|прав,права,правые}.	Sie haben recht.	вы → Mehrzahl: правы.
+### Stufe 2
 - Она с тобой {согласна|согласен,согласны,согласная}.	Sie ist deiner Meinung.	weiblich: согласна.
 - Папа очень {рад|рада,рады,радый}.	Papa freut sich sehr.	männlich: рад.
 - Магазин {закрыт|закрыта,закрыто,закрыты}.	Das Geschäft ist geschlossen.	магазин männlich → закрыт.
 - Мы {должны|должен,должна,должно} идти.	Wir müssen gehen.	Mehrzahl: должны.
 - Ужин {готов|готова,готовы,готовый}.	Das Abendessen ist fertig.	ужин männlich → готов.
+### Stufe 3
+- ! Мы {готов>готовы|готова,готово} начать.	Wir sind bereit anzufangen.	Mehrzahl → -ы.
+- ! Она {должен>должна|должны,должно} работать в субботу.	Sie muss am Samstag arbeiten.	weiblich → должна.
+- = прав → она	права	weiblich → права.
+- T Анна сказала: «Я очень рада, что вы пришли! Ужин уже готов, а стол накрыт». Но её муж был занят и пришёл только через час.	Warum kam der Mann später?	er war beschäftigt|das Essen war nicht fertig|er war krank	занят = beschäftigt.
+### Test
+- Он {болен|больна,больны,больной} и сегодня не придёт.	Er ist krank und kommt heute nicht.	männlich → болен.
+- Все билеты {проданы|продан,продана,продано}.	Alle Tickets sind verkauft.	Mehrzahl → -ы.
+- Ты {уверена|уверен,уверены,уверенная}, Анна?	Bist du sicher, Anna?	weiblich → уверена.
+- ! Я с тобой не {согласна>согласен|согласны,согласное}, – сказал папа.	„Ich bin nicht deiner Meinung“, sagte Papa.	männlich → согласен.
+- > Мы очень рады вас видеть.	Wir freuen uns sehr, Sie zu sehen.	Mehrzahl → рады.
 ## Sätze ohne Subjekt @B2-5
+Kurz: Sätze ohne Subjekt: мне холодно, ему хочется, нам нужно – die Person im Dativ.
+Ziel: unpersönliche Sätze mit Dativ bilden
+Ziel: нужен / нужна / нужно / нужны passend zum Nomen wählen
+Warum: Gefühle, Bedürfnisse und Pflichten drückt Russisch oft ohne „ich“ aus – „mir ist“, „mir ist nach“.
 Viele Sätze haben kein Subjekt im Nominativ. Die Person steht dann im Dativ: мне надо (ich muss), мне нельзя (ich darf nicht), мне хочется (ich hätte Lust), мне холодно (mir ist kalt).
 | Russisch | Deutsch |
 | мне надо идти | ich muss gehen |
 | тебе нельзя курить | du darfst nicht rauchen |
 | ему хочется спать | er möchte schlafen |
 | нам было весело | wir hatten Spaß |
+Bsp: Мне холодно.	Mir ist kalt.
+Bsp: Ему хочется спать.	Ihm ist nach Schlafen zumute.
+Bsp: Мне нужна помощь.	Ich brauche Hilfe.
+Fehler: Я холодно.	Мне холодно.	Zustand → Dativ.
+Fehler: Мне нужно помощь.	Мне нужна помощь.	помощь ist weiblich → нужна.
+### Stufe 1
 - {Мне|Я,Меня,Мной} надо идти.	Ich muss gehen.	надо + Dativ.
 - {Тебе|Ты,Тебя,Тобой} нельзя пить кофе.	Du darfst keinen Kaffee trinken.	нельзя + Dativ.
 - {Ему|Он,Его,Им} хочется спать.	Er möchte schlafen.	хочется + Dativ.
 - Вчера нам было очень {весело|весёлый,весёлая,веселье}.	Gestern hatten wir viel Spaß.	Zustand: Form auf -о.
 - Мне {нужно|нужен,нужна,нужны} поговорить с тобой.	Ich muss mit dir reden.	+ Infinitiv → нужно.
+### Stufe 2
 - Мне {нужна|нужно,нужен,нужны} помощь.	Ich brauche Hilfe.	помощь ist weiblich → нужна.
 - {Нам|Мы,Нас,Нами} было весело.	Wir hatten Spaß.	Zustand: Dativ.
 - {Ей|Она,Её,Ней} скучно.	Ihr ist fad.	Zustand: Dativ.
 - Мне не {хочется|хочу,хочет,хотеть} идти на работу.	Ich habe keine Lust, in die Arbeit zu gehen.	мне (не) хочется + Infinitiv.
 - {Вам|Вы,Вас,Вами} нужно отдохнуть.	Sie müssen sich ausruhen.	нужно + Dativ.
+### Stufe 3
+- ! Нам {нужно>нужны|нужен,нужна} новые стулья.	Wir brauchen neue Sessel.	Mehrzahl → нужны.
+- ! {Она>Ей|Её,Ней} не хочется работать.	Sie hat keine Lust zu arbeiten.	хочется + Dativ.
+- > Мне было очень интересно.	Für mich war es sehr interessant.	Vergangenheit: было.
+- T Вчера вечером Кате было скучно. Ей не хотелось смотреть телевизор, и ей нужно было с кем-то поговорить. Она позвонила подруге, и им стало весело.	Was hat Katja gebraucht?	mit jemandem reden|fernsehen|schlafen	ей нужно было поговорить.
+### Test
+- {Детям|Дети,Детей,Детьми} было весело.	Die Kinder hatten Spaß.	Dativ Mehrzahl → детям.
+- Мне {нужен|нужна,нужно,нужны} новый телефон.	Ich brauche ein neues Handy.	männlich → нужен.
+- Тебе не {холодно|холодный,холод,холодная}?	Ist dir nicht kalt?	Zustand → -о.
+- ! Мне {нужен>нужна|нужно,нужны} твоя помощь.	Ich brauche deine Hilfe.	weiblich → нужна.
+- > Нам нужно поговорить.	Wir müssen reden.	нам нужно + Infinitiv.
 ## чтобы @B2-6
+Kurz: чтобы = damit / um … zu; nach Wünschen steht die Vergangenheitsform.
+Ziel: чтобы + Infinitiv (gleiche Person) bilden
+Ziel: хотеть, чтобы + Vergangenheit (andere Person) bilden
+Warum: Ich möchte, dass du kommst – Wünsche und Ziele drückst du mit чтобы aus.
 чтобы heißt „damit“ oder „um … zu“. Gleiche Person → чтобы + Infinitiv. Andere Person → чтобы + Vergangenheitsform. Das gilt auch nach хотеть und просить.
 | Russisch | Deutsch |
 | Я учу русский, чтобы понимать тебя. | Ich lerne Russisch, um dich zu verstehen. |
 | Я хочу, чтобы ты пришёл. | Ich will, dass du kommst. |
+Bsp: Я учу русский, чтобы понимать тебя.	Ich lerne Russisch, um dich zu verstehen.
+Bsp: Я хочу, чтобы ты пришёл.	Ich möchte, dass du kommst.
+Fehler: Я хочу, чтобы ты придёшь.	Я хочу, чтобы ты пришёл.	чтобы + andere Person → Vergangenheit.
+Fehler: Я хочу, что ты пришёл.	Я хочу, чтобы ты пришёл.	Wunsch → чтобы, nicht что.
+### Stufe 1
 - Я учу русский, чтобы {понимать|понимаю,понимал,понимаешь} тебя.	Ich lerne Russisch, um dich zu verstehen.	gleiche Person → Infinitiv.
 - Я хочу, чтобы ты {пришёл|придёшь,прийти,приходишь}.	Ich will, dass du kommst.	andere Person → Vergangenheit.
 - Мама просит, чтобы мы {позвонили|позвоним,позвонить,звоним}.	Mama bittet, dass wir anrufen.	andere Person → Vergangenheit.
 - Я пришёл, чтобы {помочь|помог,помогу,помогаю} тебе.	Ich bin gekommen, um dir zu helfen.	gleiche Person → Infinitiv.
 - Говори громче, чтобы все {слышали|слышат,слышать,услышат}.	Sprich lauter, damit alle es hören.	andere Person → Vergangenheit.
+### Stufe 2
 - Мне надо, чтобы ты {подписал|подпишешь,подписать,подписываешь} это.	Du musst das für mich unterschreiben.	andere Person → Vergangenheit.
 - Я позвонил, чтобы {узнать|узнал,узнаю,узнаешь}, как дела.	Ich habe angerufen, um zu erfahren, wie es geht.	gleiche Person → Infinitiv.
 - Я хочу, чтобы ты {знала|знаешь,знать,узнаешь}: я тебя люблю.	Ich will, dass du weißt: Ich liebe dich.	andere Person → Vergangenheit.
 - Мама хочет, чтобы я {позвонил|позвоню,позвонить,звоню} ей.	Mama will, dass ich sie anrufe.	andere Person → Vergangenheit.
 - Мы копим деньги, чтобы {поехать|поехали,поедем,едем} в Россию.	Wir sparen, um nach Russland zu fahren.	gleiche Person → Infinitiv.
+### Stufe 3
+- ! Мама хочет, {что>чтобы|если,ли} я позвонила.	Mama will, dass ich anrufe.	Wunsch → чтобы.
+- ! Я хочу, чтобы вы {знаете>знали|знать,узнаете} правду.	Ich will, dass Sie die Wahrheit wissen.	чтобы + Vergangenheit.
+- > Я пришла, чтобы помочь тебе.	Ich bin gekommen, um dir zu helfen.	gleiche Person → Infinitiv.
+- T Олег работает в двух местах, чтобы купить квартиру. Его жена хочет, чтобы он больше отдыхал. Но Олег говорит, что отдохнёт потом.	Warum arbeitet Oleg so viel?	um eine Wohnung zu kaufen|weil seine Frau es will|um sich auszuruhen	чтобы + Infinitiv = um … zu.
+### Test
+- Я встал рано, чтобы не {опоздать|опоздал,опоздаю,опаздываю}.	Ich bin früh aufgestanden, um nicht zu spät zu kommen.	gleiche Person → Infinitiv.
+- Учитель хочет, чтобы мы {читали|читаем,читать,прочитаем} больше.	Der Lehrer will, dass wir mehr lesen.	andere Person → Vergangenheit.
+- Я позвонила, {чтобы|что,если,ли} сказать спасибо.	Ich habe angerufen, um Danke zu sagen.	Ziel → чтобы.
+- ! Скажи ему, чтобы он {придёт>пришёл|прийти,приходит} завтра.	Sag ihm, er soll morgen kommen.	чтобы + Vergangenheit.
+- > Я хочу, чтобы ты была счастлива.	Ich will, dass du glücklich bist.	чтобы + Vergangenheit.
 ## Indirekte Rede @B2-7
+Kurz: Indirekte Rede: что (Aussage), ли (Ja-Nein-Frage), Fragewort, чтобы (Bitte). Die Zeit bleibt!
+Ziel: Aussagen, Fragen und Bitten wiedergeben
+Ziel: die Zeitform aus der direkten Rede beibehalten
+Warum: Wer erzählt, was andere gesagt haben, braucht die indirekte Rede – und Russisch macht sie einfacher als Deutsch.
 Die indirekte Rede behält die Zeit der direkten Rede: „Я приду“ → Он сказал, что придёт. Ja-/Nein-Fragen bekommen ли: Он спросил, приду ли я.
 | direkt | indirekt |
 | „Я приду.“ | Он сказал, что придёт. |
 | „Ты придёшь?“ | Он спросил, приду ли я. |
 | „Где ты?“ | Он спросил, где я. |
 | „Позвони!“ | Он попросил, чтобы я позвонил. |
+Bsp: Она сказала, что устала.	Sie sagte, dass sie müde sei.
+Bsp: Он спросил, приду ли я.	Er fragte, ob ich komme.
+Bsp: Он попросил, чтобы я позвонил.	Er bat mich anzurufen.
+Fehler: Он сказал, что он придёт был.	Он сказал, что придёт.	Die Zeit der direkten Rede bleibt (придёт).
+Fehler: Он спросил, что приду ли я.	Он спросил, приду ли я.	Ja-Nein-Frage → nur ли, ohne что.
+### Stufe 1
 - Она сказала, {что|ли,чтобы,если} устала.	Sie sagte, dass sie müde ist.	Aussage → что.
 - Он спросил, приду {ли|что,чтобы,же} я.	Er fragte, ob ich komme.	ob → ли nach dem Verb.
 - Мама спросила, {где|что,ли,чтобы} я.	Mama fragte, wo ich bin.	Fragewort bleibt: где.
 - Он попросил, {чтобы|что,ли,если} я позвонил.	Er bat mich anzurufen.	Bitte → чтобы + Vergangenheit.
 - Я не знаю, будет {ли|что,чтобы,же} завтра дождь.	Ich weiß nicht, ob es morgen regnet.	ob → ли.
+### Stufe 2
 - Он сказал, что {придёт|пришёл,приду,придёшь} завтра.	Er sagte, dass er morgen kommt.	Zeit bleibt (Zukunft): придёт.
 - Она сказала, что {живёт|живу,живёшь,живут} в Вене.	Sie sagte, dass sie in Wien wohnt.	Zeit bleibt (Präsens): живёт.
 - Спроси его, {когда|что,ли,чтобы} он придёт.	Frag ihn, wann er kommt.	Fragewort: когда.
 - Я спросила, {сколько|что,ли,чтобы} это сто́ит.	Ich fragte, wie viel das kostet.	Fragewort: сколько.
 - Он сказал мне, {чтобы|что,ли,если} я не волновался.	Er sagte mir, ich solle mir keine Sorgen machen.	Aufforderung → чтобы.
+### Stufe 3
+- ! Она спросила, {что>где|ли,чтобы} я живу.	Sie fragte, wo ich wohne.	Frage mit Fragewort → das Fragewort bleibt.
+- ! Мама сказала, {что>чтобы|ли,если} я надела шапку.	Mama sagte, ich solle eine Haube aufsetzen.	Bitte, Aufforderung → чтобы.
+- > Он спросил, когда начинается фильм.	Er fragte, wann der Film beginnt.	Fragewort bleibt.
+- T Таня позвонила и сказала, что опаздывает. Она спросила, можем ли мы подождать её десять минут, и попросила, чтобы мы заказали ей чай.	Worum hat Tanja gebeten?	ihr einen Tee zu bestellen|nach Hause zu gehen|sie abzuholen	попросила, чтобы = bat, dass.
+### Test
+- Он сказал, {что|ли,чтобы,если} любит меня.	Er sagte, dass er mich liebt.	Aussage → что.
+- Я спросил, есть {ли|что,чтобы,если} свободные места.	Ich fragte, ob es freie Plätze gibt.	ob → ли.
+- Она сказала, что {позвонит|позвонила бы,позвонить,позвоню} завтра.	Sie sagte, sie werde morgen anrufen.	Zeitform bleibt: позвонит.
+- ! Врач сказал, {что>чтобы|ли,если} я больше спал.	Der Arzt sagte, ich solle mehr schlafen.	Aufforderung → чтобы.
+- > Она спросила, сколько мне лет.	Sie fragte, wie alt ich bin.	Fragewort bleibt.
 ## Zeitsätze @B2-8
+Kurz: Zeitsätze: когда, пока, пока … не, как только, перед тем как, после того как.
+Ziel: die zeitlichen Konjunktionen unterscheiden
+Ziel: пока … не (bis) verwenden
+Warum: Bevor, nachdem, sobald, solange – damit erzählst du Abläufe genau.
 пока = während, пока … не = bis, как только = sobald, перед тем как = bevor, после того как = nachdem.
 | Russisch | Deutsch |
 | пока | während |
@@ -4636,17 +4796,39 @@ Die indirekte Rede behält die Zeit der direkten Rede: „Я приду“ → �
 | как только | sobald |
 | перед тем как | bevor |
 | после того как | nachdem |
+Bsp: Как только приеду, позвоню.	Sobald ich ankomme, rufe ich an.
+Bsp: Подожди, пока я не приду.	Warte, bis ich komme.
+Bsp: Перед тем как уйти, выключи свет.	Bevor du gehst, schalte das Licht aus.
+Fehler: Подожди, пока я приду (= bis).	Подожди, пока я не приду.	„bis“ → пока … не.
+Fehler: После того как уйти …	Перед тем как уйти …	„bevor“ → перед тем как.
+### Stufe 1
 - {Пока|Как только,Перед тем как,После того как} я готовлю, ты накрой на стол.	Während ich koche, deck du den Tisch.	während → пока.
 - Подожди, пока я {не|ни,же,ли} приду.	Warte, bis ich komme.	bis → пока … не.
 - {Как только|Пока,Хотя,Перед тем как} приеду, позвоню.	Sobald ich ankomme, rufe ich an.	sobald → как только.
 - {Перед тем как|После того как,Пока,Как только} уйти, выключи свет.	Bevor du gehst, mach das Licht aus.	bevor → перед тем как + Infinitiv.
 - {После того как|Перед тем как,Пока,Хотя} мы поели, мы пошли гулять.	Nachdem wir gegessen hatten, gingen wir spazieren.	nachdem → после того как.
+### Stufe 2
 - Я читаю, {пока|как только,после того как,хотя} он спит.	Ich lese, während er schläft.	während → пока.
 - Мой руки {перед|после,пока,как} едой.	Wasch dir die Hände vor dem Essen.	vor → перед + Instrumental.
 - {После|Перед,Пока,Как} работы я иду в спортзал.	Nach der Arbeit gehe ich ins Fitnessstudio.	nach → после + Genitiv.
 - Мы подождём, пока дождь не {кончится|кончается,кончиться,кончаться}.	Wir warten, bis der Regen aufhört.	пока не + vollendete Zukunft.
 - {Как только|Пока,Хотя,Перед тем как} я его увидела, я его узнала.	Sobald ich ihn sah, erkannte ich ihn.	sobald → как только.
+### Stufe 3
+- ! {Пока>Как только|Перед тем как,Хотя} он вошёл, все замолчали.	Sobald er hereinkam, wurden alle still.	sobald → как только.
+- ! Мы ждали, пока {дождь кончится>дождь не кончится|дождь ни кончится,дождь же кончится}.	Wir warteten, bis der Regen aufhörte.	„bis“ → пока … не.
+- > Перед тем как спать, я читаю.	Bevor ich schlafe, lese ich.	bevor → перед тем как.
+- T После того как Лена закончила университет, она уехала в Петербург. Пока она искала работу, она жила у тёти. Как только она нашла работу, она сняла квартиру.	Wo wohnte Lena, während sie Arbeit suchte?	bei ihrer Tante|in einer eigenen Wohnung|an der Uni	пока = während.
+### Test
+- {Как только|Пока,Хотя,Перед тем как} узнаешь, напиши мне.	Sobald du es weißt, schreib mir.	sobald → как только.
+- Не уходи, пока я {не|ни,же,ли} вернусь.	Geh nicht weg, bis ich zurück bin.	bis → пока … не.
+- {После того как|Перед тем как,Пока,Хотя} мы поужинали, мы пошли в кино.	Nachdem wir zu Abend gegessen hatten, gingen wir ins Kino.	nachdem → после того как.
+- ! {После того как>Перед тем как|Пока,Как только} выйти, проверь, есть ли ключи.	Bevor du hinausgehst, schau, ob du die Schlüssel hast.	bevor + Infinitiv → перед тем как.
+- > Пока ты спал, я убрала квартиру.	Während du geschlafen hast, habe ich die Wohnung aufgeräumt.	während → пока.
 ## Vorsilben bei Verben @B2-9
+Kurz: Vorsilben verändern die Bedeutung: писать → записать, подписать, переписать, описать.
+Ziel: die häufigsten Vorsilben und ihre Bedeutung kennen (за-, под-, пере-, о-, до-, вы-, в-)
+Ziel: aus einem Grundverb neue Verben verstehen
+Warum: Mit wenigen Vorsilben verstehst du Hunderte neue Verben, ohne sie einzeln lernen zu müssen.
 Vorsilben verändern die Bedeutung: написать (fertig schreiben), переписать (neu schreiben), записать (aufschreiben), подписать (unterschreiben), описать (beschreiben); пере- = noch einmal, до- = zu Ende, вы- = aus, в- = ein.
 | Verb | Bedeutung |
 | подписать | unterschreiben |
@@ -4654,68 +4836,156 @@ Vorsilben verändern die Bedeutung: написать (fertig schreiben), пер�
 | описать | beschreiben |
 | переписать | neu schreiben |
 | дочитать | zu Ende lesen |
+Bsp: Запиши мой номер.	Schreib meine Nummer auf.
+Bsp: Подпишите здесь.	Unterschreiben Sie hier.
+Bsp: Я дочитала книгу.	Ich habe das Buch zu Ende gelesen.
+Fehler: Подпиши мой номер (= aufschreiben).	Запиши мой номер.	aufschreiben → за-.
+Fehler: Включи свет (beim Gehen, = aus).	Выключи свет.	ausschalten → вы-.
+### Stufe 1
 - {Подпишите|Перепишите,Запишите,Опишите}, пожалуйста, здесь.	Unterschreiben Sie bitte hier.	unterschreiben → подписать.
 - {Запиши|Подпиши,Опиши,Перепиши} мой номер.	Schreib dir meine Nummer auf.	aufschreiben → записать.
 - {Опиши|Подпиши,Запиши,Перепиши} свою квартиру.	Beschreib deine Wohnung.	beschreiben → описать.
 - Я должна {переписать|подписать,записать,описать} текст, там много ошибок.	Ich muss den Text neu schreiben, da sind viele Fehler.	neu schreiben → переписать.
 - {Перечитай|Дочитай,Почитай,Зачитай} письмо ещё раз.	Lies den Brief noch einmal.	пере- = noch einmal.
+### Stufe 2
 - Я {дочитала|перечитала,зачитала,вычитала} книгу до конца.	Ich habe das Buch zu Ende gelesen.	до- = bis zum Ende.
 - {Выключи|Включи,Переключи,Подключи} свет.	Mach das Licht aus.	вы- = aus.
 - {Включи|Выключи,Переключи,Отключи} телевизор.	Schalt den Fernseher ein.	в- = ein.
 - Мы {переделали|подделали,доделали,отделали} всю работу заново.	Wir haben die ganze Arbeit noch einmal gemacht.	пере- = noch einmal.
 - Он {открыл|закрыл,покрыл,накрыл} окно.	Er hat das Fenster geöffnet.	от- = auf.
+### Stufe 3
+- ! {Запишите>Подпишите|Перепишите,Опишите} договор, пожалуйста.	Unterschreiben Sie bitte den Vertrag.	unterschreiben → под-.
+- ! Я {перечитала>дочитала|зачитала,вычитала} книгу до последней страницы.	Ich habe das Buch bis zur letzten Seite gelesen.	bis zu Ende → до-.
+- = писать + пере- (noch einmal)	переписать	пере- = noch einmal, neu.
+- T Учитель сказал: «Перепишите текст без ошибок, опишите свою семью и подпишите работу». Иван всё сделал, но забыл подписать.	Was hat Iwan vergessen?	die Arbeit zu unterschreiben|den Text abzuschreiben|die Familie zu beschreiben	подписать = unterschreiben.
+### Test
+- {Выключи|Включи,Переключи,Подключи} телевизор, уже поздно.	Schalte den Fernseher aus, es ist schon spät.	ausschalten → вы-.
+- {Опиши|Запиши,Подпиши,Перепиши} человека, которого ты видел.	Beschreib den Menschen, den du gesehen hast.	beschreiben → о-.
+- Я {переделала|доделала,подделала,отделала} работу, потому что были ошибки.	Ich habe die Arbeit neu gemacht, weil Fehler drin waren.	noch einmal → пере-.
+- ! {Подпиши>Запиши|Опиши,Перепиши} адрес, чтобы не забыть.	Schreib die Adresse auf, damit du sie nicht vergisst.	aufschreiben → за-.
+- = читать + до- (zu Ende)	дочитать	до- = bis zum Ende.
 ## Partizip Passiv: сделан, открыт @C1-2
+Kurz: Passiv-Kurzform: открыт, написано, куплены – „ist geöffnet / wurde geschrieben“.
+Ziel: kurze Passivpartizipien nach Geschlecht und Zahl bilden
+Ziel: Schilder und Aussagen wie Магазин закрыт verstehen
+Warum: Schilder, Nachrichten, Formulare – überall stehen kurze Passivformen.
 „gemacht, geschrieben, geöffnet“: vom vollendeten Verb mit -нный/-енный/-тый. Die Kurzform steht als Prädikat: сделан, сделана, сделано, сделаны.
 | Verb | Langform | Kurzform |
 | сделать | сделанный | сделан |
 | написать | написанный | написан |
 | открыть | открытый | открыт |
 | купить | купленный | куплен |
+Bsp: Магазин открыт.	Das Geschäft ist offen.
+Bsp: Письмо написано.	Der Brief ist geschrieben.
+Bsp: Билеты куплены.	Die Tickets sind gekauft.
+Fehler: Дверь закрыт.	Дверь закрыта.	дверь ist weiblich → -а.
+Fehler: Все места занято.	Все места заняты.	Mehrzahl → -ы.
+### Stufe 1
 - Магазин {открыт|открыта,открыто,открыты} до девяти.	Das Geschäft ist bis neun offen.	магазин männlich → открыт.
 - Письмо уже {написано|написан,написана,написаны}.	Der Brief ist schon geschrieben.	письмо sächlich → -о.
 - Билеты {куплены|куплен,куплена,куплено}.	Die Fahrscheine sind gekauft.	Mehrzahl → -ы.
 - Дверь {закрыта|закрыт,закрыто,закрыты}.	Die Tür ist zu.	дверь weiblich → -а.
 - Это книга, {написанная|написанный,написанное,написанные} Толстым.	Das ist ein Buch, geschrieben von Tolstoi.	weiblich, Nominativ: -ная.
+### Stufe 2
 - Работа {сделана|сделан,сделано,сделаны}.	Die Arbeit ist erledigt.	работа weiblich → -а.
 - Окно {открыто|открыт,открыта,открыты}.	Das Fenster ist offen.	окно sächlich → -о.
 - Все места́ {заняты|занят,занята,занято}.	Alle Plätze sind besetzt.	Mehrzahl → -ы.
 - Стол {накрыт|накрыта,накрыто,накрыты}.	Der Tisch ist gedeckt.	стол männlich → накрыт.
 - Я нашёл {потерянный|потерянная,потерянное,потерянные} телефон.	Ich habe das verlorene Handy gefunden.	männlich, Akkusativ unbelebt: -нный.
+### Stufe 3
+- ! Окно {открыта>открыто|открыт,открыты}.	Das Fenster ist offen.	sächlich → -о.
+- ! Все задания {сделано>сделаны|сделан,сделана}.	Alle Aufgaben sind erledigt.	Mehrzahl → -ы.
+- = закрыт → аптека	аптека закрыта	weiblich → -а.
+- T На двери музея висит объявление: «Музей закрыт на ремонт. Все билеты, купленные заранее, будут действительны в мае».	Was passiert mit den gekauften Tickets?	sie gelten im Mai|sie verfallen|man bekommt Geld zurück	купленные заранее = im Voraus gekauft.
+### Test
+- Стол уже {накрыт|накрыта,накрыто,накрыты}.	Der Tisch ist schon gedeckt.	männlich → накрыт.
+- Эта книга {написана|написан,написано,написаны} в 1869 году.	Dieses Buch wurde 1869 geschrieben.	weiblich → -а.
+- Все вопросы {решены|решён,решена,решено}.	Alle Fragen sind geklärt.	Mehrzahl → -ы.
+- ! Касса {закрыт>закрыта|закрыто,закрыты}.	Die Kassa ist geschlossen.	weiblich → -а.
+- > Работа уже сделана.	Die Arbeit ist schon erledigt.	weiblich → сделана.
 ## Konzessivsätze @C1-6
+Kurz: Einräumungen: хотя, несмотря на (то, что), что бы ни, где бы ни.
+Ziel: хотя und несмотря на unterscheiden
+Ziel: verallgemeinernde Sätze mit бы ни bilden
+Warum: Obwohl, trotz, egal was – damit drückst du Gegensätze und Haltung aus, wie es im Deutschen auch üblich ist.
 хотя = obwohl, несмотря на + Akkusativ = trotz, несмотря на то, что = obwohl (betont). что бы ни / как бы ни = was auch immer / wie sehr auch.
 | Russisch | Deutsch |
 | хотя было поздно | obwohl es spät war |
 | несмотря на дождь | trotz des Regens |
 | несмотря на то, что … | obwohl … |
 | что бы ни случилось | was auch immer passiert |
+Bsp: Хотя я устала, я закончила работу.	Obwohl ich müde war, habe ich die Arbeit fertig gemacht.
+Bsp: Несмотря на дождь, мы пошли гулять.	Trotz des Regens sind wir spazieren gegangen.
+Bsp: Что бы ни случилось, я с тобой.	Was auch passiert, ich bin bei dir.
+Fehler: Несмотря на дождя …	Несмотря на дождь …	несмотря на + Akkusativ.
+Fehler: Что бы не случилось …	Что бы ни случилось …	verallgemeinernd → ни, nicht не.
+### Stufe 1
 - {Несмотря на|Хотя,Из-за,Благодаря} дождь, мы пошли гулять.	Trotz des Regens gingen wir spazieren.	trotz → несмотря на + Akkusativ.
 - {Хотя|Несмотря на,Потому что,Поэтому} я устала, я закончила работу.	Obwohl ich müde war, habe ich die Arbeit fertig gemacht.	obwohl → хотя.
 - Несмотря на {то|тот,та,те}, что было холодно, он был в футболке.	Obwohl es kalt war, trug er ein T-Shirt.	несмотря на то, что.
 - Что бы {ни|не,же,ли} случилось, я с тобой.	Was auch immer passiert, ich bin bei dir.	что бы ни = was auch immer.
 - Как бы я {ни|не,же,ли} старалась, ничего не получается.	Wie sehr ich mich auch bemühe, nichts klappt.	как бы ни = wie sehr auch.
+### Stufe 2
 - Где бы ты {ни|не,же,ли} был, я буду ждать.	Wo du auch bist, ich werde warten.	где бы ни = wo auch immer.
 - Несмотря на {болезнь|болезни,болезнью,болезням}, она пришла.	Trotz der Krankheit kam sie.	несмотря на + Akkusativ.
 - {Хотя|Несмотря,Из-за,Поэтому} он богатый, он несчастлив.	Obwohl er reich ist, ist er unglücklich.	obwohl → хотя.
 - Кто бы {ни|не,же,ли} позвонил, меня нет дома.	Wer auch immer anruft, ich bin nicht zu Hause.	кто бы ни = wer auch immer.
 - Сколько бы это {ни|не,же,ли} стоило, я это куплю.	Egal, wie viel es kostet, ich kaufe es.	сколько бы ни = egal wie viel.
+### Stufe 3
+- ! Где бы ты {не>ни|же,ли} был, звони мне.	Wo du auch bist, ruf mich an.	verallgemeinernd → ни.
+- ! Несмотря на {плохой погоды>плохую погоду|плохая погода,плохой погоде}, мы поехали.	Trotz des schlechten Wetters sind wir gefahren.	несмотря на + Akkusativ.
+- > Хотя было поздно, мы продолжали работать.	Obwohl es spät war, arbeiteten wir weiter.	хотя + Satz.
+- T Несмотря на то что Игорь живёт в Германии уже десять лет, он всё ещё плохо говорит по-немецки. Как бы он ни старался, грамматика ему не даётся.	Wie gut spricht Igor Deutsch?	schlecht, trotz zehn Jahren|sehr gut|gar nicht, er lernt nicht	несмотря на то что = obwohl.
+### Test
+- {Хотя|Несмотря на,Из-за,Поэтому} он болел, он пришёл на работу.	Obwohl er krank war, kam er zur Arbeit.	хотя + Satz.
+- Несмотря на {усталость|усталости,усталостью,усталостям}, она пошла в театр.	Trotz der Müdigkeit ging sie ins Theater.	несмотря на + Akkusativ.
+- Кто бы {ни|не,же,ли} пришёл, скажи, что я занят.	Wer auch kommt, sag, dass ich beschäftigt bin.	verallgemeinernd → ни.
+- ! {Несмотря на>Хотя|Из-за,Поэтому} было холодно, дети играли на улице.	Obwohl es kalt war, spielten die Kinder draußen.	vor einem Satz → хотя.
+- > Сколько бы это ни стоило, я поеду.	Egal, was es kostet, ich fahre.	сколько бы ни.
 ## Sammelzahlen und оба @C1-8
+Kurz: Sammelzahlen двое, трое, четверо und оба / обе.
+Ziel: двое, трое für Personen und Pluralwörter verwenden
+Ziel: оба (männlich, sächlich) und обе (weiblich) unterscheiden
+Warum: Zwei Kinder, wir zu dritt, beide Schwestern – diese Formen sind im Alltag sehr häufig.
 Sammelzahlen двое, трое, четверо stehen bei männlichen Personen, Kindern und Wörtern nur im Plural: двое детей, трое друзей, двое суток. оба (m./n.) / обе (f.) = beide.
 | Zahl | Sammelzahl | Beispiel |
 | 2 | двое | двое детей |
 | 3 | трое | трое друзей |
 | 4 | четверо | четверо студентов |
 | beide | оба / обе | оба брата, обе сестры |
+Bsp: У них двое детей.	Sie haben zwei Kinder.
+Bsp: Нас было трое.	Wir waren zu dritt.
+Bsp: Обе сестры учатся.	Beide Schwestern studieren.
+Fehler: Оба сестры …	Обе сестры …	weiblich → обе.
+Fehler: У них два детей.	У них двое детей.	Kinder → двое.
+### Stufe 1
 - У них {двое|два,две,двух} детей.	Sie haben zwei Kinder.	Kinder → двое.
 - Нас было {трое|три,третий,трёх}.	Wir waren zu dritt.	Personen → трое.
 - {Оба|Обе,Обоих,Обеих} брата живут в Вене.	Beide Brüder wohnen in Wien.	männlich → оба.
 - {Обе|Оба,Обоих,Обеих} сестры учатся.	Beide Schwestern studieren.	weiblich → обе.
 - Мы ехали {двое|два,две,двух} суток.	Wir waren zwei Tage und Nächte unterwegs.	сутки (nur Plural) → двое.
+### Stufe 2
 - Я знаю {обоих|оба,обе,обеих} братьев.	Ich kenne beide Brüder.	Akkusativ belebt: обоих.
 - Мы пришли {вдвоём|двое,два,двоих}.	Wir sind zu zweit gekommen.	zu zweit → вдвоём.
 - В комнате было {четверо|четыре,четвёртый,четырёх} студентов.	Im Zimmer waren vier Studierende.	Personen → четверо.
 - Я поговорила с {обеими|обе,обеих,оба} подругами.	Ich habe mit beiden Freundinnen gesprochen.	Instrumental weiblich: обеими.
 - У меня {две|двое,два,двух} сестры.	Ich habe zwei Schwestern.	weibliche Personen → две (nicht двое).
+### Stufe 3
+- ! {Оба>Обе|Обоих,Обеих} подруги живут в Москве.	Beide Freundinnen wohnen in Moskau.	weiblich → обе.
+- ! Мы ехали {два>двое|двух,второй} суток.	Wir sind zwei Tage und Nächte gefahren.	сутки (nur Mehrzahl) → двое.
+- > Мы пошли в кино вдвоём.	Wir sind zu zweit ins Kino gegangen.	вдвоём = zu zweit.
+- T У Петровых трое детей: двое сыновей и дочь. Оба сына учатся в университете, а дочь ещё ходит в школу.	Wie viele Söhne haben die Petrows?	zwei|drei|einen	двое сыновей = zwei Söhne.
+### Test
+- У меня {двое|два,две,двух} детей.	Ich habe zwei Kinder.	Kinder → двое.
+- {Оба|Обе,Обоих,Обеих} брата работают врачами.	Beide Brüder arbeiten als Ärzte.	männlich → оба.
+- Я знаю {обеих|обе,оба,обоих} сестёр.	Ich kenne beide Schwestern.	Akkusativ weiblich → обеих.
+- ! Нас было {три>трое|третий,трёх}.	Wir waren zu dritt.	Personen → трое.
+- > Обе подруги пришли вовремя.	Beide Freundinnen kamen pünktlich.	weiblich → обе.
 ## Verben mit Genitiv @C1-9
+Kurz: Verben mit Genitiv: бояться, избегать, достигать, желать, требовать, ждать (Abstraktes).
+Ziel: die häufigsten Verben mit Genitiv lernen
+Ziel: ждать + Akkusativ (konkret) und + Genitiv (Abstraktes) unterscheiden
+Warum: Bei diesen Verben würde ein Deutschsprachiger den Akkusativ erwarten – das ist einer der häufigsten B2-Fehler.
 Einige Verben verlangen den Genitiv: бояться, избегать, достичь, желать, требовать, стоить (wert sein), лишиться, добиться.
 | Verb | Beispiel |
 | бояться | бояться темноты |
@@ -4723,51 +4993,117 @@ Einige Verben verlangen den Genitiv: бояться, избегать, дост�
 | достичь | достичь цели |
 | желать | желать удачи |
 | требовать | требовать внимания |
+Bsp: Я боюсь собак.	Ich habe Angst vor Hunden.
+Bsp: Желаю тебе удачи!	Ich wünsche dir Glück!
+Bsp: Мы ждём ответа.	Wir warten auf eine Antwort.
+Fehler: Я боюсь собаки (= Hunde allgemein).	Я боюсь собак.	бояться + Genitiv Plural.
+Fehler: Желаю тебе счастье.	Желаю тебе счастья.	желать + Genitiv.
+### Stufe 1
 - Я боюсь {пауков|пауки,паукам,пауками}.	Ich habe Angst vor Spinnen.	бояться + Genitiv.
 - Он избегает {встречи|встреча,встречу,встречей}.	Er vermeidet das Treffen.	избегать + Genitiv.
 - Она достигла своей {цели|цель,целью,целям}.	Sie hat ihr Ziel erreicht.	достичь + Genitiv.
 - Желаю тебе {удачи|удача,удачу,удачей}!	Ich wünsche dir viel Glück!	желать + Genitiv.
 - Эта работа требует {времени|время,временем,времена}.	Diese Arbeit braucht Zeit.	требовать + Genitiv.
+### Stufe 2
 - Это не сто́ит {внимания|внимание,вниманию,вниманием}.	Das ist keine Beachtung wert.	стоить + Genitiv.
 - Это тебя не {касается|касаюсь,касаешься,касаемся}.	Das geht dich nichts an.	это → касается.
 - Мы ждём {ответа|ответу,ответом,ответе}.	Wir warten auf eine Antwort.	ждать (unbestimmt) + Genitiv.
 - Он лишился {работы|работа,работу,работой}.	Er hat seine Arbeit verloren.	лишиться + Genitiv.
 - Я добилась {успеха|успех,успеху,успехом}.	Ich habe Erfolg gehabt.	добиться + Genitiv.
+### Stufe 3
+- ! Ребёнок боится {темнота>темноты|темноту,темнотой}.	Das Kind hat Angst vor der Dunkelheit.	бояться + Genitiv.
+- ! Эта работа требует {терпение>терпения|терпению,терпением}.	Diese Arbeit verlangt Geduld.	требовать + Genitiv.
+- > Желаю вам здоровья и счастья.	Ich wünsche Ihnen Gesundheit und Glück.	желать + Genitiv.
+- T Марина давно мечтала о собственном бизнесе. Она не боялась трудностей и много работала. Через пять лет она достигла своей цели и открыла кафе.	Was hat Marina erreicht?	sie hat ein Café eröffnet|sie hat eine Stelle gefunden|sie ist umgezogen	достигла цели = hat ihr Ziel erreicht.
+### Test
+- Он избегает {трудных|трудные,трудным,трудными} разговоров.	Er geht schwierigen Gesprächen aus dem Weg.	избегать + Genitiv.
+- Желаю тебе {успехов|успехи,успехам,успехами}!	Ich wünsche dir viel Erfolg!	желать + Genitiv.
+- Я боюсь {высоты|высота,высоту,высотой}.	Ich habe Höhenangst.	бояться + Genitiv.
+- ! Мы ждём {ваш ответ>вашего ответа|вашему ответу,вашим ответом}.	Wir warten auf Ihre Antwort.	Abstraktes → ждать + Genitiv.
+- > Она достигла больших успехов.	Sie hat große Erfolge erzielt.	достигать + Genitiv.
 ## Aspekt bei Bitten und Verboten @C2-2
+Kurz: Imperativ und Aspekt: Bitte meist vollendet (скажи), Verbot meist unvollendet (не говори), Warnung vollendet (не упади).
+Ziel: den Aspekt im Imperativ richtig wählen
+Ziel: Verbot und Warnung unterscheiden
+Warum: „Sag es!“ und „Sag es nicht!“ haben im Russischen meist verschiedene Verben – wer sie verwechselt, klingt unhöflich oder seltsam.
 Eine konkrete Bitte steht meist vollendet (Открой окно). Ein Verbot steht fast immer unvollendet (Не открывай окно). Vollendet und verneint ist eine Warnung: Не упади! (Fall nicht hin!)
 | bejaht | verneint (Verbot) |
 | открой | не открывай |
 | скажи | не говори |
 | позвони | не звони |
 | Warnung | не упади!, не опоздай! |
+Bsp: Скажи мне правду.	Sag mir die Wahrheit.
+Bsp: Не говори никому!	Sag es niemandem!
+Bsp: Не упади!	Fall nicht hin!
+Fehler: Не скажи никому!	Не говори никому!	Verbot → unvollendet.
+Fehler: Не падай! (als Warnung vor Glatteis)	Не упади!	Warnung vor einem Missgeschick → vollendet.
+### Stufe 1
 - Не {открывай|открой,открыть,откроешь} окно, холодно.	Mach das Fenster nicht auf, es ist kalt.	Verbot → unvollendet.
 - {Скажи|Сказать,Скажешь,Сказал} мне правду.	Sag mir die Wahrheit.	Bitte → vollendeter Imperativ.
 - Не {говори|скажи,сказать,говорить} никому!	Sag es niemandem!	Verbot → unvollendet.
 - Осторожно, не {упади|упасть,упадёшь,падать}!	Pass auf, fall nicht hin!	Warnung → vollendet.
 - Не {опоздай|опаздываешь,опоздать,опоздал} на поезд!	Verpass den Zug nicht!	Warnung → vollendet.
+### Stufe 2
 - Не {звони|позвони,звонить,позвонишь} мне после десяти.	Ruf mich nach zehn nicht an.	Verbot → unvollendet.
 - {Закрой|Закрывать,Закроешь,Закрыл} дверь, пожалуйста.	Mach bitte die Tür zu.	Bitte → vollendet.
 - Не {покупай|купи,купить,покупать} это, это дорого.	Kauf das nicht, das ist teuer.	Verbot → unvollendet.
 - Не {потеряй|потерять,потеряешь,теряешь} ключи!	Verlier die Schlüssel nicht!	Warnung → vollendet.
 - Не {трогай|тронул,трогать,трогаешь} мой телефон!	Fass mein Handy nicht an!	Verbot → unvollendet.
+### Stufe 3
+- ! Не {купи>покупай|купить,покупаешь} этот телефон, он плохой.	Kauf dieses Handy nicht, es ist schlecht.	Verbot → unvollendet.
+- ! Смотри, не {теряй>потеряй|потерять,теряешь} паспорт!	Pass auf, verlier den Pass nicht!	Warnung → vollendet.
+- > Позвони мне, когда приедешь.	Ruf mich an, wenn du ankommst.	einmalige Bitte → vollendet.
+- T Мама сказала сыну: «Не играй на улице допоздна, не забудь сделать уроки и позвони бабушке». Сын всё сделал, только забыл позвонить.	Was hat der Sohn vergessen?	die Oma anzurufen|die Hausübung|nach Hause zu kommen	позвони = einmalige Bitte.
+### Test
+- Не {кури|покури,курить,куришь} здесь, пожалуйста.	Rauch hier bitte nicht.	Verbot → unvollendet.
+- {Открой|Открывать,Откроешь,Открыл} окно, пожалуйста.	Mach bitte das Fenster auf.	einmalige Bitte → vollendet.
+- Осторожно, не {обожгись|обжигайся,обжечься,обжёгся}!	Vorsicht, verbrenn dich nicht!	Warnung → vollendet.
+- ! Не {скажи>говори|сказать,говоришь} маме об этом.	Sag Mama nichts davon.	Verbot → unvollendet.
+- > Не забудь купить хлеб.	Vergiss nicht, Brot zu kaufen.	Warnung → не забудь.
 ## Dativ + Infinitiv @C2-8
+Kurz: Dativ + Infinitiv: Что мне делать? Куда нам идти? – Fragen nach dem Sollen.
+Ziel: Fragen mit Dativ + Infinitiv bilden
+Ziel: die Bedeutung „sollen, müssen“ erkennen
+Warum: „Was soll ich tun?“ – so fragen Russen nach Rat. Ohne diese Form klingt man umständlich.
 Dativ + Infinitiv drückt Notwendigkeit, Möglichkeit oder Zweifel aus – ganz ohne „müssen“: Что мне делать? (Was soll ich tun?) Тебе не понять. (Das verstehst du nicht.)
 | Russisch | Deutsch |
 | Что мне делать? | Was soll ich tun? |
 | Куда нам идти? | Wohin sollen wir gehen? |
 | Тебе не понять. | Das verstehst du nicht. |
 | Вам выходить? | Steigen Sie aus? |
+Bsp: Что мне делать?	Was soll ich tun?
+Bsp: Куда нам идти?	Wohin sollen wir gehen?
+Bsp: Когда мне прийти?	Wann soll ich kommen?
+Fehler: Что я делать?	Что мне делать?	Person im Dativ.
+Fehler: Где нам встретимся?	Где нам встретиться?	nach dem Dativ → Infinitiv.
+### Stufe 1
 - Что {мне|я,меня,мной} делать?	Was soll ich tun?	Dativ + Infinitiv.
 - Куда {нам|мы,нас,нами} идти?	Wohin sollen wir gehen?	Dativ: нам.
 - {Тебе|Ты,Тебя,Тобой} не понять.	Das verstehst du nicht.	Dativ: тебе.
 - Когда мне {прийти|приду,пришёл,приходил}?	Wann soll ich kommen?	Dativ + Infinitiv.
 - Как {ему|он,его,им} это объяснить?	Wie soll er das erklären?	Dativ: ему.
+### Stufe 2
 - Где {нам|мы,нас,нами} встретиться?	Wo sollen wir uns treffen?	Dativ: нам.
 - Не {видать|видишь,видел,увидишь} тебе этих денег!	Dieses Geld siehst du nie!	Dativ + Infinitiv (Drohung).
 - Кому {мне|я,меня,мной} позвонить?	Wen soll ich anrufen?	Dativ: мне.
 - {Вам|Вы,Вас,Вами} выходить на следующей?	Steigen Sie bei der nächsten aus?	typische Frage im Bus: Dativ + Infinitiv.
 - Быть {дождю|дождь,дождя,дождём}.	Es wird bestimmt regnen.	быть + Dativ = es wird sicher …
+### Stufe 3
+- ! Как {я>мне|меня,мной} доехать до вокзала?	Wie komme ich zum Bahnhof?	Person im Dativ.
+- ! Кому нам {позвоним>позвонить|позвонили,звоним}?	Wen sollen wir anrufen?	Infinitiv.
+- > Что нам купить на ужин?	Was sollen wir fürs Abendessen kaufen?	Dativ + Infinitiv.
+- T Аня стояла на вокзале и не знала, что ей делать: поезд ушёл, а следующий был только утром. «Где мне ночевать?» – думала она.	Was war Anjas Problem?	sie hat den Zug verpasst|sie hat ihr Ticket verloren|sie war zu früh	поезд ушёл = der Zug ist weg.
+### Test
+- Что {тебе|ты,тебя,тобой} сказать?	Was soll ich dir sagen?	Dativ + Infinitiv.
+- Куда {им|они,их,ими} поставить машину?	Wo sollen sie das Auto abstellen?	Person im Dativ.
+- Когда мне {позвонить|позвоню,позвонил,звоню}?	Wann soll ich anrufen?	Infinitiv.
+- ! Где {мы>нам|нас,нами} ждать вас?	Wo sollen wir auf Sie warten?	Person im Dativ.
+- ~ Frag auf Russisch: Was soll ich tun?	Что мне делать?	Dativ + Infinitiv.
 ## Nicht-Existenz-Pronomen (не́кого, не́чего, не́где, не́куда, не́когда) @B2-15
+Kurz: некого, нечего, негде, некуда, некогда + Infinitiv – es gibt niemanden / nichts / keinen Ort / keine Zeit.
+Ziel: не-Wörter (Betonung auf не́) von ни-Wörtern unterscheiden
+Ziel: die Person im Dativ verwenden
+Warum: „Ich habe nichts anzuziehen“, „Es gibt niemanden zum Fragen“ – typisch russische Sätze, die deutschsprachigen Lernenden schwerfallen.
 некого, нечего, негде, некуда, некогда + Infinitiv = es gibt niemanden / nichts / keinen Ort / keine Zeit, um etwas zu tun. Die Betonung liegt immer auf не́.
 Die Person steht im Dativ, und das Verb bekommt kein не: Мне некогда читать. Mit Präposition steht sie in der Mitte: не с кем, не о чем.
 Vergleiche: Я ничего не знаю (ich weiß nichts) – Мне нечего сказать (ich habe nichts zu sagen).
@@ -4777,18 +5113,40 @@ Vergleiche: Я ничего не знаю (ich weiß nichts) – Мне нече
 | негде | kein Ort, wo … | Здесь негде сесть. |
 | некуда | kein Ort, wohin … | Нам некуда идти. |
 | некогда | keine Zeit zu … | Мне некогда читать. |
+Bsp: Мне некогда читать.	Ich habe keine Zeit zum Lesen.
+Bsp: Здесь негде сесть.	Hier gibt es keinen Platz zum Sitzen.
+Bsp: Мне нечего надеть.	Ich habe nichts anzuziehen.
+Fehler: Мне ничего надеть.	Мне нечего надеть.	„nichts zu …“ → нечего + Infinitiv.
+Fehler: Мне некогда не читать.	Мне некогда читать.	Kein не beim Verb.
+### Stufe 1
 - Мне {некогда|никогда,нигде,негде} читать.	Ich habe keine Zeit zum Lesen.	keine Zeit zu … → некогда.
 - Здесь {негде|нигде,некуда,никуда} сесть.	Hier gibt es keinen Platz zum Sitzen.	kein Ort, wo … → негде.
 - Нам {некуда|никуда,негде,нигде} идти.	Wir können nirgendwohin gehen.	kein Ort, wohin … → некуда.
 - Мне {нечего|ничего,некого,никого} надеть.	Ich habe nichts anzuziehen.	nichts zu … → нечего.
 - {Некого|Никого,Нечего,Ничего} спросить.	Es gibt niemanden, den man fragen kann.	niemand, den … → некого.
 - Ему не с {кем|кого,кому,ком} поговорить.	Er hat niemanden zum Reden.	не с кем + Infinitiv.
+### Stufe 2
 - Мне не о {чем|что,чего,чему} беспокоиться.	Ich muss mir um nichts Sorgen machen.	не о чем + Infinitiv.
 - Я {ничего|нечего,ничто,ничем} не знаю.	Ich weiß nichts.	Verb mit не → ничего.
 - {Никто|Некого,Некому,Никого} не пришёл.	Niemand ist gekommen.	Subjekt + не → никто.
 - {Некому|Никому,Некого,Никто} помочь.	Es gibt niemanden, der helfen kann.	wer soll helfen? Dativ → некому.
 - Мне {нечего|ничего,никого,некого} сказать.	Ich habe nichts zu sagen.	nichts zu … → нечего.
+### Stufe 3
+- ! Нам {никуда>некуда|негде,нигде} спешить.	Wir haben es nicht eilig.	„kein Ort, wohin“ → некуда.
+- ! Мне не {с кого>с кем|с кому,с ком} посоветоваться.	Ich habe niemanden, den ich um Rat fragen kann.	не с кем.
+- > Мне нечего тебе сказать.	Ich habe dir nichts zu sagen.	нечего + Infinitiv.
+- T После переезда Оле было некогда отдыхать: она весь день работала, а вечером ей не с кем было поговорить. Ей было некуда пойти, потому что она никого не знала.	Warum hatte Olja niemanden zum Reden?	sie kannte niemanden|sie hatte kein Telefon|sie wollte allein sein	никого не знала.
+### Test
+- Мне {некуда|никуда,негде,нигде} идти.	Ich kann nirgendwohin gehen.	некуда + Infinitiv.
+- Ему {нечего|ничего,некого,никого} есть.	Er hat nichts zu essen.	нечего + Infinitiv.
+- {Некому|Никому,Некого,Никто} убрать квартиру.	Es gibt niemanden, der die Wohnung aufräumt.	wer? → Dativ: некому.
+- ! Я {нечего>ничего|никого,нечем} не понимаю.	Ich verstehe nichts.	Verb mit не → ничего.
+- > Здесь негде купить хлеб.	Hier kann man nirgends Brot kaufen.	негде + Infinitiv.
 ## по + Präpositiv (nach einem Ereignis, gehoben) @B2-14
+Kurz: по + Präpositiv in gehobener Sprache: по приезде, по окончании = nach.
+Ziel: Formeln wie по окончании, по прибытии verstehen und bilden
+Ziel: по + Präpositiv mit после + Genitiv austauschen
+Warum: In Briefen, Ansagen und Formularen begegnet dir diese gehobene Form oft.
 In gehobener, schriftlicher Sprache heißt по + Präpositiv „nach“ (einem Ereignis): по приезде (nach der Ankunft), по окончании (nach Abschluss), по возвращении (nach der Rückkehr).
 Typisch sind Nomen auf -ие → -ии und auf -д → -де. Im Alltag sagt man dafür после + Genitiv: после приезда.
 | gehoben | Alltag |
@@ -4796,17 +5154,38 @@ Typisch sind Nomen auf -ие → -ии und auf -д → -де. Im Alltag sagt man
 | по окончании школы | после окончания школы |
 | по возвращении домой | после возвращения домой |
 | по прибытии поезда | после прибытия поезда |
+Bsp: По приезде в город мы сразу позвонили.	Nach der Ankunft in der Stadt haben wir sofort angerufen.
+Bsp: По окончании школы он уехал.	Nach dem Schulabschluss ist er weggezogen.
+Fehler: По окончанию школы …	По окончании школы …	по + Präpositiv: -ие → -ии.
+Fehler: После окончании …	После окончания …	после + Genitiv.
+### Stufe 1
 - По {приезде|приезду,приезда,приездом} в город мы сразу позвонили.	Nach der Ankunft in der Stadt haben wir sofort angerufen.	по + Präpositiv: приезде.
 - По {окончании|окончанию,окончания,окончание} школы он уехал в Москву.	Nach dem Schulabschluss ist er nach Moskau gezogen.	-ие → -ии.
 - По {возвращении|возвращению,возвращения,возвращение} домой она легла спать.	Nach der Rückkehr nach Hause ist sie schlafen gegangen.	-ие → -ии.
 - По {прибытии|прибытию,прибытия,прибытие} поезда пассажиры выходят.	Nach Ankunft des Zuges steigen die Fahrgäste aus.	-ие → -ии.
 - По {истечении|истечению,истечения,истечение} срока договор теряет силу.	Nach Ablauf der Frist verliert der Vertrag seine Gültigkeit.	-ие → -ии.
+### Stufe 2
 - По {завершении|завершению,завершения,завершение} работы выключите компьютер.	Schalten Sie nach Abschluss der Arbeit den Computer aus.	-ие → -ии.
 - {После|По,При,За} приезда мы отдохнули.	Nach der Ankunft haben wir uns ausgeruht.	Genitiv (приезда) → после.
 - По {получении|получению,получения,получение} письма ответьте нам.	Antworten Sie uns nach Erhalt des Briefes.	-ие → -ии.
 - {По|После,При,До} окончании концерта зрители аплодировали.	Nach dem Ende des Konzerts applaudierten die Zuschauer.	Präpositiv (окончании) → по.
 - По {прилёте|прилёту,прилёта,прилётом} в Вену позвони мне.	Ruf mich nach der Landung in Wien an.	по + Präpositiv: прилёте.
+### Stufe 3
+- ! По {возвращению>возвращении|возвращения,возвращение} в Вену он нашёл работу.	Nach der Rückkehr nach Wien fand er Arbeit.	по + Präpositiv: -ии.
+- ! {По>После|При,За} прибытия поезда двери открываются.	Nach Ankunft des Zuges öffnen sich die Türen.	Genitiv (прибытия) → после.
+- = после окончания → gehoben (по …)	по окончании	по + Präpositiv.
+- T Объявление: «Уважаемые пассажиры! По прибытии поезда в Вену не забывайте свои вещи. По окончании поездки сдайте, пожалуйста, бельё проводнику».	Was soll man nach der Fahrt abgeben?	die Bettwäsche|die Fahrkarte|das Gepäck	по окончании = nach dem Ende.
+### Test
+- По {окончании|окончанию,окончания,окончание} работы закройте окна.	Schließen Sie nach Arbeitsende die Fenster.	по + Präpositiv.
+- {После|По,При,За} возвращения домой она легла спать.	Nach der Rückkehr nach Hause ging sie schlafen.	Genitiv → после.
+- По {приезде|приезду,приезда,приездом} напиши мне.	Schreib mir nach der Ankunft.	по + Präpositiv.
+- ! По {получению>получении|получения,получение} визы мы купили билеты.	Nach Erhalt des Visums kauften wir die Tickets.	по + Präpositiv: -ии.
+- > По окончании курса вы получите сертификат.	Nach Abschluss des Kurses erhalten Sie ein Zertifikat.	по + Präpositiv.
 ## Wortbildung: Nachsilben @B2-13
+Kurz: Nachsilben bilden Wörter: -тель, -чик/-щик (Person), -ние, -ость, -ство (Abstraktes).
+Ziel: Personen- und Abstrakt-Nachsilben erkennen
+Ziel: neue Wörter aus bekannten Stämmen ableiten
+Warum: Wer die Nachsilben kennt, versteht unbekannte Wörter in Texten oft sofort.
 Mit wenigen Nachsilben (Suffixen) baut man aus bekannten Wörtern viele neue – und kann unbekannte Wörter oft erraten.
 Personen: -тель (водить → водитель), -ник / -чик (работа → работник, переводить → переводчик), -ец (продавать → продавец). Frauen meist mit -ница, -ка oder -щица / -чица: учительница, студентка, переводчица.
 Begriffe: -ость aus Adjektiven (новый → новость, молодой → молодость), -ние / -ение aus Verben (решить → решение, читать → чтение), -ство für Zustand oder Bereich (дети → детство).
@@ -4818,30 +5197,75 @@ Begriffe: -ость aus Adjektiven (новый → новость, молодо�
 | -ость | Eigenschaft | молодость, новость, радость |
 | -ние / -ение | Handlung, Ergebnis | решение, чтение, приглашение |
 | -ство | Zustand, Bereich | детство, богатство |
+Bsp: писать → писатель	schreiben → Schriftsteller
+Bsp: решить → решение	entscheiden → Entscheidung
+Bsp: новый → новость	neu → Neuigkeit
+Bsp: дети → детство	Kinder → Kindheit
+Fehler: читательство (= das Lesen)	чтение	Tätigkeit → -ние.
+Fehler: переводитель	переводчик	Übersetzer → -чик.
+### Stufe 1
 - Мой брат – {водитель|водильщик,водитник,водец} автобуса.	Mein Bruder ist Busfahrer.	водить → водитель (-тель = wer etwas tut).
 - Она работает {переводчицей|переводительницей,переводницей,переводчкой}.	Sie arbeitet als Übersetzerin.	переводчик → переводчица; работать кем? → Instrumental.
 - Какая хорошая {новость|новство,новение,новота}!	Was für eine gute Nachricht!	новый → новость (-ость).
 - Мы приняли важное {решение|решительство,решость,решание}.	Wir haben eine wichtige Entscheidung getroffen.	решить → решение (-ение = Ergebnis einer Handlung).
 - Толстой – великий русский {писатель|писательник,писник,пищик}.	Tolstoi ist ein großer russischer Schriftsteller.	писать → писатель.
+### Stufe 2
 - Спасибо за {приглашение|приглашенство,пригласность,приглашость}!	Danke für die Einladung!	пригласить → приглашение (с → ш).
 - Моё {детство|деткость,детение,детость} прошло в деревне.	Meine Kindheit habe ich auf dem Land verbracht.	дети → детство (-ство = Lebensabschnitt, Zustand).
 - В магазине нам помог вежливый {продавец|продаватель,продавщик,продавник}.	Im Geschäft hat uns ein höflicher Verkäufer geholfen.	продавать → продавец (-ец).
 - Моя сестра – {студентка|студентница,студентиня,студентица}.	Meine Schwester ist Studentin.	студент → студентка.
 - {Чтение|Читание,Читность,Читство} – моё любимое занятие.	Lesen ist meine Lieblingsbeschäftigung.	читать → чтение (Achtung: ohne и).
+### Stufe 3
+- ! Мой брат работает {учительником>учителем|учительством,учительцем}.	Mein Bruder arbeitet als Lehrer.	Person → -тель.
+- ! Спасибо за {приглашенство>приглашение|пригласность,приглашость}!	Danke für die Einladung!	Handlung → -ние.
+- = молодой → Jugend (-ость)	молодость	Eigenschaft → -ость.
+- T Мой дедушка был строителем, а бабушка – учительницей. Детство моего папы прошло в маленьком городе. Его любимым занятием было чтение.	Was war der Beruf der Großmutter?	Lehrerin|Bauarbeiterin|Schriftstellerin	учительница = Lehrerin.
+### Test
+- Она хорошая {переводчица|переводительница,переводница,переводчка}.	Sie ist eine gute Übersetzerin.	Person → -чица.
+- Это очень важное {решение|решительство,решость,решание}.	Das ist eine sehr wichtige Entscheidung.	-ние.
+- Москва – город моего {детства|деткости,детения,детости}.	Moskau ist die Stadt meiner Kindheit.	дети → детство.
+- ! Он известный {писательник>писатель|писник,пищик}.	Er ist ein bekannter Schriftsteller.	Person → -тель.
+- = свободный → Freiheit (-а)	свобода	свобода = Freiheit.
 ## Satzbau: Wortstellung und Betonung @B2-11
+Kurz: Wortstellung: Bekanntes vorne, Neues hinten – so setzt Russisch Betonung.
+Ziel: die Wortstellung nach Bekanntem und Neuem ordnen
+Ziel: Umstellungen wie Эту книгу написал Толстой verstehen
+Warum: Russisch hat keine Artikel – die Wortstellung übernimmt die Rolle von „der“ und „ein“.
 Weil die Endungen zeigen, wer was macht, ist die Wortstellung frei – aber nicht beliebig. Am Satzende steht das Neue, die eigentliche Information.
 Vergleich: Книгу написал Толстой (wer? – Tolstoi) und Толстой написал книгу (was? – ein Buch). Achte in den Übungen auf die deutsche Übersetzung: Sie zeigt, was neu ist.
+Bsp: В комнату вошла женщина.	Eine Frau kam ins Zimmer.
+Bsp: Женщина вошла в комнату.	Die Frau kam ins Zimmer.
+Bsp: Эту книгу написал Толстой.	Dieses Buch hat Tolstoi geschrieben.
+Fehler: Женщина вошла в комнату (= eine Frau, neu).	В комнату вошла женщина.	Neues ans Ende.
+Fehler: На столе телефон лежит (neutral).	На столе лежит телефон.	Ort – Verb – das Neue.
+### Stufe 1
 - > Эту книгу написал Толстой.	Dieses Buch hat Tolstoi geschrieben (und nicht jemand anderes).	Die neue Info (wer?) steht am Ende.
 - > В комнату вошла женщина.	Eine Frau kam ins Zimmer.	Neues Subjekt („eine Frau“) steht nach dem Verb.
 - > Женщина вошла в комнату.	Die Frau kam ins Zimmer.	Bekanntes Subjekt („die Frau“) steht vorne.
 - > На столе лежит телефон.	Auf dem Tisch liegt ein Handy.	Ort vorne, das Neue am Ende.
 - > Телефон лежит на столе.	Das Handy liegt auf dem Tisch.	Bekanntes vorne, der Ort ist die neue Info.
+### Stufe 2
 - > Мне подарили цветы.	Man hat mir Blumen geschenkt.	Ohne Subjekt: Verb in der Mehrzahl = „man“.
 - > Об этом никто не знает. | Никто об этом не знает.	Davon weiß niemand.	Doppelte Verneinung: никто + не.
 - > Тебе звонила мама. | Мама тебе звонила.	Deine Mama hat dich angerufen.	Was am Ende steht, wird betont.
 - > Сегодня в Вене идёт снег. | В Вене сегодня идёт снег.	Heute schneit es in Wien.	Wetter: идёт снег, das Verb steht vor dem Subjekt.
 - > Мне кажется, ты устал.	Mir scheint, du bist müde.	мне кажется als Einschub, mit Komma.
+### Stufe 3
+- > На улице стоит машина.	Auf der Straße steht ein Auto.	Neues ans Ende.
+- > Эту песню поёт моя сестра.	Dieses Lied singt meine Schwester.	Betonung auf dem Ende.
+- > Вчера к нам приехали гости.	Gestern sind Gäste zu uns gekommen.	Neues ans Ende.
+- T «Кто написал „Войну и мир“?» – спросил учитель. «„Войну и мир“ написал Толстой», – ответила Анна.	Warum steht „Толстой“ am Ende von Annas Antwort?	weil das die neue Information ist|weil es ein Name ist|weil es so sein muss	Neues ans Ende.
+### Test
+- > В парке гуляют дети.	Im Park sind Kinder unterwegs.	Neues ans Ende.
+- > Об этом знают все.	Davon wissen alle.	Betonung auf все.
+- > Мне позвонила подруга.	Eine Freundin hat mich angerufen.	Neues ans Ende.
+- > Дети гуляют в парке.	Die Kinder sind im Park unterwegs.	Bekanntes vorne.
+- ! В комнату {женщина вошла>вошла женщина|вошла женщину,женщину вошла}.	Eine Frau kam ins Zimmer.	Neues (eine Frau) ans Ende.
 ## Fälle im Plural @B2-12
+Kurz: Alle Fälle im Plural: -ов/-ей (Gen.), -ам (Dat.), -ами (Instr.), -ах (Präp.).
+Ziel: die Pluralendungen aller Fälle bilden
+Ziel: Dativ, Instrumental und Präpositiv Plural als einheitliche Gruppe nutzen
+Warum: Im Plural sind drei Fälle für alle Wörter gleich – ein schneller Gewinn für viele Sätze.
 Im Plural sind Dativ, Instrumental und Präpositiv für alle Geschlechter gleich: -ам/-ям, -ами/-ями, -ах/-ях. Schwierig ist nur der Genitiv Plural.
 Der Akkusativ Plural ist bei Lebewesen gleich dem Genitiv (вижу студентов), bei Dingen gleich dem Nominativ (купили билеты).
 | Fall | Endung | Beispiel |
@@ -4850,16 +5274,34 @@ Der Akkusativ Plural ist bei Lebewesen gleich dem Genitiv (вижу студен
 | Akkusativ | = Nom. oder = Gen. | билеты / студентов |
 | Instrumental | -ами/-ями | родителями |
 | Präpositiv | -ах/-ях | о детях |
+Bsp: Я помогаю друзьям.	Ich helfe den Freunden.
+Bsp: Я горжусь родителями.	Ich bin stolz auf meine Eltern.
+Bsp: Мы говорили о детях.	Wir haben über die Kinder geredet.
+Fehler: Я помогаю друзьях.	Я помогаю друзьям.	Dativ Plural → -ям.
+Fehler: о детей	о детях	Präpositiv Plural → -ях.
+### Stufe 1
 - В городе много {музеев|музеи,музеям,музеях}.	In der Stadt gibt es viele Museen.	много + Genitiv Plural: музей → музеев.
 - Я помогаю {друзьям|друзья,друзей,друзьями}.	Ich helfe meinen Freunden.	помогать + Dativ Plural: -ям.
 - Мы говорили о {детях|дети,детей,детям}.	Wir haben über die Kinder gesprochen.	о + Präpositiv Plural: -ях.
 - Я горжусь {родителями|родители,родителей,родителям}.	Ich bin stolz auf meine Eltern.	гордиться + Instrumental Plural: -ями.
 - У нас нет {денег|деньги,деньгам,деньгах}.	Wir haben kein Geld.	нет + Genitiv Plural: деньги → денег.
+### Stufe 2
 - Я вижу {студентов|студенты,студентам,студентах}.	Ich sehe die Studenten.	Akkusativ Plural, belebt = Genitiv: -ов.
 - Мы уже купили {билеты|билетов,билетам,билетами}.	Wir haben die Fahrscheine schon gekauft.	Akkusativ Plural, unbelebt = Nominativ.
 - Я буду через пять {минут|минуты,минутам,минута}.	Ich bin in fünf Minuten da.	ab 5 → Genitiv Plural: минута → минут.
 - В этом доме много {окон|окна,окнам,окнах}.	Dieses Haus hat viele Fenster.	Genitiv Plural sächlich: окно → окон (mit eingeschobenem о).
 - Она интересуется {языками|языки,языков,языкам}.	Sie interessiert sich für Sprachen.	интересоваться + Instrumental Plural: -ами.
+### Stufe 3
+- ! Я работаю с {коллегам>коллегами|коллег,коллегах}.	Ich arbeite mit Kollegen.	Instrumental Plural → -ами.
+- ! Мы говорили о {праздникам>праздниках|праздников,праздниками}.	Wir haben über die Feiertage geredet.	Präpositiv Plural → -ах.
+- = подруги → wem? (Dativ Plural)	подругам	Dativ Plural → -ам.
+- T В нашей школе много учеников из разных стран. Учителя гордятся своими учениками и часто рассказывают о них родителям.	Worauf sind die Lehrer stolz?	auf ihre Schüler|auf die Eltern|auf die Schule	гордиться + Instrumental.
+### Test
+- Я часто пишу {родителям|родители,родителей,родителями}.	Ich schreibe oft meinen Eltern.	Dativ Plural.
+- Она живёт с {сёстрами|сёстры,сестёр,сёстрам}.	Sie wohnt mit ihren Schwestern.	Instrumental Plural.
+- В {магазинах|магазины,магазинов,магазинам} сегодня много людей.	In den Geschäften sind heute viele Leute.	Präpositiv Plural.
+- ! Мы гордимся {нашим детям>нашими детьми|наших детей,наши дети}.	Wir sind stolz auf unsere Kinder.	гордиться + Instrumental Plural.
+- = студенты → mit … (Instrumental)	со студентами	Instrumental Plural → -ами.
 = C1
 ## Partizip Präsens Aktiv @C1-1
 Das Partizip Präsens Aktiv heißt „der, der gerade … tut“. Es kommt von der они-Form: -ут/-ют → -ущий/-ющий, -ат/-ят → -ащий/-ящий, und wird wie ein Adjektiv dekliniert. Typisch für Schriftsprache und Nachrichten.
