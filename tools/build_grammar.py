@@ -124,3 +124,4 @@ def build(src, dst):
 build('grammar.txt', 'grammar.json')
 build('prefixes.txt', 'prefixes.json')
 build('pronouns.txt', 'pronouns.json')
+build('wortarten.txt', 'wortarten.json')

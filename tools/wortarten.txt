@@ -1,0 +1,1645 @@
+# Wortarten: Lektionen je Wortart und Niveau. Gleiches Format wie grammar.txt (Stufen, Test).
+# Die ID beginnt mit dem Kürzel der Wortart: n Substantiv, v Verb, a Adjektiv, p Pronomen, z Numerale, x Adverb,
+# r Präposition, k Konjunktion, t Partikel, i Interjektion, pc Partizip, dp Adverbialpartizip.
+
+= A1
+## A1 – Substantiv: Genus bestimmen @n-A1
+Kurz: Ist ein Substantiv männlich, weiblich oder sächlich? Die Endung verrät es fast immer.
+Ziel: Substantive im Satz erkennen
+Ziel: das Genus an der Endung bestimmen
+Warum: Vom Genus hängen alle Begleiter ab: мой / моя / моё, новый / новая / новое. Wer das Genus sieht, wählt die richtige Form.
+Ein Substantiv (существительное) bezeichnet ein Lebewesen, ein Ding oder einen Begriff. Es antwortet auf кто? (wer? – Lebewesen) oder что? (was? – Dinge).
+Genus (род): Konsonant oder -й → männlich, -а / -я → weiblich, -о / -е → sächlich. Bei -ь muss man es lernen.
+Männer bleiben männlich, auch mit -а: папа, дедушка, Миша.
+| Endung | Genus | Beispiel |
+| Konsonant, -й | männlich | дом, чай |
+| -а, -я | weiblich | мама, неделя |
+| -о, -е | sächlich | окно, море |
+| -ь | lernen! | день (m), ночь (f) |
+Bsp: Это мой дом.	Das ist mein Haus.
+Bsp: Это моя книга.	Das ist mein Buch.
+Bsp: Это моё окно.	Das ist mein Fenster.
+Fehler: папа = weiblich (wegen -а)	папа = männlich	Männer sind männlich, auch mit -а.
+Fehler: кофе = sächlich (wegen -е)	кофе = männlich	кофе ist eine Ausnahme: чёрный кофе.
+### Stufe 1
+- T Это стол.	Welches Genus hat стол?	männlich|weiblich|sächlich	Konsonant am Ende → männlich.
+- T Это вода.	Welches Genus hat вода?	weiblich|männlich|sächlich	-а → weiblich.
+- T Это яблоко.	Welches Genus hat яблоко?	sächlich|männlich|weiblich	-о → sächlich.
+- T Это мой дедушка.	Welches Genus hat дедушка?	männlich|weiblich|sächlich	ein Mann → männlich, auch mit -а.
+### Stufe 2
+- Это {мой|моя,моё} чай.	Das ist mein Tee.	-й → männlich.
+- Это {моя|мой,моё} неделя.	Das ist meine Woche.	-я → weiblich.
+- Это {моё|мой,моя} море.	Das ist mein Meer.	-е → sächlich.
+- T Мама, папа, окно, сумка.	Welches Wort ist sächlich?	окно|мама|папа|сумка	-о → sächlich.
+### Stufe 3
+- ! Это {мой>моя|моё,мои} машина.	Das ist mein Auto.	машина endet auf -а → weiblich: моя.
+- ! Где {моя>мой|моё,мои} папа?	Wo ist mein Papa?	папа ist ein Mann → мой.
+- T Дом, школа, письмо, брат.	Welche zwei Wörter sind männlich?	дом und брат|дом und школа|письмо und брат	Konsonant am Ende → männlich.
+- = мой + окно	моё окно	окно → sächlich.
+### Test
+- T Это телефон.	Welches Genus hat телефон?	männlich|weiblich|sächlich	Konsonant → männlich.
+- T Это кофе.	Welches Genus hat кофе?	männlich|sächlich|weiblich	кофе ist eine Ausnahme: männlich.
+- Это {моя|мой,моё} семья.	Das ist meine Familie.	-я → weiblich.
+- ! Это {моя>мой|моё,мои} дядя.	Das ist mein Onkel.	дядя ist ein Mann → мой.
+- = мой + сестра	моя сестра	сестра → weiblich.
+
+= A2
+## A2 – Substantiv: Kasus und Zahl erkennen @n-A2
+Kurz: Welcher Fall, welche Zahl? Am Ende des Substantivs und an der Präposition erkennst du es.
+Ziel: die sechs Fälle an Frage und Präposition erkennen
+Ziel: Einzahl und Mehrzahl auseinanderhalten
+Warum: Wer den Fall erkennt, versteht, wer was tut – auch wenn die Wortstellung frei ist.
+Das russische Substantiv hat sechs Fälle (падежи). Jeder antwortet auf eine eigene Frage.
+Oft zeigt schon die Präposition den Fall: из, у, без → Genitiv; к → Dativ; с (mit) → Instrumental; о, в / на (wo?) → Präpositiv.
+| Fall | Frage | Beispiel |
+| Nominativ | кто? что? | Мама дома. |
+| Genitiv | кого? чего? | У мамы нет машины. |
+| Dativ | кому? чему? | Я звоню маме. |
+| Akkusativ | кого? что? | Я вижу маму. |
+| Instrumental | кем? чем? | Я гуляю с мамой. |
+| Präpositiv | о ком? о чём? | Я думаю о маме. |
+Bsp: Я иду к врачу.	Ich gehe zum Arzt. (Dativ)
+Bsp: Это подарок для сестры.	Das ist ein Geschenk für die Schwester. (Genitiv)
+Bsp: Мы живём в Вене.	Wir wohnen in Wien. (Präpositiv)
+Fehler: книги = immer Mehrzahl	книги = Mehrzahl oder Genitiv Einzahl (нет книги)	Die gleiche Form kann zwei Dinge sein – der Satz entscheidet.
+Fehler: маме = Akkusativ	маме = Dativ oder Präpositiv	Akkusativ von мама ist маму.
+### Stufe 1
+- T Я звоню маме.	In welchem Fall steht маме?	Dativ|Akkusativ|Genitiv	звонить кому? → Dativ.
+- T Я вижу брата.	In welchem Fall steht брата?	Akkusativ|Genitiv|Nominativ	видеть кого? → Akkusativ.
+- T Мы гуляем с собакой.	In welchem Fall steht собакой?	Instrumental|Dativ|Präpositiv	с (mit) → Instrumental.
+- T Книга лежит на столе.	In welchem Fall steht столе?	Präpositiv|Dativ|Akkusativ	на (wo?) → Präpositiv.
+### Stufe 2
+- T У меня нет книги.	Was ist книги hier?	Genitiv Einzahl|Nominativ Mehrzahl|Akkusativ Mehrzahl	нет + Genitiv.
+- T Это мои книги.	Was ist книги hier?	Nominativ Mehrzahl|Genitiv Einzahl|Dativ Einzahl	мои → Mehrzahl.
+- Я иду к {врачу|врач,врача,врачом}.	Ich gehe zum Arzt.	к + Dativ.
+- Это подарок для {сестры|сестра,сестре,сестру}.	Das ist ein Geschenk für die Schwester.	для + Genitiv.
+### Stufe 3
+- T Брату подарили велосипед.	Wer bekommt das Fahrrad?	der Bruder|niemand|das Fahrrad bekommt den Bruder	брату = Dativ: wem?
+- ! Я думаю о {работу>работе|работа,работы}.	Ich denke an die Arbeit.	о + Präpositiv.
+- = сестра → Instrumental	сестрой	-а → -ой.
+- = стол → Mehrzahl	столы	Konsonant → -ы.
+### Test
+- T Я пишу письмо подруге.	In welchem Fall steht подруге?	Dativ|Präpositiv|Genitiv	писать кому? → Dativ.
+- T Мы говорим о фильме.	In welchem Fall steht фильме?	Präpositiv|Dativ|Akkusativ	о + Präpositiv.
+- T Это машина папы.	Was bedeutet папы hier?	des Papas (Genitiv)|Papas (Mehrzahl)|dem Papa	wessen? → Genitiv.
+- ! Я живу с {брат>братом|брата,брату}.	Ich wohne mit meinem Bruder.	с + Instrumental.
+- = окно → Mehrzahl	окна	-о → -а.
+
+= B1
+## B1 – Substantiv: Belebtheit und Deklinationstyp @n-B1
+Kurz: Lebewesen oder Ding? Und zu welcher Deklination gehört das Wort?
+Ziel: belebte und unbelebte Substantive unterscheiden
+Ziel: die drei Deklinationstypen erkennen
+Ziel: die Folgen der Belebtheit im Akkusativ anwenden
+Warum: Belebtheit verändert den Akkusativ (вижу дом – вижу брата), der Deklinationstyp alle Endungen. Beides ist der Schlüssel zu fehlerfreien Formen.
+Belebt (одушевлённые) sind Menschen und Tiere – sie antworten auf кто?. Unbelebt sind Dinge, Pflanzen, Begriffe – что?. Auch Gruppen (народ, класс) sind unbelebt.
+Im Akkusativ gilt bei männlichen Wörtern und in der Mehrzahl: belebt = Genitiv-Form (вижу брата, вижу детей), unbelebt = Nominativ-Form (вижу дом, вижу дома).
+Drei Deklinationstypen: 1) weiblich und männlich auf -а/-я (мама, папа); 2) männlich auf Konsonant und sächlich auf -о/-е (дом, окно); 3) weiblich auf -ь (ночь, дверь).
+| Typ | Beispiele | Präpositiv Einzahl |
+| 1: -а / -я | мама, папа, неделя | о маме |
+| 2: Konsonant, -о, -е | дом, окно, море | о доме |
+| 3: weiblich -ь | ночь, дверь | о ночи |
+Bsp: Я вижу студентов.	Ich sehe die Studenten. (belebt → wie Genitiv)
+Bsp: Я вижу столы.	Ich sehe die Tische. (unbelebt → wie Nominativ)
+Bsp: Мы говорили о двери.	Wir sprachen über die Tür. (Typ 3 → -и)
+Fehler: Я жду мои друзья.	Я жду моих друзей.	belebt, Mehrzahl → Akkusativ = Genitiv.
+Fehler: Я вижу народа.	Я вижу народ.	народ ist eine Gruppe → unbelebt.
+### Stufe 1
+- T Собака, дерево, учитель, книга.	Welche zwei Wörter sind belebt?	собака und учитель|дерево und книга|собака und книга	Menschen und Tiere → belebt.
+- T Ночь.	Zu welchem Deklinationstyp gehört ночь?	Typ 3 (weiblich auf -ь)|Typ 1 (-а/-я)|Typ 2 (Konsonant, -о)	weiblich auf -ь → Typ 3.
+- Я встретил {друга|друг,другу,другом} в городе.	Ich habe einen Freund in der Stadt getroffen.	belebt → Akkusativ = Genitiv.
+- Я купил {стол|стола,столу,столом} в магазине.	Ich habe einen Tisch im Geschäft gekauft.	unbelebt → Akkusativ = Nominativ.
+### Stufe 2
+- Мы ждём {гостей|гости,гостям,гостями} к ужину.	Wir erwarten Gäste zum Abendessen.	belebt, Mehrzahl → wie Genitiv.
+- Я люблю {цветы|цветов,цветам,цветами} в саду.	Ich mag die Blumen im Garten.	unbelebt → wie Nominativ.
+- Мы говорили о {ночи|ноче,ночью,ночь}.	Wir sprachen über die Nacht.	Typ 3 → Präpositiv -и.
+- T Папа.	Zu welchem Deklinationstyp gehört папа?	Typ 1 (-а/-я)|Typ 2 (Konsonant, -о)|Typ 3 (-ь)	Endung -а → Typ 1, obwohl männlich.
+### Stufe 3
+- ! Я видел в зоопарке {слоны>слонов|слонам,слонами}.	Ich habe im Zoo Elefanten gesehen.	Tiere sind belebt → Akkusativ = Genitiv.
+- ! Учитель хвалит {класса>класс|классу,классом}.	Der Lehrer lobt die Klasse.	класс (Gruppe) ist unbelebt.
+- T Я вижу дома. – Я вижу брата.	Warum steht einmal дома und einmal брата?	дом ist unbelebt (Nominativform), брат belebt (Genitivform)|дома ist Präpositiv|beide sind Genitiv	Belebtheit bestimmt den Akkusativ.
+- D Мы пригласили всех соседей.	Wir haben alle Nachbarn eingeladen.|Wir luden alle Nachbarn ein.	соседей = Akkusativ belebt (Genitivform).
+### Test
+- T Народ.	Ist народ belebt oder unbelebt?	unbelebt (Gruppe)|belebt (Menschen)|beides	Gruppenwörter sind grammatisch unbelebt.
+- Я фотографирую {детей|дети,детям,детьми}.	Ich fotografiere die Kinder.	belebt, Mehrzahl → wie Genitiv.
+- Мы стоим у {двери|двере,дверь,дверью}.	Wir stehen an der Tür.	у + Genitiv, Typ 3 → -и.
+- ! Я кормлю {кошки>кошек|кошкам,кошками}.	Ich füttere die Katzen.	belebt, Mehrzahl → wie Genitiv.
+- T Окно.	Zu welchem Deklinationstyp gehört окно?	Typ 2|Typ 1|Typ 3	sächlich auf -о → Typ 2.
+
+= B2
+## B2 – Substantiv: Besondere Substantive @n-B2
+Kurz: Wörter ohne Endungen, nur Mehrzahl oder nur Einzahl – und Genus-Sonderfälle.
+Ziel: unveränderliche Substantive erkennen und begleiten
+Ziel: Wörter nur im Plural (ножницы) oder nur im Singular (молоко) richtig verwenden
+Ziel: Genus von Fremdwörtern und Abkürzungen bestimmen
+Warum: Diese Wörter sind häufig – und gerade hier fallen Fehler bei Fortgeschrittenen auf.
+Unveränderlich: Fremdwörter auf Vokal (кафе, метро, такси, пальто, меню). Sie sind meist sächlich, Menschen und Tiere nach Geschlecht (наш атташе, большой кенгуру), Orte nach dem Oberbegriff: солнечный Сочи (город → männlich).
+Nur Plural (pluralia tantum): ножницы, очки, брюки, деньги, часы, сутки, каникулы. Zählen mit Sammelzahlen: двое суток, одни часы.
+Nur Singular: молоко, сахар, мебель, одежда, молодёжь. „Viele Möbel“ = много мебели.
+| Gruppe | Beispiele | Besonderheit |
+| unveränderlich | кафе, метро, кофе | keine Endungen |
+| nur Plural | очки, деньги, сутки | двое суток, одни часы |
+| nur Singular | мебель, одежда | много мебели |
+Bsp: Где мои очки?	Wo ist meine Brille?
+Bsp: У нас новая мебель.	Wir haben neue Möbel.
+Bsp: Мы прожили там двое суток.	Wir haben zwei Tage und Nächte dort verbracht.
+Fehler: две очки	двое очков / две пары очков	Nur-Plural-Wörter zählt man mit Sammelzahlen oder пара.
+Fehler: новые мебели	новая мебель	мебель hat keine Mehrzahl.
+### Stufe 1
+- T Ножницы, сахар, брюки, молоко.	Welche zwei Wörter gibt es nur in der Mehrzahl?	ножницы und брюки|сахар und молоко|ножницы und сахар	pluralia tantum: ножницы, брюки.
+- T Мы пили кофе в новом кафе.	Wie verändern sich кофе und кафе im Satz?	gar nicht – sie sind unveränderlich|кафе wird zu кафу|кофе wird zu кофю	Fremdwörter auf Vokal sind unveränderlich.
+- У меня нет {денег|деньги,деньгам,деньгах}.	Ich habe kein Geld.	деньги → Genitiv денег.
+- Мы купили новую {мебель|мебели,мебелей,мебелью}.	Wir haben neue Möbel gekauft.	мебель: nur Singular.
+### Stufe 2
+- {Мои|Мой,Моя,Моё} часы опаздывают.	Meine Uhr geht nach.	часы: nur Mehrzahl → мои.
+- Мы отдыхали в {солнечном|солнечное,солнечной,солнечный} Сочи.	Wir haben im sonnigen Sotschi Urlaub gemacht.	Ortsname → Genus des Oberbegriffs (город, männlich).
+- В зоопарке живёт {большой|большое,большая,большие} кенгуру.	Im Zoo lebt ein großes Känguru.	Tier → männlich.
+- T Молодёжь.	Was bedeutet молодёжь grammatisch?	„die Jugend“ – Einzahl, weiblich|„junge Leute“ – Mehrzahl|männlich, Einzahl	молодёжь ist ein Sammelwort im Singular.
+### Stufe 3
+- ! В магазине много {одежд>одежды|одежде,одеждой}.	Im Geschäft gibt es viel Kleidung.	одежда: nur Singular → много одежды.
+- ! Каникулы {начинается>начинаются|начинался,начинаемся} в июле.	Die Ferien beginnen im Juli.	каникулы ist Mehrzahl → Verb im Plural.
+- = сутки + 2 (Sammelzahl)	двое суток	Nur-Plural → двое.
+- D Мне нужны новые очки.	Ich brauche eine neue Brille.	очки (Mehrzahl) = Brille (Einzahl).
+### Test
+- T Брюки.	Wie heißt „eine Hose“ richtig?	одни брюки / одна пара брюк|один брюк|одна брюка	Nur-Plural-Wort.
+- Это очень {вкусное|вкусный,вкусная,вкусные} меню.	Das ist eine sehr gute Speisekarte.	меню ist sächlich.
+- У меня нет {ножниц|ножницы,ножницам,ножницах}.	Ich habe keine Schere.	Genitiv Plural: ножниц.
+- ! Вся мебель {стоят>стоит|стоим,стоишь} в коридоре.	Alle Möbel stehen im Flur.	мебель ist Singular → стоит.
+- = мебель → viele …	много мебели	nur Singular → Genitiv Singular.
+
+= C1
+## C1 – Substantiv: Genus und Plural mit Bedeutungsunterschied @n-C1
+Kurz: Berufsbezeichnungen für Frauen und Plurale, die je nach Form etwas anderes bedeuten.
+Ziel: Genus bei Berufen wie врач, директор richtig behandeln
+Ziel: Doppelformen im Plural (листья – листы) unterscheiden
+Ziel: Wörter mit doppeltem Genus (сирота, коллега) richtig verwenden
+Warum: Hier entscheidet die Form über Bedeutung und Stil – typische C1-Feinheiten.
+Viele Berufe sind grammatisch männlich, auch für Frauen: врач, директор, профессор. Das Adjektiv bleibt männlich (хороший врач), das Verb in der Vergangenheit richtet sich in der Umgangssprache nach der Person: Врач пришла.
+Wörter auf -а für Menschen beider Geschlechter (doppeltes Genus): коллега, сирота, умница, соня. Das Adjektiv folgt der Person: мой коллега / моя коллега.
+Doppelte Plurale mit Bedeutungsunterschied: листья (Blätter am Baum) – листы (Blätter Papier); зубы (Zähne) – зубья (Zacken einer Säge); мужья (Ehemänner) – мужи (Männer, gehoben); образы (Bilder, Gestalten) – образа (Ikonen).
+| Einzahl | Plural 1 | Plural 2 |
+| лист | листья (am Baum) | листы (Papier) |
+| зуб | зубы (im Mund) | зубья (einer Säge) |
+| образ | образы (Gestalten) | образа (Ikonen) |
+Bsp: Наш новый врач – очень внимательная женщина.	Unsere neue Ärztin ist eine sehr aufmerksame Frau.
+Bsp: Осенью падают листья.	Im Herbst fallen die Blätter.
+Bsp: Дай мне два листа бумаги.	Gib mir zwei Blatt Papier.
+Fehler: новая врач	новый врач (врач пришла)	Das Adjektiv bleibt grammatisch männlich; das Verb kann der Person folgen.
+Fehler: листья бумаги	листы бумаги	Papier → листы.
+### Stufe 1
+- Осенью с деревьев падают {листья|листы,листов,листами}.	Im Herbst fallen die Blätter von den Bäumen.	am Baum → листья.
+- Принтер печатает {листы|листья,листьев,листьями} бумаги.	Der Drucker druckt Blätter Papier.	Papier → листы.
+- Анна – {мой|моя,моё,мои} коллега и подруга.	Anna ist meine Kollegin und Freundin.	doppeltes Genus: folgt der Person.
+- T Наш директор – Мария Ивановна.	Welches Genus hat директор hier grammatisch?	männlich, obwohl eine Frau gemeint ist|weiblich|sächlich	Berufe bleiben grammatisch männlich.
+### Stufe 2
+- {Опытный|Опытная,Опытное,Опытные} врач Петрова приняла меня сразу.	Die erfahrene Ärztin Petrowa hat mich sofort empfangen.	Adjektiv bleibt männlich.
+- У пилы острые {зубья|зубы,зубов,зубам}.	Die Säge hat scharfe Zähne.	Säge → зубья.
+- Он такой {умница|умник,умницы,умнице}!	Er ist so ein kluger Kopf!	умница für beide Geschlechter.
+- T «Врач пришёл» – «Врач пришла».	Was zeigt «Врач пришла»?	Die Ärztin ist eine Frau (umgangssprachlich üblich)|ein Fehler|mehrere Ärzte	Das Verb kann der Person folgen.
+### Stufe 3
+- ! У ребёнка уже выросли {зубья>зубы|зубов,зубам}.	Dem Kind sind schon Zähne gewachsen.	im Mund → зубы.
+- ! Мария – {хорошая>хороший|хорошее,хорошие} юрист.	Maria ist eine gute Juristin.	юрист bleibt grammatisch männlich.
+- T «Профессор Иванова читала лекцию» – «Профессорша Иванова читала лекцию».	Wie wirkt «профессорша»?	umgangssprachlich, teils abwertend|neutral und offiziell|falsch	Offiziell bleibt профессор.
+- D Наш новый директор – очень энергичная женщина.	Unsere neue Direktorin ist eine sehr energische Frau.|Unser neuer Direktor ist eine sehr energische Frau.	директор = grammatisch männlich, gemeint ist eine Frau.
+### Test
+- В тетради осталось три чистых {листа|листья,листьев,листьям}.	Im Heft sind noch drei leere Blätter.	Papier → лист, листа.
+- Иван – {круглый|круглая,круглое,круглые} сирота.	Iwan ist Vollwaise.	doppeltes Genus: folgt der Person.
+- T Образа в старой церкви.	Was sind образа?	Ikonen|Bilder im Kopf|Formen	образа = Ikonen, образы = Gestalten.
+- ! {Наша>Наш|Наше,Наши} бухгалтер Ольга в отпуске.	Unsere Buchhalterin Olga ist auf Urlaub.	Berufsbezeichnung → grammatisch männlich.
+- = лист (Baum) → Mehrzahl	листья	am Baum → листья.
+
+= A1
+## A1 – Verb: Person an der Endung erkennen @v-A1
+Kurz: Ein Verb sagt, was jemand tut. Seine Endung zeigt, wer es tut.
+Ziel: Verben im Satz erkennen
+Ziel: aus der Endung die Person bestimmen
+Warum: Im Russischen fällt das Pronomen manchmal weg (Иду! – Ich komme!). Dann zeigt nur die Endung, wer gemeint ist.
+Ein Verb (глагол) antwortet auf что делать? (was tun?). Die Grundform heißt Infinitiv und endet meist auf -ть: читать, говорить.
+Im Präsens zeigt die Endung die Person: я -ю/-у, ты -ешь/-ишь, он/она -ет/-ит, мы -ем/-им, вы -ете/-ите, они -ют/-ут/-ат/-ят.
+| Person | читать | говорить |
+| я | читаю | говорю |
+| ты | читаешь | говоришь |
+| он / она | читает | говорит |
+| мы | читаем | говорим |
+| вы | читаете | говорите |
+| они | читают | говорят |
+Bsp: Я читаю.	Ich lese.
+Bsp: Ты говоришь по-русски?	Sprichst du Russisch?
+Bsp: Иду!	Ich komme!
+Fehler: читать = ich lese	читать = lesen (Infinitiv)	Die Form auf -ть sagt nicht, wer etwas tut.
+Fehler: Они читает.	Они читают.	они → -ют.
+### Stufe 1
+- T Мама читает.	Welches Wort ist das Verb?	читает|мама|beide	Was tut sie? → читает.
+- T Читаешь?	Wer ist gemeint?	du|ich|wir	-ешь → ты.
+- T Говорим по-русски.	Wer spricht Russisch?	wir|sie (Mehrzahl)|ihr	-им → мы.
+- T Работаю дома.	Wer arbeitet?	ich|du|er	-ю → я.
+### Stufe 2
+- Вы {знаете|знаю,знает,знают} Анну?	Kennen Sie Anna?	вы → -ете.
+- Они {живут|живёт,живу,живём} в Москве.	Sie wohnen in Moskau.	они → -ут.
+- T Дом, жить, красивый, там.	Welches Wort ist ein Verb?	жить|дом|красивый|там	Infinitiv auf -ть.
+- T Я пишу. Ты пишешь. Он пишет.	Welcher Infinitiv gehört zu diesen Formen?	писать|пишать|писить	Infinitiv: писать.
+### Stufe 3
+- ! Мы {говорят>говорим|говорю,говоришь} по-немецки.	Wir sprechen Deutsch.	мы → -им.
+- ! Ты {знает>знаешь|знаю,знаем}, где метро?	Weißt du, wo die U-Bahn ist?	ты → -ешь.
+- = делать → я	делаю	я → -ю.
+- > Что ты делаешь?	Was machst du?	ты → -ешь.
+### Test
+- T Слушаете?	Wer ist gemeint?	ihr / Sie|wir|sie (Mehrzahl)	-ете → вы.
+- T Мы, мама, гулять, дом.	Welches Wort ist ein Verb?	гулять|мама|мы|дом	Infinitiv auf -ть.
+- Она {говорит|говорю,говорят,говорим} быстро.	Sie spricht schnell.	она → -ит.
+- ! Дети {играет>играют|играю,играешь} в парке.	Die Kinder spielen im Park.	они → -ют.
+- = говорить → они	говорят	они → -ят.
+
+= A2
+## A2 – Verb: Zeit und Aspekt bestimmen @v-A2
+Kurz: Gegenwart, Vergangenheit oder Zukunft? Und welche Form gehört zu welchem Verb?
+Ziel: Präsens, Vergangenheit und Zukunft an der Form erkennen
+Ziel: буду + Infinitiv und vollendete Zukunft unterscheiden
+Warum: Wer die Zeit erkennt, versteht, ob etwas passiert, passiert ist oder passieren wird.
+Präsens: Personalendungen (читаю). Vergangenheit: -л, -ла, -ло, -ли (читал). Zukunft: буду + Infinitiv (буду читать) oder ein vollendetes Verb mit Personalendung (прочитаю).
+Vorsicht: прочитаю sieht aus wie Präsens, ist aber Zukunft – vollendete Verben haben keine Gegenwart.
+| Form | Zeit |
+| читаю | Präsens |
+| читал | Vergangenheit |
+| буду читать | Zukunft (unvollendet) |
+| прочитаю | Zukunft (vollendet) |
+Bsp: Я читаю книгу.	Ich lese ein Buch.
+Bsp: Вчера я читала.	Gestern habe ich gelesen.
+Bsp: Завтра я прочитаю статью.	Morgen lese ich den Artikel (fertig).
+Fehler: прочитаю = Präsens	прочитаю = Zukunft	vollendetes Verb + Personalendung = Zukunft.
+Fehler: Я буду прочитать.	Я прочитаю. / Я буду читать.	буду nur mit unvollendetem Infinitiv.
+### Stufe 1
+- T Вчера мы гуляли.	Welche Zeit ist гуляли?	Vergangenheit|Präsens|Zukunft	-ли → Vergangenheit.
+- T Я буду работать.	Welche Zeit ist буду работать?	Zukunft|Präsens|Vergangenheit	буду + Infinitiv → Zukunft.
+- T Она пишет письмо.	Welche Zeit ist пишет?	Präsens|Vergangenheit|Zukunft	Personalendung, unvollendet → Präsens.
+- T Я позвоню завтра.	Welche Zeit ist позвоню?	Zukunft|Präsens|Vergangenheit	vollendet + Endung → Zukunft.
+### Stufe 2
+- Завтра я {буду|был,есть,будешь} дома.	Morgen bin ich zu Hause.	Zukunft von быть: буду.
+- Вчера она {купила|купит,покупает,купить} хлеб.	Gestern hat sie Brot gekauft.	Vergangenheit: -ла.
+- T Сделаю, сделал, делаю.	Welche Form ist Zukunft?	сделаю|сделал|делаю	vollendet + Endung → Zukunft.
+- T Читала, читаю, буду читать.	Welche Form ist Präsens?	читаю|читала|буду читать	Personalendung (unvollendet).
+### Stufe 3
+- ! Завтра я {буду позвонить>позвоню|звонила,звоню} тебе.	Morgen rufe ich dich an.	vollendet → ohne буду.
+- ! Вчера мы {смотрим>смотрели|посмотрим,будем смотреть} фильм.	Gestern haben wir einen Film geschaut.	Vergangenheit → -ли.
+- = читать → я (Zukunft mit буду)	буду читать	буду + Infinitiv.
+- D Завтра я напишу письмо.	Morgen schreibe ich den Brief.|Morgen werde ich den Brief schreiben.|Morgen schreibe ich einen Brief.	напишу = Zukunft (vollendet).
+### Test
+- T Мы ужинали.	Welche Zeit ist ужинали?	Vergangenheit|Präsens|Zukunft	-ли → Vergangenheit.
+- T Я приготовлю ужин.	Welche Zeit ist приготовлю?	Zukunft|Präsens|Vergangenheit	vollendet + Endung → Zukunft.
+- Летом мы {будем|были,есть,будут} в Италии.	Im Sommer werden wir in Italien sein.	мы → будем.
+- ! Я буду {купить>покупать|купил,куплю} подарки весь вечер.	Ich werde den ganzen Abend Geschenke kaufen.	буду + unvollendeter Infinitiv.
+- = писать → она (Vergangenheit)	писала	-ла.
+
+= B1
+## B1 – Verb: Aspektpaare erkennen @v-B1
+Kurz: Welche Verben gehören zusammen, und welches ist vollendet?
+Ziel: vollendete und unvollendete Verben an Vorsilbe und Nachsilbe erkennen
+Ziel: Aspektpaare mit verschiedenen Stämmen kennen (говорить – сказать)
+Warum: Im Wörterbuch stehen meist beide Verben. Wer das Paar erkennt, kann jedes neue Verb richtig einsetzen.
+Drei Muster: 1) Vorsilbe macht vollendet: делать → сделать, писать → написать. 2) Nachsilbe -ыва-/-ива-/-а- macht unvollendet: показать → показывать, решить → решать. 3) ganz andere Stämme: говорить – сказать, брать – взять, класть – положить.
+Faustregel: Die Vorsilbe macht vollendet, die längere Nachsilbe unvollendet.
+| unvollendet | vollendet | Muster |
+| делать | сделать | Vorsilbe |
+| решать | решить | Nachsilbe |
+| показывать | показать | -ыва- |
+| говорить | сказать | anderer Stamm |
+Bsp: Я долго решала задачу и наконец решила.	Ich habe lange an der Aufgabe gerechnet und sie endlich gelöst.
+Bsp: Он часто говорит, но редко что-то скажет.	Er redet oft, sagt aber selten etwas.
+Bsp: Покажи мне фото. – Я всем показываю.	Zeig mir das Foto. – Ich zeige es allen.
+Fehler: Пара: говорить – поговорить (= sagen)	говорить – сказать	„sagen“ einmal → сказать; поговорить = sich unterhalten.
+Fehler: показывать = vollendet (länger)	показывать = unvollendet	-ыва- macht unvollendet.
+### Stufe 1
+- T Писать – написать.	Welches Verb ist vollendet?	написать|писать|beide	Vorsilbe → vollendet.
+- T Решить – решать.	Welches Verb ist unvollendet?	решать|решить|beide	-а- → unvollendet.
+- T Брать.	Welches ist das vollendete Gegenstück?	взять|набрать|брал	anderer Stamm: брать – взять.
+- T Говорить.	Welches ist das vollendete Gegenstück für „sagen“?	сказать|поговорить|заговорить	говорить – сказать.
+### Stufe 2
+- Вчера я {прочитала|читаю,прочитаю,читать} всю книгу.	Gestern habe ich das ganze Buch (fertig) gelesen.	Ergebnis → vollendet.
+- Он каждый день {показывает|показал,покажет,показать} туристам город.	Er zeigt den Touristen jeden Tag die Stadt.	Wiederholung → unvollendet.
+- T Класть – ?	Welches ist das vollendete Gegenstück?	положить|покласть|скласть	класть – положить.
+- T Открывать, открыть.	Welches drückt ein einmaliges Ergebnis aus?	открыть|открывать|beide gleich	vollendet = Ergebnis.
+### Stufe 3
+- ! Наконец я {решала>решила|решаю,решать} эту задачу.	Endlich habe ich diese Aufgabe gelöst.	наконец → Ergebnis, vollendet.
+- ! Он мне ничего не {говорил>сказал|скажет,говорит} вчера о встрече.	Er hat mir gestern nichts über das Treffen gesagt.	ein Mal, Ergebnis → сказать.
+- = покупать → vollendet	купить	покупать – купить.
+- D Я обычно встаю в семь, но сегодня встала в девять.	Normalerweise stehe ich um sieben auf, aber heute bin ich um neun aufgestanden.|Normalerweise stehe ich um 7 auf, aber heute bin ich um 9 aufgestanden.	обычно → unvollendet, сегодня (einmal) → vollendet.
+### Test
+- T Помогать – помочь.	Welches Verb ist unvollendet?	помогать|помочь|beide	-а- → unvollendet.
+- T Звонить.	Welches ist das vollendete Gegenstück?	позвонить|звонил|перезвонить	Vorsilbe по-.
+- Я каждый вечер {звоню|позвоню,позвонил,позвонить} маме.	Ich rufe jeden Abend Mama an.	Wiederholung → unvollendet.
+- ! Подожди, я сейчас {говорю>скажу|сказал,говорил} тебе адрес.	Warte, ich sage dir gleich die Adresse.	gleich, einmal → vollendet (Zukunft).
+- = вставать → vollendet	встать	вставать – встать.
+
+= B2
+## B2 – Verb: reflexiv, unpersönlich, Imperativ erkennen @v-B2
+Kurz: Verbformen bestimmen: -ся, Imperativ und unpersönliche Formen.
+Ziel: die Bedeutungen von -ся unterscheiden (sich, gegenseitig, passiv, ohne Objekt)
+Ziel: Imperativformen und unpersönliche Formen erkennen
+Warum: Eine Form wie строится kann „baut sich“ oder „wird gebaut“ heißen – wer die Funktion bestimmt, übersetzt richtig.
+-ся hat mehrere Funktionen: reflexiv (мыться – sich waschen), gegenseitig (встречаться – sich treffen), passiv (дом строится – wird gebaut), ohne Objekt / innerer Zustand (бояться, смеяться), unpersönlich (мне не спится).
+Imperativ: Endung -й / -и / -ь, Mehrzahl / höflich + -те: читай(те), говори(те), будь(те). Vom vollendeten Verb: скажи(те).
+Unpersönliche Verben haben kein Subjekt und stehen im Neutrum / 3. Person: темнеет (es wird dunkel), стоит (es lohnt sich), хочется (man möchte).
+| Form | Funktion |
+| Он моется. | reflexiv |
+| Мы встречаемся. | gegenseitig |
+| Дом строится. | passiv |
+| Мне не спится. | unpersönlich |
+Bsp: Друзья встретились в кафе.	Die Freunde trafen sich im Café.
+Bsp: Мост строится уже два года.	Die Brücke wird schon zwei Jahre gebaut.
+Bsp: Зимой рано темнеет.	Im Winter wird es früh dunkel.
+Fehler: Дом строится = Das Haus baut sich.	Дом строится = Das Haus wird gebaut.	-ся bei Dingen → oft passiv.
+Fehler: Читай книгу! (zu mehreren Personen)	Читайте книгу!	Mehrzahl / höflich → -те.
+### Stufe 1
+- T Мы часто видимся.	Welche Funktion hat -ся hier?	gegenseitig (einander)|passiv|reflexiv (sich selbst)	видеться = einander sehen.
+- T Билеты продаются в кассе.	Welche Funktion hat -ся hier?	passiv (werden verkauft)|reflexiv|gegenseitig	Dinge + -ся → passiv.
+- T Скажите, пожалуйста!	Welche Form ist скажите?	Imperativ, höflich / Mehrzahl|Präsens вы|Vergangenheit	-ите als Aufforderung.
+- T Светает.	Was ist das für ein Satz?	unpersönlich (es wird hell)|Imperativ|reflexiv	kein Subjekt → unpersönlich.
+### Stufe 2
+- Ребёнок {умывается|умывает,умываются,умыться} перед сном.	Das Kind wäscht sich vor dem Schlafen.	reflexiv → -ся.
+- Этот фильм {стоит|стоят,стоишь,стою} посмотреть.	Diesen Film sollte man sich anschauen.	стоит = es lohnt sich (unpersönlich).
+- {Будьте|Будь,Будете,Быть} добры, закройте дверь.	Seien Sie so gut und schließen Sie die Tür.	höflicher Imperativ von быть.
+- T Он смеётся.	Welche Funktion hat -ся hier?	Verb ohne Objekt, nur mit -ся üblich|passiv|gegenseitig	смеяться gibt es nur mit -ся.
+### Stufe 3
+- ! Магазин {закрывает>закрывается|закрываю,закрывают} в восемь.	Das Geschäft sperrt um acht zu.	ohne Objekt → -ся.
+- ! Мне сегодня не {спит>спится|сплю,спать}.	Ich kann heute nicht schlafen.	unpersönlich → спится.
+- T «Он одевает сына» – «Он одевается».	Was ist der Unterschied?	Er zieht den Sohn an – er zieht sich an|kein Unterschied|der zweite ist passiv	Objekt → ohne -ся, sich selbst → -ся.
+- D Эта книга легко читается.	Dieses Buch liest sich leicht.|Dieses Buch ist leicht zu lesen.|Das Buch liest sich leicht.	-ся mit Adverb = „lässt sich …“.
+### Test
+- T Они поцеловались.	Welche Funktion hat -ся hier?	gegenseitig|passiv|unpersönlich	einander küssen.
+- T Мне хочется спать.	Was ist das für ein Satz?	unpersönlich (mir ist nach Schlafen)|Imperativ|passiv	хочется + Dativ.
+- {Садитесь|Сядете,Сидите,Сесть}, пожалуйста.	Setzen Sie sich bitte.	höflicher Imperativ.
+- ! Проблема уже давно {обсуждает>обсуждается|обсуждаю,обсуждают}.	Das Problem wird schon lange besprochen.	passiv → -ся.
+- = читать → ihr / Sie (Imperativ)	читайте	читай + -те.
+
+= C1
+## C1 – Verb: finite Form, Partizip oder Adverbialpartizip? @v-C1
+Kurz: In komplexen Sätzen genau bestimmen, welche Verbform vorliegt und was sie leistet.
+Ziel: finite Verbformen, Partizipien, Adverbialpartizipien und Infinitive unterscheiden
+Ziel: Bezugswort und Zeitbezug einer Verbform bestimmen
+Warum: In Fachtexten und Literatur stecken in einem Satz oft vier Verbformen. Wer sie auseinanderhält, versteht die Satzstruktur.
+Finite Form (сказуемое): Person oder Geschlecht, bildet den Kern des Satzes: читает, читал.
+Partizip (причастие): Verbform mit Adjektivendungen, beschreibt ein Nomen: читающий, прочитанный.
+Adverbialpartizip (деепричастие): unveränderlich, Nebenhandlung desselben Subjekts: читая, прочитав.
+Infinitiv: -ть / -ти / -чь, nach Modalwörtern und Verben: хочу читать.
+| Form | Merkmal | Beispiel |
+| finit | Personalendung / -л | читает, читал |
+| Partizip | Adjektivendung | читающий |
+| Adverbialpartizip | unveränderlich, -я / -в | читая, прочитав |
+| Infinitiv | -ть | читать |
+Bsp: Студенты, сдавшие экзамен, могут уехать домой.	Die Studenten, die die Prüfung bestanden haben, dürfen nach Hause fahren.
+Bsp: Прочитав письмо, она улыбнулась.	Nachdem sie den Brief gelesen hatte, lächelte sie.
+Bsp: Я хочу понять это правило.	Ich will diese Regel verstehen.
+Fehler: читая = Partizip	читая = Adverbialpartizip	unveränderlich, ohne Adjektivendung.
+Fehler: прочитанный = finites Verb	прочитанный = Partizip (passiv)	Adjektivendung -ый.
+### Stufe 1
+- T Девушка, читающая книгу, – моя сестра.	Was ist читающая?	Partizip|Adverbialpartizip|finites Verb	Adjektivendung -ая.
+- T Читая книгу, она пила чай.	Was ist читая?	Adverbialpartizip|Partizip|Infinitiv	unveränderlich, -я.
+- T Она читала книгу.	Was ist читала?	finites Verb (Vergangenheit)|Partizip|Adverbialpartizip	-ла → finite Form.
+- T Она любит читать.	Was ist читать?	Infinitiv|finites Verb|Partizip	-ть nach любит.
+### Stufe 2
+- T Закончив работу, мы пошли домой.	Wer hat die Arbeit beendet?	wir|niemand Bestimmtes|die Arbeit	Adverbialpartizip → Subjekt des Hauptsatzes.
+- T Письмо, отправленное вчера, пришло сегодня.	Worauf bezieht sich отправленное?	auf письмо|auf вчера|auf пришло	Partizip → Bezugswort im gleichen Genus.
+- T Я видел мальчика, игравшего в футбол.	Wann spielte der Junge Fußball?	gleichzeitig mit dem Sehen (Vergangenheit)|jetzt|in der Zukunft	-вш- → Vergangenheit.
+- T Сидящий у окна мужчина читает газету.	Wie viele finite Verben hat der Satz?	eins (читает)|zwei|keins	сидящий ist ein Partizip.
+### Stufe 3
+- T Вернувшись домой, он увидел, что дверь открыта.	Welche Formen kommen vor?	Adverbialpartizip, finites Verb, Kurzpartizip|zwei Partizipien und ein Infinitiv|nur finite Verben	вернувшись – увидел – открыта.
+- ! {Читающая>Читая|Читала,Читать} газету, бабушка уснула.	Beim Zeitunglesen schlief die Oma ein.	Nebenhandlung → Adverbialpartizip.
+- = Студент, который сдал экзамен → Partizip	студент, сдавший экзамен|Студент, сдавший экзамен	finite Form → Partizip der Vergangenheit.
+- D Решив задачу, ученик поднял руку.	Nachdem der Schüler die Aufgabe gelöst hatte, hob er die Hand.|Nachdem er die Aufgabe gelöst hatte, hob der Schüler die Hand.|Als der Schüler die Aufgabe gelöst hatte, hob er die Hand.	решив = nachdem … gelöst.
+### Test
+- T Улыбаясь, она открыла дверь.	Was ist улыбаясь?	Adverbialpartizip|Partizip|finites Verb	unveränderlich, -ясь.
+- T Купленные вчера продукты лежат в холодильнике.	Was ist купленные?	Partizip (passiv)|finites Verb|Adverbialpartizip	Adjektivendung -ые.
+- T Он перестал курить.	Was ist курить?	Infinitiv|finites Verb|Partizip	-ть nach перестал.
+- ! Девушка, {улыбаясь>улыбающаяся|улыбнулась,улыбаться} мне, – моя соседка.	Das Mädchen, das mir zulächelt, ist meine Nachbarin.	beschreibt das Nomen → Partizip.
+- T Прочитанная мной книга лежит на столе.	Wie viele finite Verben hat der Satz?	eins (лежит)|zwei|keins	прочитанная ist ein Partizip.
+
+= A1
+## A1 – Adjektiv: erkennen und anpassen @a-A1
+Kurz: Adjektive beschreiben ein Nomen – und passen ihre Endung daran an.
+Ziel: Adjektive im Satz erkennen
+Ziel: die Endung nach dem Genus des Nomens wählen
+Warum: Mit Adjektiven beschreibst du alles: großes Haus, kaltes Wasser, neue Freundin.
+Ein Adjektiv (прилагательное) antwortet auf какой? какая? какое? какие? (was für ein?).
+Es übernimmt Genus und Zahl vom Nomen: новый дом, новая книга, новое окно, новые книги.
+| Genus | Endung | Beispiel |
+| männlich | -ый / -ий / -ой | новый, синий, большой |
+| weiblich | -ая / -яя | новая, синяя |
+| sächlich | -ое / -ее | новое, синее |
+| Mehrzahl | -ые / -ие | новые, синие |
+Bsp: Это новый дом.	Das ist ein neues Haus.
+Bsp: Это красивая машина.	Das ist ein schönes Auto.
+Bsp: Вода холодная.	Das Wasser ist kalt.
+Fehler: новый книга	новая книга	книга ist weiblich → -ая.
+Fehler: Красивый = Verb	Красивый = Adjektiv	Es beschreibt etwas: какой?
+### Stufe 1
+- T Это большой дом.	Welches Wort ist das Adjektiv?	большой|дом|это	какой дом? → большой.
+- T Маленькая кошка спит.	Welches Wort ist das Adjektiv?	маленькая|кошка|спит	какая кошка? → маленькая.
+- Это {новая|новый,новое,новые} сумка.	Das ist eine neue Tasche.	weiblich → -ая.
+- Это {старое|старый,старая,старые} окно.	Das ist ein altes Fenster.	sächlich → -ое.
+### Stufe 2
+- Это {хорошие|хороший,хорошая,хорошее} друзья.	Das sind gute Freunde.	Mehrzahl → -ие.
+- T Хорошо, хороший, хорошая.	Welche Form ist kein Adjektiv?	хорошо|хороший|хорошая	хорошо ist ein Adverb.
+- T Белый, белая, белое.	Welche Form passt zu молоко?	белое|белый|белая	молоко ist sächlich.
+- Это {синий|синяя,синее,синие} стол.	Das ist ein blauer Tisch.	männlich → -ий.
+### Stufe 3
+- ! Это {красивый>красивая|красивое,красивые} девушка.	Das ist ein hübsches Mädchen.	weiblich → -ая.
+- ! У меня {новая>новый|новое,новые} телефон.	Ich habe ein neues Handy.	männlich → -ый.
+- = большой + машина	большая машина	weiblich → -ая.
+- > Это интересная книга.	Das ist ein interessantes Buch.	weiblich → -ая.
+### Test
+- T Мой брат высокий.	Welches Wort ist das Adjektiv?	высокий|брат|мой	какой брат? → высокий.
+- Это {вкусное|вкусный,вкусная,вкусные} яблоко.	Das ist ein guter Apfel.	sächlich → -ое.
+- Это {маленькие|маленький,маленькая,маленькое} дети.	Das sind kleine Kinder.	Mehrzahl → -ие.
+- ! Это {старая>старый|старое,старые} город.	Das ist eine alte Stadt.	город ist männlich → -ый.
+- = новый + окно	новое окно	sächlich → -ое.
+
+= A2
+## A2 – Adjektiv: Fall und Zahl bestimmen @a-A2
+Kurz: Adjektive gehen mit dem Nomen durch alle Fälle. An der Endung erkennst du, welcher Fall vorliegt.
+Ziel: die Adjektivendung einem Fall zuordnen
+Ziel: Adjektive im Akkusativ, Präpositiv und Instrumental bilden
+Warum: Im Satz steht das Adjektiv fast nie im Nominativ – du brauchst alle Formen.
+Das Adjektiv steht immer im gleichen Fall, Genus und Zahl wie sein Nomen.
+Typische Endungen: -ого / -его (Genitiv, Akk. lebendig), -ому (Dativ), -ым (Instrumental m./s.), -ом (Präpositiv m./s.), -ую (Akkusativ weiblich), -ой (fast alle weiblichen Fälle außer Nom./Akk.).
+| Fall | männlich | weiblich |
+| Nominativ | новый | новая |
+| Genitiv | нового | новой |
+| Dativ | новому | новой |
+| Akkusativ | новый / нового | новую |
+| Instrumental | новым | новой |
+| Präpositiv | новом | новой |
+Bsp: Я живу в новом доме.	Ich wohne in einem neuen Haus.
+Bsp: Я читаю интересную книгу.	Ich lese ein interessantes Buch.
+Bsp: Я гуляю с маленьким братом.	Ich gehe mit meinem kleinen Bruder spazieren.
+Fehler: в новый доме	в новом доме	Präpositiv → -ом.
+Fehler: Я читаю интересная книгу.	Я читаю интересную книгу.	Akkusativ weiblich → -ую.
+### Stufe 1
+- T Я живу в большом городе.	In welchem Fall steht большом?	Präpositiv|Dativ|Instrumental	в (wo?) + -ом → Präpositiv.
+- T Я вижу красивую девушку.	In welchem Fall steht красивую?	Akkusativ|Genitiv|Dativ	-ую → Akkusativ weiblich.
+- T Я пишу старому другу.	In welchem Fall steht старому?	Dativ|Genitiv|Präpositiv	-ому → Dativ.
+- T Он гуляет с большой собакой.	In welchem Fall steht большой?	Instrumental|Nominativ|Genitiv	с + Instrumental, weiblich -ой.
+### Stufe 2
+- Мы говорили о {новом|новый,новым,нового} фильме.	Wir sprachen über den neuen Film.	Präpositiv → -ом.
+- У меня нет {свободного|свободный,свободным,свободном} времени.	Ich habe keine freie Zeit.	Genitiv → -ого.
+- Я иду с {младшей|младшая,младшую,младшего} сестрой.	Ich gehe mit der jüngeren Schwester.	Instrumental weiblich → -ей.
+- T Новой.	Welcher Fall kann новой NICHT sein?	Nominativ|Genitiv|Instrumental	weiblich -ой = Gen., Dat., Instr., Präp.
+### Stufe 3
+- ! Я пью {холодная>холодную|холодной,холодного} воду.	Ich trinke kaltes Wasser.	Akkusativ weiblich → -ую.
+- ! Мы живём в {маленький>маленьком|маленького,маленьким} городе.	Wir wohnen in einer kleinen Stadt.	Präpositiv → -ом.
+- = новый → с … другом	с новым другом	Instrumental → -ым.
+- D Я подарила цветы старой подруге.	Ich habe einer alten Freundin Blumen geschenkt.|Ich habe meiner alten Freundin Blumen geschenkt.	старой подруге = Dativ.
+### Test
+- T Я жду нового учителя.	In welchem Fall steht нового?	Akkusativ (lebendig)|Nominativ|Präpositiv	Akkusativ lebendig = Genitivform.
+- Это подарок для {младшего|младший,младшему,младшим} брата.	Das ist ein Geschenk für den jüngeren Bruder.	для + Genitiv → -его.
+- Я думаю о {летнем|летний,летнего,летним} отпуске.	Ich denke an den Sommerurlaub.	Präpositiv, weich → -ем.
+- ! Мы помогаем {старый>старому|старого,старым} соседу.	Wir helfen dem alten Nachbarn.	Dativ → -ому.
+- = интересный → Akkusativ + книга	интересную книгу	Akkusativ weiblich → -ую.
+
+= B1
+## B1 – Adjektiv: Langform oder Kurzform? @a-B1
+Kurz: красивый oder красив? Die Kurzform steht nur als Aussage und verändert manchmal die Bedeutung.
+Ziel: Lang- und Kurzformen bilden und erkennen
+Ziel: Bedeutungsunterschiede zwischen Lang- und Kurzform kennen
+Warum: Kurzformen klingen sachlicher oder bezeichnen einen Zustand – und einige Adjektive gibt es nur kurz (рад, должен).
+Die Langform steht vor dem Nomen oder als Aussage: красивый город, город красивый. Die Kurzform steht nur als Aussage: Город красив.
+Bildung: Langform ohne Endung: красив, красива, красиво, красивы. Bei schwer sprechbaren Gruppen kommt ein Vokal dazu: интересный → интересен.
+Bedeutung: Kurzform = vorübergehender Zustand oder Beziehung: Он болен (jetzt krank) – Он больной человек (kränklich). Платье мне мало (zu klein für mich) – маленькое платье.
+| Langform | Kurzform m / f / n / Pl |
+| красивый | красив, красива, красиво, красивы |
+| интересный | интересен, интересна, интересно, интересны |
+| большой | велик, велика, велико, велики (zu groß) |
+Bsp: Ты прав.	Du hast recht.
+Bsp: Эта задача трудна.	Diese Aufgabe ist schwierig.
+Bsp: Ботинки мне велики.	Die Schuhe sind mir zu groß.
+Fehler: Он правый.	Он прав.	„recht haben“ → nur Kurzform.
+Fehler: красив город	красивый город	vor dem Nomen nur die Langform.
+### Stufe 1
+- T Она очень красива.	Welche Form ist красива?	Kurzform, weiblich|Langform, weiblich|Adverb	ohne -ая → Kurzform.
+- T Красивая, красива, красиво.	Welche Form kann vor einem Nomen stehen?	красивая|красива|красиво	vor dem Nomen → Langform.
+- Мы {готовы|готовые,готов,готово} начинать.	Wir sind bereit anzufangen.	Mehrzahl, Kurzform → -ы.
+- Она {больна|больная,болен,больно} и не придёт.	Sie ist krank und kommt nicht.	Zustand → Kurzform.
+### Stufe 2
+- Эта куртка мне {мала|маленькая,малый,мало}.	Diese Jacke ist mir zu klein.	zu klein für jemanden → мала.
+- Ты абсолютно {прав|правый,права,правильный}.	Du hast vollkommen recht.	„recht haben“ → прав.
+- T Он больной человек. – Он болен.	Was ist der Unterschied?	kränklich (dauernd) – jetzt krank|kein Unterschied|der zweite ist falsch	Kurzform = momentaner Zustand.
+- = интересный → Kurzform, männlich	интересен	-н → -ен.
+### Stufe 3
+- ! Я {готовый>готов|готово,готовы} помочь.	Ich bin bereit zu helfen.	Aussage, Zustand → Kurzform.
+- ! Это {свободно>свободное|свободен,свободна} место?	Ist das ein freier Platz?	vor dem Nomen → Langform.
+- T «Этот вопрос интересный» – «Этот вопрос интересен».	Wie wirkt die zweite Fassung?	sachlicher, eher schriftlich|umgangssprachlich|falsch	Kurzform als Aussage = sachlicher.
+- D Брюки мне длинны.	Die Hose ist mir zu lang.|Die Hose ist zu lang für mich.	Kurzform = „zu … für jemanden“.
+### Test
+- T Он рад.	Gibt es zu рад eine Langform im gleichen Sinn?	nein, рад gibt es nur kurz|ja: радый|ja: радостный	рад nur als Kurzform.
+- Задача {трудна|трудная,трудный,трудно}, но интересна.	Die Aufgabe ist schwierig, aber interessant.	Aussage → Kurzform weiblich.
+- Мы вам очень {благодарны|благодарные,благодарен,благодарна}.	Wir sind Ihnen sehr dankbar.	Mehrzahl → -ы.
+- ! Это {трудна>трудная|трудно,труден} задача.	Das ist eine schwierige Aufgabe.	vor dem Nomen → Langform.
+- = прав → sie	права	weiblich → -а.
+
+= B2
+## B2 – Adjektiv: Steigerung und besondere Adjektive @a-B2
+Kurz: Komparativ, Superlativ, Adjektive als Nomen und Besitzadjektive.
+Ziel: einfache und zusammengesetzte Steigerungsformen erkennen
+Ziel: substantivierte Adjektive (столовая, учёный) richtig deklinieren
+Ziel: Besitzadjektive (мамин, папин) erkennen
+Warum: Diese Formen kommen in Alltag und Texten oft vor – und sehen anders aus als normale Adjektive.
+Steigerung: einfacher Komparativ -ее (быстрее), unregelmäßig (лучше, хуже, больше); zusammengesetzt: более интересный. Superlativ: самый интересный; gehoben: интереснейший, наилучший.
+Substantivierte Adjektive sind Nomen geworden, werden aber wie Adjektive dekliniert: столовая (Kantine), учёный (Wissenschaftler), мороженое (Eis), взрослый (Erwachsener), ванная (Bad).
+Besitzadjektive aus Namen und Verwandten, umgangssprachlich: мамин (Mamas), папин, Машин. Sie haben eigene Endungen: мамина сумка, в мамином доме.
+| Art | Beispiel | Deklination |
+| Komparativ | быстрее, лучше | unveränderlich |
+| Superlativ | самый новый, новейший | wie Adjektiv |
+| substantiviert | столовая, учёный | wie Adjektiv |
+| Besitzadjektiv | мамин, папина | gemischt |
+Bsp: Мы обедаем в столовой.	Wir essen in der Kantine zu Mittag.
+Bsp: Это мамина сумка.	Das ist Mamas Tasche.
+Bsp: Это новейшая модель.	Das ist das allerneueste Modell.
+Fehler: в столовая	в столовой	substantiviertes Adjektiv → Adjektivendungen.
+Fehler: более лучше	лучше	nie более + einfacher Komparativ.
+### Stufe 1
+- T Учёный.	Welche Wortart ist учёный in «Учёный сделал открытие»?	ein zum Nomen gewordenes Adjektiv|ein Verb|ein Adverb	substantiviertes Adjektiv.
+- T Мамин.	Was bedeutet мамин?	Mamas (gehört Mama)|kleine Mama|mütterlich	Besitzadjektiv.
+- Дети любят {мороженое|мороженый,мороженая,мороженого}.	Kinder mögen Eis.	мороженое: sächlich, wie Adjektiv.
+- Это {папина|папин,папино,папины} машина.	Das ist Papas Auto.	weiblich → папина.
+### Stufe 2
+- Мы встретились в {столовой|столовая,столовую,столовым}.	Wir haben uns in der Kantine getroffen.	в + Präpositiv → -ой.
+- Это {новейший|новейшая,новее,наиновый} телефон.	Das ist das allerneueste Handy.	-ейший = Superlativ.
+- T Быстрее, более быстрый, самый быстрый.	Welche Form ist der Superlativ?	самый быстрый|быстрее|более быстрый	самый + Adjektiv.
+- Я работаю с {учёными|учёные,учёных,учёным} из Вены.	Ich arbeite mit Wissenschaftlern aus Wien.	Instrumental Plural → -ыми.
+### Stufe 3
+- ! Вход только для {взрослый>взрослых|взрослым,взрослые}.	Eintritt nur für Erwachsene.	для + Genitiv Plural → -ых.
+- ! Этот фильм {более лучше>лучше|более хороший,лучший} того.	Dieser Film ist besser als jener.	nie более + лучше.
+- = мама + книга (Besitzadjektiv)	мамина книга	weiblich → -а.
+- D Это интереснейшая книга.	Das ist ein äußerst interessantes Buch.|Das ist ein höchst interessantes Buch.|Das ist ein sehr interessantes Buch.	-ейший = sehr, äußerst.
+### Test
+- T Ванная.	Was ist ванная?	ein Nomen (Badezimmer), dekliniert wie ein Adjektiv|ein Adjektiv zu „Wanne“|ein Verb	substantiviertes Adjektiv.
+- Я жду тебя у {столовой|столовая,столовую,столовым}.	Ich warte vor der Kantine auf dich.	у + Genitiv → -ой.
+- Мы говорили о {Машином|Машин,Машина,Машиной} брате.	Wir sprachen über Maschas Bruder.	Präpositiv → -ом.
+- ! Это {самая лучше>самая лучшая|самый лучший,лучше} подруга.	Das ist die allerbeste Freundin.	самый + Adjektiv (nicht + Komparativ).
+- = хороший → Komparativ	лучше	unregelmäßig.
+
+= C1
+## C1 – Adjektiv: Grenzfälle zu Partizip und Adverb @a-C1
+Kurz: любимый – Adjektiv oder Partizip? интересно – Adverb oder Kurzform? Grenzfälle sicher bestimmen.
+Ziel: zu Adjektiven gewordene Partizipien erkennen
+Ziel: die Form auf -о als Adverb, Kurzform oder Prädikativ bestimmen
+Ziel: Bedeutungsunterschiede erklären
+Warum: Viele Formen sehen gleich aus und erfüllen verschiedene Funktionen. Wer die Funktion bestimmt, versteht und übersetzt genau.
+Partizip oder Adjektiv: Ein Partizip hat verbale Merkmale (Aspekt, Ergänzungen): книга, прочитанная мной. Wird es zum Adjektiv, verliert es sie und bekommt übertragene Bedeutung: любимый (Lieblings-), блестящий (glänzend, hervorragend), учёный (gelehrt).
+Form auf -о: beim Verb → Adverb (Он говорит интересно); beim sächlichen Subjekt → Kurzform (Письмо интересно); ohne Subjekt → unpersönliches Prädikativ (Мне интересно).
+| Satz | интересно ist … |
+| Он рассказывает интересно. | Adverb (wie?) |
+| Это письмо интересно. | Kurzform Adjektiv |
+| Мне интересно. | Prädikativ (Zustand) |
+Bsp: У неё блестящие способности.	Sie hat hervorragende Fähigkeiten.
+Bsp: Мне холодно.	Mir ist kalt.
+Bsp: Молоко холодно.	Die Milch ist kalt.
+Fehler: блестящие способности = glänzende (leuchtende) Fähigkeiten	блестящие способности = hervorragende Fähigkeiten	Adjektiv mit übertragener Bedeutung.
+Fehler: Мне холодный.	Мне холодно.	Zustand ohne Subjekt → Form auf -о.
+### Stufe 1
+- T Он поёт красиво.	Was ist красиво?	Adverb|Kurzform Adjektiv|Prädikativ	beschreibt das Verb.
+- T Озеро красиво.	Was ist красиво?	Kurzform Adjektiv|Adverb|Prädikativ	bezieht sich auf озеро (sächlich).
+- T Здесь красиво.	Was ist красиво?	Prädikativ (unpersönlich)|Adverb|Kurzform von красивый als Nomen	kein Subjekt.
+- T Это мой любимый город.	Ist любимый hier Partizip oder Adjektiv?	Adjektiv (Lieblings-)|Partizip (der geliebt wird)|Verb	feste Bedeutung „Lieblings-“.
+### Stufe 2
+- T Блестящая поверхность. – Блестящий доклад.	Was ist der Unterschied?	glänzend (wörtlich) – hervorragend (übertragen)|kein Unterschied|der zweite ist falsch	Partizip → Adjektiv mit neuer Bedeutung.
+- T Он учёный.	Was ist учёный hier?	Nomen (Wissenschaftler)|Partizip|Adverb	substantiviert.
+- Мне {скучно|скучный,скучен,скучна} без тебя.	Mir ist langweilig ohne dich.	Zustand ohne Subjekt → -о.
+- Фильм был {скучен|скучно,скучный,скучна}, и мы ушли.	Der Film war langweilig, und wir gingen.	Kurzform zum männlichen Subjekt.
+### Stufe 3
+- ! Мне очень {интересный>интересно|интересен,интересна}.	Ich finde das sehr interessant.	Zustand → -о.
+- ! Это была {блестяща>блестящая|блестящий,блестяще} идея.	Das war eine brillante Idee.	vor dem Nomen → Langform.
+- T «Ребёнок, любимый всеми» – «Мой любимый ребёнок».	Wo ist любимый ein Partizip?	im ersten (mit всеми als Urheber)|im zweiten|in beiden	verbale Ergänzung всеми → Partizip.
+- D Здесь очень уютно.	Hier ist es sehr gemütlich.|Es ist hier sehr gemütlich.	Prädikativ → „es ist …“.
+### Test
+- T Она говорит спокойно.	Was ist спокойно?	Adverb|Kurzform|Prädikativ	beschreibt das Verb.
+- T На море спокойно.	Was ist спокойно?	Prädikativ (unpersönlich)|Adverb|Kurzform eines Nomens	kein Subjekt.
+- T Решение, принятое вчера.	Ist принятое hier Partizip oder Adjektiv?	Partizip (mit Zeitangabe вчера)|Adjektiv|Adverb	verbale Ergänzung → Partizip.
+- ! Мне {грустный>грустно|грустен,грустна} сегодня.	Ich bin heute traurig.	Zustand → -о.
+- = Он рассказывает (интересный) → Adverb	интересно	beim Verb → -о.
+
+= A1
+## A1 – Pronomen: Personal- und Possessivpronomen @p-A1
+Kurz: я, ты, он … und мой, твой, его – wer ist gemeint, wem gehört es?
+Ziel: Personal- und Possessivpronomen erkennen
+Ziel: das passende Pronomen wählen
+Warum: Pronomen ersetzen Nomen – ohne sie wird jeder Satz umständlich.
+Ein Pronomen (местоимение) steht für ein Nomen. Personalpronomen: я, ты, он, она, оно, мы, вы, они. Possessivpronomen: мой, твой, наш, ваш (mit Endungen) und его, её, их (ohne Endungen).
+| Person | Personal | Possessiv |
+| ich | я | мой, моя, моё, мои |
+| du | ты | твой, твоя, твоё, твои |
+| er / sie | он / она | его / её |
+| wir | мы | наш, наша, наше, наши |
+| ihr / Sie | вы | ваш, ваша, ваше, ваши |
+| sie (Mz.) | они | их |
+Bsp: Это мой брат.	Das ist mein Bruder.
+Bsp: Он врач.	Er ist Arzt.
+Bsp: Это их дом.	Das ist ihr Haus.
+Fehler: Это его дома (= sein Haus)	Это его дом.	его ändert sich nie; дом bleibt gleich.
+Fehler: Это мой сестра.	Это моя сестра.	мой passt sich an: weiblich → моя.
+### Stufe 1
+- T Он читает.	Welches Wort ist ein Pronomen?	он|читает|beide	он steht für eine Person.
+- T Это наш дом.	Welche Art Pronomen ist наш?	Possessivpronomen|Personalpronomen|Fragepronomen	wem gehört es?
+- {Мы|Я,Они,Ты} живём в Вене.	Wir wohnen in Wien.	-ём → мы.
+- Это {её|она,ей,ней} книга.	Das ist ihr Buch.	ihr (einer Frau) → её.
+### Stufe 2
+- Это {наша|наш,наше,наши} школа.	Das ist unsere Schule.	weiblich → наша.
+- T Его, её, их.	Was haben diese drei gemeinsam?	sie ändern sich nie|sie sind weiblich|sie sind Verben	его, её, их ohne Endungen.
+- Где {ваши|ваш,ваша,ваше} ключи?	Wo sind Ihre Schlüssel?	Mehrzahl → ваши.
+- T Ты, твой, мой, мы.	Welche zwei sind Personalpronomen?	ты und мы|твой und мой|мой und мы	я, ты, мы … = Personalpronomen.
+### Stufe 3
+- ! Это {мой>моё|моя,мои} окно.	Das ist mein Fenster.	sächlich → моё.
+- ! {Он>Она|Оно,Они} моя мама.	Sie ist meine Mama.	eine Frau → она.
+- = наш + машина	наша машина	weiblich → наша.
+- > Это их квартира.	Das ist ihre Wohnung.	их ändert sich nie.
+### Test
+- T Мы дома.	Welche Art Pronomen ist мы?	Personalpronomen|Possessivpronomen|Fragepronomen	steht für Personen.
+- Это {твоя|твой,твоё,твои} сумка?	Ist das deine Tasche?	weiblich → твоя.
+- Это Иван и {его|её,их,ему} собака.	Das ist Iwan und sein Hund.	sein → его.
+- ! Это {наши>наш|наша,наше} стол.	Das ist unser Tisch.	männlich → наш.
+- = ваш + окно	ваше окно	sächlich → ваше.
+
+= A2
+## A2 – Pronomen: Arten unterscheiden @p-A2
+Kurz: Frage-, Demonstrativ-, Reflexiv- und Personalpronomen auseinanderhalten.
+Ziel: die Art eines Pronomens bestimmen
+Ziel: Pronomen in den Fällen erkennen (меня, ему, с ней)
+Warum: Jede Art erfüllt eine andere Aufgabe: fragen, zeigen, auf sich selbst verweisen.
+Fragepronomen: кто, что, какой, чей, сколько. Demonstrativ: этот, тот, такой. Reflexiv: себя (sich), свой (sein eigenes).
+Personalpronomen haben Fälle: я – меня – мне – мной; он – его – ему – им – о нём. Nach Präpositionen kommt н-: у него, с ней.
+| Art | Beispiele |
+| Personal | я, ты, он, меня, ему |
+| Possessiv | мой, твой, его |
+| Frage | кто, что, какой, чей |
+| Demonstrativ | этот, тот, такой |
+| Reflexiv | себя, свой |
+Bsp: Чей это телефон?	Wessen Handy ist das?
+Bsp: Этот фильм интересный.	Dieser Film ist interessant.
+Bsp: Расскажи о себе.	Erzähl von dir.
+Fehler: Этот мой дом. (= Das ist mein Haus.)	Это мой дом.	„Das ist …“ → это, unveränderlich; этот heißt „dieser“.
+Fehler: У его есть машина.	У него есть машина.	nach Präposition → н-.
+### Stufe 1
+- T Чей это рюкзак?	Welche Art Pronomen ist чей?	Fragepronomen|Possessivpronomen|Demonstrativpronomen	fragt nach dem Besitzer.
+- T Тот дом старый.	Welche Art Pronomen ist тот?	Demonstrativpronomen|Fragepronomen|Personalpronomen	zeigt auf etwas.
+- T Он думает только о себе.	Welche Art Pronomen ist себе?	Reflexivpronomen|Personalpronomen|Possessivpronomen	себя = sich.
+- T Я вижу его.	Was ist его hier?	Personalpronomen (ihn)|Possessivpronomen (sein)|Fragepronomen	steht allein, als Objekt → ihn.
+### Stufe 2
+- {Какая|Какой,Какое,Какие} погода сегодня?	Wie ist das Wetter heute?	погода ist weiblich → какая.
+- Я давно не видел {его|он,ему,им}.	Ich habe ihn lange nicht gesehen.	Akkusativ → его.
+- Мы идём к {ней|она,её,ей} в гости.	Wir gehen sie besuchen.	nach к → ней.
+- T Это его книга. – Я знаю его.	In welchem Satz ist его ein Possessivpronomen?	im ersten (sein Buch)|im zweiten|in beiden	vor einem Nomen → „sein“.
+### Stufe 3
+- ! {Чья>Чей|Чьё,Чьи} это телефон?	Wessen Handy ist das?	телефон ist männlich → чей.
+- ! Я поговорю с {им>ним|его,нему} завтра.	Ich rede morgen mit ihm.	nach с → ним.
+- = кто → Akkusativ	кого	кто – кого.
+- > Этот город очень красивый.	Diese Stadt ist sehr schön.	этот + männlich.
+### Test
+- T Сколько тебе лет?	Welche Art Wort ist сколько?	Fragewort (Pronomen)|Zahlwort|Adverb der Art	fragt nach der Menge.
+- {Это|Этот,Эта,Эти} моя мама.	Das ist meine Mama.	„Das ist …“ → это.
+- Купи {себе|себя,собой,свой} новую куртку.	Kauf dir eine neue Jacke.	Dativ → себе.
+- ! Это подарок для {её>неё|ей,ней}.	Das ist ein Geschenk für sie.	nach для → неё.
+- = он → nach у (у …)	у него	nach Präposition → н-.
+
+= B1
+## B1 – Pronomen: unbestimmte und verneinende Pronomen @p-B1
+Kurz: кто-то, кто-нибудь, никто, некого – jemand, irgendwer, niemand.
+Ziel: Indefinit- und Negativpronomen erkennen und bestimmen
+Ziel: -то, -нибудь und ни- im Satz unterscheiden
+Warum: Diese Pronomen tragen feine Bedeutungen – und machen den Unterschied zwischen „jemand“ und „irgendjemand“.
+Indefinit: кто-то (ein bestimmter Unbekannter), кто-нибудь (irgendwer, egal wer), кое-кто (jemand, den ich kenne, aber nicht nenne).
+Negativ: никто, ничто, никакой – mit не beim Verb. некого, нечего – „es gibt niemanden / nichts, um …“ (B2).
+Vertiefung in der Grammatik: B1 „Verneinte Pronomen und Adverbien“, C2 „-то, -нибудь, кое-“.
+| Art | Beispiele | Bedeutung |
+| unbestimmt | кто-то, что-нибудь | jemand, irgendwas |
+| verneinend | никто, ничего | niemand, nichts |
+| Nicht-Existenz | некого, нечего | niemand da, um … |
+Bsp: Кто-то стучит в дверь.	Jemand klopft an die Tür.
+Bsp: Ты что-нибудь хочешь?	Willst du irgendwas?
+Bsp: Никто не пришёл.	Niemand ist gekommen.
+Fehler: Никто пришёл.	Никто не пришёл.	ни-Pronomen + не.
+Fehler: Кто-нибудь звонил тебе. (Aussage)	Кто-то звонил тебе.	feststehende Tatsache → -то.
+### Stufe 1
+- T Кто-то оставил сумку.	Welche Art Pronomen ist кто-то?	unbestimmt|verneinend|Fragepronomen	-то = jemand.
+- T Я ничего не знаю.	Welche Art Pronomen ist ничего?	verneinend|unbestimmt|Possessiv	ни- = nichts.
+- T Позвони кому-нибудь.	Was bedeutet кому-нибудь?	irgendwem (egal wem)|einem bestimmten Menschen|niemandem	-нибудь = egal wer.
+- Я {никогда|когда-то,всегда,иногда} не был в Сибири.	Ich war nie in Sibirien.	ни- + не.
+### Stufe 2
+- {Кто-то|Кто-нибудь,Никто,Некто} уже был здесь до нас.	Jemand war schon vor uns hier.	feststehend → -то.
+- Расскажи {что-нибудь|что-то,ничто,кое-что} интересное!	Erzähl irgendwas Interessantes!	Bitte, egal was → -нибудь.
+- Он {ни с кем|с никем,не с кем,ни кем} не говорит.	Er spricht mit niemandem.	ни + Präposition + кем.
+- T Мне нечего надеть.	Welche Art ist нечего?	Nicht-Existenz-Pronomen (es gibt nichts zum …)|verneinend wie ничего|unbestimmt	не́чего + Infinitiv.
+### Stufe 3
+- ! {Никто>Кто-то|Кто-нибудь,Некого} позвонил, но я не ответила.	Jemand hat angerufen, aber ich habe nicht abgehoben.	feststehende Tatsache → кто-то.
+- ! Ты {кто-то>кого-нибудь|кто-нибудь,никого} здесь знаешь?	Kennst du hier irgendjemanden?	Frage, Akkusativ → кого-нибудь.
+- T «Кто-то пришёл» – «Кто-нибудь пришёл?»	Was ist der Unterschied?	Aussage über jemand Bestimmten – Frage nach irgendwem|kein Unterschied|der erste ist eine Frage	-то vs. -нибудь.
+- D Кое-кто опять забыл ключи.	Jemand hat schon wieder die Schlüssel vergessen.|Gewisse Leute haben schon wieder die Schlüssel vergessen.|Jemand hat wieder die Schlüssel vergessen.	кое-кто = jemand (den ich nicht nennen will).
+### Test
+- T Где-нибудь.	Welche Art Wort ist где-нибудь?	unbestimmtes Pronominaladverb (irgendwo)|verneinend|Fragewort	-нибудь = irgend-.
+- Я {никому|кому-то,некому,никто} не скажу.	Ich sage es niemandem.	Dativ verneint → никому.
+- Купи {что-нибудь|что-то,ничего,нечего} к чаю.	Kauf irgendwas zum Tee.	Bitte → -нибудь.
+- ! Я {ничто>ничего|нечего,что-то} не понимаю.	Ich verstehe nichts.	nach Verb mit не → ничего.
+- = кто + ни- + Dativ	никому	ни- + кому.
+
+= B2
+## B2 – Pronomen: что, который, чей im Satz bestimmen @p-B2
+Kurz: Ist что Pronomen oder Konjunktion? Welches Wort bezieht sich worauf?
+Ziel: Relativpronomen (который, чей, что, кто) und ihre Bezugswörter bestimmen
+Ziel: что als Pronomen und als Konjunktion unterscheiden
+Ziel: Fall und Genus von который begründen
+Warum: In langen Sätzen entscheidet die Wortart von что über die Bedeutung.
+Relativpronomen leiten einen Nebensatz ein und beziehen sich auf ein Wort davor: книга, которую я читаю; человек, чей сын …; то, что я сказал.
+что als Pronomen ist ein Satzglied (Subjekt, Objekt) und kann betont werden: Я знаю, что́ он купил (was). что als Konjunktion verbindet nur, ist unbetont: Я знаю, что он купил машину (dass).
+Test: Kann man что durch „was“ ersetzen und im Nebensatz fehlt ein Objekt → Pronomen. Ist der Nebensatz vollständig → Konjunktion „dass“.
+| Satz | что ist … |
+| Я знаю, что он купил. | Pronomen (was) |
+| Я знаю, что он купил машину. | Konjunktion (dass) |
+| Это то, что мне нужно. | Relativpronomen |
+Bsp: Это человек, чей голос я слышал.	Das ist der Mensch, dessen Stimme ich gehört habe.
+Bsp: Это всё, что я знаю.	Das ist alles, was ich weiß.
+Bsp: Я думаю, что он прав.	Ich glaube, dass er recht hat.
+Fehler: Девушка, которая я видел …	Девушка, которую я видел …	Fall von который aus dem Nebensatz (видеть кого → Akk.).
+Fehler: Это всё, который я знаю.	Это всё, что я знаю.	nach всё / то → что.
+### Stufe 1
+- T Я знаю, что он прав.	Was ist что hier?	Konjunktion (dass)|Pronomen (was)|Fragepronomen	Nebensatz vollständig → dass.
+- T Скажи, что ты хочешь.	Was ist что hier?	Pronomen (was)|Konjunktion (dass)|Partikel	хочешь braucht ein Objekt → что = was.
+- T Книга, которую я читаю, интересная.	Worauf bezieht sich которую?	auf книга|auf я|auf интересная	Relativpronomen → Bezugswort davor.
+- Это всё, {что|который,чей,кто} у меня есть.	Das ist alles, was ich habe.	nach всё → что.
+### Stufe 2
+- Это писатель, {чьи|чей,чья,чьё} книги я люблю.	Das ist der Schriftsteller, dessen Bücher ich liebe.	чей richtet sich nach книги (Mehrzahl).
+- Город, в {котором|который,которого,которому} я родилась, маленький.	Die Stadt, in der ich geboren bin, ist klein.	в + Präpositiv.
+- Тот, {кто|что,который,чей} опоздает, платит за кофе.	Wer zu spät kommt, zahlt den Kaffee.	nach тот (Person) → кто.
+- T Я не знаю, что сказать.	Was ist что hier?	Pronomen (was)|Konjunktion (dass)|Relativpronomen zu знаю	сказать что? → Pronomen.
+### Stufe 3
+- ! Это друг, {которая>которому|который,которого} я всё рассказал.	Das ist der Freund, dem ich alles erzählt habe.	рассказать кому → Dativ, männlich.
+- ! Это то, {который>что|чей,кто} я хотел сказать.	Das ist das, was ich sagen wollte.	nach то → что.
+- T «Я слышал, что он сказал» – «Я слышал, что он уехал».	In welchem Satz ist что ein Pronomen?	im ersten (was er gesagt hat)|im zweiten|in beiden	сказал braucht ein Objekt.
+- D Это девушка, чей брат живёт в Вене.	Das ist das Mädchen, dessen Bruder in Wien wohnt.|Das ist die junge Frau, deren Bruder in Wien wohnt.|Das ist das Mädchen, deren Bruder in Wien wohnt.	чей = dessen / deren.
+### Test
+- T Мы видели дом, который строил мой дедушка.	Was ist который hier?	Relativpronomen, Akkusativ|Relativpronomen, Nominativ|Konjunktion	строил что? → Akkusativ (= Nominativform).
+- Вот студентка, {которой|которая,которую,который} я помогала.	Da ist die Studentin, der ich geholfen habe.	помогать кому → Dativ weiblich.
+- Я спросил, {что|чтобы,который,чей} она читает.	Ich fragte, was sie liest.	читает что? → Pronomen что.
+- ! Люди, {которых>которые|которым,которыми} живут здесь, очень милые.	Die Leute, die hier wohnen, sind sehr nett.	Subjekt im Nebensatz → Nominativ.
+- = который + Präpositiv weiblich (о …)	о которой	weiblich, Präpositiv.
+
+= A1
+## A1 – Numerale: Grundzahl oder Ordnungszahl? @z-A1
+Kurz: один, два, три (wie viele?) und первый, второй, третий (der wievielte?).
+Ziel: Grundzahlen und Ordnungszahlen unterscheiden
+Ziel: die Zahlen 1–10 und первый–десятый kennen
+Warum: Preise, Alter und Telefonnummern brauchen Grundzahlen, Stockwerke und Datum Ordnungszahlen.
+Ein Zahlwort (числительное) nennt eine Menge oder eine Reihenfolge.
+Grundzahlen antworten auf сколько? (wie viele?): один, два, три. Ordnungszahlen auf который? какой по счёту? (der wievielte?): первый, второй, третий – sie haben Adjektivendungen.
+| Grundzahl | Ordnungszahl |
+| один | первый |
+| два | второй |
+| три | третий |
+| четыре | четвёртый |
+| пять | пятый |
+Bsp: У меня два брата.	Ich habe zwei Brüder.
+Bsp: Я живу на втором этаже.	Ich wohne im zweiten Stock.
+Bsp: Это мой первый урок.	Das ist meine erste Stunde.
+Fehler: на два этаже	на втором этаже	der wievielte? → Ordnungszahl.
+Fehler: первый брата	два брата	wie viele? → Grundzahl.
+### Stufe 1
+- T Пять, пятый.	Welche Form ist eine Ordnungszahl?	пятый|пять|beide	Adjektivendung → Ordnungszahl.
+- T У меня три кошки.	Welche Art Zahl ist три?	Grundzahl|Ordnungszahl|keine Zahl	wie viele? → Grundzahl.
+- T Сегодня второй день.	Welche Art Zahl ist второй?	Ordnungszahl|Grundzahl|Adverb	der wievielte? → Ordnungszahl.
+- Мой {первый|один,первая,первое} учитель.	Mein erster Lehrer.	männlich → первый.
+### Stufe 2
+- Я живу на {третьем|три,третий,третья} этаже.	Ich wohne im dritten Stock.	Ordnungszahl, Präpositiv.
+- У нас {два|второй,двое,двух} сына.	Wir haben zwei Söhne.	wie viele? → два.
+- Это {первая|первый,первое,одна} книга.	Das ist das erste Buch.	weiblich → первая.
+- T Четыре, четвёртый, четверг.	Welches Wort ist keine Zahl?	четверг|четыре|четвёртый	четверг = Donnerstag (Nomen).
+### Stufe 3
+- ! Я живу на {пять>пятом|пятый,пятая} этаже.	Ich wohne im fünften Stock.	der wievielte? → Ordnungszahl.
+- ! У меня {второй>два|двое,второго} брата.	Ich habe zwei Brüder.	wie viele? → Grundzahl.
+- = 3 → Ordnungszahl (männlich)	третий	3 → третий.
+- > Это мой второй урок.	Das ist meine zweite Stunde.	Ordnungszahl.
+### Test
+- T Десять.	Welche Art Zahl ist десять?	Grundzahl|Ordnungszahl|Adjektiv	wie viele?
+- Сегодня мой {первый|один,одна,первое} день на работе.	Heute ist mein erster Tag in der Arbeit.	der wievielte → первый.
+- У неё {одна|первая,один,одно} сестра.	Sie hat eine Schwester.	wie viele, weiblich → одна.
+- ! Это {четыре>четвёртый|четвёртая,четвёртое} урок.	Das ist die vierte Stunde.	Ordnungszahl, männlich.
+- = 5 → Ordnungszahl (weiblich)	пятая	weiblich → -ая.
+
+= B1
+## B1 – Numerale: Zahl und Fall des Nomens bestimmen @z-B1
+Kurz: Nach welcher Zahl steht welcher Fall? Und wie erkennt man ihn im Satz?
+Ziel: den Fall des Nomens nach einer Zahl bestimmen
+Ziel: die Regel 1 / 2–4 / ab 5 auf zusammengesetzte Zahlen anwenden
+Warum: In Preisen, Mengen und Zeitangaben entscheidet die letzte Ziffer über die Endung.
+Nominativ / Akkusativ: nach 1 → Nominativ Einzahl (один рубль), nach 2–4 → Genitiv Einzahl (два рубля), ab 5 und 11–19 → Genitiv Mehrzahl (пять рублей).
+Bei zusammengesetzten Zahlen zählt die letzte Ziffer: двадцать один рубль, двадцать два рубля, двадцать пять рублей.
+Ausführlich in der Grammatik: B1 „Zahlen und Fälle“.
+| Zahl | Fall | Beispiel |
+| 1, 21, 31 | Nominativ Einzahl | двадцать один год |
+| 2–4, 22–24 | Genitiv Einzahl | три года |
+| 5–20, 25–30 | Genitiv Mehrzahl | пять лет |
+Bsp: Это стоит сорок два евро.	Das kostet zweiundvierzig Euro.
+Bsp: Мы ждали пятнадцать минут.	Wir haben fünfzehn Minuten gewartet.
+Bsp: В группе двадцать один студент.	In der Gruppe sind einundzwanzig Studenten.
+Fehler: двадцать один студентов	двадцать один студент	letzte Ziffer 1 → Nominativ Einzahl.
+Fehler: двенадцать студента	двенадцать студентов	11–19 → Genitiv Mehrzahl.
+### Stufe 1
+- T Три книги.	In welchem Fall steht книги?	Genitiv Einzahl|Nominativ Mehrzahl|Genitiv Mehrzahl	nach 2–4 → Genitiv Einzahl.
+- T Шесть книг.	In welchem Fall steht книг?	Genitiv Mehrzahl|Genitiv Einzahl|Nominativ Mehrzahl	ab 5 → Genitiv Mehrzahl.
+- T Двадцать один день.	Warum steht день im Nominativ Einzahl?	die letzte Ziffer ist 1|день ändert sich nie|21 ist eine Ordnungszahl	letzte Ziffer zählt.
+- Мне двадцать три {года|год,лет,годы}.	Ich bin dreiundzwanzig.	letzte Ziffer 3 → Genitiv Einzahl.
+### Stufe 2
+- Это стоит тридцать пять {евро|евра,евров,еврах}.	Das kostet fünfunddreißig Euro.	евро ist unveränderlich.
+- В классе четырнадцать {учеников|ученика,ученик,ученики}.	In der Klasse sind vierzehn Schüler.	11–19 → Genitiv Mehrzahl.
+- У нас сорок одна {комната|комнаты,комнат,комнату}.	Wir haben einundvierzig Zimmer.	letzte Ziffer 1 → Nominativ, weiblich одна.
+- T Двенадцать стульев.	Warum Genitiv Mehrzahl, obwohl 12 mit 2 endet?	11–19 gelten wie ab 5|стул ist unregelmäßig|12 ist eine Ordnungszahl	11–19 → Genitiv Mehrzahl.
+### Stufe 3
+- ! Мы ехали три {часов>часа|час,часам}.	Wir sind drei Stunden gefahren.	nach 3 → Genitiv Einzahl.
+- ! Ей двадцать один {года>год|лет,годы}.	Sie ist einundzwanzig.	letzte Ziffer 1 → год.
+- = 24 + час	двадцать четыре часа	letzte Ziffer 4 → Genitiv Einzahl.
+- D Билет стоит пятьдесят два рубля.	Die Karte kostet zweiundfünfzig Rubel.|Das Ticket kostet zweiundfünfzig Rubel.|Die Fahrkarte kostet 52 Rubel.	рубля = Genitiv Einzahl nach 2.
+### Test
+- T Одиннадцать лет.	In welchem Fall steht лет?	Genitiv Mehrzahl|Genitiv Einzahl|Nominativ	11–19 → Genitiv Mehrzahl.
+- Мы купили два {билета|билет,билетов,билеты}.	Wir haben zwei Tickets gekauft.	nach 2 → Genitiv Einzahl.
+- Здесь живёт тридцать {человек|людей,человека,люди}.	Hier wohnen dreißig Menschen.	nach Zahlen: человек.
+- ! Это стоит двадцать два {рублей>рубля|рубль,рублям}.	Das kostet zweiundzwanzig Rubel.	letzte Ziffer 2 → Genitiv Einzahl.
+- = 31 + день	тридцать один день	letzte Ziffer 1 → Nominativ.
+
+= C1
+## C1 – Numerale: Sammelzahlen und Zahlwörter im Fall @z-C1
+Kurz: двое, трое, оба und die Deklination der Zahlwörter selbst – in Analyse und Anwendung.
+Ziel: Sammelzahlen und ihre Verwendung erkennen
+Ziel: die Form eines Zahlworts im Satz bestimmen
+Ziel: zwischen Grund-, Ordnungs- und Sammelzahl begründet wählen
+Warum: In Texten und Statistiken stehen Zahlen in allen Fällen – und Sammelzahlen bringen eigene Bedeutungen mit.
+Sammelzahlen (собирательные): двое, трое, четверо … Sie stehen bei Männern und Kindern (двое мальчиков), bei Nur-Plural-Wörtern (двое суток) und bei Personalpronomen (нас было трое). оба / обе = beide.
+Zahlwörter werden dekliniert: двух, двум, двумя; пяти, пятью. Die Form zeigt den Fall der ganzen Gruppe.
+Die Regeln zur Deklination stehen in der Grammatik: C1 „Zahlwörter deklinieren“, C1 „Sammelzahlen und оба“, C2 „Zahl, Adjektiv und Nomen“. Hier bestimmst und begründest du Formen.
+| Zahlart | Beispiel | wofür? |
+| Grundzahl | два брата | Menge |
+| Ordnungszahl | второй брат | Reihenfolge |
+| Sammelzahl | двое братьев | Gruppe, Personen |
+| оба / обе | оба брата | beide |
+Bsp: Нас было трое.	Wir waren zu dritt.
+Bsp: У них двое детей.	Sie haben zwei Kinder.
+Bsp: Я говорил с обоими братьями.	Ich habe mit beiden Brüdern gesprochen.
+Fehler: трое девушек (neutral)	три девушки	Bei Frauen meist Grundzahl; трое девушек ist umgangssprachlich.
+Fehler: с двое детьми	с двумя детьми	In obliquen Fällen meist die Grundzahl.
+### Stufe 1
+- T Двое суток.	Warum steht hier двое und nicht два?	сутки gibt es nur in der Mehrzahl|двое ist höflicher|сутки ist weiblich	Nur-Plural-Wörter → Sammelzahl.
+- T Я был в трёх странах.	In welchem Fall steht трёх?	Präpositiv|Genitiv|Akkusativ	в + Präpositiv.
+- T Пятью.	Welcher Fall ist пятью?	Instrumental|Dativ|Genitiv	пять – пяти – пятью.
+- Нас было {четверо|четыре,четвёртый,четырёх}.	Wir waren zu viert.	Personalpronomen → Sammelzahl.
+### Stufe 2
+- {Обе|Оба,Обеих,Обоих} сестры учатся в Вене.	Beide Schwestern studieren in Wien.	weiblich → обе.
+- Я помогаю {двум|два,двух,двумя} соседям.	Ich helfe zwei Nachbarn.	Dativ → двум.
+- Мы прожили там {трое|три,третьи,трёх} суток.	Wir haben drei Tage und Nächte dort verbracht.	сутки → трое.
+- T Он ушёл с двумя друзьями.	Welche Form ist двумя?	Instrumental (mit с)|Genitiv|Dativ	с + Instrumental.
+### Stufe 3
+- ! Я знаю {оба>обоих|обе,обеим} братьев.	Ich kenne beide Brüder.	Akkusativ lebendig → обоих.
+- ! Мы говорили о {пять>пяти|пятью,пятом} проблемах.	Wir sprachen über fünf Probleme.	Präpositiv → пяти.
+- T «Пришли двое студентов» – «Пришли два студента».	Wie unterscheiden sich die Sätze?	gleiche Bedeutung; двое betont die Gruppe, eher umgangssprachlich|der erste ist falsch|двое heißt „zweimal“	Sammelzahl = Gruppe.
+- D Оба варианта возможны.	Beide Varianten sind möglich.|Beide Möglichkeiten sind möglich.	оба = beide.
+### Test
+- T Обеих.	Welche Form ist обеих?	Genitiv / Akkusativ von обе|Nominativ|Dativ	weiblich, oblique.
+- У нас {трое|три,третий,трёх} детей.	Wir haben drei Kinder.	Kinder → Sammelzahl.
+- Я жил в {двух|два,двумя,двум} городах.	Ich habe in zwei Städten gewohnt.	Präpositiv → двух.
+- ! Он приехал с {трое>тремя|трёх,третьим} детьми.	Er ist mit drei Kindern gekommen.	oblique Fälle → Grundzahl: тремя.
+- = оба + брат (Instrumental, mit …)	с обоими братьями	Instrumental → обоими.
+
+= A1
+## A1 – Adverb: Adverb oder Adjektiv? @x-A1
+Kurz: хорошо oder хороший? Adverbien beschreiben, wie, wo und wann etwas geschieht – und ändern sich nie.
+Ziel: Adverbien im Satz erkennen
+Ziel: Adverb und Adjektiv unterscheiden
+Warum: „Gut“ ist im Deutschen beides – im Russischen gibt es zwei Formen.
+Ein Adverb (наречие) beschreibt ein Verb, ein Adjektiv oder den ganzen Satz: Он говорит медленно. Es hat keine Endungen und ändert sich nie.
+Viele Adverbien kommen von Adjektiven: хороший → хорошо, быстрый → быстро.
+| Adjektiv (какой?) | Adverb (как?) |
+| хороший фильм | смотрит хорошо |
+| быстрая машина | едет быстро |
+| громкий голос | говорит громко |
+Bsp: Ты хорошо говоришь.	Du sprichst gut.
+Bsp: Это хороший фильм.	Das ist ein guter Film.
+Bsp: Я живу здесь.	Ich wohne hier.
+Fehler: Ты говоришь хороший.	Ты говоришь хорошо.	beim Verb → Adverb.
+Fehler: хорошо фильм	хороший фильм	beim Nomen → Adjektiv.
+### Stufe 1
+- T Он быстро бегает.	Welches Wort ist das Adverb?	быстро|бегает|он	wie läuft er? → быстро.
+- T Это быстрая машина.	Welche Wortart ist быстрая?	Adjektiv|Adverb|Verb	beim Nomen → Adjektiv.
+- T Мы живём здесь.	Welche Wortart ist здесь?	Adverb (wo?)|Pronomen|Präposition	здесь = hier.
+- Она поёт {красиво|красивый,красивая,красивое}.	Sie singt schön.	beim Verb → Adverb.
+### Stufe 2
+- Это {хорошая|хорошо,хороший,хорошее} идея.	Das ist eine gute Idee.	beim Nomen → Adjektiv.
+- Я {плохо|плохой,плохая,плохое} сплю.	Ich schlafe schlecht.	beim Verb → Adverb.
+- T Всегда, завтра, там, большой.	Welches Wort ist kein Adverb?	большой|всегда|завтра|там	большой ist ein Adjektiv.
+- Говорите {медленно|медленный,медленная,медленные}, пожалуйста.	Sprechen Sie bitte langsam.	beim Verb → Adverb.
+### Stufe 3
+- ! Ты очень {хороший>хорошо|хорошая,хорошее} танцуешь.	Du tanzt sehr gut.	beim Verb → Adverb.
+- ! Это {интересно>интересная|интересный,интересное} книга.	Das ist ein interessantes Buch.	beim Nomen → Adjektiv.
+- = быстрый → Adverb	быстро	-ый → -о.
+- > Мама говорит тихо.	Mama spricht leise.	wie? → Adverb.
+### Test
+- T Он громко смеётся.	Welches Wort ist das Adverb?	громко|смеётся|он	wie? → громко.
+- T Хороший, хорошо.	Welche Form passt zu «Я … понимаю»?	хорошо|хороший|beide	beim Verb → Adverb.
+- Он {быстро|быстрый,быстрая,быстрое} читает.	Er liest schnell.	beim Verb → Adverb.
+- ! Это {плохо>плохая|плохой,плохое} погода.	Das ist schlechtes Wetter.	beim Nomen → Adjektiv.
+- = громкий → Adverb	громко	-ий → -о.
+
+= A2
+## A2 – Adverb: Ort, Zeit, Art und Grad @x-A2
+Kurz: Adverbien nach Bedeutung ordnen: wo, wann, wie, wie sehr.
+Ziel: die vier Bedeutungsgruppen erkennen
+Ziel: Orts-Adverbien für wo? und wohin? unterscheiden (здесь – сюда)
+Warum: Mit den richtigen Adverbien wird jeder Satz genauer – und здесь / сюда ist ein typischer Stolperstein.
+Ort: здесь, там, дома (wo?) – сюда, туда, домой (wohin?) – отсюда, оттуда (woher?). Zeit: сейчас, вчера, всегда, часто, скоро. Art und Weise: быстро, вместе, пешком. Grad: очень, слишком, совсем, почти.
+| Gruppe | Frage | Beispiele |
+| Ort | где? куда? | здесь, туда, домой |
+| Zeit | когда? | вчера, скоро, всегда |
+| Art | как? | быстро, вместе |
+| Grad | насколько? | очень, слишком |
+Bsp: Иди сюда!	Komm her!
+Bsp: Я часто читаю.	Ich lese oft.
+Bsp: Это слишком дорого.	Das ist zu teuer.
+Fehler: Иди здесь!	Иди сюда!	wohin? → сюда.
+Fehler: Я живу туда.	Я живу там.	wo? → там.
+### Stufe 1
+- T Мы скоро придём.	Zu welcher Gruppe gehört скоро?	Zeit|Ort|Grad	когда? → Zeit.
+- T Чай слишком горячий.	Zu welcher Gruppe gehört слишком?	Grad|Art|Zeit	wie sehr? → Grad.
+- T Мы пошли туда пешком.	Zu welcher Gruppe gehört пешком?	Art und Weise|Ort|Zeit	wie? → zu Fuß.
+- Иди {сюда|здесь,тут,там}, я покажу тебе фото.	Komm her, ich zeig dir ein Foto.	wohin? → сюда.
+### Stufe 2
+- Я сейчас {там|туда,оттуда,сюда}, на вокзале.	Ich bin jetzt dort, am Bahnhof.	wo? → там.
+- Он приехал {оттуда|там,туда,здесь} вчера.	Er ist gestern von dort gekommen.	woher? → оттуда.
+- T Всегда, никогда, иногда, часто.	Was haben diese Wörter gemeinsam?	Adverbien der Zeit (wie oft)|Adverbien des Ortes|Adverbien des Grades	wie oft?
+- Мы {почти|слишком,очень,совсем} пришли, ещё пять минут.	Wir sind fast da, noch fünf Minuten.	fast → почти.
+### Stufe 3
+- ! Положи сумку {здесь>сюда|тут,там}.	Stell die Tasche hierher.	wohin? → сюда.
+- ! Мы {вместо>вместе|вместя,вмести} ходим в кино.	Wir gehen zusammen ins Kino.	zusammen → вместе.
+- = где? → там. Wohin? →	туда	там (wo) → туда (wohin).
+- > Я редко хожу в театр.	Ich gehe selten ins Theater.	wie oft? → редко.
+### Test
+- T Дома, домой.	Welches Adverb antwortet auf куда?	домой|дома|beide	wohin? → домой.
+- Я {уже|скоро,сейчас,там} сделала уроки.	Ich habe die Hausübung schon gemacht.	schon → уже.
+- Здесь {очень|слишком,почти,совсем} красиво!	Hier ist es sehr schön!	sehr → очень.
+- ! Я иду {там>туда|тут,здесь}.	Ich gehe dorthin.	wohin? → туда.
+- = здесь (wo) → woher?	отсюда	hier → von hier.
+
+= C1
+## C1 – Adverb: Adverb, Kurzform oder Zustandswort? @x-C1
+Kurz: Formen auf -о und Wörter wie можно, надо, жаль präzise bestimmen und Steigerung von Adverbien.
+Ziel: Adverbien von Kurzformen und Zustandswörtern (Prädikativen) unterscheiden
+Ziel: die Steigerung von Adverbien erkennen (быстрее, лучше всего)
+Ziel: Bedeutungsunterschiede durch die Wortart erklären
+Warum: In C1-Texten trägt die genaue Funktion einer Form die Bedeutung – und die Steigerung von Adverbien sieht aus wie die von Adjektiven.
+Zustandswörter (категория состояния) beschreiben einen Zustand ohne Subjekt, oft mit Dativ: Мне холодно, Нам пора, Жаль, Можно, Надо. Sie stehen dort, wo sonst das Verb steht.
+Steigerung: Komparativ des Adverbs = Komparativ des Adjektivs (быстрее). Ob Adverb oder Adjektiv, entscheidet die Funktion: Он бежит быстрее (Adverb) – Он быстрее брата (Adjektiv-Prädikat). Superlativ des Adverbs: лучше всех, быстрее всего.
+| Satz | Wort | Funktion |
+| Он пишет грамотно. | грамотно | Adverb |
+| Письмо грамотно. | грамотно | Kurzform |
+| Мне грустно. | грустно | Zustandswort |
+| Пора идти. | пора | Zustandswort |
+Bsp: Нам пора домой.	Wir müssen heim.
+Bsp: Жаль, что ты не пришёл.	Schade, dass du nicht gekommen bist.
+Bsp: Она поёт лучше всех.	Sie singt am besten von allen.
+Fehler: Мне есть холодно.	Мне холодно.	Zustandswort ohne Verb im Präsens.
+Fehler: Он бежит более быстро всех.	Он бежит быстрее всех.	Superlativ des Adverbs: Komparativ + всех / всего.
+### Stufe 1
+- T Мне жаль.	Welche Wortart ist жаль hier?	Zustandswort (Prädikativ)|Nomen|Adverb der Art	Zustand mit Dativ.
+- T Он бегает быстрее меня.	Was ist быстрее hier?	Komparativ eines Adverbs|Komparativ eines Adjektivs|Verb	beschreibt бегает.
+- T Он быстрее меня.	Was ist быстрее hier?	Komparativ eines Adjektivs (Prädikat)|Komparativ eines Adverbs|Partizip	sagt etwas über он aus.
+- Мне {пора|надо бы,время,должен} уходить.	Ich muss gehen.	Zustandswort пора.
+### Stufe 2
+- Она пишет {грамотнее|грамотный,грамотная,грамотно} всех в классе.	Sie schreibt am fehlerfreiesten in der Klasse.	Komparativ + всех.
+- Больше {всего|всех,все,всем} я люблю зиму.	Am meisten liebe ich den Winter.	Sachen → всего.
+- T Здесь нельзя курить.	Welche Wortart ist нельзя?	Zustandswort (Prädikativ)|Partikel|Verb	ersetzt das Verb, kein Subjekt.
+- T «Ему стыдно» – «Он стыдлив».	Was ist der Unterschied?	momentanes Schämen – Charaktereigenschaft|kein Unterschied|der zweite ist falsch	Zustandswort vs. Kurzform.
+### Stufe 3
+- ! Он поёт {более лучше>лучше|хороший,лучший} всех.	Er singt am besten von allen.	Komparativ + всех, ohne более.
+- ! Мне {есть>было|был,будь} очень весело вчера.	Ich hatte gestern viel Spaß.	Vergangenheit des Zustandswortes → было.
+- T «Ребёнку плохо» – «Ребёнок плохо спит».	Was ist плохо in den beiden Sätzen?	Zustandswort – Adverb|Adverb – Adverb|Kurzform – Zustandswort	Funktion bestimmt die Wortart.
+- D Жаль, что лето так быстро кончилось.	Schade, dass der Sommer so schnell vorbei ist.|Schade, dass der Sommer so schnell vorbei war.|Schade, dass der Sommer so schnell zu Ende ging.	жаль = schade (Zustandswort).
+### Test
+- T Мне нужно идти.	Welche Wortart ist нужно hier?	Zustandswort|Adverb der Art|Kurzform eines Nomens	Zustand mit Dativ.
+- Говори {тише|тихий,тихо,тихая}, ребёнок спит.	Sprich leiser, das Kind schläft.	Komparativ: тише.
+- Эту задачу он решил {быстрее|быстрый,более быстрый,быстрейший} всех.	Diese Aufgabe hat er am schnellsten von allen gelöst.	Komparativ + всех.
+- ! Мне {был>было|была,были} страшно.	Ich hatte Angst.	Zustandswort → было.
+- T «Он одет тепло» – «На улице тепло».	Was ist тепло in den beiden Sätzen?	Adverb – Zustandswort|Zustandswort – Adverb|beide Kurzformen	wie? vs. Zustand.
+
+= A2
+## A2 – Präposition: Präposition und Fall erkennen @r-A2
+Kurz: Präpositionen verbinden Wörter – und bestimmen den Fall des Nomens danach.
+Ziel: Präpositionen im Satz erkennen
+Ziel: zu jeder Präposition den Fall nennen
+Warum: Wer zur Präposition sofort den Fall weiß, bildet die Endung fast automatisch richtig.
+Eine Präposition (предлог) steht vor einem Nomen oder Pronomen und verlangt einen bestimmten Fall.
+Nur Genitiv: из, у, без, для, до, от, после, около. Nur Dativ: к, по (meist). Nur Instrumental: над, перед, между, с (mit). Nur Präpositiv: о, при. Zwei Fälle: в, на (Akk. / Präp.), за, под (Akk. / Instr.), с (Gen. / Instr.).
+| Fall | Präpositionen |
+| Genitiv | из, у, без, для, до, от, после |
+| Dativ | к, по |
+| Akkusativ | в, на (wohin?), через, про |
+| Instrumental | с (mit), над, перед, между |
+| Präpositiv | о, при, в / на (wo?) |
+Bsp: Я из Австрии.	Ich komme aus Österreich.
+Bsp: Я иду к маме.	Ich gehe zu Mama.
+Bsp: Кафе перед домом.	Das Café ist vor dem Haus.
+Fehler: без сахар	без сахара	без + Genitiv.
+Fehler: к мама	к маме	к + Dativ.
+### Stufe 1
+- T Я живу у бабушки.	Welches Wort ist die Präposition?	у|живу|бабушки	у = bei.
+- T Кофе без сахара.	Welchen Fall verlangt без?	Genitiv|Dativ|Instrumental	без + Genitiv.
+- T Мы идём к врачу.	Welchen Fall verlangt к?	Dativ|Genitiv|Akkusativ	к + Dativ.
+- Подарок для {мамы|мама,маме,маму}.	Ein Geschenk für Mama.	для + Genitiv.
+### Stufe 2
+- Я жду тебя перед {домом|дом,дома,доме}.	Ich warte vor dem Haus auf dich.	перед + Instrumental.
+- Мы говорили о {Вене|Вена,Вену,Веной}.	Wir sprachen über Wien.	о + Präpositiv.
+- T Через, около, к, о.	Welche Präposition verlangt den Präpositiv?	о|через|около|к	о + Präpositiv.
+- Магазин работает до {вечера|вечер,вечеру,вечером}.	Das Geschäft hat bis zum Abend offen.	до + Genitiv.
+### Stufe 3
+- ! Я пришла {от>к|у,из} подруге.	Ich bin zu einer Freundin gegangen.	zu jemandem → к + Dativ.
+- ! Мы гуляли после {обед>обеда|обеду,обедом}.	Wir sind nach dem Mittagessen spazieren gegangen.	после + Genitiv.
+- T Он стоит между домом и школой.	Welchen Fall verlangt между?	Instrumental|Genitiv|Präpositiv	между + Instrumental.
+- = без + молоко	без молока	без + Genitiv.
+### Test
+- T Мы пойдём через парк.	Welchen Fall verlangt через?	Akkusativ|Genitiv|Instrumental	через + Akkusativ.
+- Я иду с {подругой|подруга,подруги,подруге}.	Ich gehe mit einer Freundin.	с (mit) + Instrumental.
+- Это письмо от {брата|брат,брату,братом}.	Dieser Brief ist vom Bruder.	от + Genitiv.
+- ! Мы говорили {на>о|в,к} фильме.	Wir sprachen über den Film.	über → о + Präpositiv.
+- = к + сестра	к сестре	к + Dativ.
+
+= B1
+## B1 – Präposition: Bedeutung hängt vom Fall ab @r-B1
+Kurz: в, на, за, под, с – gleiche Präposition, anderer Fall, andere Bedeutung.
+Ziel: bei Präpositionen mit zwei Fällen die Bedeutung aus dem Fall ableiten
+Ziel: Präpositionen von gleich lautenden Vorsilben unterscheiden (с – с-делать)
+Warum: «за домом» und «за дом» klingen ähnlich, bedeuten aber „hinter dem Haus“ und „für das Haus / hinter das Haus“.
+в / на: Akkusativ = wohin? (в школу), Präpositiv = wo? (в школе). за / под: Akkusativ = wohin? (под стол), Instrumental = wo? (под столом). за + Akkusativ heißt auch „für“ (спасибо за помощь). с: Genitiv = von … herunter (с горы), Instrumental = mit (с другом).
+Eine Präposition steht getrennt vor dem Nomen; eine Vorsilbe (Präfix) ist Teil des Verbs: с горы (Präposition) – сделать (Präfix).
+| Präposition | Fall | Bedeutung |
+| в / на | Akk. / Präp. | wohin / wo |
+| за | Akk. / Instr. | wohin, für / wo, hinter |
+| под | Akk. / Instr. | wohin / wo, unter |
+| с | Gen. / Instr. | von … herab / mit |
+Bsp: Кот залез под кровать.	Die Katze ist unter das Bett gekrochen.
+Bsp: Кот спит под кроватью.	Die Katze schläft unter dem Bett.
+Bsp: Спасибо за подарок!	Danke für das Geschenk!
+Fehler: Я положил книгу на столе.	Я положил книгу на стол.	wohin? → Akkusativ.
+Fehler: Спасибо за помощью.	Спасибо за помощь.	за = für → Akkusativ.
+### Stufe 1
+- T Он вернулся с работы.	Welche Bedeutung hat с hier?	von … (Genitiv)|mit (Instrumental)|seit	с + Genitiv = von.
+- T Машина стоит за домом.	Welcher Fall und welche Bedeutung?	Instrumental – wo? (hinter dem Haus)|Akkusativ – wohin?|Genitiv – von	за + Instrumental = wo.
+- T Мы поехали за город.	Welcher Fall und welche Bedeutung?	Akkusativ – wohin? (aufs Land)|Instrumental – wo?|Präpositiv – wo?	за + Akkusativ = wohin.
+- Я иду {в|на,к,за} магазин.	Ich gehe ins Geschäft.	wohin? → в + Akkusativ.
+### Stufe 2
+- Он сидит за {столом|стол,стола,столе}.	Er sitzt am Tisch.	wo? → Instrumental.
+- Повесь картину над {диваном|диван,дивана,дивану}.	Häng das Bild über das Sofa.	над + Instrumental (immer).
+- Мама поставила сумку под {стол|столом,стола,столе}.	Mama stellte die Tasche unter den Tisch.	wohin? → под + Akkusativ.
+- T «Я иду с работы» – «Я иду с коллегой».	Wie unterscheidet sich с?	von (Genitiv) – mit (Instrumental)|kein Unterschied|beide = mit	Fall entscheidet.
+### Stufe 3
+- ! Положи ключи {на столе>на стол|в столе,на столом}.	Leg die Schlüssel auf den Tisch.	wohin? → Akkusativ.
+- ! Спасибо за {помощью>помощь|помощи,помощей}.	Danke für die Hilfe.	за = für → Akkusativ.
+- T Сделай это с ним.	Ist с hier Präposition oder Vorsilbe?	Präposition (mit)|Vorsilbe des Verbs|Partikel	steht getrennt vor ним.
+- D Мы сидели за столом и говорили о работе.	Wir saßen am Tisch und sprachen über die Arbeit.|Wir sind am Tisch gesessen und haben über die Arbeit gesprochen.	за + Instrumental = am Tisch.
+### Test
+- T Кошка прыгнула на диван.	Welcher Fall und warum?	Akkusativ – Richtung|Präpositiv – Ort|Instrumental – Ort	wohin? → Akkusativ.
+- Мы живём за {городом|город,города,городе}.	Wir wohnen außerhalb der Stadt.	wo? → Instrumental.
+- Я взяла книгу с {полки|полкой,полку,полке}.	Ich nahm das Buch vom Regal.	von herab → Genitiv.
+- ! Собака лежит под {стол>столом|стола,столе}.	Der Hund liegt unter dem Tisch.	wo? → Instrumental.
+- = в + театр (wo?)	в театре	wo? → Präpositiv.
+
+= B2
+## B2 – Präposition: по, при, через – feine Bedeutungen @r-B2
+Kurz: Präpositionen mit vielen Bedeutungen sicher deuten und abgeleitete Präpositionen erkennen.
+Ziel: die Bedeutungen von по je nach Kontext bestimmen
+Ziel: abgeleitete Präpositionen erkennen (благодаря, несмотря на, вследствие)
+Ziel: Präposition und gleichlautendes Adverb unterscheiden (вокруг дома – ходить вокруг)
+Warum: In Texten tragen Präpositionen Ursache, Zweck und Art – oft in Wendungen, die man nicht Wort für Wort übersetzen kann.
+по + Dativ: entlang / über (по улице), Medium (по телефону), Fach (экзамен по истории), Grund (по ошибке), Wiederholung (по субботам). по + Präpositiv: nach (по приезде, gehoben).
+Abgeleitete Präpositionen sind aus anderen Wörtern entstanden: благодаря + Dativ (dank), несмотря на + Akk. (trotz), вследствие + Gen. (infolge), в течение + Gen. (während).
+Steht das Wort ohne Nomen, ist es ein Adverb: Он ходил вокруг (Adverb) – Он ходил вокруг дома (Präposition).
+Mehr dazu in der Grammatik: C1 „Gründe: из-за, благодаря, от, из“, B2 „по + Präpositiv“.
+| Wort | Fall | Bedeutung |
+| по | Dativ | entlang, per, in (Fach), aus (Grund) |
+| благодаря | Dativ | dank |
+| несмотря на | Akkusativ | trotz |
+| в течение | Genitiv | während, innerhalb |
+Bsp: Я узнал это по радио.	Ich habe das im Radio gehört.
+Bsp: Благодаря тебе я сдал экзамен.	Dank dir habe ich die Prüfung bestanden.
+Bsp: Несмотря на дождь, мы пошли гулять.	Trotz des Regens gingen wir spazieren.
+Fehler: благодаря тебя	благодаря тебе	благодаря + Dativ.
+Fehler: несмотря дождь	несмотря на дождь	несмотря на + Akkusativ.
+### Stufe 1
+- T Я позвоню тебе по телефону.	Welche Bedeutung hat по hier?	Medium (per Telefon)|Richtung (entlang)|Grund	Kommunikationsweg.
+- T Он ошибся по невнимательности.	Welche Bedeutung hat по hier?	Grund (aus Unaufmerksamkeit)|Ort|Zeit	по + Dativ = Grund.
+- T Вокруг было тихо.	Welche Wortart ist вокруг hier?	Adverb|Präposition|Konjunktion	ohne Nomen → Adverb.
+- Экзамен по {математике|математика,математики,математикой}.	Prüfung in Mathematik.	по + Dativ.
+### Stufe 2
+- Благодаря {врачу|врача,врачом,врач} он быстро поправился.	Dank dem Arzt ist er schnell gesund geworden.	благодаря + Dativ.
+- В течение {недели|неделю,неделе,неделей} я отвечу.	Innerhalb einer Woche antworte ich.	в течение + Genitiv.
+- Несмотря на {усталость|усталости,усталостью,усталостей}, она работала.	Trotz der Müdigkeit arbeitete sie.	несмотря на + Akkusativ.
+- T «В течении реки» – «В течение года».	Wo ist в течение eine Präposition (während)?	im zweiten|im ersten|in beiden	im ersten: в течении = in der Strömung (Nomen, Endung -и).
+### Stufe 3
+- ! Благодаря {его помощь>его помощи|его помощью,ему помощи} всё получилось.	Dank seiner Hilfe hat alles geklappt.	благодаря + Dativ → помощи.
+- ! Мы гуляли {на улице>по улице|в улице,у улицы} весь вечер.	Wir spazierten den ganzen Abend durch die Straßen.	Bewegung entlang → по.
+- ! {Вследствие>Несмотря на|Благодаря,Из-за} плохую погоду мы поехали.	Trotz des schlechten Wetters fuhren wir.	trotz → несмотря на + Akk.
+- D По субботам мы ходим в бассейн.	Samstags gehen wir ins Schwimmbad.|Jeden Samstag gehen wir ins Hallenbad.|An Samstagen gehen wir schwimmen.	по + Dativ Mehrzahl = jeden …
+### Test
+- T Мы шли по берегу.	Welche Bedeutung hat по hier?	entlang|per|aus Grund	Bewegung entlang.
+- Поезд опоздал из-за {снега|снег,снегу,снегом}.	Der Zug hat sich wegen des Schnees verspätet.	из-за + Genitiv.
+- Я скучаю по {тебе|тебя,тобой,ты}.	Ich vermisse dich.	скучать по + Dativ.
+- ! Благодаря {дождя>дождю|дождь,дождём} урожай хороший.	Dank des Regens ist die Ernte gut.	благодаря + Dativ.
+- T Он стоял напротив.	Welche Wortart ist напротив hier?	Adverb|Präposition|Partikel	ohne Nomen → Adverb.
+
+= A2
+## A2 – Konjunktion: verbinden und unterordnen @k-A2
+Kurz: и, а, но, или verbinden gleichrangig; что, потому что, когда, если leiten Nebensätze ein.
+Ziel: Konjunktionen im Satz erkennen
+Ziel: beiordnende und unterordnende Konjunktionen unterscheiden
+Ziel: и, а, но richtig wählen
+Warum: Mit Konjunktionen werden aus kurzen Sätzen zusammenhängende Gedanken.
+Eine Konjunktion (союз) verbindet Wörter oder Sätze und ändert sich nie.
+Beiordnend: и (und), а (und / aber, Gegenüberstellung), но (aber, Widerspruch), или (oder). Unterordnend: что (dass), потому что (weil), когда (wenn, als), если (wenn, falls), чтобы (damit, um zu).
+а stellt gegenüber: Я пью чай, а он кофе. но widerspricht einer Erwartung: Холодно, но солнечно.
+| Typ | Konjunktionen |
+| beiordnend | и, а, но, или |
+| unterordnend | что, потому что, когда, если, чтобы |
+Bsp: Я устала, но счастлива.	Ich bin müde, aber glücklich.
+Bsp: Я дома, а брат в школе.	Ich bin zuhause, und mein Bruder in der Schule.
+Bsp: Я знаю, что ты прав.	Ich weiß, dass du recht hast.
+Fehler: Я люблю чай, и он любит кофе. (Gegensatz)	Я люблю чай, а он любит кофе.	Gegenüberstellung → а.
+Fehler: Я не пришла, потому что болела. → потому болела	потому что болела	потому что gehört zusammen.
+### Stufe 1
+- T Я пью кофе, а мама пьёт чай.	Welches Wort ist die Konjunktion?	а|пью|пьёт	а verbindet zwei Sätze.
+- T Я думаю, что он дома.	Was für eine Konjunktion ist что hier?	unterordnend (dass)|beiordnend|keine Konjunktion	leitet einen Nebensatz ein.
+- T Чай или кофе?	Was bedeutet или?	oder|und|aber	или = oder.
+- Мы пойдём гулять, {если|или,но,а} не будет дождя.	Wir gehen spazieren, wenn es nicht regnet.	Bedingung → если.
+### Stufe 2
+- Я хотела позвонить, {но|а,и,или} забыла.	Ich wollte anrufen, habe es aber vergessen.	Widerspruch → но.
+- Он живёт в Вене, {а|но,или,что} я в Граце.	Er wohnt in Wien und ich in Graz.	Gegenüberstellung → а.
+- Я не пошла в кино, {потому что|что,если,или} устала.	Ich bin nicht ins Kino gegangen, weil ich müde war.	Grund → потому что.
+- T И, но, когда, или.	Welche Konjunktion ist unterordnend?	когда|и|но|или	когда leitet einen Nebensatz ein.
+### Stufe 3
+- ! Я люблю зиму, {и>а|или,что} сестра любит лето.	Ich liebe den Winter, meine Schwester den Sommer.	Gegenüberstellung → а.
+- ! Позвони мне, {что>когда|или,а} будешь дома.	Ruf mich an, wenn du zuhause bist.	Zeit → когда.
+- > Я знаю, что ты занят.	Ich weiß, dass du beschäftigt bist.	что = dass.
+- = Verbinde: Холодно. Солнечно. (aber)	Холодно, но солнечно.	Widerspruch → но.
+### Test
+- T Когда я пришла, все спали.	Welche Art Konjunktion ist когда?	unterordnend (Zeit)|beiordnend|Fragewort	leitet Nebensatz ein.
+- Хочешь суп {или|и,а,но} салат?	Willst du Suppe oder Salat?	Wahl → или.
+- Он говорит, {что|чтобы,если,или} завтра будет снег.	Er sagt, dass es morgen schneit.	Aussage → что.
+- ! Я дома, {но>а|или,что} муж на работе.	Ich bin zuhause und mein Mann in der Arbeit.	Gegenüberstellung → а.
+- = Verbinde: Я пришла. Я хотела тебя видеть. (weil)	Я пришла, потому что хотела тебя видеть.	Grund → потому что.
+
+= B1
+## B1 – Konjunktion: Bedeutungsgruppen @k-B1
+Kurz: Grund, Zweck, Bedingung, Zeit, Gegensatz, Folge – Konjunktionen nach ihrer Aufgabe ordnen.
+Ziel: die Bedeutung einer unterordnenden Konjunktion bestimmen
+Ziel: gleichbedeutende Konjunktionen erkennen (потому что – так как)
+Ziel: Konjunktionen aus mehreren Wörtern erkennen (так что, хотя, как только)
+Warum: Wer die Gruppe erkennt, versteht die Logik eines Textes, auch wenn einzelne Wörter fehlen.
+| Gruppe | Konjunktionen |
+| Grund | потому что, так как, поскольку |
+| Zweck | чтобы |
+| Bedingung | если, если бы |
+| Zeit | когда, пока, как только, после того как |
+| Gegensatz | хотя, несмотря на то что |
+| Folge | так что, поэтому (Adverb!) |
+| Vergleich | как, как будто |
+поэтому (deshalb) ist ein Adverb, keine Konjunktion: es kann nach и stehen (и поэтому). так что ist eine Konjunktion: …, так что мы опоздали.
+Bsp: Так как шёл дождь, мы остались дома.	Da es regnete, blieben wir zuhause.
+Bsp: Хотя было поздно, он позвонил.	Obwohl es spät war, rief er an.
+Bsp: Как только он пришёл, начался ужин.	Sobald er kam, begann das Abendessen.
+Fehler: Я учу русский, чтобы мне нравится.	Я учу русский, потому что мне нравится.	Grund → потому что, nicht Zweck.
+Fehler: Хотя было холодно, но мы гуляли.	Хотя было холодно, мы гуляли.	хотя braucht kein но (neutral).
+### Stufe 1
+- T Я пришла, чтобы помочь.	Welche Bedeutung hat чтобы?	Zweck|Grund|Bedingung	um zu → Zweck.
+- T Хотя он устал, он работал.	Welche Bedeutung hat хотя?	Gegensatz (obwohl)|Grund|Zeit	obwohl.
+- T Пока ты спал, я приготовила обед.	Welche Bedeutung hat пока?	Zeit (während)|Bedingung|Zweck	während.
+- Я позвоню, {как только|хотя,чтобы,так как} приеду.	Ich rufe an, sobald ich ankomme.	sobald → как только.
+### Stufe 2
+- {Так как|Чтобы,Хотя,Как будто} автобуса не было, мы пошли пешком.	Da kein Bus kam, gingen wir zu Fuß.	Grund am Satzanfang → так как.
+- Он говорит, {как будто|чтобы,хотя,так что} всё знает.	Er redet, als ob er alles wüsste.	als ob → как будто.
+- Было поздно, {так что|потому что,чтобы,хотя} мы поехали домой.	Es war spät, also fuhren wir heim.	Folge → так что.
+- T Я устал и поэтому лёг спать.	Welche Wortart ist поэтому hier?	Adverb (deshalb)|Konjunktion|Partikel	kann nach и stehen.
+### Stufe 3
+- ! Я учу русский, {чтобы>потому что|если,хотя} мне нравится язык.	Ich lerne Russisch, weil mir die Sprache gefällt.	Grund → потому что.
+- ! {Если>Хотя|Чтобы,Пока} было холодно, мы купались.	Obwohl es kalt war, badeten wir.	Gegensatz → хотя.
+- T «Я пришла, когда он ушёл» – «Я пришла, пока он спал».	Wie unterscheiden sich когда und пока hier?	nachdem / als – während|kein Unterschied|beide = bevor	когда (Zeitpunkt) vs. пока (Dauer).
+- D Мы остались дома, так как была плохая погода.	Wir sind zuhause geblieben, weil das Wetter schlecht war.|Wir blieben zuhause, da das Wetter schlecht war.	так как = da, weil.
+### Test
+- T После того как мы поели, мы пошли гулять.	Zu welcher Gruppe gehört после того как?	Zeit|Grund|Folge	nachdem.
+- Я открыла окно, {чтобы|потому что,хотя,если} проветрить.	Ich öffnete das Fenster, um zu lüften.	Zweck → чтобы.
+- {Если|Хотя,Чтобы,Пока} будет время, зайди ко мне.	Wenn du Zeit hast, komm vorbei.	Bedingung → если.
+- ! Он опоздал, {чтобы>потому что|хотя,если} проспал.	Er kam zu spät, weil er verschlafen hat.	Grund → потому что.
+- T Он смотрел на меня, как будто не узнавал.	Welche Bedeutung hat как будто?	Vergleich (als ob)|Zweck|Bedingung	als ob.
+
+= C1
+## C1 – Konjunktion: что бы / чтобы, так же / также, то же / тоже @k-C1
+Kurz: Gleich klingende Wörter: Konjunktion oder Pronomen + Partikel? Getrennt oder zusammen?
+Ziel: Konjunktionen von gleich klingenden Wortgruppen unterscheiden
+Ziel: die Schreibung mit einer Probe begründen
+Ziel: что als Konjunktion, Relativwort und Pronomen sicher bestimmen
+Warum: Im Schreiben entscheidet die Wortart über Leerzeichen – und im Lesen über den Sinn.
+чтобы (Konjunktion: damit, um zu) – что бы (Pronomen что + Partikel бы: was auch immer, was … wohl). Probe: Lässt sich бы weglassen oder verschieben? Dann getrennt: Что бы ты ни сказал …
+также (Konjunktion: ebenfalls, = и) – так же (Adverb так + Partikel же: genauso, oft mit как). Probe: так же, как …
+тоже (Konjunktion: auch) – то же (Pronomen то + Partikel же: dasselbe, oft mit самое, что).
+зато (Konjunktion: dafür) – за то (Präposition + Pronomen: für das): Спасибо за то, что …
+| zusammen (Konjunktion) | getrennt (andere Wortarten) |
+| чтобы – damit | что бы – was auch immer |
+| также – ebenfalls | так же – genauso |
+| тоже – auch | то же – dasselbe |
+| зато – dafür | за то – für das |
+Bsp: Я пришёл, чтобы поговорить.	Ich bin gekommen, um zu reden.
+Bsp: Что бы ни случилось, звони.	Was auch immer passiert, ruf an.
+Bsp: Он сделал то же, что и я.	Er tat dasselbe wie ich.
+Fehler: Я хочу то же пойти.	Я тоже хочу пойти.	„auch“ → тоже, Konjunktion.
+Fehler: Он поёт также, как отец.	Он поёт так же, как отец.	„genauso wie“ → так же.
+### Stufe 1
+- T Что бы ты хотел на ужин?	Was ist что бы hier?	Pronomen что + Partikel бы|Konjunktion чтобы|Fehler	бы lässt sich verschieben: Что ты хотел бы?
+- T Он также говорит по-немецки.	Was ist также hier?	Konjunktion (ebenfalls)|Adverb + Partikel (genauso)|Pronomen	= и он говорит.
+- T Я сказал то же самое.	Was ist то же hier?	Pronomen + Partikel (dasselbe)|Konjunktion (auch)|Adverb	mit самое → getrennt.
+- Мы {тоже|то же,так же,также} идём в кино.	Wir gehen auch ins Kino.	auch → тоже.
+### Stufe 2
+- Она говорит {так же|также,тоже,то же} быстро, как сестра.	Sie spricht genauso schnell wie ihre Schwester.	genauso … wie → так же.
+- Квартира маленькая, {зато|за то,так что,чтобы} в центре.	Die Wohnung ist klein, dafür im Zentrum.	dafür → зато.
+- Спасибо {за то|зато,за что,чтобы}, что ты пришёл.	Danke, dass du gekommen bist.	за + то (für das).
+- T «Я сделаю всё, чтобы успеть» – «Что бы я ни делал, не успеваю».	Wo steht eine Konjunktion?	im ersten|im zweiten|in beiden	чтобы = um zu.
+### Stufe 3
+- ! Я хочу {что бы>чтобы|что,чтоб бы} ты пришёл.	Ich will, dass du kommst.	Konjunktion → zusammen.
+- ! Он заказал {тоже>то же|также,так же}, что и я.	Er hat dasselbe bestellt wie ich.	dasselbe → то же.
+- ! Я {так же>также|то же,зато} прочитала эту статью.	Ich habe diesen Artikel ebenfalls gelesen.	ebenfalls → также.
+- ~ Begründe kurz, warum in «Что бы ни случилось» getrennt geschrieben wird.	Pronomen что + Partikel бы, man kann бы weglassen|/(pronomen|was).*(partikel|бы|weglass|verschieb)|(partikel|бы).*(pronomen|was)/	что ist hier ein Pronomen, бы eine Partikel.
+### Test
+- T Также.	Welche Wortart ist также ohne „wie“ im Satz?	Konjunktion (ebenfalls)|Adverb + Partikel|Pronomen + Partikel	zusammen = ebenfalls.
+- Я не знаю, {что бы|чтобы,чтоб,что же} ему подарить.	Ich weiß nicht, was ich ihm schenken soll.	was … wohl → что бы.
+- Он устал, {зато|за то,то же,тоже} доволен.	Er ist müde, aber dafür zufrieden.	dafür → зато.
+- ! Я позвонил, {что бы>чтобы|что,зато} узнать новости.	Ich rief an, um die Neuigkeiten zu erfahren.	um zu → чтобы.
+- ~ Ersetze «тоже» durch ein gleichbedeutendes Wort: «Я тоже иду».	И я иду.|Я также иду.|/^(и я иду|я также иду)\.?$/	тоже = также = и.
+
+= A2
+## A2 – Partikel: не und ни @t-A2
+Kurz: не verneint, ни verstärkt – zwei kleine Wörter mit großer Wirkung.
+Ziel: Partikeln als eigene Wortart erkennen
+Ziel: не und ни unterscheiden
+Warum: Partikeln verändern die Bedeutung eines Satzes, ohne selbst ein Satzglied zu sein.
+Eine Partikel (частица) gibt einem Wort oder Satz eine Färbung: Verneinung, Frage, Betonung. Sie ändert sich nie und ist kein Satzglied.
+не verneint das Wort danach: Я не знаю. ни verstärkt eine Verneinung: Ни одного человека (kein einziger), ни … ни … (weder … noch).
+| Partikel | Bedeutung | Beispiel |
+| не | nicht | Я не устала. |
+| ни | kein einziger, weder … noch | Ни слова! |
+| ни … ни | weder … noch | ни чай, ни кофе |
+Bsp: Я не пью кофе.	Ich trinke keinen Kaffee.
+Bsp: Я не пью ни чай, ни кофе.	Ich trinke weder Tee noch Kaffee.
+Bsp: В комнате не было ни одного стула.	Im Zimmer war kein einziger Stuhl.
+Fehler: Я ни знаю.	Я не знаю.	einfache Verneinung → не.
+Fehler: не чай, не кофе (= weder … noch)	ни чай, ни кофе	weder … noch → ни … ни.
+### Stufe 1
+- T Я не люблю молоко.	Welche Wortart ist не?	Partikel|Adverb|Konjunktion	Verneinung, kein Satzglied.
+- T Ни один студент не пришёл.	Was macht ни hier?	verstärkt die Verneinung (kein einziger)|fragt|verbindet Sätze	ни = kein einziger.
+- Он {не|ни,нет,но} знает адрес.	Er kennt die Adresse nicht.	einfache Verneinung → не.
+- У меня нет {ни|не,нет,и} минуты.	Ich habe keine einzige Minute.	Verstärkung → ни.
+### Stufe 2
+- Я не говорю {ни|не,и,а} по-английски, ни по-французски.	Ich spreche weder Englisch noch Französisch.	weder … noch → ни … ни.
+- Почему ты {не|ни,нет,но} пришла?	Warum bist du nicht gekommen?	не vor dem Verb.
+- T Нет, не, ни.	Welches Wort ist keine Partikel, sondern ein Satzwort (nein)?	нет|не|ни	нет = nein / es gibt nicht.
+- Он ушёл, {не|ни,нет,ну} сказав ни слова.	Er ging, ohne ein Wort zu sagen.	не + Adverbialpartizip.
+### Stufe 3
+- ! Я {ни>не|нет,и} хочу спать.	Ich will nicht schlafen.	einfache Verneinung → не.
+- ! В холодильнике нет {не>ни|и,нет} одного яйца.	Im Kühlschrank ist kein einziges Ei.	Verstärkung → ни.
+- = Verneine: Я понимаю.	Я не понимаю.	не vor dem Verb.
+- > Я не ем ни мясо, ни рыбу.	Ich esse weder Fleisch noch Fisch.	ни … ни.
+### Test
+- T Ни слова!	Was bedeutet ни hier?	kein (einziges) Wort|nicht ein Wort, sondern zwei|ein Wort	Verstärkung.
+- Я {не|ни,нет,ну} видела этот фильм.	Ich habe diesen Film nicht gesehen.	→ не.
+- Здесь нет {ни|не,нет,но} одного кафе.	Hier gibt es kein einziges Café.	→ ни.
+- ! Мы ни {не>ни|не только,и} ели, ни пили.	Wir haben weder gegessen noch getrunken.	ни … ни.
+- = Mach daraus „weder … noch“: чай, кофе	ни чай, ни кофе	ни … ни.
+
+= B2
+## B2 – Partikel: Frage- und Zweifelpartikeln @t-B2
+Kurz: ли, разве, неужели, вот, именно – Fragen färben und Wörter hervorheben.
+Ziel: Frage- und Zweifelpartikeln erkennen und ihre Bedeutung bestimmen
+Ziel: ли als Partikel (Frage) und als Konjunktion (ob) unterscheiden
+Ziel: hervorhebende Partikeln erkennen (именно, даже, только)
+Warum: Partikeln zeigen, ob jemand zweifelt, staunt oder etwas betont – das kann man nicht wörtlich übersetzen.
+ли bildet Fragen (Знаешь ли ты?) und indirekte Fragen „ob“ (Я не знаю, придёт ли он). разве: Zweifel, Erstaunen („etwa?“). неужели: starke Überraschung („wirklich?“). Hervorhebung: именно (gerade), даже (sogar), только (nur), вот (da ist, hier).
+Mehr dazu in der Grammatik: C1 „Partikeln“.
+| Partikel | Färbung | Beispiel |
+| ли | Frage / ob | Готов ли ты? |
+| разве | Zweifel | Разве ты не знал? |
+| неужели | Überraschung | Неужели это правда? |
+| именно | Hervorhebung | Именно это я и хотел. |
+Bsp: Неужели ты всё съел?	Hast du wirklich alles aufgegessen?
+Bsp: Разве он не звонил?	Hat er etwa nicht angerufen?
+Bsp: Даже дети это знают.	Sogar die Kinder wissen das.
+Fehler: Я не знаю, если он придёт.	Я не знаю, придёт ли он.	indirekte Frage „ob“ → ли.
+Fehler: Ли ты знаешь?	Знаешь ли ты?	ли steht nach dem betonten Wort.
+### Stufe 1
+- T Неужели уже десять часов?	Welche Färbung hat неужели?	Überraschung|Befehl|Verneinung	= wirklich schon?
+- T Разве ты не устал?	Welche Färbung hat разве?	Zweifel / Erstaunen|Zustimmung|Zeit	= etwa nicht?
+- T Даже бабушка смеялась.	Welche Wortart ist даже?	Partikel (Hervorhebung)|Adverb der Zeit|Konjunktion	sogar.
+- Я не помню, закрыла {ли|если,или,бы} я дверь.	Ich weiß nicht mehr, ob ich die Tür zugesperrt habe.	ob → ли.
+### Stufe 2
+- {Неужели|Разве,Именно,Даже} ты выиграл? Поздравляю!	Hast du wirklich gewonnen? Gratuliere!	freudige Überraschung → неужели.
+- {Именно|Даже,Неужели,Ли} об этом я и хотела поговорить.	Genau darüber wollte ich reden.	Hervorhebung → именно.
+- Он {даже|именно,разве,ли} не попрощался.	Er hat sich nicht einmal verabschiedet.	nicht einmal → даже не.
+- T «Знаешь ли ты?» – «Не знаю, знает ли он».	Was ist ли in den beiden Sätzen?	Fragepartikel – Konjunktion „ob“|beide Konjunktionen|beide Pronomen	Hauptsatzfrage vs. indirekte Frage.
+### Stufe 3
+- ! Спроси его, придёт {если>ли|или,бы} он завтра.	Frag ihn, ob er morgen kommt.	ob → ли nach dem Verb.
+- ! {Ли>Разве|Именно,Даже} ты не видишь, что я занята?	Siehst du etwa nicht, dass ich beschäftigt bin?	Vorwurf → разве.
+- T «Разве он пришёл?» – «Неужели он пришёл?»	Wie unterscheiden sich die Sätze?	Zweifel (glaube ich nicht) – Überraschung (kaum zu glauben, aber ja)|kein Unterschied|der erste ist eine Aussage	разве zweifelt, неужели staunt.
+- D Неужели ты не знал об этом?	Hast du das wirklich nicht gewusst?|Wusstest du das wirklich nicht?|Hast du davon wirklich nichts gewusst?	неужели = wirklich?
+### Test
+- T Вот наш дом.	Welche Wortart ist вот?	Partikel (Hinweis)|Adverb des Ortes|Pronomen	da ist / hier ist.
+- Только {вчера|именно,разве,ли} я узнала правду.	Erst gestern habe ich die Wahrheit erfahren.	только = erst / nur.
+- Я не уверена, правильно {ли|если,или,даже} я поняла.	Ich bin nicht sicher, ob ich richtig verstanden habe.	ob → ли.
+- ! {Даже>Неужели|Именно,Ли} это правда? Не могу поверить!	Ist das wirklich wahr? Ich kann es nicht glauben!	Überraschung → неужели.
+- ~ Übersetze: „Hat er etwa nicht angerufen?“	Разве он не звонил?|/^разве он не (позвонил|звонил)\??$/	etwa nicht → разве … не.
+
+= C2
+## C2 – Partikel: же, ведь, -то, всё-таки, ну – Färbung und Stil @t-C2
+Kurz: Modalpartikeln geben Gesprächen Ton und Haltung – hier werden sie gedeutet, verglichen und bewusst eingesetzt.
+Ziel: die Bedeutung von Modalpartikeln im Kontext bestimmen
+Ziel: Sätze mit und ohne Partikel stilistisch vergleichen
+Ziel: Partikeln von gleichlautenden Konjunktionen unterscheiden (же, ведь, то)
+Warum: Partikeln wie же und ведь sind im Deutschen „doch“, „ja“, „eben“ – ohne sie klingt Russisch steif, mit falschen klingt es unhöflich.
+же: Betonung, Ungeduld, Selbstverständlichkeit (Я же говорил! – Ich hab's doch gesagt!) oder Identität (тот же – derselbe). ведь: gemeinsames Wissen, Begründung (Ведь ты знаешь – du weißt ja). -то: Hervorhebung des Themas (Деньги-то есть, а времени нет). всё-таки: trotz allem. ну: Zögern, Aufforderung, Unglauben (Ну давай! Ну и ну!).
+Konjunktion oder Partikel? же als Konjunktion = „aber, dagegen“ (Я поеду, ты же останешься). ведь als Konjunktion = „denn“ am Satzanfang mit Begründung.
+| Partikel | deutsch etwa | Haltung |
+| же | doch, eben | Nachdruck, Ungeduld |
+| ведь | ja, doch | gemeinsames Wissen |
+| -то | (Betonung) | Thema hervorheben |
+| всё-таки | trotzdem, doch | Gegenerwartung |
+| ну | na, also | Zögern, Drängen |
+Bsp: Я же тебе говорила!	Ich hab dir's doch gesagt!
+Bsp: Ведь ты обещал!	Du hast es doch versprochen!
+Bsp: Он всё-таки пришёл.	Er ist doch noch gekommen.
+Fehler: Помоги мне же!	Помоги же мне!	же steht direkt nach dem betonten Wort.
+Fehler: Ведь мне всё-таки же интересно.	Мне ведь интересно.	Partikeln häufen wirkt unnatürlich – eine genügt.
+### Stufe 1
+- T Иди же сюда!	Welche Haltung drückt же aus?	Ungeduld, Nachdruck|Zweifel|Höflichkeit	= Komm doch endlich her!
+- T Ведь сегодня суббота!	Welche Haltung drückt ведь aus?	Hinweis auf Bekanntes (es ist ja Samstag)|Frage|Verbot	gemeinsames Wissen.
+- T Я поеду на море, а ты же останешься дома.	Was ist же hier?	Konjunktion-artig, Gegenüberstellung (dagegen)|Ungeduld|Identität	stellt ты gegenüber.
+- Я долго думала, но {всё-таки|ведь,же,ну} согласилась.	Ich habe lange nachgedacht, aber doch zugestimmt.	trotz allem → всё-таки.
+### Stufe 2
+- Не волнуйся, ты {ведь|же,ну,всё-таки} всё сделал правильно.	Keine Sorge, du hast ja alles richtig gemacht.	beruhigend, bekannt → ведь.
+- {Ну|Ведь,Же,Ли} что, пойдём?	Na, gehen wir?	Aufforderung, Zögern → ну.
+- Работа{-то|-же,-ли,-ну} интересная, а зарплата маленькая.	Die Arbeit ist ja interessant, aber das Gehalt ist klein.	Thema hervorheben → -то.
+- T «Ты знаешь» – «Ты же знаешь» – «Ты ведь знаешь».	Was ändert sich?	neutral – leicht vorwurfsvoll – freundlich erinnernd|nichts|alle drei sind Fragen	Partikeln färben den Ton.
+### Stufe 3
+- ! Скажи {мне же>же мне|мне ли,ну мне}, что случилось!	Sag mir doch, was passiert ist!	же direkt nach dem Verb.
+- ! Он сказал, что не придёт, но {ведь>всё-таки|ну,ли} пришёл.	Er sagte, er komme nicht, kam aber doch.	gegen die Erwartung → всё-таки.
+- ~ Füge eine Partikel ein, die Ungeduld ausdrückt: «Ответь мне!»	Ответь же мне!|Да ответь мне!|/^(ответь же мне|да ответь( же)? мне|ну ответь( же)? мне)!?$/	же / да / ну drücken Drängen aus.
+- T «Ну и погода!»	Was drückt ну и hier aus?	Ausruf der Verwunderung / Unmut|Bedingung|Frage nach dem Wetter	ну и + Nomen = Was für ein …!
+### Test
+- T Он ведь врач, он поможет.	Was leistet ведь hier?	begründet mit bekanntem Wissen (er ist ja Arzt)|drückt Zweifel aus|verneint	ja, doch.
+- Это тот {же|ведь,-то,ну} человек, которого мы видели вчера.	Das ist derselbe Mensch, den wir gestern gesehen haben.	Identität → тот же.
+- Холодно, но мы {всё-таки|ведь,же,ли} пошли гулять.	Es ist kalt, aber wir sind trotzdem spazieren gegangen.	trotzdem → всё-таки.
+- ! Где {ведь>же|ли,-то} ты был так долго?	Wo warst du denn bloß so lange?	Ungeduld in der Frage → же.
+- ~ Begründe in einem Satz, welche Wirkung же in «Я же просила!» hat.	Vorwurf / Nachdruck: ich habe es doch gesagt|/(vorwurf|nachdruck|betont|ärger|ungeduld|doch)/	же = vorwurfsvoller Nachdruck.
+
+= A1
+## A1 – Interjektion: Ausrufe und Reaktionen @i-A1
+Kurz: ой, ах, ура, ну, эй, ага – kleine Wörter für Gefühle und Reaktionen.
+Ziel: Interjektionen erkennen
+Ziel: die passende Interjektion zu einer Situation wählen
+Warum: Mit „ой“ und „ура“ klingt dein Russisch sofort lebendig.
+Eine Interjektion (междометие) drückt ein Gefühl oder eine Reaktion aus. Sie ist kein Satzglied, ändert sich nie und wird oft durch ein Komma oder Ausrufezeichen abgetrennt.
+| Interjektion | Gefühl |
+| ой | Schreck, Überraschung |
+| ура | Freude |
+| ах | Staunen |
+| эй | Rufen |
+| ага | ja, verstanden |
+| фу | Ekel |
+Bsp: Ой, я забыла ключи!	Oje, ich habe die Schlüssel vergessen!
+Bsp: Ура, каникулы!	Hurra, Ferien!
+Bsp: Эй, подожди!	He, warte!
+Fehler: Ура, я заболела.	Ой, я заболела.	Schreck → ой, nicht Freude.
+Fehler: Ой я опоздал!	Ой, я опоздал!	Interjektion durch Komma trennen.
+### Stufe 1
+- T Ура, мы выиграли!	Welches Wort ist die Interjektion?	ура|мы|выиграли	drückt Freude aus.
+- T Ой, как больно!	Welches Gefühl drückt ой aus?	Schreck / Schmerz|Freude|Ekel	ой = au, oje.
+- T Фу, как воняет!	Welches Gefühl drückt фу aus?	Ekel|Freude|Staunen	фу = pfui.
+- {Ура|Ой,Фу,Эй}, завтра выходной!	Hurra, morgen ist frei!	Freude → ура.
+### Stufe 2
+- {Ой|Ура,Ага,Эй}, я разбила чашку!	Oje, ich habe die Tasse zerbrochen!	Schreck → ой.
+- {Эй|Ура,Фу,Ах}, молодой человек, вы забыли сумку!	He, junger Mann, Sie haben Ihre Tasche vergessen!	Rufen → эй.
+- — Ты понял? — {Ага|Фу,Ой,Эй}.	— Hast du verstanden? — Aha, ja.	Zustimmung → ага.
+- T Ах, какой красивый вид!	Welches Gefühl drückt ах aus?	Staunen, Bewunderung|Ekel|Ärger	ах = ach.
+### Stufe 3
+- ! {Ура>Фу|Ой,Ага}, какой грязный пол!	Pfui, was für ein schmutziger Boden!	Ekel → фу.
+- ! {Фу>Ой|Ура,Эй}, я опаздываю!	Oje, ich komme zu spät!	Schreck → ой.
+- T Ой, ура, ах, мама.	Welches Wort ist keine Interjektion?	мама|ой|ура|ах	мама ist ein Nomen.
+- > Ой, я забыла телефон!	Oje, ich habe das Handy vergessen!	ой + Komma.
+### Test
+- T Эй, ты!	Was macht эй?	ruft jemanden|zeigt Ekel|zeigt Freude	He!
+- {Ура|Фу,Ой,Эй}, у нас будет ребёнок!	Hurra, wir bekommen ein Baby!	Freude → ура.
+- {Ой|Ура,Ага,Ах так}, извините, я не хотела!	Oh, Entschuldigung, das wollte ich nicht!	Schreck → ой.
+- ! {Эй>Фу|Ура,Ага}, этот суп невкусный.	Pfui, diese Suppe schmeckt nicht.	Ekel → фу.
+- = Ruf jemandem zu: „He, warte!“	Эй, подожди!|Эй, подождите!	эй + Komma.
+
+= B1
+## B1 – Interjektion: Interjektion, Partikel oder Satzwort? @i-B1
+Kurz: ну, вот, да, нет, ах, увы – Interjektionen von ähnlichen Wörtern abgrenzen und richtig abtrennen.
+Ziel: Interjektionen von Partikeln und Satzwörtern unterscheiden
+Ziel: Interjektionen mit Komma oder Ausrufezeichen abtrennen
+Ziel: Etiketteformeln (спасибо, пожалуйста, привет) als eigene Gruppe erkennen
+Warum: Dasselbe Wort kann Gefühl, Betonung oder Antwort sein – die Funktion bestimmt die Wortart und die Zeichensetzung.
+Interjektion: drückt ein Gefühl aus, steht außerhalb des Satzes, wird abgetrennt: Ну, ты даёшь! (Na, du bist mir einer!). Partikel: färbt ein Wort im Satz, wird nicht abgetrennt: Ну давай. (Na los.) Satzwort: да, нет als Antwort.
+Ausnahme: о vor einer Anrede (О, друзья!) und ну, nach dem eine Aufforderung folgt, werden oft nicht abgetrennt.
+Etiketteformeln (спасибо, пожалуйста, здравствуйте, пока) werden in der russischen Schulgrammatik oft zu den Interjektionen gezählt.
+| Wort | Interjektion | anders |
+| ну | Ну, хватит! (Unmut) | Ну давай! (Partikel) |
+| вот | Вот, получи! (Hinweis + Gefühl) | Вот мой дом. (Partikel) |
+| ах | Ах, как жаль! | — |
+| увы | Увы, поздно. (leider) | — |
+Bsp: Увы, билетов нет.	Leider gibt es keine Karten.
+Bsp: Ну и жара!	Was für eine Hitze!
+Bsp: Ах, вот ты где!	Ach, da bist du!
+Fehler: Увы билетов нет.	Увы, билетов нет.	Interjektion → Komma.
+Fehler: Вот, мой дом. (sachlicher Hinweis)	Вот мой дом.	Hinweispartikel → kein Komma.
+### Stufe 1
+- T Увы, он не пришёл.	Welche Wortart ist увы?	Interjektion (leider)|Adverb|Konjunktion	Bedauern, abgetrennt.
+- T Вот наша школа.	Welche Wortart ist вот hier?	Partikel (Hinweis)|Interjektion|Pronomen	sachlicher Hinweis, kein Komma.
+- T — Ты придёшь? — Да.	Welche Wortart ist да hier?	Satzwort (Antwort)|Interjektion|Konjunktion	Antwort auf eine Frage.
+- {Увы|Ура,Вот,Ну и}, магазин уже закрыт.	Leider ist das Geschäft schon zu.	Bedauern → увы.
+### Stufe 2
+- {Ах|Вот,Увы,Да}, какая красивая музыка!	Ach, was für schöne Musik!	Bewunderung → ах.
+- T Ну, хватит спорить!	Was ist ну hier?	Interjektion (Unmut), abgetrennt|Partikel, nicht abgetrennt|Konjunktion	Gefühl → Komma.
+- T Ну давай, рассказывай!	Was ist ну hier?	Partikel (Aufforderung)|Interjektion mit Komma|Frage	treibt an, ohne Komma.
+- {Спасибо|Ура,Увы,Ой} за помощь!	Danke für die Hilfe!	Etiketteformel.
+### Stufe 3
+- ! {Увы>Ура|Ах,Вот}, мы сдали экзамен!	Hurra, wir haben die Prüfung bestanden!	Freude → ура.
+- ! {Ура>Увы|Вот,Ага}, я не смогу прийти.	Leider kann ich nicht kommen.	Bedauern → увы.
+- ~ Setze die Zeichen: «Ах как жаль»	Ах, как жаль!|/^ах, как жаль[!.]?$/	Interjektion abtrennen, Ausruf.
+- D Ну и погода! Увы, придётся сидеть дома.	Was für ein Wetter! Leider müssen wir zuhause bleiben.|So ein Wetter! Leider müssen wir zuhause bleiben.|Was für ein Wetter! Leider werden wir zuhause bleiben müssen.	ну и = was für ein; увы = leider.
+### Test
+- T Ой, вот ты где!	Welches Wort ist die Interjektion?	ой|вот|ты	ой drückt Überraschung aus.
+- {Увы|Ура,Ах,Ну}, это правда.	Leider ist das wahr.	Bedauern → увы.
+- T Пожалуйста, садитесь.	Zu welcher Gruppe gehört пожалуйста hier?	Etiketteformel (Höflichkeit)|Partikel der Verneinung|Verb	Höflichkeitsformel.
+- T «Вот, мой паспорт» – «Вот мой паспорт».	Welche Schreibung ist bei einem sachlichen Hinweis richtig?	Вот мой паспорт.|Вот, мой паспорт.|beide gleich	Hinweispartikel → kein Komma.
+- ~ Setze die Zeichen: «Ой я забыл»	Ой, я забыл!|/^ой, я забыл[!.]?$/	Interjektion mit Komma abtrennen.
+
+= B2
+## B2 – Partizip: eine besondere Verbform erkennen @pc-B2
+Kurz: Partizipien (причастия) sind Verbformen, die wie Adjektive aussehen – hier lernst du, sie zu erkennen und zu bestimmen.
+Ziel: Partizipien an ihren Suffixen erkennen
+Ziel: die vier Arten bestimmen: Aktiv / Passiv, Präsens / Präteritum
+Ziel: das Verb hinter einem Partizip finden
+Warum: In Zeitungen, Büchern und Formularen stecken Partizipien in fast jedem Satz – wer sie erkennt, versteht lange Sätze.
+Ein Partizip ist eine Form des Verbs: Es hat Aspekt, Zeit und Aktiv / Passiv wie ein Verb – aber Endungen, Genus und Fall wie ein Adjektiv. читать → читающий (lesend), прочитанный (gelesen).
+Woran erkennt man es? An den Suffixen: -ущ-/-ющ-/-ащ-/-ящ- (Aktiv Präsens), -вш-/-ш- (Aktiv Präteritum), -ем-/-им- (Passiv Präsens), -нн-/-енн-/-т- (Passiv Präteritum).
+Bildung und Gebrauch üben die Grammatiklektionen C1 „Partizip Präsens Aktiv“, C1 „Partizip Passiv“, C2 „Partizip Präteritum Aktiv“ und C2 „Partizip Präsens Passiv“. Hier geht es ums Erkennen.
+| Art | Suffix | Beispiel |
+| Aktiv Präsens | -ущ-, -ющ-, -ащ-, -ящ- | читающий, говорящий |
+| Aktiv Präteritum | -вш-, -ш- | читавший, принёсший |
+| Passiv Präsens | -ем-, -им- | читаемый, любимый |
+| Passiv Präteritum | -нн-, -енн-, -т- | прочитанный, открытый |
+Bsp: Человек, читающий газету, – мой сосед.	Der Mann, der die Zeitung liest, ist mein Nachbar.
+Bsp: Это открытое окно.	Das ist ein geöffnetes Fenster.
+Bsp: Я нашёл потерянный ключ.	Ich habe den verlorenen Schlüssel gefunden.
+Fehler: читающий = Adjektiv wie красивый	читающий = Partizip von читать	Partizipien haben Zeit und Aktiv / Passiv.
+Fehler: говорящий – Passiv	говорящий – Aktiv Präsens	-ящ- → Aktiv.
+### Stufe 1
+- T Спящий ребёнок.	Was ist спящий?	Partizip Aktiv Präsens|Adjektiv|Partizip Passiv	-ящ- → Aktiv Präsens.
+- T Закрытая дверь.	Was ist закрытая?	Partizip Passiv Präteritum|Partizip Aktiv Präsens|Adverb	-т- → Passiv Präteritum.
+- T Любимый фильм.	Von welchem Verb kommt любимый?	любить|любой|любезный	-им- → Passiv Präsens von любить.
+- T Уставший, усталый.	Welches Wort ist ein Partizip?	уставший|усталый|beide	-вш- → Aktiv Präteritum.
+### Stufe 2
+- T Написанное письмо.	Welche Art Partizip ist написанное?	Passiv Präteritum|Aktiv Präteritum|Aktiv Präsens	-нн-.
+- T Студент, сдавший экзамен.	Welche Art Partizip ist сдавший?	Aktiv Präteritum|Passiv Präteritum|Passiv Präsens	-вш-.
+- T Решаемая задача.	Welche Art Partizip ist решаемая?	Passiv Präsens|Aktiv Präsens|Passiv Präteritum	-ем-.
+- = Von welchem Verb kommt «построенный»?	построить	-енн- von построить.
+### Stufe 3
+- T Работающий, рабочий, работа.	Welches Wort ist ein Partizip?	работающий|рабочий|работа	-ющ- → Partizip; рабочий ist ein Adjektiv.
+- ! Книга, {читающая>прочитанная|читавшая,прочитавшая} мной, лежит на столе.	Das Buch, das ich gelesen habe, liegt auf dem Tisch.	die Handlung wird am Buch vollzogen → Passiv.
+- = Von welchem Verb kommt «пишущий»?	писать	-ущ- von писать (пишут).
+- D Я встретил друга, живущего в Москве.	Ich habe einen Freund getroffen, der in Moskau wohnt.|Ich traf einen Freund, der in Moskau lebt.|Ich habe einen in Moskau lebenden Freund getroffen.	живущий = der wohnt.
+### Test
+- T Разбитая чашка.	Welche Art Partizip ist разбитая?	Passiv Präteritum|Aktiv Präsens|Adjektiv	-т-.
+- T Бегущий человек.	Von welchem Verb kommt бегущий?	бежать|бегать|бег	бегут → бегущий.
+- T Видимый, видевший.	Welches Partizip ist aktiv?	видевший|видимый|beide	-вш- → aktiv.
+- ! Дети, {игранные>играющие|играемые,игравшиеся} во дворе, громко смеются.	Die Kinder, die im Hof spielen, lachen laut.	die Kinder tun es selbst → Aktiv.
+- = Von welchem Verb kommt «открытый»?	открыть	-т- von открыть.
+
+= C1
+## C1 – Partizip: Partizip, Adjektiv oder Verb? @pc-C1
+Kurz: Partizipien von Adjektiven abgrenzen, Kurzformen erkennen und Partizipialkonstruktionen analysieren.
+Ziel: Partizipien von gleichstämmigen Adjektiven unterscheiden (раненый – раненный)
+Ziel: kurze Passivpartizipien als Prädikat erkennen (сделан, открыта)
+Ziel: Partizipialkonstruktionen im Satz abgrenzen und umformen
+Warum: In C1-Texten trägt das Partizip die Information – wer es mit einem Adjektiv verwechselt, versteht den Satz schief.
+Ein Partizip wird zum Adjektiv, wenn es keine Handlung mehr beschreibt, sondern eine Eigenschaft: блестящий ответ (glänzende Antwort, Adjektiv) – блестящая на солнце вода (Partizip). Bei -н-/-нн-: раненый боец (Adjektiv, ohne Ergänzung) – раненный в бою боец (Partizip, mit Ergänzung).
+Kurze Passivpartizipien stehen als Prädikat: Магазин закрыт. Письмо написано. Sie haben nur ein -н-.
+Partizipialkonstruktion = Partizip + abhängige Wörter. Steht sie nach dem Bezugswort, wird sie mit Kommas abgetrennt.
+| Form | Wortart | warum |
+| блестящий ученик | Adjektiv | Eigenschaft, keine Handlung |
+| блестящая на солнце река | Partizip | Handlung mit Ergänzung |
+| Дверь открыта. | kurzes Partizip | Prädikat |
+| раненый солдат | Adjektiv | ohne Ergänzung, -н- |
+Bsp: Это был блестящий доклад.	Das war ein glänzender Vortrag.
+Bsp: Работа выполнена вовремя.	Die Arbeit wurde rechtzeitig erledigt.
+Bsp: Письмо, полученное вчера, было от мамы.	Der Brief, der gestern ankam, war von Mama.
+Fehler: Магазин закрытый в 8 часов.	Магазин закрыт в 8 часов.	Prädikat → Kurzform.
+Fehler: Письмо полученное вчера было от мамы.	Письмо, полученное вчера, было от мамы.	nachgestellte Konstruktion → Kommas.
+### Stufe 1
+- T Это был блестящий ответ.	Was ist блестящий hier?	Adjektiv (hervorragend)|Partizip (glänzend in der Sonne)|Adverb	Eigenschaft, keine Handlung.
+- T Билеты проданы.	Was ist проданы?	kurzes Partizip Passiv (Prädikat)|Verb im Präteritum|Adjektiv	Kurzform, -н-.
+- T Жареная картошка – жаренная на масле картошка.	Warum einmal -н- und einmal -нн-?	ohne Ergänzung Adjektiv, mit Ergänzung Partizip|Zufall|wegen des Genus	Ergänzung → Partizip -нн-.
+- Дверь {открыта|открытая,открывшая,открыла} с утра.	Die Tür ist seit dem Morgen offen.	Prädikat → Kurzform.
+### Stufe 2
+- Эта книга {написана|написанная,написавшая,писала} в 1990 году.	Dieses Buch wurde 1990 geschrieben.	Prädikat → Kurzform.
+- T Студент, получивший стипендию, поехал в Вену.	Was gehört zur Partizipialkonstruktion?	получивший стипендию|студент получивший|поехал в Вену	Partizip + Ergänzung.
+- T Это знающий человек.	Was ist знающий hier?	Adjektiv (kundig)|Partizip (der gerade etwas weiß)|Verb	Eigenschaft.
+- Мы видели {раненого|раненного,ранившего,ранен} оленя.	Wir sahen einen verletzten Hirsch.	ohne Ergänzung → Adjektiv, ein -н-.
+### Stufe 3
+- ! Работа {сделанная>сделана|сделавшая,сделанный} хорошо.	Die Arbeit ist gut gemacht.	Prädikat → Kurzform.
+- ! Солдат, {раненый>раненный|ранен,ранивший} в руку, вернулся домой.	Der Soldat, der an der Hand verwundet wurde, kam heim.	mit Ergänzung → Partizip -нн-.
+- ~ Forme um mit который: «Девушка, сидящая у окна, – моя сестра.»	Девушка, которая сидит у окна, – моя сестра.|/^девушка,? которая сидит у окна,? [–-]? ?моя сестра\.?$/	сидящая = которая сидит.
+- T «Растерянный человек» – «растерянные деньги».	Was ist растерянный jeweils?	Adjektiv (verwirrt) – Partizip (verstreutes Geld)|beide Partizipien|beide Adjektive	Eigenschaft vs. Handlung.
+### Test
+- T Решение принято.	Was ist принято?	kurzes Partizip Passiv|Adverb|Verb im Präsens	Prädikat.
+- Вот {прочитанная|прочитана,прочитавшая,прочитала} мной статья.	Hier ist der von mir gelesene Artikel.	vor dem Nomen → Langform.
+- T Это кипящая вода.	Was ist кипящая hier?	Partizip (kochend)|Adjektiv (heiß)|Adverb	Handlung, die gerade passiert.
+- ! Дом {построенный>построен|построенной,построивший} в прошлом году.	Das Haus wurde letztes Jahr gebaut.	Prädikat → Kurzform.
+- ~ Forme um mit который: «Мальчик, нарисовавший картину, получил приз.»	Мальчик, который нарисовал картину, получил приз.|/^мальчик,? который нарисовал картину,? получил приз\.?$/	нарисовавший = который нарисовал.
+
+= C1
+## C1 – Adverbialpartizip: das „Wie“ einer zweiten Handlung @dp-C1
+Kurz: Adverbialpartizipien (деепричастия) verbinden zwei Handlungen desselben Subjekts – hier lernst du, sie zu erkennen und zu deuten.
+Ziel: Adverbialpartizipien an den Suffixen erkennen
+Ziel: unvollendete und vollendete Adverbialpartizipien unterscheiden
+Ziel: die Beziehung zur Haupthandlung bestimmen (gleichzeitig / vorher)
+Warum: Adverbialpartizipien machen Sätze kurz und elegant – im Lesen muss man sie schnell in „während“ oder „nachdem“ auflösen.
+Ein Adverbialpartizip ist eine unveränderliche Verbform: Es hat Aspekt wie ein Verb, ändert sich aber nie wie ein Adverb. Es beschreibt eine Nebenhandlung desselben Subjekts.
+Unvollendet: -я / -а (читая, слыша) – gleichzeitig: „während / indem“. Vollendet: -в / -вши / -ши (прочитав, вернувшись) – vorher: „nachdem“.
+Bildung und Gebrauch: Grammatik C1 „Adverbialpartizip“. Hier erkennst und deutest du.
+| Aspekt | Suffix | Beispiel | Bedeutung |
+| unvollendet | -я, -а | читая | während er liest |
+| vollendet | -в, -вши, -ши | прочитав | nachdem er gelesen hat |
+| reflexiv | -сь | улыбаясь, вернувшись | — |
+Bsp: Читая книгу, он пил чай.	Während er das Buch las, trank er Tee.
+Bsp: Прочитав письмо, она заплакала.	Nachdem sie den Brief gelesen hatte, weinte sie.
+Bsp: Он ушёл, не попрощавшись.	Er ging, ohne sich zu verabschieden.
+Fehler: читая = Partizip wie читающий	читая = Adverbialpartizip	unveränderlich, keine Adjektivendung.
+Fehler: Прочитав, = während er liest	Прочитав = nachdem er gelesen hat	vollendet → vorher.
+### Stufe 1
+- T Улыбаясь, она открыла дверь.	Was ist улыбаясь?	Adverbialpartizip (unvollendet)|Partizip|Verb im Präsens	-ясь, unveränderlich.
+- T Сделав уроки, он пошёл гулять.	Was bedeutet сделав?	nachdem er gemacht hatte|während er machte|um zu machen	vollendet → vorher.
+- T Читающий, читая, читать.	Welches Wort ist ein Adverbialpartizip?	читая|читающий|читать	-я, unveränderlich.
+- {Слушая|Слушающий,Слушать,Послушал} музыку, я убираю квартиру.	Während ich Musik höre, räume ich die Wohnung auf.	gleichzeitig → unvollendet.
+### Stufe 2
+- {Вернувшись|Возвращаясь,Вернувший,Вернулась} домой, она сразу легла спать.	Als sie nach Hause zurückgekehrt war, ging sie sofort schlafen.	vorher → vollendet.
+- Он говорил, {глядя|глядевший,глядеть,глядит} в окно.	Er sprach und schaute dabei aus dem Fenster.	gleichzeitig → глядя.
+- T Не зная дороги, мы заблудились.	Welche Beziehung drückt не зная aus?	Grund (weil wir nicht wussten)|Zeit nachher|Zweck	Adverbialpartizip kann auch Grund ausdrücken.
+- = Von welchem Verb kommt «увидев»?	увидеть	-в von увидеть.
+### Stufe 3
+- ! {Читав>Прочитав|Прочитавший,Прочитать} статью, я понял проблему.	Nachdem ich den Artikel gelesen hatte, verstand ich das Problem.	vollendet → прочитав.
+- ! Он сидел, {молчавший>молча|молчит,молчать}.	Er saß schweigend da.	Nebenhandlung → Adverbialpartizip.
+- ~ Forme um mit когда: «Гуляя по парку, я встретил друга.»	Когда я гулял по парку, я встретил друга.|/^когда я гулял по парку,? (я )?встретил друга\.?$/	гуляя = когда я гулял.
+- D Закончив работу, она поехала домой.	Nachdem sie die Arbeit beendet hatte, fuhr sie nach Hause.|Als sie mit der Arbeit fertig war, fuhr sie heim.|Nach der Arbeit fuhr sie nach Hause.	vollendet → nachdem.
+### Test
+- T Посмотрев фильм, мы пошли в кафе.	Welche Beziehung zur Haupthandlung?	vorher (nachdem)|gleichzeitig|nachher	vollendet.
+- {Выходя|Выйдя,Выходящий,Выходить} из дома, я всегда проверяю свет.	Wenn ich aus dem Haus gehe, kontrolliere ich immer das Licht.	gleichzeitig, wiederholt → unvollendet.
+- {Получив|Получая,Получивший,Получить} визу, мы купили билеты.	Nachdem wir das Visum bekommen hatten, kauften wir die Tickets.	vorher → vollendet.
+- ! Он ушёл, не {сказавший>сказав|сказать,скажет} ни слова.	Er ging, ohne ein Wort zu sagen.	ohne zu → не + Adverbialpartizip.
+- = Von welchem Verb kommt «улыбнувшись»?	улыбнуться	-вшись von улыбнуться.
+
+= C2
+## C2 – Adverbialpartizip: Subjektbezug und Stil @dp-C2
+Kurz: Wann ist ein Adverbialpartizip korrekt, wann ein Stilfehler – und wie klingt es in welchem Register?
+Ziel: Fehler im Subjektbezug erkennen und korrigieren
+Ziel: Adverbialpartizipien in Nebensätze und zurück umformen
+Ziel: feste Wendungen erkennen, die keine Adverbialpartizipien mehr sind (молча, сидя, честно говоря)
+Warum: Der Subjektbezug ist der häufigste Stilfehler im Russischen – selbst Muttersprachler machen ihn, und Lehrer streichen ihn rot an.
+Regel: Die Handlung des Adverbialpartizips und die Haupthandlung gehören demselben Subjekt. Falsch: Подъезжая к станции, у меня слетела шляпа (die Hut fuhr nicht zum Bahnhof). Richtig: Подъезжая к станции, я потерял шляпу.
+Unpersönliche Sätze mit Dativ erlauben in der Regel kein Adverbialpartizip: Falsch: Читая книгу, мне стало скучно. Richtig: Читая книгу, я заскучал. Ausnahme: Infinitivsätze – Читая, нужно думать.
+Erstarrte Formen sind Adverbien oder Einschübe: молча (schweigend), сидя (im Sitzen), лёжа, стоя, честно говоря (ehrlich gesagt), судя по всему (allem Anschein nach) – kein Komma bei Adverbien, Komma bei Einschüben.
+| Satz | richtig? |
+| Выйдя на улицу, я увидел снег. | ja – я geht und sieht |
+| Выйдя на улицу, пошёл снег. | nein – der Schnee ging nicht hinaus |
+| Честно говоря, я устал. | ja – Einschub |
+| Он читал лёжа. | ja – Adverb, kein Komma |
+Bsp: Вернувшись домой, я понял, что забыл ключи.	Als ich heimkam, merkte ich, dass ich die Schlüssel vergessen hatte.
+Bsp: Судя по всему, он не придёт.	Allem Anschein nach kommt er nicht.
+Bsp: Он слушал молча.	Er hörte schweigend zu.
+Fehler: Прочитав письмо, мне стало грустно.	Прочитав письмо, я загрустил.	Subjekt muss gleich sein.
+Fehler: Он читал, лёжа.	Он читал лёжа.	erstarrtes Adverb → kein Komma.
+### Stufe 1
+- T Выйдя из метро, у меня зазвонил телефон.	Ist der Satz korrekt?	nein – das Handy ist nicht aus der U-Bahn gekommen|ja|ja, im Umgangston ideal	Subjekt verschieden.
+- T Выйдя из метро, я услышал звонок телефона.	Ist der Satz korrekt?	ja – я kommt heraus und hört|nein, Subjekt verschieden|nein, falscher Aspekt	gleiches Subjekt.
+- T Он ответил, не думая.	Was ist не думая?	Adverbialpartizip mit Verneinung|Adverb|Partizip	ohne nachzudenken.
+- T Мы ехали стоя.	Was ist стоя hier?	erstarrtes Adverb (im Stehen)|Adverbialpartizip mit Komma|Verb	kein Komma, Art und Weise.
+### Stufe 2
+- {Честно говоря|Честный говоря,Честно говорящий,Честно говорит}, мне этот фильм не понравился.	Ehrlich gesagt hat mir dieser Film nicht gefallen.	Einschub → честно говоря.
+- T Гуляя по Вене, нам встретился старый друг.	Was ist das Problem?	verschiedene Subjekte (wir gehen, der Freund begegnet)|falscher Aspekt|falsche Zeichensetzung	Subjektbezug.
+- T Уходя, гасите свет.	Ist der Satz korrekt?	ja – „Sie“ gehen und löschen|nein, kein Subjekt|nein, falscher Aspekt	Imperativ: gleiches Subjekt.
+- T «Он работает сидя» – «Сидя у окна, он работал».	Was ist сидя jeweils?	Adverb (im Sitzen) – Adverbialpartizip mit Ergänzung|beide Adverbien|beide Adverbialpartizipien	Ergänzung → Adverbialpartizip.
+### Stufe 3
+- ! Прочитав книгу, {мне понравился>я полюбил|мне полюбил,меня полюбила} её героя.	Nachdem ich das Buch gelesen hatte, liebte ich ihren Helden.	gleiches Subjekt → я.
+- ! Подъезжая к Вене, {у нас началась гроза>мы попали в грозу|нам попала гроза,гроза попали}.	Kurz vor Wien gerieten wir in ein Gewitter.	Subjekt muss dasselbe sein: мы.
+- ~ Korrigiere den Satz: «Войдя в комнату, меня удивил беспорядок.»	Войдя в комнату, я удивился беспорядку.|/^войдя в комнату,? я (удивился|удивилась) беспорядку\.?$/	gleiches Subjekt: я.
+- ~ Forme in ein Adverbialpartizip um: «Когда она закончила доклад, она ответила на вопросы.»	Закончив доклад, она ответила на вопросы.|/^закончив доклад,? она ответила на вопросы\.?$/	vorher → vollendet.
+### Test
+- T Читая эту книгу, мне хочется плакать.	Wie bewertest du den Satz?	stilistisch falsch (unpersönlich mit Dativ)|korrekt|nur Zeichensetzung falsch	kein gemeinsames Subjekt.
+- T Судя по всему.	Was ist судя по всему?	Einschub (allem Anschein nach)|Adverbialpartizip mit eigenem Subjekt|Präposition	erstarrte Wendung.
+- Он стоял, {не двигаясь|недвигаясь,не двигавшийся,не двигаться}.	Er stand reglos da.	не + Adverbialpartizip, getrennt.
+- ! Вернувшись из отпуска, {у меня оказалось>я увидел|мне увиделось,меня увидел} много писем.	Als ich aus dem Urlaub zurückkam, sah ich viele Briefe.	gleiches Subjekt: я вернулся – я увидел.
+- ~ Korrigiere: «Сдав экзамен, родители подарили мне велосипед.»	Когда я сдал экзамен, родители подарили мне велосипед.|Когда я сдала экзамен, родители подарили мне велосипед.|/^когда я (сдал|сдала) экзамен,? родители подарили мне велосипед\.?$/	verschiedene Subjekte → Nebensatz.
