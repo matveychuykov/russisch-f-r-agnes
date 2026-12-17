@@ -1,0 +1,270 @@
+# Lernen: Alltagssituationen nach Niveau (→ lernen.json, tools/build_grammar.py). Russisch ohne Betonung schreiben, der Builder setzt sie.
+# = A1 / = A2 / = B1 / = B2           Niveau der folgenden Themen
+# ## A1 – Titel @id                    id bleibt fest (Fortschritt)
+# Kat: Name                            Kategorie = Name einer Lernen-Kategorie (Begrüßung, Café & Essen …, Studium & Arbeit, Wohnen)
+# Kurz: …                              Beschreibung   ·   Ziel: …  Lernziele
+# W: Wort<TAB>Deutsch<TAB>Wortart, Genus, Plural<TAB>Beispiel<TAB>Übersetzung
+# P: Satz<TAB>Deutsch<TAB>Erklärung<TAB>Alternative (optional)
+# Dialog: Titel  dann  >> Name: Russisch<TAB>Deutsch
+# ### Leicht / ### Mittel / ### Schwer  Übungen wie in grammar.txt (Lücke, > Satzbau, ! Fehler, T Text+Frage, D Übersetzen, ~ freie Antwort)
+
+= A1
+## A1 – Begrüßen und sich vorstellen @greet-A1
+Kat: Begrüßung
+Kurz: Hallo sagen, den Namen nennen, sich verabschieden – formell und locker.
+Ziel: jemanden passend begrüßen (привет / здравствуйте)
+Ziel: sich mit Namen und Herkunft vorstellen
+Ziel: sich höflich verabschieden
+W: привет	Hallo, Servus	Ausdruck, locker	Привет, Маша!	Hallo, Mascha!
+W: здравствуйте	Guten Tag, Grüß Gott	Ausdruck, höflich	Здравствуйте, Анна Петровна!	Grüß Gott, Anna Petrowna!
+W: пока	tschüss, baba	Ausdruck, locker	Ну, пока!	Na dann, tschüss!
+W: до свидания	auf Wiedersehen	Ausdruck, höflich	До свидания, до завтра!	Auf Wiedersehen, bis morgen!
+W: имя	Vorname	Subst., n · Pl. имена	Какое красивое имя!	Was für ein schöner Name!
+W: фамилия	Familienname	Subst., f · Pl. фамилии	Моя фамилия – Хубер.	Mein Familienname ist Huber.
+W: звать	heißen (wörtl. rufen)	Verb, ipf. · меня зовут	Меня зовут Агнес.	Ich heiße Agnes.
+W: откуда	woher	Fragewort	Откуда ты?	Woher kommst du?
+W: Австрия	Österreich	Subst., f	Я из Австрии.	Ich komme aus Österreich.
+W: Вена	Wien	Subst., f	Я живу в Вене.	Ich wohne in Wien.
+W: жить	wohnen, leben	Verb, ipf. · я живу, ты живёшь	Где ты живёшь?	Wo wohnst du?
+W: друг	Freund	Subst., m · Pl. друзья	Это мой друг Саша.	Das ist mein Freund Sascha.
+W: подруга	Freundin	Subst., f · Pl. подруги	Это моя подруга Лена.	Das ist meine Freundin Lena.
+W: приятно	angenehm	Adv.	Очень приятно!	Freut mich sehr!
+W: тоже	auch	Partikel	Мне тоже приятно.	Mich auch.
+W: рад / рада	froh (m / f)	Kurzform Adj.	Рада познакомиться!	Freut mich, dich kennenzulernen! (Frau)
+P: Как тебя зовут?	Wie heißt du?	Unter Gleichaltrigen und Kindern. Höflich: Как вас зовут?	Как вас зовут?
+P: Меня зовут …	Ich heiße …	Wörtlich: „Mich ruft man …“.	Я – …
+P: Очень приятно.	Freut mich sehr.	Die übliche Antwort, wenn man sich vorstellt.	Приятно познакомиться.
+P: Я из Австрии.	Ich komme aus Österreich.	из + Land: из Германии, из России.
+P: Я живу в Вене.	Ich wohne in Wien.	в + Stadt: в Москве, в Граце.
+P: Как дела?	Wie geht's?	Locker. Höflich: Как у вас дела?	Как ты?
+P: Хорошо, спасибо. А у тебя?	Gut, danke. Und dir?	Die Gegenfrage gehört dazu.	Нормально, а ты?
+P: Познакомься, это Лена.	Darf ich vorstellen, das ist Lena.	Wenn du jemanden vorstellst (zu ты). Zu вы: Познакомьтесь.
+P: До встречи!	Bis bald!	Wenn man sich bald wiedersieht.	Увидимся!
+P: Хорошего дня!	Schönen Tag noch!	Beim Abschied, auch im Geschäft.
+P: Можно на ты?	Können wir du sagen?	Fragt man, wenn man vom вы zum ты wechseln will.	Давай на ты.
+Dialog: Auf einer Party
+>> Агнес: Привет! Я Агнес.	Hallo! Ich bin Agnes.
+>> Максим: Привет! Меня зовут Максим. Очень приятно.	Hallo! Ich heiße Maxim. Freut mich.
+>> Агнес: Мне тоже. Откуда ты?	Mich auch. Woher kommst du?
+>> Максим: Я из Москвы. А ты?	Ich komme aus Moskau. Und du?
+>> Агнес: Я из Австрии, из Вены.	Ich komme aus Österreich, aus Wien.
+>> Максим: Классно! Добро пожаловать!	Super! Willkommen!
+Dialog: Im Büro
+>> Анна Петровна: Здравствуйте! Как вас зовут?	Guten Tag! Wie heißen Sie?
+>> Агнес: Здравствуйте! Меня зовут Агнес Хубер.	Grüß Gott! Ich heiße Agnes Huber.
+>> Анна Петровна: Очень приятно. Я Анна Петровна.	Freut mich sehr. Ich bin Anna Petrowna.
+>> Агнес: Приятно познакомиться.	Freut mich, Sie kennenzulernen.
+>> Анна Петровна: До свидания, Агнес! Хорошего дня!	Auf Wiedersehen, Agnes! Schönen Tag noch!
+>> Агнес: Спасибо, до свидания!	Danke, auf Wiedersehen!
+### Leicht
+- {Привет|Пока,Спасибо}, Маша! Как дела?	Hallo, Mascha! Wie geht's?	Zur Begrüßung unter Freunden: привет.
+- Меня {зовут|живу,откуда} Агнес.	Ich heiße Agnes.	Меня зовут … = Ich heiße …
+- Я {из|в,на} Австрии.	Ich komme aus Österreich.	Herkunft: из + Land.
+- T Как тебя зовут?	Was antwortest du?	Меня зовут Агнес.|Я из Вены.|Хорошо, спасибо.	Die Frage nach dem Namen.
+### Mittel
+- T Здравствуйте! Как вас зовут?	Wer spricht so – und wie?	ein Fremder, höflich|ein guter Freund, locker|ein Kind	здравствуйте und вас = höflich.
+- Очень {приятно|хорошо,спасибо}! Я Максим.	Freut mich sehr! Ich bin Maxim.	Очень приятно = Freut mich.
+- T Как дела?	Was antwortest du?	Хорошо, спасибо. А у тебя?|Меня зовут Лена.|До свидания!	Auf „Wie geht's?“ antwortet man mit dem Befinden.
+- > Я живу в Вене.	Ich wohne in Wien.	в + Stadt.
+### Schwer
+- ! {Привет>Здравствуйте|Пока,Спасибо}, Иван Сергеевич! Как у вас дела?	Grüß Gott, Iwan Sergejewitsch! Wie geht es Ihnen?	Name mit Vatersname und вас → höflich: здравствуйте.
+- D Познакомься, это моя подруга Лена.	Darf ich vorstellen, das ist meine Freundin Lena.|Das ist meine Freundin Lena.	познакомься = lerne kennen.
+- ~ Stell dich vor: Sag deinen Namen (Agnes) und dass du aus Österreich kommst.	Меня зовут Агнес. Я из Австрии.|Я Агнес. Я из Австрии.|Меня зовут Агнес, я из Австрии.	Меня зовут … · Я из …
+- ~ Verabschiede dich höflich von deiner Lehrerin.	До свидания!|До свидания, хорошего дня!|До свидания! Хорошего дня!	Höflich: до свидания (nicht пока).
+
+= A2
+## A2 – Kennenlernen: mehr über sich erzählen @greet-A2
+Kat: Begrüßung
+Kurz: Über Beruf, Sprachen und Pläne sprechen, nachfragen und das Gespräch am Laufen halten.
+Ziel: von sich erzählen: Beruf, Sprachen, seit wann man etwas macht
+Ziel: Rückfragen stellen und Interesse zeigen
+Ziel: Kontaktdaten austauschen
+W: работать	arbeiten	Verb, ipf. · я работаю	Я работаю в банке.	Ich arbeite in einer Bank.
+W: учиться	studieren, lernen (an einer Schule)	Verb, ipf. · я учусь	Я учусь в университете.	Ich studiere an der Uni.
+W: язык	Sprache	Subst., m · Pl. языки	Какие языки ты знаешь?	Welche Sprachen kannst du?
+W: говорить	sprechen	Verb, ipf. · я говорю	Я немного говорю по-русски.	Ich spreche ein bisschen Russisch.
+W: по-русски	(auf) Russisch	Adv.	Ты хорошо говоришь по-русски!	Du sprichst gut Russisch!
+W: давно	lange, seit Langem	Adv.	Ты давно учишь русский?	Lernst du schon lange Russisch?
+W: уже	schon	Adv.	Я уже год живу здесь.	Ich wohne schon ein Jahr hier.
+W: профессия	Beruf	Subst., f · Pl. профессии	Кто ты по профессии?	Was bist du von Beruf?
+W: интересный	interessant	Adj.	Какая интересная работа!	Was für eine interessante Arbeit!
+W: номер	Nummer	Subst., m · Pl. номера	Дай мне свой номер.	Gib mir deine Nummer.
+W: телефон	Telefon, Handy	Subst., m · Pl. телефоны	У тебя есть телеграм?	Hast du Telegram?
+W: познакомиться	sich kennenlernen	Verb, pf.	Где вы познакомились?	Wo habt ihr euch kennengelernt?
+W: вместе	zusammen	Adv.	Мы вместе учимся.	Wir studieren zusammen.
+W: сюда	hierher	Adv.	Почему ты приехала сюда?	Warum bist du hierher gekommen?
+W: потому что	weil	Konjunktion	Я учу русский, потому что у меня русский парень.	Ich lerne Russisch, weil ich einen russischen Freund habe.
+W: правда	wirklich, Wahrheit	Subst., f / Partikel	Правда? Как интересно!	Wirklich? Wie interessant!
+P: Кто ты по профессии?	Was bist du von Beruf?	Feste Wendung.	Кем ты работаешь?
+P: Я учусь на втором курсе.	Ich bin im zweiten Studienjahr.	курс = Studienjahr.
+P: Ты давно здесь живёшь?	Wohnst du schon lange hier?	давно + Präsens = schon lange.
+P: Я учу русский уже два года.	Ich lerne schon zwei Jahre Russisch.	уже + Zeitraum.
+P: Как интересно! А почему?	Wie interessant! Und warum?	Zeigt Interesse und hält das Gespräch am Laufen.
+P: Расскажи о себе.	Erzähl von dir.	Zu вы: Расскажите о себе.
+P: Извини, я не поняла. Повтори, пожалуйста.	Entschuldige, ich habe nicht verstanden. Wiederhol bitte.	поняла (Frau), понял (Mann).	Можешь сказать медленнее?
+P: Давай обменяемся номерами.	Lass uns Nummern austauschen.	Natürlich und freundlich.	Дашь свой номер?
+P: Напиши мне в телеграме.	Schreib mir auf Telegram.	В России пишут чаще в телеграме или ватсапе.
+P: Было очень приятно поговорить.	Es war sehr nett, mit dir zu reden.	Am Ende eines Gesprächs.
+P: Мы с тобой на ты?	Sagen wir du zueinander?	Umgangssprachlich, um das Du zu klären.
+Dialog: Im Sprachcafé
+>> Олег: Привет! Ты не русская, да?	Hallo! Du bist keine Russin, oder?
+>> Агнес: Нет, я из Австрии. Я учу русский уже два года.	Nein, ich bin aus Österreich. Ich lerne seit zwei Jahren Russisch.
+>> Олег: Правда? Ты очень хорошо говоришь! А почему русский?	Wirklich? Du sprichst sehr gut! Und warum Russisch?
+>> Агнес: Потому что мой парень из России. А ты кто по профессии?	Weil mein Freund aus Russland ist. Und was bist du von Beruf?
+>> Олег: Я программист. Работаю в небольшой фирме.	Ich bin Programmierer. Ich arbeite in einer kleinen Firma.
+>> Агнес: Как интересно! Ты давно здесь живёшь?	Wie interessant! Wohnst du schon lange hier?
+>> Олег: Уже пять лет. Слушай, давай обменяемся номерами?	Schon fünf Jahre. Hör mal, sollen wir Nummern austauschen?
+>> Агнес: Давай! Напиши мне в телеграме.	Gerne! Schreib mir auf Telegram.
+Dialog: Nachfragen
+>> Наташа: А где ты учишься?	Und wo studierst du?
+>> Агнес: Извини, я не поняла. Повтори, пожалуйста.	Entschuldige, ich habe nicht verstanden. Wiederhol bitte.
+>> Наташа: Где ты учишься? В университете?	Wo studierst du? An der Uni?
+>> Агнес: А, да! Я учусь в Венском университете, на втором курсе.	Ah, ja! Ich studiere an der Uni Wien, im zweiten Jahr.
+>> Наташа: Здорово! А что ты изучаешь?	Toll! Und was studierst du?
+>> Агнес: Биологию. А ты?	Biologie. Und du?
+### Leicht
+- Я {работаю|учусь,говорю} в банке.	Ich arbeite in einer Bank.	работать = arbeiten.
+- Я немного говорю {по-русски|русский,русская}.	Ich spreche ein bisschen Russisch.	sprechen + Sprache: по-русски.
+- T Кто ты по профессии?	Was wird gefragt?	nach dem Beruf|nach dem Alter|nach dem Wohnort	профессия = Beruf.
+- T Ты давно здесь живёшь?	Was antwortest du?	Уже три года.|Я из Австрии.|Меня зовут Агнес.	давно = schon lange → Zeitangabe.
+### Mittel
+- Я учу русский, {потому что|но,или} мой парень из России.	Ich lerne Russisch, weil mein Freund aus Russland ist.	Grund → потому что.
+- Извини, я не {поняла|знаю,говорю}. Повтори, пожалуйста.	Entschuldige, ich habe nicht verstanden. Wiederhol bitte.	понять → поняла.
+- > Давай обменяемся номерами.	Lass uns Nummern austauschen.	давай + 1. Person Mehrzahl.
+- T Я учусь на втором курсе.	Was bedeutet das?	Ich bin im zweiten Studienjahr.|Ich mache den zweiten Kurs.|Ich studiere seit zwei Monaten.	курс = Studienjahr.
+### Schwer
+- ! Я учу русский {уже давно>уже два года|давно уже,долго} – с 2024 года.	Ich lerne seit zwei Jahren Russisch – seit 2024.	Konkreter Zeitraum: уже + Zeitraum.
+- D Было очень приятно поговорить. Напиши мне!	Es war sehr nett, mit dir zu reden. Schreib mir!|Es war schön, mit dir zu reden. Schreib mir!	приятно поговорить = nett zu reden.
+- ~ Frag jemanden, was er von Beruf ist.	Кто ты по профессии?|Кем ты работаешь?|Кто вы по профессии?|Кем вы работаете?	Кто ты по профессии? / Кем ты работаешь?
+- ~ Sag, dass du schon zwei Jahre Russisch lernst.	Я учу русский уже два года.|Я уже два года учу русский.|Я изучаю русский уже два года.	уже + два года.
+
+= A1
+## A1 – Im Café @cafe-A1
+Kat: Café & Essen
+Kurz: Einen Platz finden, Kaffee und Kuchen bestellen, bezahlen.
+Ziel: Getränke und kleine Speisen benennen
+Ziel: höflich bestellen (Можно …? / Я буду …)
+Ziel: nach der Rechnung fragen und bezahlen
+W: кофе	Kaffee	Subst., m (!) · unveränderlich	Один кофе, пожалуйста.	Einen Kaffee, bitte.
+W: чай	Tee	Subst., m	Зелёный чай, пожалуйста.	Grünen Tee, bitte.
+W: вода	Wasser	Subst., f · Pl. воды	Можно воду без газа?	Kann ich stilles Wasser haben?
+W: сок	Saft	Subst., m · Pl. соки	Апельсиновый сок, пожалуйста.	Orangensaft, bitte.
+W: молоко	Milch	Subst., n	Кофе с молоком.	Kaffee mit Milch.
+W: сахар	Zucker	Subst., m	Без сахара, пожалуйста.	Ohne Zucker, bitte.
+W: торт	Torte	Subst., m · Pl. торты	Этот торт очень вкусный.	Diese Torte ist sehr lecker.
+W: пирожное	(kleiner) Kuchen, Törtchen	Subst., n · Pl. пирожные	Можно одно пирожное?	Kann ich ein Törtchen haben?
+W: бутерброд	belegtes Brot	Subst., m · Pl. бутерброды	Я буду бутерброд с сыром.	Ich nehme ein Käsebrot.
+W: меню	Speisekarte	Subst., n · unveränderlich	Можно меню?	Kann ich die Karte haben?
+W: счёт	Rechnung	Subst., m	Счёт, пожалуйста.	Die Rechnung, bitte.
+W: карта	Karte (Bank)	Subst., f · Pl. карты	Можно картой?	Kann ich mit Karte zahlen?
+W: наличные	Bargeld	Subst., Pl.	У меня только наличные.	Ich habe nur Bargeld.
+W: столик	Tischchen (im Lokal)	Subst., m · Pl. столики	Этот столик свободен?	Ist dieser Tisch frei?
+W: вкусный	lecker	Adj.	Очень вкусный кофе!	Sehr guter Kaffee!
+W: с собой	zum Mitnehmen	Ausdruck	Кофе с собой, пожалуйста.	Einen Kaffee zum Mitnehmen, bitte.
+P: Можно меню, пожалуйста?	Könnte ich bitte die Speisekarte haben?	Можно …? passt fast immer, wenn man etwas möchte.	Меню, пожалуйста.
+P: Я буду кофе.	Ich nehme einen Kaffee.	Beim Bestellen sagt man я буду …	Мне кофе, пожалуйста.
+P: Я хотела бы чай.	Ich hätte gern einen Tee.	Sehr höflich; Mann: хотел бы.	Мне чай, пожалуйста.
+P: Кофе с молоком, без сахара.	Kaffee mit Milch, ohne Zucker.	с = mit, без = ohne.
+P: Здесь свободно?	Ist hier frei?	Fragt man vor einem freien Platz.	Этот столик свободен?
+P: Можно с собой?	Zum Mitnehmen, bitte?	Im Café zum Mitnehmen.
+P: Счёт, пожалуйста.	Die Rechnung, bitte.	Kurz und üblich.	Можно счёт?
+P: Можно картой?	Kann ich mit Karte zahlen?	картой = mit der Karte.	Можно оплатить картой?
+P: Сколько с меня?	Was bin ich schuldig?	Wörtlich: Wie viel von mir?	Сколько стоит?
+P: Спасибо, всё было очень вкусно!	Danke, alles war sehr lecker!	Ein schönes Kompliment beim Gehen.
+Dialog: Bestellung an der Theke
+>> Бариста: Здравствуйте! Что будете заказывать?	Guten Tag! Was darf es sein?
+>> Агнес: Один капучино, пожалуйста.	Einen Cappuccino, bitte.
+>> Бариста: Здесь или с собой?	Hier oder zum Mitnehmen?
+>> Агнес: С собой.	Zum Mitnehmen.
+>> Бариста: Хорошо. Что-нибудь ещё?	Gut. Sonst noch etwas?
+>> Агнес: Нет, спасибо. Можно картой?	Nein, danke. Kann ich mit Karte zahlen?
+>> Бариста: Конечно.	Natürlich.
+Dialog: Mit einer Freundin im Café
+>> Лена: Здесь свободно?	Ist hier frei?
+>> Официант: Да, пожалуйста. Вот меню.	Ja, bitte. Hier die Karte.
+>> Лена: Я буду чай с лимоном. А ты?	Ich nehme Tee mit Zitrone. Und du?
+>> Агнес: Я хотела бы кофе с молоком и пирожное.	Ich hätte gern einen Kaffee mit Milch und ein Törtchen.
+>> Официант: Хорошо, сейчас принесу.	Gut, bringe ich gleich.
+>> Агнес: Спасибо! Счёт, пожалуйста.	Danke! Die Rechnung, bitte.
+### Leicht
+- Можно {меню|счёт,сахар}, пожалуйста? Я хочу заказать.	Kann ich bitte die Karte haben? Ich möchte bestellen.	меню = Speisekarte.
+- Кофе с {молоком|сахара,водой} и без сахара.	Kaffee mit Milch und ohne Zucker.	с молоком = mit Milch.
+- {Счёт|Меню,Столик}, пожалуйста. Мы уходим.	Die Rechnung, bitte. Wir gehen.	счёт = Rechnung.
+- T Что будете заказывать?	Was antwortest du?	Я буду чай.|Спасибо, до свидания.|Меня зовут Агнес.	Die Frage nach der Bestellung.
+### Mittel
+- T Здесь или с собой?	Was wirst du gefragt?	ob du hier isst oder mitnimmst|ob du bar zahlst|ob der Platz frei ist	с собой = zum Mitnehmen.
+- T Что-нибудь ещё?	Was antwortest du, wenn du nichts mehr willst?	Нет, спасибо.|Да, счёт.|Здесь свободно.	Что-нибудь ещё? = Sonst noch etwas?
+- > Я буду кофе с молоком.	Ich nehme einen Kaffee mit Milch.	я буду … = ich nehme …
+- Можно {картой|карта,карту}?	Kann ich mit Karte zahlen?	mit Karte = картой.
+### Schwer
+- ! Кофе {с>без|из,в} сахара, пожалуйста.	Kaffee ohne Zucker, bitte.	ohne = без.
+- D Спасибо, всё было очень вкусно!	Danke, alles war sehr lecker!|Danke, alles hat sehr gut geschmeckt!	вкусно = lecker.
+- ~ Bestell einen Tee mit Zitrone.	Я буду чай с лимоном.|Чай с лимоном, пожалуйста.|Можно чай с лимоном?|Мне чай с лимоном, пожалуйста.	я буду … / … пожалуйста.
+- ~ Bitte um die Rechnung.	Счёт, пожалуйста.|Можно счёт?|Можно счёт, пожалуйста?	счёт = Rechnung.
+
+= A2
+## A2 – Im Restaurant @rest-A2
+Kat: Café & Essen
+Kurz: Einen Tisch reservieren, genauer bestellen, nach Zutaten fragen und ein Problem höflich ansprechen.
+Ziel: einen Tisch reservieren
+Ziel: Vorlieben und Unverträglichkeiten ausdrücken
+Ziel: ein Problem mit der Bestellung erklären
+W: забронировать	reservieren	Verb, pf.	Я хочу забронировать столик.	Ich möchte einen Tisch reservieren.
+W: официант	Kellner	Subst., m · Pl. официанты	Официант, можно вас?	Herr Ober, kommen Sie bitte?
+W: блюдо	Gericht	Subst., n · Pl. блюда	Какое ваше фирменное блюдо?	Was ist Ihr Spezialgericht?
+W: суп	Suppe	Subst., m · Pl. супы	Сегодня суп дня – борщ.	Die Tagessuppe ist heute Borschtsch.
+W: салат	Salat	Subst., m · Pl. салаты	Я возьму салат.	Ich nehme einen Salat.
+W: мясо	Fleisch	Subst., n	Я не ем мясо.	Ich esse kein Fleisch.
+W: рыба	Fisch	Subst., f · Pl. рыбы	Рыба свежая?	Ist der Fisch frisch?
+W: острый	scharf	Adj.	Это блюдо очень острое?	Ist das Gericht sehr scharf?
+W: аллергия	Allergie	Subst., f	У меня аллергия на орехи.	Ich bin allergisch gegen Nüsse.
+W: вегетарианский	vegetarisch	Adj.	У вас есть вегетарианские блюда?	Haben Sie vegetarische Gerichte?
+W: посоветовать	empfehlen, raten	Verb, pf.	Что вы посоветуете?	Was empfehlen Sie?
+W: холодный	kalt	Adj.	Суп холодный.	Die Suppe ist kalt.
+W: заказ	Bestellung	Subst., m · Pl. заказы	Это не мой заказ.	Das ist nicht meine Bestellung.
+W: чаевые	Trinkgeld	Subst., Pl.	Чаевые обычно десять процентов.	Trinkgeld sind meist zehn Prozent.
+W: десерт	Nachspeise	Subst., m · Pl. десерты	А на десерт?	Und zur Nachspeise?
+W: отдельно	getrennt	Adv.	Мы заплатим отдельно.	Wir zahlen getrennt.
+P: Я хотела бы забронировать столик на двоих на восемь часов.	Ich möchte einen Tisch für zwei um acht Uhr reservieren.	на двоих = für zwei Personen.
+P: Что вы посоветуете?	Was empfehlen Sie?	Gut, wenn man die Karte nicht versteht.	Что у вас самое вкусное?
+P: А что входит в этот салат?	Was ist in diesem Salat?	Frage nach den Zutaten.	Из чего этот салат?
+P: У меня аллергия на орехи.	Ich bin allergisch gegen Nüsse.	аллергия на + Akkusativ.
+P: Можно без лука?	Geht das ohne Zwiebel?	Kleine Änderung wünschen.
+P: Я не очень люблю острое.	Ich mag es nicht so scharf.	Vorliebe höflich ausdrücken.
+P: Извините, но я заказывала другое блюдо.	Entschuldigung, aber ich habe ein anderes Gericht bestellt.	Höflich ein Problem ansprechen.	Это не мой заказ.
+P: Суп, к сожалению, холодный.	Die Suppe ist leider kalt.	к сожалению = leider.
+P: Можно нам ещё одну вилку?	Können wir noch eine Gabel haben?	нам = für uns.
+P: Мы заплатим отдельно.	Wir zahlen getrennt.	Beim Zahlen in der Gruppe.	Можно раздельный счёт?
+P: Всё было замечательно, спасибо!	Alles war wunderbar, danke!	Lob am Ende.
+Dialog: Reservierung am Telefon
+>> Ресторан: Ресторан «Пушкин», добрый вечер!	Restaurant „Puschkin“, guten Abend!
+>> Агнес: Добрый вечер! Я хотела бы забронировать столик на двоих на субботу.	Guten Abend! Ich möchte einen Tisch für zwei für Samstag reservieren.
+>> Ресторан: На какое время?	Für wie viel Uhr?
+>> Агнес: На восемь часов, если можно.	Für acht Uhr, wenn möglich.
+>> Ресторан: На восемь всё занято. Может быть, на половину девятого?	Um acht ist alles besetzt. Vielleicht um halb neun?
+>> Агнес: Хорошо, подходит.	Gut, das passt.
+>> Ресторан: На какое имя?	Auf welchen Namen?
+>> Агнес: Агнес Хубер. Спасибо!	Agnes Huber. Danke!
+Dialog: Ein Problem beim Essen
+>> Официант: Вы готовы заказать?	Sind Sie bereit zu bestellen?
+>> Агнес: Да. Что вы посоветуете? Я не ем мясо.	Ja. Was empfehlen Sie? Ich esse kein Fleisch.
+>> Официант: Попробуйте вареники с картошкой. Очень вкусные.	Probieren Sie Wareniki mit Kartoffeln. Sehr lecker.
+>> Агнес: Хорошо, и салат. Только без лука, пожалуйста.	Gut, und einen Salat. Nur ohne Zwiebel, bitte.
+>> Официант: Пожалуйста, ваш заказ.	Bitte, Ihre Bestellung.
+>> Агнес: Извините, но в салате лук. Я просила без лука.	Entschuldigung, aber im Salat ist Zwiebel. Ich hatte ohne Zwiebel gebeten.
+>> Официант: Ой, простите! Сейчас поменяем.	Oh, Verzeihung! Wir tauschen ihn gleich.
+### Leicht
+- Я хочу {забронировать|заказывать,посоветовать} столик на вечер.	Ich möchte für den Abend einen Tisch reservieren.	забронировать = reservieren.
+- У меня аллергия {на|от,для} орехи.	Ich bin gegen Nüsse allergisch.	аллергия на + Akkusativ.
+- T Что вы посоветуете?	Was fragt der Gast?	nach einer Empfehlung|nach der Rechnung|nach dem Weg	посоветовать = empfehlen.
+- T На какое имя?	Was antwortest du?	Агнес Хубер.|На восемь часов.|На двоих.	Name für die Reservierung.
+### Mittel
+- Извините, но я {заказывала|заказала бы,закажу} другое блюдо.	Entschuldigung, aber ich habe ein anderes Gericht bestellt.	Vergangenheit: заказывала.
+- Суп, к {сожалению|счастью,сожалении}, холодный.	Die Suppe ist leider kalt.	к сожалению = leider.
+- > Можно без лука, пожалуйста?	Geht das bitte ohne Zwiebel?	без + Genitiv.
+- T Вы готовы заказать?	Was antwortest du, wenn du noch Zeit brauchst?	Ещё нет, можно ещё минутку?|Да, счёт, пожалуйста.|Мы заплатим отдельно.	Höflich um Zeit bitten.
+### Schwer
+- ! Мы заплатим {отдельный>отдельно|отдельная,отделено}.	Wir zahlen getrennt.	beim Verb → Adverb отдельно.
+- D Попробуйте вареники с картошкой, они очень вкусные.	Probieren Sie die Wareniki mit Kartoffeln, sie sind sehr lecker.|Probieren Sie Wareniki mit Kartoffeln, die sind sehr gut.	попробуйте = probieren Sie.
+- ~ Reserviere einen Tisch für zwei Personen um sieben Uhr.	Я хотела бы забронировать столик на двоих на семь часов.|Можно забронировать столик на двоих на семь часов?|Я хочу забронировать столик на двоих на семь часов.	забронировать столик на двоих на … часов.
+- ~ Sag dem Kellner höflich, dass das nicht deine Bestellung ist.	Извините, это не мой заказ.|Извините, но это не мой заказ.|Извините, я заказывала другое блюдо.	Извините, это не мой заказ.

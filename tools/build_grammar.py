@@ -26,7 +26,7 @@ def build(src, dst):
                 tid = f'{lvl}-{k}'
             topics.append({'lvl': lvl, 'id': tid, 'title': title.strip(), 'text': [], 'table': [], 'ex': []}); stage = 0
         elif ln.startswith('### '):  # "### Stufe 1" … "### Stufe 3", "### Test": the exercises below belong to it
-            h = ln[4:].strip(); stage = 't' if h == 'Test' else int(h.split()[-1]) if h.startswith('Stufe ') and h.split()[-1] in '123' else None
+            h = ln[4:].strip(); stage = 't' if h == 'Test' else {'Leicht': 1, 'Mittel': 2, 'Schwer': 3}.get(h) or (int(h.split()[-1]) if h.startswith('Stufe ') and h.split()[-1] in '123' else None)
             if stage is None: problems.append(f'line {n}: "### Stufe 1/2/3" or "### Test"'); stage = 0
         elif re.match(r'(Kurz|Ziel|Warum|Zeit|Bsp|Fehler): ', ln):  # lesson parts: short description, goals, why, minutes, examples, typical mistakes
             k, v = ln.split(': ', 1); t = topics[-1]
@@ -42,6 +42,20 @@ def build(src, dst):
                 x = v.split('\t')
                 if len(x) != 3: problems.append(f'line {n}: "Fehler: falsch<TAB>richtig<TAB>Erklärung"'); continue
                 t.setdefault('err', []).append([st(x[0]), st(x[1]), st(x[2])])
+        elif re.match(r'(Kat|W|P|Dialog): ', ln):  # Lernen (lernen.txt): category, word, phrase, dialog title
+            k, v = ln.split(': ', 1); t = topics[-1]; x = v.split('\t')
+            if k == 'Kat': t['cat'] = v.strip()
+            elif k == 'Dialog': t.setdefault('dlg', []).append({'t': v.strip(), 'l': []})
+            elif k == 'W':
+                if len(x) != 5: problems.append(f'line {n}: "W: Wort<TAB>Deutsch<TAB>Wortart/Genus/Plural<TAB>Beispiel<TAB>Übersetzung"'); continue
+                t.setdefault('voc', []).append([st(x[0]), x[1], st(x[2]), st(x[3]), x[4]])
+            else:
+                if len(x) not in (3, 4): problems.append(f'line {n}: "P: Satz<TAB>Deutsch<TAB>Erklärung[<TAB>Alternative]"'); continue
+                t.setdefault('ph', []).append([st(x[0]), x[1], st(x[2]), st(x[3]) if len(x) == 4 else ''])
+        elif ln.startswith('>> '):  # dialog line: ">> Name: Russisch<TAB>Deutsch"
+            who, _, rest = ln[3:].partition(': '); x = rest.split('\t')
+            if len(x) != 2 or not topics[-1].get('dlg'): problems.append(f'line {n}: ">> Name: Russisch<TAB>Deutsch" after "Dialog: Titel"'); continue
+            topics[-1]['dlg'][-1]['l'].append([who.strip(), st(x[0]), x[1]])
         elif ln.startswith('|'):
             topics[-1]['table'].append([st(c.strip()) for c in ln.strip().strip('|').split('|')])
         elif ln.startswith('- > '):
@@ -109,12 +123,13 @@ def build(src, dst):
     for t in topics:
         staged = any(x['s'] for x in t['ex'])
         if staged:
-            for k in (1, 2, 3, 't'):
+            for k in (1, 2, 3) if src == 'lernen.txt' else (1, 2, 3, 't'):
                 if not any(x['s'] == k for x in t['ex']): problems.append(f'{t["id"]} {t["title"]}: no exercises in {"Test" if k == "t" else "Stufe " + str(k)}')
             if any(not x['s'] for x in t['ex']): problems.append(f'{t["id"]} {t["title"]}: exercises before "### Stufe 1"')
         for x in t['ex']:
             if not x['s']: del x['s']
         if not 10 <= len(t['ex']) <= (60 if staged else 30): problems.append(f'{t["id"]} {t["title"]}: {len(t["ex"])} exercises, need 10–30')
+        if src == 'lernen.txt' and not (t.get('cat') and len(t.get('voc', [])) >= 8 and len(t.get('ph', [])) >= 6 and t.get('dlg')): problems.append(f'{t["id"]} {t["title"]}: needs Kat, ≥ 8 W, ≥ 6 P and a Dialog')
         if t['table'] and len({len(r) for r in t['table']}) != 1: problems.append(f'{t["id"]} {t["title"]}: table rows differ in length')
     if problems:
         sys.exit(f'{src}:\n  ' + '\n  '.join(problems))
@@ -125,3 +140,4 @@ build('grammar.txt', 'grammar.json')
 build('prefixes.txt', 'prefixes.json')
 build('pronouns.txt', 'pronouns.json')
 build('wortarten.txt', 'wortarten.json')
+build('lernen.txt', 'lernen.json')
