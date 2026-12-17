@@ -893,8 +893,8 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='8d9d16eb';
-const DV='71201e26';
+const PV='17724ac2';
+const DV='aa2cb4b0';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1859,6 +1859,7 @@ const stemLen=x=>{if(/[\s-]/.test(x.ok))return 0;let n=x.ok.length;for(const w o
 function gramEx(x){
  if(x.w)return {t:'gap',who:1,g:[x.full,x.ok,x.wr,'',x.rule],p:[x.full,'',x.de,x.rule]}; // Wer tut was?: read the sentence, pick the meaning
  if(x.b)return {t:'build',p:[x.full,'',x.de,x.rule],alt:x.alt}; // sentence building: any listed word order counts
+ if(x.rd)return {t:'type',rd:1,p:[x.full,'',x.de,x.rule],alt:x.alt}; // translate Russian → German, typed
  if(x.tx)return {t:'gap',tx:1,g:[x.text,x.ok,x.wr,x.q,x.rule],p:[x.text,'',x.q+' → '+x.ok,x.rule]}; // read a short text, answer a question
  if(x.fx)return {t:'fix',bad:x.bad,idx:x.idx,nw:x.n||1,g:[x.ru,x.ok,x.wr,x.de,x.rule],p:[x.full,'',x.de,x.rule]}; // find the wrong word, then pick the right form
  if(x.fm)return {t:'gapt',form:1,g:[x.task+' = _',x.ok,[],'',x.rule],p:[x.ok,'',x.task,x.rule],alt:x.alt,end:0}; // build the form yourself
@@ -1879,7 +1880,7 @@ const NEED=[[/Genitiv (Mehrzahl|Plural)/,'B1-10'],[/Zukunft|vollendet/,'A2-5'],[
 const known=r=>(r||'').replace(/\u0301/g,'').split('/').every(x=>{const t=NEED.find(([k])=>k.test(x));return !t||!!S.done['g-'+t[1]]});
 const sentOK=x=>x.need?!!S.done['g-'+x.need]:known(x.rule);
 const BEG=l=>/^A/.test(l||''); // A1/A2: no whole sentences to write or copy
-const gramMix=(ex,lvl)=>ex.map((x,i)=>i%5<2&&!x.w&&!x.b&&!x.fx&&!x.fm&&!x.fr&&!x.tx&&!BEG(lvl)?trEx(x):gramEx(x)); // only plain gap sentences become translations // from B1: 4 of 10 written in full
+const gramMix=(ex,lvl)=>ex.map((x,i)=>i%5<2&&!x.w&&!x.b&&!x.fx&&!x.fm&&!x.fr&&!x.tx&&!x.rd&&!BEG(lvl)?trEx(x):gramEx(x)); // only plain gap sentences become translations // from B1: 4 of 10 written in full
 const gv=$('#gv'),gvc=$('#gvc');
 // staged lessons (A1 first): Stufe 1–3 + Abschlusstest; done = test passed (≥ 80 %)
 const STG=['s1','s2','s3','t'],STN={s1:'Stufe 1 · Grundlagen',s2:'Stufe 2 · Anwendung',s3:'Stufe 3 · Vertiefung',t:'Abschlusstest'},STATN=['Nicht begonnen','In Bearbeitung','Abgeschlossen'];
@@ -3045,7 +3046,7 @@ function show(){
  }else if(q.t==='type'){
   q.v='';
   if(q.hear)setTimeout(()=>say(q.p[0]),250);
-  h=q.ero?`<p class="k">🧩 ${EROK[q.ero]} · ${q.ero}/4</p>${q.ero<4?`<div class="eroq" lang="ru">${esc(q.ero===1?q.p[0]:eroMask(q.p[0],q.ero))}</div>`:''}<div class="de">${q.p[2]}</div>${typeBox()}`:q.hear?`<p class="k">Hör zu und schreib, was du hörst</p><div class="dikb"><button class="spk big" data-s="${esc(q.p[0])}" aria-label="Nochmal anhören">${I.spk}</button><button class="slow" data-slow="${esc(q.p[0])}" aria-label="Langsam anhören">🐢</button></div>${typeBox()}`:q.fr?`<p class="k">Antworte auf Russisch – mit deinem eigenen Satz</p><div class="de trd">${esc(q.p[2])}</div><p class="hint">Es gibt mehrere richtige Antworten.</p>${typeBox()}`:q.tr?`<p class="k">Übersetze den ganzen Satz</p><div class="de trd">${esc(q.p[2])}</div><p class="hint">Kein Wort parat? 📖 oben hilft.</p>${typeBox()}`:`<p class="k">Schreib es auf Russisch</p><div class="de">${q.p[2]}</div>${typeBox()}`;
+  h=q.ero?`<p class="k">🧩 ${EROK[q.ero]} · ${q.ero}/4</p>${q.ero<4?`<div class="eroq" lang="ru">${esc(q.ero===1?q.p[0]:eroMask(q.p[0],q.ero))}</div>`:''}<div class="de">${q.p[2]}</div>${typeBox()}`:q.hear?`<p class="k">Hör zu und schreib, was du hörst</p><div class="dikb"><button class="spk big" data-s="${esc(q.p[0])}" aria-label="Nochmal anhören">${I.spk}</button><button class="slow" data-slow="${esc(q.p[0])}" aria-label="Langsam anhören">🐢</button></div>${typeBox()}`:q.rd?`<p class="k">Übersetze ins Deutsche</p><div class="say"><button class="spk" data-s="${esc(q.p[0])}" aria-label="Anhören">${I.spk}</button><div><div class="ru" lang="ru">${esc(q.p[0])}</div></div></div><input class="typed" id="tin" lang="de" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="Auf Deutsch tippen …" aria-label="Antwort">`:q.fr?`<p class="k">Antworte auf Russisch – mit deinem eigenen Satz</p><div class="de trd">${esc(q.p[2])}</div><p class="hint">Es gibt mehrere richtige Antworten.</p>${typeBox()}`:q.tr?`<p class="k">Übersetze den ganzen Satz</p><div class="de trd">${esc(q.p[2])}</div><p class="hint">Kein Wort parat? 📖 oben hilft.</p>${typeBox()}`:`<p class="k">Schreib es auf Russisch</p><div class="de">${q.p[2]}</div>${typeBox()}`;
  }else{
   q.f=q.t==='de2ru'?0:2;q.o=opts(q.p,q.f);
   const head=q.t==='ru2de'?`<p class="k">${q.neu?'<em>Neu</em>':''}${q.p[4]?'Was bedeutet das markierte Wort?':'Was bedeutet das?'}</p><div class="say"><button class="spk" data-s="${esc(q.p[0])}" aria-label="Anhören">${I.spk}</button><div><div class="ru">${q.p[0]}</div></div></div>`
@@ -3134,7 +3135,7 @@ async function fxRanks(n){await fxLoad(n.codePointAt(0));return FXC[n.codePointA
 function recordErr(q,id){
  if(!id||id==='err-*')return;
  const e=S.err[id]||={title:title(lesson).replace(/^Fehler · /,''),name:lesson.u.name,c:lesson.u.c,qs:[]};
- if(!e.qs.some(x=>qkey(x)===qkey(q)))e.qs.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,tr:q.tr,hear:q.hear,bad:q.bad,idx:q.idx,nw:q.nw,fr:q.fr,form:q.form});
+ if(!e.qs.some(x=>qkey(x)===qkey(q)))e.qs.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,tr:q.tr,hear:q.hear,bad:q.bad,idx:q.idx,nw:q.nw,fr:q.fr,rd:q.rd,form:q.form});
  e.qs=e.qs.slice(-30);e.at=Date.now();
  const w=errWord(q);if(w){const x=S.errw[w]||={n:0,r:[]};x.n++;if(!x.r.length)fxRanks(w).then(r=>{x.r=r;save()})}
  save();
@@ -3181,7 +3182,9 @@ function fbMore(q){
 }
 function check(){
  const q=Q[qi];let ok,typo=false;if($('#tin'))$('#tin').readOnly=true;
- if(q.t==='type'){const a=n3(q.v),al=q.alt||[q.p[0]],xs=al.filter(x=>!x.startsWith('/')).map(n3);ok=xs.some(x=>sameSent(a,x,!!(q.tr||q.fr)))||al.some(x=>x.startsWith('/')&&new RegExp(x.slice(1,-1),'i').test(nk(q.v).replace(/[.!?]+$/,'').trim()));
+ if(q.t==='type'&&q.rd){const g=x=>x.toLowerCase().replace(/ß/g,'ss').replace(/[.,!?;:–—"„“«»()]/g,' ').replace(/\s+/g,' ').trim(),a=g(q.v);
+  ok=q.alt.some(x=>g(x)===a||sameSent(a,g(x),true));if(!ok&&Math.min(...q.alt.map(x=>lev(a,g(x))))<=Math.max(1,Math.floor(a.length/20)))ok=typo=true} // German: any word order, small typos
+ else if(q.t==='type'){const a=n3(q.v),al=q.alt||[q.p[0]],xs=al.filter(x=>!x.startsWith('/')).map(n3);ok=xs.some(x=>sameSent(a,x,!!(q.tr||q.fr)))||al.some(x=>x.startsWith('/')&&new RegExp(x.slice(1,-1),'i').test(nk(q.v).replace(/[.!?]+$/,'').trim()));
   if(!ok&&xs[0].length>4&&Math.min(...xs.map(x=>lev(a,x)))<=(q.tr?Math.max(1,Math.floor(xs[0].length/15)):1))ok=typo=true}
  else if(q.t==='gapt'){ok=n2(q.v)===n2(q.ans)||!q.end&&eqTok(n2(q.v),n2(q.ans))||(q.alt||[]).some(a=>n2(a)===n2(q.v));if(!ok&&!q.end&&!q.pic&&n2(q.ans).length>4&&lev(n2(q.v),n2(q.ans))<=1)ok=typo=true;const bl=ex.querySelector('.blank');if(bl){bl.textContent=q.ans;bl.classList.add('fill')}} // endings count letter by letter: no typo tolerance
  else if(q.t==='odd'){ok=q.o[picked][0]===q.g[1];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');x.insertAdjacentHTML('beforeend',`<small>${esc(q.o[i][2])}</small>`);if(q.o[i][0]===q.g[1])x.classList.add('right');else if(i===picked)x.classList.add('wrong')})}
@@ -3192,15 +3195,15 @@ function check(){
  else if(q.t==='gap'){ok=q.o[picked]===q.g[1];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');if(q.o[i]===q.g[1])x.classList.add('right');else if(i===picked)x.classList.add('wrong')});const bl=ex.querySelector('.blank');if(bl){bl.textContent=q.g[1];bl.classList.add('fill')}}
  else{ok=q.o[picked][q.f]===q.p[q.f];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');if(q.o[i][q.f]===q.p[q.f])x.classList.add('right');else if(i===picked)x.classList.add('wrong')})}
  if(!ok)lastWrong={ // for „Warum?“ (AI explanation)
-  task:q.t==='fix'?'Finde das falsche Wort: '+q.bad:q.t==='odd'?'Welches Wort passt nicht: '+q.g[0].map(x=>x[0]).join(', '):q.t==='gap'||q.t==='gapt'?'Lücke füllen: '+q.g[0]:q.hear?'Diktat: gehört wurde '+q.p[0]:q.t==='type'||q.t==='build'?'Übersetze ins Russische: '+q.p[2]:q.t==='ru2de'?'Was bedeutet: '+q.p[0]:q.t==='hear'?'Hörverstehen, gehört: '+q.p[0]:'Wie sagt man auf Russisch: '+q.p[2],
+  task:q.rd?'Übersetze ins Deutsche: '+q.p[0]:q.t==='fix'?'Finde das falsche Wort: '+q.bad:q.t==='odd'?'Welches Wort passt nicht: '+q.g[0].map(x=>x[0]).join(', '):q.t==='gap'||q.t==='gapt'?'Lücke füllen: '+q.g[0]:q.hear?'Diktat: gehört wurde '+q.p[0]:q.t==='type'||q.t==='build'?'Übersetze ins Russische: '+q.p[2]:q.t==='ru2de'?'Was bedeutet: '+q.p[0]:q.t==='hear'?'Hörverstehen, gehört: '+q.p[0]:'Wie sagt man auf Russisch: '+q.p[2],
   given:q.t==='fix'?q.bad.split(' ')[picked]:q.t==='odd'?q.o[picked][0]:q.t==='type'||q.t==='gapt'?q.v:q.t==='build'?q.sel.map(t=>t.t).join(' '):q.t==='gap'?q.o[picked]:q.o[picked]?.[q.f],
-  correct:q.t==='fix'?q.bad.split(' ').slice(q.idx,q.idx+(q.nw||1)).join(' ')+' (richtig: '+q.g[1]+')':q.t==='odd'?q.g[1]:q.t==='gap'?q.g[1]:q.t==='gapt'?q.ans:q.f===2?q.p[2]:q.p[0],full:q.p[0],de:q.p[2],rule:q.p[3]||q.g?.[4]||''};
+  correct:q.rd?q.p[2]:q.t==='fix'?q.bad.split(' ').slice(q.idx,q.idx+(q.nw||1)).join(' ')+' (richtig: '+q.g[1]+')':q.t==='odd'?q.g[1]:q.t==='gap'?q.g[1]:q.t==='gapt'?q.ans:q.f===2?q.p[2]:q.p[0],full:q.p[0],de:q.p[2],rule:q.p[3]||q.g?.[4]||''};
  if(ok){if(q.src)clearErr(q)}else recordErr(q,q.src||lesson.src||lesson.id);
  if(ok&&lesson.more&&good+1===QN){S.done[lesson.id]=Math.max(S.done[lesson.id]||0,3);save();toast(`✓ ${QN} richtig – Lektion geschafft! Üb weiter, solange du willst.`)} // good is counted just below
  if(ok&&lesson.id.startsWith('t-')&&q.p){const k=nk(q.p[0]);S.tw[k]=(S.tw[k]||0)+1}
- if(ok)good++;else{hp--;hpEl.textContent=hp;Q.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,src:q.src,form:q.form,tr:q.tr,hear:q.hear,bad:q.bad,idx:q.idx,nw:q.nw,fr:q.fr,fol:q.t==='fix'?1:0})} // wrong ones come back at the end
+ if(ok)good++;else{hp--;hpEl.textContent=hp;Q.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,src:q.src,form:q.form,tr:q.tr,hear:q.hear,bad:q.bad,idx:q.idx,nw:q.nw,fr:q.fr,rd:q.rd,fol:q.t==='fix'?1:0})} // wrong ones come back at the end
  ft.className=ok?'ok':'bad';
- fb.innerHTML=`<b>${typo?'Fast! Kleiner Tippfehler.':ok?pick(['Richtig!','Passt!','Super!','Genau!','Molodez!']):'Nicht ganz.'}</b><div class="sol"><strong>${q.p[0]}</strong> – ${q.p[2]}</div>${q.p[3]?`<p class="note">${q.p[3]}</p>`:''}${!ok&&lesson.topic?fbMore(q):''}${rxHtml(q,ok)}${mnote(q.p[0])}${!ok&&(q.tr||q.fr)?`<p class="note">Deine Antwort: ${esc(q.v)}</p><button class="aiwhy" data-mine>✓ Meine Antwort stimmt auch</button>`:''}${!ok&&KI?'<button class="aiwhy" data-aiwhy>🤖 Warum ist das falsch?</button><div class="aiw" id="aiw"></div>':''}`;
+ fb.innerHTML=`<b>${typo?'Fast! Kleiner Tippfehler.':ok?pick(['Richtig!','Passt!','Super!','Genau!','Molodez!']):'Nicht ganz.'}</b><div class="sol"><strong>${q.p[0]}</strong> – ${q.p[2]}</div>${q.p[3]?`<p class="note">${q.p[3]}</p>`:''}${!ok&&lesson.topic?fbMore(q):''}${rxHtml(q,ok)}${mnote(q.p[0])}${!ok&&(q.tr||q.fr||q.rd)?`<p class="note">Deine Antwort: ${esc(q.v)}</p><button class="aiwhy" data-mine>✓ Meine Antwort stimmt auch</button>`:''}${!ok&&KI?'<button class="aiwhy" data-aiwhy>🤖 Warum ist das falsch?</button><div class="aiw" id="aiw"></div>':''}`;
  say(q.p[0]);state='next';go.textContent=hp<=0&&!noHp()?'Ergebnis':'Weiter';go.disabled=false;
 }
 // lost all hearts in Lernen → a "commercial break", closable after 3 s; a passed Lernen lesson shows ads/win1
@@ -3275,7 +3278,7 @@ hlp.onclose=()=>$('#tin')?.focus();
 document.addEventListener('keydown',e=>{
  if(ov.hidden||hlp.open)return;
  if(e.key==='Escape')return close();
- if(state==='ask'&&KBM==='site'&&(Q[qi].t==='type'||Q[qi].t==='gapt')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+ if(state==='ask'&&KBM==='site'&&(Q[qi].t==='type'&&!Q[qi].rd||Q[qi].t==='gapt')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
   let k=null;
   if(e.key==='Backspace')k='⌫';else if(e.key===' ')k=' ';else if(e.key==='-')k='-';
   else if(/^[а-яё]$/i.test(e.key))k=e.key.toLowerCase(); // Russian layout already active

@@ -73,6 +73,11 @@ def build(src, dst):
                 if sol and sol[-1].startswith('/') and not (len(sol[-1]) > 1 and sol[-1].endswith('/')): sol[-1] += '|' + x
                 else: sol.append(x.lstrip() if x.lstrip().startswith('/') else x.strip())
             topics[-1]['ex'].append({'fr': 1, 'full': st(sol[0]), 'alt': [x if x.startswith('/') else st(x) for x in sol], 'de': parts[0], 'rule': st(parts[2]), 's': stage})
+        elif ln.startswith('- D '):  # Übersetzung Russisch → Deutsch: "Russischer Satz<TAB>Deutsch|andere richtige Übersetzung<TAB>Regel"
+            parts = ln[4:].split('\t')
+            if len(parts) != 3: problems.append(f'line {n}: needs "D Russisch<TAB>Deutsch|Alternative<TAB>Regel"'); continue
+            de = [x.strip() for x in parts[1].split('|')]
+            topics[-1]['ex'].append({'rd': 1, 'full': st(parts[0]), 'alt': de, 'de': de[0], 'rule': st(parts[2]), 's': stage})
         elif ln.startswith('- T '):  # Textverständnis: "Text<TAB>Frage auf Deutsch<TAB>richtig|falsch|falsch<TAB>Regel"
             parts = ln[4:].split('\t')
             if len(parts) != 4 or parts[2].count('|') < 1: problems.append(f'line {n}: needs "T Text<TAB>Frage<TAB>richtig|falsch|falsch<TAB>Regel"'); continue
