@@ -2896,6 +2896,8 @@ Fest: за город (aufs Land, wohin?) – за городом (auf dem Land,
 | под стол | под столом |
 | за дом | за домом |
 | за город | за городом |
+Bsp: Он спрятался за дерево.	Er hat sich hinter einem Baum versteckt (wohin?).
+Bsp: Он стоит за деревом.	Er steht hinter dem Baum (wo?).
 Bsp: Кот залез под кровать.	Der Kater ist unters Bett gekrochen.
 Bsp: Кот спит под кроватью.	Der Kater schläft unter dem Bett.
 Bsp: Мы сидим за столом.	Wir sitzen am Tisch.
@@ -3189,12 +3191,13 @@ Kurz: по + Dativ: durch (гулять по парку), per (по телефо
 Ziel: die häufigsten Bedeutungen von по + Dativ kennen
 Warum: по ist eines der häufigsten Wörter – besonders in festen Wendungen wie по телефону.
 по + Dativ hat mehrere Bedeutungen:
-1) durch, herum auf einer Fläche: гулять по парку, ходить по городу. 2) per, über einen Kanal: по телефону, по радио, по интернету. 3) Fach, Thema: экзамен по истории, урок по музыке. 4) regelmäßig: по понедельникам, по утрам (das kennst du schon). Fest: скучать по тебе (dich vermissen).
+1) durch, herum auf einer Fläche: гулять по парку, ходить по городу. 2) per, über einen Kanal: по телефону, по радио, по интернету. 3) Fach, Thema: экзамен по истории, урок по музыке. 4) regelmäßig: по понедельникам, по утрам (das kennst du schon). Fest: скучать по тебе (dich vermissen). 5) nach, anhand (Quelle, Regel): учить язык по книгам, работать по плану, по расписанию.
 | Bedeutung | Beispiel |
 | durch, herum | гулять по парку |
 | per, über | говорить по телефону |
 | Fach | экзамен по математике |
 | regelmäßig | по утрам |
+Bsp: Он изучает русский язык по книгам.	Er lernt Russisch aus Büchern.
 Bsp: Мы гуляем по парку.	Wir spazieren durch den Park.
 Bsp: Я говорю по телефону.	Ich telefoniere.
 Bsp: Экзамен по истории.	Die Geschichteprüfung.
@@ -4869,6 +4872,7 @@ Kurz: Passiv-Kurzform: открыт, написано, куплены – „ist
 Ziel: kurze Passivpartizipien nach Geschlecht und Zahl bilden
 Ziel: Schilder und Aussagen wie Магазин закрыт verstehen
 Warum: Schilder, Nachrichten, Formulare – überall stehen kurze Passivformen.
+Die russische Grammatik nennt diese Form краткое страдательное причастие прошедшего времени – kurzes passives Partizip der Vergangenheit. Die Langform (написанный, открытый) steht wie ein Adjektiv vor oder nach dem Nomen: написанная Толстым книга.
 „gemacht, geschrieben, geöffnet“: vom vollendeten Verb mit -нный/-енный/-тый. Die Kurzform steht als Prädikat: сделан, сделана, сделано, сделаны.
 | Verb | Langform | Kurzform |
 | сделать | сделанный | сделан |
@@ -5304,236 +5308,588 @@ Fehler: о детей	о детях	Präpositiv Plural → -ях.
 - = студенты → mit … (Instrumental)	со студентами	Instrumental Plural → -ами.
 = C1
 ## Partizip Präsens Aktiv @C1-1
-Das Partizip Präsens Aktiv heißt „der, der gerade … tut“. Es kommt von der они-Form: -ут/-ют → -ущий/-ющий, -ат/-ят → -ащий/-ящий, und wird wie ein Adjektiv dekliniert. Typisch für Schriftsprache und Nachrichten.
+Kurz: читающий, живущий – das aktive Partizip der Gegenwart (действительное причастие настоящего времени).
+Ziel: das aktive Partizip der Gegenwart aus der они-Form bilden
+Ziel: es wie ein Adjektiv nach Geschlecht, Zahl und Fall richten
+Ziel: Partizip und который-Satz ineinander umformen
+Warum: In Zeitungen, Sachtexten und Ansagen ersetzen Partizipien sehr oft den который-Satz. Wer sie nicht erkennt, versteht lange Sätze nicht.
+Die russische Grammatik nennt diese Form действительное причастие настоящего времени: „aktives Partizip der Gegenwart“. Es beschreibt jemanden, der etwas selbst tut – gleichzeitig mit dem Hauptgeschehen.
+Bildung: они-Form ohne -т + -щий. -ут/-ют → -ущий/-ющий (читают → читающий), -ат/-ят → -ащий/-ящий (говорят → говорящий). Nur unvollendete Verben haben diese Form. -ся bleibt immer -ся: учащийся.
+Das Partizip wird wie ein Adjektiv dekliniert und passt sich dem Nomen an: девушку, работающую в банке (Akkusativ weiblich).
+Vergleich: Студент, который читает книгу = Студент, читающий книгу. Der который-Satz ist neutral und mündlich, das Partizip schriftlich und knapper. Im Gespräch klingt das Partizip oft steif.
+Abgrenzung: читающий = der liest (aktiv, C1). читаемый = der gelesen wird (passiv, C2). читавший = der gelesen hat (Vergangenheit, C2).
 | они-Form | Partizip | Deutsch |
-| читают | читающий | lesend |
-| говорят | говорящий | sprechend |
-| живут | живущий | wohnend |
-| работают | работающий | arbeitend |
+| читают | читающий | (der) lesend(e) |
+| говорят | говорящий | (der) sprechend(e) |
+| живут | живущий | (der) wohnend(e) |
+| учатся | учащийся | (der) lernend(e) |
+Bsp: Человек, говорящий по-русски, нашёл работу быстро.	Der Mensch, der Russisch spricht, hat schnell Arbeit gefunden.
+Bsp: Я знаю девушку, работающую в банке.	Ich kenne ein Mädchen, das in einer Bank arbeitet.
+Bsp: Поезд, идущий в Москву, опаздывает.	Der Zug, der nach Moskau fährt, hat Verspätung.
+Fehler: Я знаю девушку, работающая в банке.	Я знаю девушку, работающую в банке.	Das Partizip richtet sich nach dem Nomen: девушку → Akkusativ weiblich -ую.
+Fehler: Студент, прочитающий книгу …	Студент, читающий книгу …	Aktives Partizip der Gegenwart nur von unvollendeten Verben.
+Fehler: Человек, говорящий, по-русски …	Человек, говорящий по-русски, …	Komma nur um die ganze Partizipialgruppe.
+### Stufe 1
 - Человек, {говорящий|говорящая,говорящие,говорящем} по-русски.	Ein Mensch, der Russisch spricht.	männlich, Nominativ: -щий.
 - Студенты, {живущие|живущий,живущая,живущих} в общежитии, платят меньше.	Studierende, die im Wohnheim wohnen, zahlen weniger.	Mehrzahl: -щие.
 - Я знаю девушку, {работающую|работающая,работающий,работающей} в банке.	Ich kenne eine Frau, die in einer Bank arbeitet.	Akkusativ weiblich: -щую.
 - Поезд, {идущий|идущая,идущее,идущем} в Москву, опаздывает.	Der Zug nach Moskau hat Verspätung.	männlich, Nominativ.
 - Я говорил с людьми, {знающими|знающие,знающих,знающим} эту страну.	Ich sprach mit Leuten, die dieses Land kennen.	Instrumental Mehrzahl: -щими.
+### Stufe 2
 - Не буди {спящего|спящий,спящая,спящим} ребёнка.	Weck das schlafende Kind nicht.	Akkusativ belebt männlich = Genitiv: -щего.
 - Женщина, {сидящая|сидящий,сидящие,сидящую} у окна́, – моя мама.	Die Frau, die am Fenster sitzt, ist meine Mama.	weiblich, Nominativ: -щая.
 - Я не знаю людей, {живущих|живущие,живущий,живущим} рядом.	Ich kenne die Leute nicht, die nebenan wohnen.	Genitiv Mehrzahl: -щих.
 - Мы помогаем детям, {изучающим|изучающие,изучающих,изучающий} русский.	Wir helfen Kindern, die Russisch lernen.	Dativ Mehrzahl: -щим.
 - Это книга для {начинающих|начинающие,начинающим,начинающий}.	Das ist ein Buch für Anfänger.	для + Genitiv Mehrzahl: -щих.
+### Stufe 3
+- ! Я разговаривал с людьми, {живущие>живущими|живущих,живущим} рядом.	Ich habe mit Leuten gesprochen, die in der Nähe wohnen.	с людьми (Instrumental Mehrzahl) → живущими.
+- ! Мы ищем сотрудника, {знающий>знающего|знающему,знающим} немецкий.	Wir suchen einen Mitarbeiter, der Deutsch kann.	ищем кого? → Akkusativ lebendig: знающего.
+- = Девушка, которая сидит у окна → Partizip	девушка, сидящая у окна|Девушка, сидящая у окна	сидят → сидящая.
+- T Объявление: «Пассажиров, следующих до Санкт-Петербурга, просим пройти на третий путь».	Wer soll zum dritten Gleis gehen?	die Fahrgäste, die nach Sankt Petersburg fahren|alle Fahrgäste|die Fahrgäste, die aus Sankt Petersburg kommen	следующих до = die bis … fahren.
+- T «Студенты, живущие в общежитии, платят меньше» – «Студенты, которые живут в общежитии, платят меньше».	Wie unterscheiden sich die beiden Sätze?	gleiche Bedeutung; das Partizip klingt schriftlicher|der erste Satz ist Vergangenheit|der zweite Satz ist falsch	Partizip = knappe, schriftliche Variante des который-Satzes.
+### Test
+- Женщина, {стоящая|стоящий,стоящие,стоящую} у двери, – наш директор.	Die Frau, die an der Tür steht, ist unsere Direktorin.	Nominativ weiblich → -ая.
+- Я помог старику, {несущему|несущий,несущего,несущим} тяжёлую сумку.	Ich habe einem alten Mann geholfen, der eine schwere Tasche trug.	помочь кому? → Dativ: несущему.
+- Это книга для {начинающих|начинающие,начинающим,начинающий}.	Das ist ein Buch für Anfänger.	для + Genitiv Mehrzahl.
+- ! Я видел детей, {играющие>играющих|играющим,играющими} во дворе.	Ich habe Kinder gesehen, die im Hof spielten.	видеть кого? → Akkusativ lebendig Mehrzahl: -их.
+- = Люди, которые работают здесь → Partizip	люди, работающие здесь|Люди, работающие здесь	работают → работающие.
 ## Adverbialpartizip @C1-3
-Das Adverbialpartizip (деепричастие) heißt „dabei“ oder „nachdem“. Unvollendet: Präsensstamm + -я/-а (читая = beim Lesen). Vollendet: -в (прочитав = nachdem man gelesen hat). Das Subjekt muss dasselbe sein wie im Hauptsatz.
+Kurz: читая, прочитав – das Adverbialpartizip (деепричастие): Nebenhandlung desselben Subjekts.
+Ziel: unvollendete (-я/-а) und vollendete (-в) Adverbialpartizipien bilden
+Ziel: Gleichzeitigkeit und Vorzeitigkeit unterscheiden
+Ziel: den Fehler „anderes Subjekt“ erkennen
+Warum: Adverbialpartizipien verdichten zwei Handlungen in einen Satz – typisch für gute Schriftsprache und Erzählungen.
+Das деепричастие ist unveränderlich, wie ein Adverb. Es zeigt eine Nebenhandlung derselben Person.
+Unvollendet (gleichzeitig): Präsensstamm + -я / -а: читают → читая (beim Lesen), слышат → слыша. Vollendet (vorher): Vergangenheitsstamm + -в: прочитать → прочитав (nachdem … gelesen hatte); bei -ся: -вшись (вернувшись).
+Wichtig: Das Subjekt des Adverbialpartizips muss dasselbe sein wie im Hauptsatz. „Подходя к дому, пошёл дождь“ ist falsch – der Regen ist nicht zum Haus gegangen.
+Vergleich: Когда я читал, я пил чай = Читая, я пил чай. После того как он сделал работу, он ушёл = Сделав работу, он ушёл.
 | Verb | Form | Bedeutung |
 | читать | читая | beim Lesen |
 | слушать | слушая | beim Zuhören |
 | сделать | сделав | nachdem … gemacht |
-| прийти | придя | nach dem Ankommen |
+| вернуться | вернувшись | nach der Rückkehr |
+Bsp: Читая книгу, я пью чай.	Beim Lesen trinke ich Tee.
+Bsp: Закончив университет, он уехал в Вену.	Nach dem Studium zog er nach Wien.
+Bsp: Он ушёл, не сказав ни слова.	Er ging, ohne ein Wort zu sagen.
+Fehler: Подходя к дому, начался дождь.	Когда я подходил к дому, начался дождь.	Verschiedene Subjekte (ich / Regen) → kein Adverbialpartizip.
+Fehler: Прочитая письмо, она заплакала.	Прочитав письмо, она заплакала.	vollendet → -в, nicht -я.
+### Stufe 1
 - {Читая|Читал,Читать,Читающий} книгу, я пью чай.	Beim Lesen trinke ich Tee.	gleichzeitig → -я.
 - {Сделав|Сделал,Сделать,Сделанный} домашнее задание, я пошёл гулять.	Nachdem ich die Hausaufgabe gemacht hatte, ging ich spazieren.	vorher abgeschlossen → -в.
 - {Придя|Пришёл,Прийти,Пришедший} домой, она позвонила маме.	Als sie nach Hause kam, rief sie Mama an.	прийти → придя.
 - Он слушал музыку, {улыбаясь|улыбается,улыбаться,улыбнулся}.	Er hörte lächelnd Musik.	unvollendet mit -ся: -ясь.
 - {Закончив|Закончил,Закончить,Законченный} университет, он уехал в Вену.	Nach dem Studium zog er nach Wien.	vollendet: -в.
+### Stufe 2
 - Не {зная|знать,знает,знающий} языка, трудно жить за границей.	Ohne die Sprache zu können, lebt es sich schwer im Ausland.	не + -я = ohne zu.
 - {Гуляя|Гулял,Гулять,Гуляющий} по парку, я встретил друга.	Beim Spazieren im Park traf ich einen Freund.	gleichzeitig → -я.
 - {Прочитав|Прочитал,Прочитать,Прочитанный} письмо, она заплакала.	Nachdem sie den Brief gelesen hatte, weinte sie.	vorher abgeschlossen → -в.
 - Он ушёл, не {сказав|сказал,сказать,сказанный} ни слова.	Er ging, ohne ein Wort zu sagen.	не + -в = ohne zu.
 - {Возвращаясь|Возвращался,Возвращаться,Возвращающийся} домой, я купила хлеб.	Auf dem Heimweg kaufte ich Brot.	unvollendet mit -ся: -ясь.
+### Stufe 3
+- ! {Сделая>Сделав|Делая,Сделал} работу, я пошёл домой.	Nachdem ich die Arbeit erledigt hatte, ging ich heim.	vollendet → -в.
+- ! {Вернувшийся>Вернувшись|Вернулся,Возвращаясь} домой, она сразу легла спать.	Als sie nach Hause zurückgekehrt war, legte sie sich sofort schlafen.	Nebenhandlung → Adverbialpartizip -вшись.
+- = Когда я гулял по парку, я встретил друга. → деепричастие	Гуляя по парку, я встретил друга.|гуляя по парку, я встретил друга	gleichzeitig → гуляя.
+- T «Читая письмо, она улыбалась» – «Прочитав письмо, она улыбнулась».	Was ist der Unterschied?	beim Lesen (gleichzeitig) – nach dem Lesen (danach)|kein Unterschied|der erste Satz ist Zukunft	-я = gleichzeitig, -в = vorher.
+- T Satz: «Выйдя из дома, меня окликнул сосед».	Warum ist der Satz falsch?	Wer aus dem Haus ging (ich) ist nicht das Subjekt (Nachbar)|falsche Endung -я|das Komma fehlt	Adverbialpartizip und Hauptsatz brauchen dasselbe Subjekt.
+### Test
+- {Слушая|Слушал,Слушать,Слушавший} музыку, он готовил ужин.	Beim Musikhören kochte er das Abendessen.	gleichzeitig → -я.
+- {Купив|Купила,Покупая,Купленный} билеты, мы пошли в кафе.	Nachdem wir die Karten gekauft hatten, gingen wir ins Café.	vorher, vollendet → -в.
+- Он вышел, не {закрыв|закрыл,закрывая,закрытый} дверь.	Er ging hinaus, ohne die Tür zu schließen.	не + vollendetes Adverbialpartizip = ohne … zu.
+- ! {Пришёл>Придя|Прийти,Приходил} домой, она позвонила маме.	Als sie nach Hause gekommen war, rief sie Mama an.	Nebenhandlung desselben Subjekts → Adverbialpartizip: придя.
 ## Zahlwörter deklinieren @C1-5
-Zahlen werden auch dekliniert: с двумя друзьями, в трёх городах, до пяти часов. Das Nomen steht dann im selben Fall (Mehrzahl).
+Kurz: Zahlwörter selbst deklinieren: с двумя, в трёх, до пяти, о двадцати.
+Ziel: zwei, drei, vier und fünf bis zwanzig in allen Fällen bilden
+Ziel: Zahl und Nomen im selben Fall verwenden (außer im Nominativ/Akkusativ)
+Warum: Sobald eine Zahl nach einer Präposition steht, ändert sich die Zahl selbst – in Preisen, Uhrzeiten und Statistiken ständig.
+Im Nominativ und Akkusativ (bei Dingen) bestimmt die Zahl den Fall des Nomens (два дома, пять домов). In allen anderen Fällen ist es umgekehrt: Die Zahl passt sich an, und das Nomen steht im gleichen Fall Mehrzahl: с двумя друзьями, в трёх городах.
+Zahlen ab 5 gehen wie ein weibliches Wort auf -ь: пять, пяти, пятью. Bei zusammengesetzten Zahlen wird jeder Teil dekliniert: с двадцатью пятью рублями.
+Abgrenzung: Hier geht es um die Formen der Zahl. Wie sich Adjektive nach Zahlen verhalten (два новых дома), steht in C2 „Zahl, Adjektiv und Nomen“.
 | Fall | 2 | 3 | 5 |
 | Genitiv | двух | трёх | пяти |
 | Dativ | двум | трём | пяти |
 | Instrumental | двумя | тремя | пятью |
 | Präpositiv | двух | трёх | пяти |
+Bsp: Она пришла с двумя подругами.	Sie kam mit zwei Freundinnen.
+Bsp: Я была в трёх странах.	Ich war in drei Ländern.
+Bsp: Магазин работает до восьми.	Das Geschäft hat bis acht offen.
+Fehler: с два друзьями	с двумя друзьями	Nach с (Instrumental) wird die Zahl dekliniert.
+Fehler: в трёх городов	в трёх городах	Außer im Nominativ/Akkusativ: Nomen im selben Fall Mehrzahl.
+### Stufe 1
 - Я работаю до {пяти|пять,пятью,пятой}.	Ich arbeite bis fünf.	до + Genitiv: пяти.
 - Я была в {трёх|три,тремя,трём} странах.	Ich war in drei Ländern.	в + Präpositiv: трёх.
 - Она пришла с {двумя|два,двух,двум} подругами.	Sie kam mit zwei Freundinnen.	с + Instrumental: двумя.
 - Встреча начнётся в {семь|семи,семью,седьмой} часов.	Das Treffen beginnt um sieben Uhr.	в + Akkusativ: семь bleibt gleich.
 - Магазин закрыт с {двух|два,двумя,двум} до трёх.	Das Geschäft ist von zwei bis drei geschlossen.	с (von) + Genitiv: двух.
+### Stufe 2
 - Мы говорили о {двух|два,двумя,двум} фильмах.	Wir sprachen über zwei Filme.	о + Präpositiv: двух.
 - Я говорю на {трёх|три,тремя,трём} языках.	Ich spreche drei Sprachen.	на + Präpositiv: трёх.
 - Мы ждали {два|двух,двумя,двум} часа.	Wir haben zwei Stunden gewartet.	Akkusativ: два bleibt gleich.
 - Подарки для {двух|два,двумя,двум} сестёр.	Geschenke für zwei Schwestern.	для + Genitiv: двух.
 - Он помогает {трём|три,трёх,тремя} друзьям.	Er hilft drei Freunden.	помогать + Dativ: трём.
+### Stufe 3
+- ! Мы говорили о {трёх фильмов>трёх фильмах|три фильма,тремя фильмами}.	Wir haben über drei Filme geredet.	о + Präpositiv: Zahl und Nomen im Präpositiv.
+- ! Я позвонила {пять>пяти|пятью,пятым} друзьям.	Ich habe fünf Freunde angerufen.	Dativ: пяти.
+- = с + 3 + подруга	с тремя подругами	Instrumental: тремя + Instrumental Mehrzahl.
+- T Отчёт: «В опросе участвовали триста двадцать человек из сорока трёх городов».	Aus wie vielen Städten kamen die Befragten?	43|320|340	из сорока трёх = Genitiv von 43.
+### Test
+- Я жила в {двух|два,двумя,двум} городах.	Ich habe in zwei Städten gewohnt.	Präpositiv: двух.
+- Он помогает {четырём|четыре,четырёх,четырьмя} студентам.	Er hilft vier Studenten.	Dativ: четырём.
+- Встретимся после {семи|семь,семью,седьмого}.	Treffen wir uns nach sieben.	после + Genitiv: семи.
+- ! Я вернулась с {двух>двумя|два,двум} сумками.	Ich bin mit zwei Taschen zurückgekommen.	с + Instrumental: двумя.
+- = о + 5 + книга	о пяти книгах	Präpositiv: пяти книгах.
 ## Partikeln @C1-10
-Kleine Wörter geben Gefühl und Betonung: же (doch, denn), ведь (ja, schließlich), ли (ob / Frage), разве (etwa), даже (sogar), только (nur).
+Kurz: же, ведь, разве, неужели, -то, ну, вот – Partikeln für Gefühl, Betonung und Haltung.
+Ziel: die Bedeutung von же, ведь, разве und неужели unterscheiden
+Ziel: Partikeln passend zur Absicht (vorwerfen, erinnern, zweifeln, staunen) wählen
+Warum: Partikeln verändern nicht die Grammatik, aber die Haltung: Ohne sie klingt man korrekt, aber hölzern.
+же betont und drückt oft Ungeduld oder Selbstverständlichkeit aus: Я же говорил! (Hab ich doch gesagt!). In Fragen: Где же ключи? (Wo sind denn die Schlüssel?).
+ведь begründet mit etwas Bekanntem: Не волнуйся, ведь всё хорошо (es ist ja alles gut). разве zweifelt, oft mit erwarteter Antwort „nein“: Разве ты не знал? (Wusstest du etwa nicht?). неужели staunt: Неужели ты сам это сделал? (Hast du das wirklich selbst gemacht?).
+Vergleich: Разве он пришёл? (Ich glaube eher nicht) – Неужели он пришёл? (Ich kann's kaum glauben, aber offenbar ja).
 | Partikel | Deutsch | Beispiel |
-| же | doch | Я же говорил! |
+| же | doch, denn | Я же говорил! |
 | ведь | ja, schließlich | Ведь ты знаешь. |
-| ли | ob, Frage | Знаешь ли ты? |
 | разве | etwa | Разве ты не знал? |
-| даже | sogar | Даже я понял. |
+| неужели | wirklich?! | Неужели это правда? |
+| ли | ob | Знаешь ли ты? |
+Bsp: Я же тебе говорил!	Ich hab's dir doch gesagt!
+Bsp: Ведь ты обещал!	Du hast es doch versprochen!
+Bsp: Неужели ты уже закончил?	Bist du wirklich schon fertig?
+Fehler: Неужели ты не знал? (= Vorwurf, Zweifel)	Разве ты не знал?	Zweifel, erwartete Antwort „nein“ → разве.
+Fehler: Ведь где мои ключи?	Где же мои ключи?	Ungeduld in der Frage → же.
+### Stufe 1
 - Я {же|ли,разве,даже} тебе говорил!	Ich hab's dir doch gesagt!	doch → же.
 - {Разве|Же,Ли,Даже} ты не знала?	Wusstest du etwa nicht?	etwa → разве.
 - Знаешь {ли|же,разве,даже} ты, где он?	Weißt du, wo er ist?	Frage mit ли.
 - {Даже|Же,Ли,Разве} ребёнок это понимает.	Sogar ein Kind versteht das.	sogar → даже.
 - Не волнуйся, {ведь|ли,разве,даже} всё хорошо.	Keine Sorge, es ist ja alles gut.	ja, schließlich → ведь.
+### Stufe 2
 - Я {только|же,ли,разве} хотела помочь.	Ich wollte nur helfen.	nur → только.
 - Где {же|ли,разве,даже} мои ключи?	Wo sind denn meine Schlüssel?	denn → же.
 - Он {даже|же,ли,разве} не позвонил.	Er hat nicht einmal angerufen.	nicht einmal → даже не.
 - Не знаю, придёт {ли|же,разве,даже} он.	Ich weiß nicht, ob er kommt.	ob → ли.
 - Ты {ведь|ли,разве,даже} обещал!	Du hast es doch versprochen!	doch, ja → ведь.
+### Stufe 3
+- ! {Разве>Неужели|Ведь,Же} ты выиграл?! Поздравляю!	Du hast wirklich gewonnen?! Gratuliere!	freudiges Staunen → неужели.
+- ! Не бойся, {же>ведь|разве,ли} собака добрая.	Keine Angst, der Hund ist ja lieb.	Begründung mit Bekanntem → ведь.
+- > Я же просила тебя позвонить!	Ich hab dich doch gebeten anzurufen!	Vorwurf → же.
+- T Мама: «Где же ты был? Я ведь волновалась! Неужели нельзя было позвонить?»	Wie ist Mamas Stimmung?	besorgt und vorwurfsvoll|fröhlich|gleichgültig	же, ведь, неужели drücken Gefühl aus.
+- T «Разве ты не идёшь?» – «Ты не идёшь?»	Was zeigt разве?	Der Sprecher wundert sich und hat etwas anderes erwartet|Es ist eine höfliche Bitte|Kein Unterschied	разве = Zweifel, Verwunderung.
+### Test
+- Что {же|ведь,разве,ли} ты молчишь?	Warum schweigst du denn?	Ungeduld in der Frage → же.
+- {Неужели|Разве,Ведь,Же} уже двенадцать? Как быстро!	Ist es wirklich schon zwölf? Wie schnell!	Staunen → неужели.
+- Помоги мне, ты {ведь|разве,ли,неужели} умеешь.	Hilf mir, du kannst es ja.	Begründung → ведь.
+- ! {Ведь>Разве|Же,Неужели} это моя вина? Я ничего не сделал.	Ist das etwa meine Schuld? Ich habe nichts gemacht.	Zweifel, erwartete Antwort „nein“ → разве.
+- ~ Sag auf Russisch vorwurfsvoll: Ich hab's doch gesagt!	Я же говорил!|Я же говорила!|Я же тебе говорил!|Я же тебе говорила!	Vorwurf → же.
 ## Satzbau: Partizipien und Einschübe @C1-11
+Kurz: Partizip- und Adverbialpartizipgruppen, Einschübe und ihre Kommas.
+Ziel: Partizipialgruppen vor und nach dem Nomen richtig setzen
+Ziel: Einschübe (к сожалению, кажется, по словам) erkennen und abtrennen
+Warum: Komplexe Sätze lesen und schreiben heißt: wissen, was zusammengehört – die Kommas zeigen es.
 Partizipialkonstruktionen ersetzen Relativsätze. Steht die Konstruktion nach dem Nomen, wird sie mit Kommas abgetrennt; steht sie davor, ohne Komma.
 Adverbialpartizipien (делая, сделав) haben dasselbe Subjekt wie der Hauptsatz und werden immer durch Komma abgetrennt. Einschübe wie к сожалению oder кажется stehen ebenfalls zwischen Kommas.
+Bsp: Человек, сидящий у окна, мой коллега.	Der Mann, der am Fenster sitzt, ist mein Kollege.
+Bsp: Я прочитал присланное тобой письмо.	Ich habe den von dir geschickten Brief gelesen.
+Bsp: К сожалению, я не смогу прийти.	Leider kann ich nicht kommen.
+Fehler: Сидящий, у окна человек …	Сидящий у окна человек …	Vor dem Nomen: kein Komma.
+Fehler: К сожалению я не смогу.	К сожалению, я не смогу.	Einschübe stehen zwischen Kommas.
+### Stufe 1
 - > Человек, сидящий у окна́, мой коллега.	Der Mann, der am Fenster sitzt, ist mein Kollege.	Partizip nach dem Nomen → mit Kommas.
 - > Я прочитал присланное тобой письмо.	Ich habe den Brief gelesen, den du geschickt hast.	Partizip vor dem Nomen: ohne Komma, die Ergänzung (тобой) steht dazwischen.
 - > Вернувшись домой, я сразу лёг спать.	Als ich nach Hause kam, ging ich sofort schlafen.	Adverbialpartizip vorne, gleiches Subjekt.
 - > Он ушёл, не сказав ни слова.	Er ging, ohne ein Wort zu sagen.	не + Adverbialpartizip = „ohne zu“.
 - > К сожалению, я не смогу прийти.	Leider werde ich nicht kommen können.	Einschub к сожалению mit Komma, meist vorne.
+### Stufe 2
 - > Кажется, она уже уехала. | Она, кажется, уже уехала.	Sie ist anscheinend schon weggefahren.	Einschub кажется: flexibel, immer mit Kommas.
 - > Дом, построенный в прошлом веке, стоит до сих пор.	Das Haus, das im letzten Jahrhundert gebaut wurde, steht bis heute.	Passivpartizip nach dem Nomen → Kommas.
 - > Слушая музыку, она готовила ужин. | Она готовила ужин, слушая музыку.	Sie kochte das Abendessen und hörte dabei Musik.	Gleichzeitig: unvollendetes Adverbialpartizip.
 - > По словам врача, всё в порядке.	Laut dem Arzt ist alles in Ordnung.	по словам + Genitiv als Einschub.
 - > Честно говоря, мне это не нравится. | Мне это, честно говоря, не нравится.	Ehrlich gesagt gefällt mir das nicht.	честно говоря = „ehrlich gesagt“, mit Komma.
+### Stufe 3
+- > Написанная им книга стала бестселлером.	Das von ihm geschriebene Buch wurde ein Bestseller.	Partizipgruppe vor dem Nomen: ohne Komma.
+- = Книга, которую написал он, стала известной. → Partizip vor dem Nomen	Написанная им книга стала известной.|написанная им книга стала известной	vor dem Nomen, ohne Komma.
+- T «По словам врача, всё в порядке» – «По-моему, всё в порядке».	Was ist der Unterschied?	Die Quelle ist einmal der Arzt, einmal ich selbst|kein Unterschied|der erste Satz ist eine Frage	по словам кого = laut …
+- ! К {сожалению>сожалению,|сожаленью,сожалении} я не смогу прийти.	Leider kann ich nicht kommen.	Einschub к сожалению → Komma danach.
+### Test
+- > Кажется, он уже ушёл.	Er ist anscheinend schon gegangen.	Einschub → Komma.
+- > Девушка, читающая книгу, моя сестра.	Das Mädchen, das ein Buch liest, ist meine Schwester.	Partizipgruppe nach dem Nomen → Kommas.
+- > Честно говоря, я устал.	Ehrlich gesagt bin ich müde.	Einschub → Komma.
+- > Сделав работу, он ушёл.	Nachdem er die Arbeit erledigt hatte, ging er.	Adverbialpartizip → Komma.
+- T «Купленные вчера билеты лежат на столе».	Wann wurden die Tickets gekauft?	gestern|heute|sie werden morgen gekauft	купленные вчера = gestern gekauft.
 ## Fälle nach Zahlen und Verben @C1-12
-Auf C1-Niveau entscheiden oft feste Verbindungen über den Fall: бояться und не хватает brauchen den Genitiv, руководить den Instrumental, благодарен den Dativ.
-Bei Zahlen gilt: 2–4 + Genitiv Singular, ab 5 Genitiv Plural. In anderen Fällen wird die Zahl selbst dekliniert (с тремя, около двадцати).
+Kurz: Fall nach Mengenwörtern (около, более, несколько, половина) und nach Verben mit Dativ oder Instrumental.
+Ziel: den Fall nach около, более, менее, несколько, большинство sicher wählen
+Ziel: Verben mit Dativ (завидовать, мешать) und Instrumental (руководить, пользоваться, владеть) verwenden
+Warum: In Berichten, Nachrichten und im Beruf sind ungefähre Mengen und diese Verben allgegenwärtig.
+Nach около, более, менее, свыше, несколько, много steht der Genitiv – die Zahl selbst wird ebenfalls Genitiv: около двадцати человек, более ста рублей.
+Mit Mengen-Subjekten steht das Verb meist im Neutrum Singular: Пришло около двадцати человек. Bei бо́льшая часть / большинство auch Plural möglich: Большинство студентов сдали (umgangssprachlich) / сдало (Norm).
+Verben mit Dativ: завидовать (beneiden), мешать (stören), доверять (vertrauen), сочувствовать (mitfühlen). Verben mit Instrumental: руководить (leiten), пользоваться (benutzen), владеть (besitzen, beherrschen), заниматься.
+Abgrenzung: Die Grundregeln 2–4 / ab 5 kennst du aus B1, die festen Verbindungen mit Präposition (зависеть от, надеяться на) sind C2 „Feste Rektion“.
 | Verbindung | Fall | Beispiel |
-| бояться, не хватает, зависеть от | Genitiv | боюсь собак |
-| благодарен, по (wiederholt) | Dativ | благодарен вам |
-| руководить, согласен с | Instrumental | руководит отделом |
-| 2–4 / ab 5 | Gen. Sg. / Gen. Pl. | две сестры / пять сестёр |
-- У меня две {сестры|сестра,сестёр,сестрам}.	Ich habe zwei Schwestern.	2–4 → Genitiv Singular.
+| около, более, несколько | Genitiv | около двадцати человек |
+| завидовать, мешать, доверять | Dativ | не мешай мне |
+| руководить, пользоваться, владеть | Instrumental | владеет тремя языками |
+Bsp: Пришло около двадцати человек.	Es kamen etwa zwanzig Leute.
+Bsp: Он руководит отделом.	Er leitet die Abteilung.
+Bsp: Она свободно владеет тремя языками.	Sie spricht fließend drei Sprachen.
+Fehler: Он руководит отдел.	Он руководит отделом.	руководить + Instrumental.
+Fehler: Не мешай меня!	Не мешай мне!	мешать + Dativ.
+Fehler: около двадцать человек	около двадцати человек	около + Genitiv, auch die Zahl.
+### Stufe 1
 - Он вернулся с {тремя|три,трёх,трём} чемоданами.	Er kam mit drei Koffern zurück.	с + Instrumental: auch die Zahl wird dekliniert → тремя.
-- Я боюсь {собак|собаки,собакам,собаками}.	Ich habe Angst vor Hunden.	бояться + Genitiv: собака → собак.
 - Мы благодарны {вам|вас,вами,вы} за помощь.	Wir sind Ihnen für die Hilfe dankbar.	благодарен + Dativ.
 - Это зависит от {погоды|погода,погоду,погоде}.	Das hängt vom Wetter ab.	зависеть от + Genitiv.
 - Он руководит {отделом|отдел,отдела,отделу}.	Er leitet die Abteilung.	руководить + Instrumental.
+### Stufe 2
 - Мне не хватает {опыта|опыт,опыту,опытом}.	Mir fehlt Erfahrung.	не хватает + Genitiv.
 - По {выходным|выходные,выходных,выходными} я долго сплю.	Am Wochenende schlafe ich lange.	по + Dativ Plural = jedes Mal, regelmäßig.
 - Я согласен с {тобой|тебя,тебе,ты}.	Ich bin mit dir einverstanden.	согласен с + Instrumental.
 - Пришло около {двадцати|двадцать,двадцатью,двадцатым} человек.	Es kamen etwa zwanzig Leute.	около + Genitiv: двадцать → двадцати.
+### Stufe 3
+- ! Она пользуется {словарь>словарём|словаря,словарю} каждый день.	Sie benutzt jeden Tag ein Wörterbuch.	пользоваться + Instrumental.
+- ! Я не завидую {тебя>тебе|тобой,ты}.	Ich beneide dich nicht.	завидовать + Dativ.
+- = более + 100 + рубль	более ста рублей	более + Genitiv: ста рублей.
+- T Новость: «В конференции приняло участие более трёхсот специалистов из нескольких десятков стран».	Wie viele Fachleute nahmen teil?	mehr als 300|genau 300|weniger als 300	более + Genitiv = mehr als.
+- T «Пришло пять человек» – «Пришли пять человек».	Welche Aussage stimmt?	beide sind möglich; das Neutrum betont die Menge, der Plural die Personen|nur der erste Satz ist richtig|nur der zweite Satz ist richtig	Bei Zahlen ab 5 sind beide Formen üblich.
+### Test
+- Мы ждали около {часа|час,часу,часом}.	Wir haben ungefähr eine Stunde gewartet.	около + Genitiv.
+- Он владеет {английским|английский,английского,английскому} языком.	Er beherrscht Englisch.	владеть + Instrumental.
+- Я доверяю {своему|своего,своим,свой} врачу.	Ich vertraue meinem Arzt.	доверять + Dativ.
+- ! Музей посетило более {тысяча>тысячи|тысячу,тысячей} человек.	Das Museum besuchten mehr als tausend Menschen.	более + Genitiv.
+- > Не мешай мне работать.	Stör mich nicht beim Arbeiten.	мешать + Dativ.
 = C2
 ## Partizip Präteritum Aktiv @C2-1
-„der, der … hat“: Vergangenheitsstamm + -вший (nach Vokal) oder -ший (nach Konsonant). Sehr typisch für Literatur und Presse.
+Kurz: читавший, пришедший – das aktive Partizip der Vergangenheit (действительное причастие прошедшего времени).
+Ziel: das aktive Partizip der Vergangenheit von vollendeten und unvollendeten Verben bilden
+Ziel: es vom aktiven Partizip der Gegenwart unterscheiden
+Ziel: die Zeitbeziehung zum Hauptsatz erkennen
+Warum: Literatur, Presse und Berichte erzählen in der Vergangenheit – dort ist diese Form überall, im Gespräch dagegen selten.
+Die russische Grammatik nennt diese Form действительное причастие прошедшего времени: „aktives Partizip der Vergangenheit“. Es beschreibt jemanden, der etwas getan hat oder tat.
+Bildung: Vergangenheitsstamm ohne -л + -вший (nach Vokal: читал → читавший, написал → написавший), nach Konsonant -ший (принёс → принёсший). Unregelmäßig: идти → шедший, прийти → пришедший.
+Anders als die Gegenwartsform (nur unvollendet) gibt es diese Form von beiden Aspekten – mit dem üblichen Unterschied: читавший (der las, Vorgang) – прочитавший (der fertig gelesen hat).
+Vergleich mit C1: Студент, читающий книгу (der jetzt liest) – Студент, читавший книгу (der gelesen hat / las). Vergleich mit dem Passiv: прочитавший (wer gelesen hat) – прочитанный (was gelesen wurde).
 | Verb | Partizip | Deutsch |
-| читать | читавший | der gelesen hat |
+| читать | читавший | der las |
 | прийти | пришедший | der gekommen ist |
 | написать | написавший | der geschrieben hat |
-| жить | живший | der gelebt hat |
+| вернуться | вернувшийся | der zurückgekehrt ist |
+Bsp: Человек, написавший эту книгу, жил в Москве.	Der Mensch, der dieses Buch geschrieben hat, lebte in Moskau.
+Bsp: Гости, пришедшие вчера, были из Австрии.	Die Gäste, die gestern gekommen sind, waren aus Österreich.
+Bsp: Я встретил друга, вернувшегося из Москвы.	Ich traf einen Freund, der aus Moskau zurückgekehrt war.
+Fehler: Человек, пишущий эту книгу в 1990 году …	Человек, написавший эту книгу в 1990 году …	abgeschlossene Handlung in der Vergangenheit → Vergangenheitsform.
+Fehler: Гости, приходившие вчера (einmal gekommen) …	Гости, пришедшие вчера …	einmaliges Ereignis → vollendet.
+Fehler: Письмо, написавшее вчера …	Письмо, написанное вчера …	Das Ding wurde geschrieben → Passiv, nicht aktiv.
+### Stufe 1
 - Человек, {написавший|написавшая,написавшие,написавшем} эту книгу, жил в Москве.	Der Mann, der dieses Buch geschrieben hat, lebte in Moskau.	männlich, Nominativ: -вший.
 - Гости, {пришедшие|пришедший,пришедшая,пришедших} вчера, были из Австрии.	Die Gäste, die gestern kamen, waren aus Österreich.	Mehrzahl: -шие.
 - Я помню женщину, {жившую|живший,жившая,жившей} здесь.	Ich erinnere mich an die Frau, die hier gewohnt hat.	Akkusativ weiblich: -шую.
 - Мы говорили со студентом, {сдавшим|сдавший,сдавшего,сдавшем} экзамен.	Wir sprachen mit dem Studenten, der die Prüfung bestanden hatte.	Instrumental männlich: -шим.
 - Поезд, {прибывший|прибывшая,прибывшие,прибывшем} из Вены, стоит на втором пути.	Der Zug aus Wien steht auf Gleis zwei.	männlich, Nominativ.
+### Stufe 2
 - Студентка, {сдавшая|сдавший,сдавшие,сдавшую} экзамен, была счастлива.	Die Studentin, die die Prüfung bestanden hatte, war glücklich.	weiblich, Nominativ: -вшая.
 - Я встретил друга, {вернувшегося|вернувшийся,вернувшемуся,вернувшимся} из Москвы.	Ich traf einen Freund, der aus Moskau zurückgekehrt war.	Akkusativ belebt männlich: -вшегося.
 - Это письмо от человека, {жившего|живший,жившему,жившим} здесь.	Dieser Brief ist von einem Mann, der hier gewohnt hat.	от + Genitiv: -шего.
 - Спасибо всем, {пришедшим|пришедшие,пришедших,пришедший} на праздник.	Danke an alle, die zum Fest gekommen sind.	Dativ Mehrzahl: -шим.
 - Дети, {игравшие|игравший,игравшая,игравших} во дворе, пошли домой.	Die Kinder, die im Hof gespielt hatten, gingen nach Hause.	Mehrzahl, Nominativ: -вшие.
+### Stufe 3
+- ! Я поговорил с женщиной, {жившая>жившей|живший,жившую} здесь раньше.	Ich habe mit der Frau gesprochen, die früher hier gewohnt hat.	с женщиной → Instrumental: жившей.
+- ! Студент, {сдающий>сдавший|сдавшего,сдавшим} экзамен вчера, был очень рад.	Der Student, der gestern die Prüfung bestanden hat, war sehr froh.	gestern, abgeschlossen → сдавший.
+- = Мальчик, который разбил окно → Partizip	мальчик, разбивший окно|Мальчик, разбивший окно	разбил → разбивший.
+- T «Студент, читавший статью, задал вопрос» – «Студент, прочитавший статью, задал вопрос».	Was ist der Unterschied?	Im ersten las er (gerade/irgendwann), im zweiten hatte er sie fertig gelesen|kein Unterschied|der erste Satz ist Gegenwart	Aspekt bleibt auch im Partizip: Vorgang – Ergebnis.
+- T «Человек, переходивший улицу, не заметил машину».	Wann bemerkte er das Auto nicht?	während er die Straße überquerte|nachdem er die Straße überquert hatte|bevor er die Straße überquerte	unvollendet → gleichzeitiger Vorgang.
+### Test
+- Туристы, {приехавшие|приехавший,приехавших,приехавшим} утром, уже гуляют по городу.	Die Touristen, die in der Früh angekommen sind, spazieren schon durch die Stadt.	Nominativ Mehrzahl → -ие.
+- Мы благодарим всех, {помогавших|помогавшие,помогавшим,помогавший} нам.	Wir danken allen, die uns geholfen haben.	благодарить кого → Akkusativ lebendig: -их.
+- Я знаю человека, {нашедшего|нашедший,нашедшему,нашедшим} мой кошелёк.	Ich kenne den Menschen, der meine Geldbörse gefunden hat.	знать кого → Akkusativ lebendig: -его.
+- ! Это фото, {сделавшее>сделанное|сделавший,сделанный} в Вене.	Das ist ein Foto, das in Wien gemacht wurde.	Das Foto wurde gemacht → Passiv: сделанное.
+- = Женщина, которая вчера позвонила → Partizip	женщина, вчера позвонившая|Женщина, вчера позвонившая|женщина, позвонившая вчера|Женщина, позвонившая вчера	позвонила → позвонившая.
 ## Passiv: строится oder построен @C2-4
-Unvollendet beschreibt den Vorgang: дом строится = das Haus wird (gerade) gebaut. Vollendet beschreibt das Ergebnis: дом построен = das Haus ist gebaut. Wer es getan hat, steht im Instrumental.
-| Vorgang (-ся) | Ergebnis (Kurzform) |
-| дом строится | дом построен |
-| вопрос решается | вопрос решён |
-| магазин открывается | магазин открыт |
+Kurz: Passiv: Vorgang (строится, -ся) oder Ergebnis (построен, Kurzform des passiven Partizips).
+Ziel: Passiv mit -ся und mit der Kurzform unterscheiden
+Ziel: den Urheber im Instrumental angeben
+Ziel: die stilistische Wirkung des Passivs einschätzen
+Warum: Nachrichten, Amtssprache und Wissenschaft lieben das Passiv. Wer die zwei Formen unterscheidet, versteht genau, ob etwas gerade geschieht oder schon geschehen ist.
+Unvollendet → Passiv mit -ся: Дом строится (wird gebaut – Vorgang, Wiederholung). Vollendet → kurzes passives Partizip (краткое страдательное причастие): Дом построен (ist gebaut – Ergebnis).
+Der Urheber steht im Instrumental: Роман написан Толстым. Im Alltag sagt man lieber aktiv mit unbestimmtem Subjekt: Здесь строят дом (Man baut hier ein Haus).
+Vergleich: Билеты продаются в кассе (werden verkauft, regelmäßig) – Билеты проданы (sind ausverkauft).
+| Vorgang (-ся) | Ergebnis (Kurzform) | aktiv, unbestimmt |
+| дом строится | дом построен | дом строят |
+| вопрос решается | вопрос решён | вопрос решают |
+| письмо отправляется | письмо отправлено | письмо отправляют |
+Bsp: Новый мост сейчас строится.	Die neue Brücke wird gerade gebaut.
+Bsp: Проблема уже решена.	Das Problem ist schon gelöst.
+Bsp: Роман был написан Толстым.	Der Roman wurde von Tolstoi geschrieben.
+Fehler: Мост сейчас построен (= wird gerade gebaut).	Мост сейчас строится.	laufender Vorgang → -ся.
+Fehler: Роман написан от Толстого.	Роман написан Толстым.	Urheber → Instrumental ohne Präposition.
+### Stufe 1
 - Новый мост сейчас {строится|построен,строил,построить}.	Die neue Brücke wird gerade gebaut.	Vorgang → -ся.
 - Проблема уже {решена|решается,решила,решать}.	Das Problem ist schon gelöst.	Ergebnis → Kurzform.
 - Этот роман был написан {Толстым|Толстой,Толстого,Толстому}.	Dieser Roman wurde von Tolstoi geschrieben.	wer es getan hat → Instrumental.
 - Магазин {открывается|открытый,открыл,открыть} в девять.	Das Geschäft öffnet um neun.	regelmäßiger Vorgang → -ся.
 - Письмо было {отправлено|отправлена,отправлен,отправлены} вчера.	Der Brief wurde gestern abgeschickt.	письмо sächlich → -о.
+### Stufe 2
 - Музей сейчас {закрыт|закрывается,закрыл,закрыть} на ремонт.	Das Museum ist gerade wegen Renovierung geschlossen.	Ergebnis → Kurzform.
 - Вопрос {обсуждается|обсуждён,обсуждал,обсуждать} уже неделю.	Die Frage wird schon eine Woche lang besprochen.	Vorgang → -ся.
 - Дом был построен в 1900 {году|год,года,годом}.	Das Haus wurde im Jahr 1900 gebaut.	в … году (Präpositiv).
 - Эта картина написана {Репиным|Репин,Репина,Репину}.	Dieses Bild wurde von Repin gemalt.	wer es getan hat → Instrumental.
 - Билеты {продаются|продаёт,продать,продал} в кассе.	Fahrscheine werden an der Kassa verkauft.	Vorgang → -ся.
+### Stufe 3
+- ! Вопрос уже {решается>решён|решал,решить}: мы нашли ответ.	Die Frage ist schon geklärt: Wir haben eine Antwort gefunden.	Ergebnis → Kurzform.
+- ! Эта песня была написана {от группы>группой|группу,группе}.	Dieses Lied wurde von einer Band geschrieben.	Urheber → Instrumental.
+- = Студенты сдали экзамен. → Passiv (Ergebnis)	Экзамен сдан студентами.|экзамен сдан студентами	Ergebnis → Kurzform, Urheber im Instrumental.
+- T «Здесь строят новую школу» – «Здесь строится новая школа» – «Здесь построена новая школа».	Welcher Satz sagt, dass die Schule fertig ist?	Здесь построена новая школа|Здесь строится новая школа|Здесь строят новую школу	Kurzform des vollendeten Partizips = Ergebnis.
+- T Nachrichtenmeldung: «В центре города открыт новый музей. Билеты продаются онлайн».	Kann man den Museumsbesuch schon machen?	ja, das Museum ist eröffnet|nein, es wird erst gebaut|nein, die Tickets sind ausverkauft	открыт = ist eröffnet (Ergebnis).
+### Test
+- Документы {подписаны|подписываются,подписали,подписать} вчера.	Die Dokumente wurden gestern unterschrieben.	Ergebnis → Kurzform.
+- Этот журнал {выходит|вышел,выпущен,выходил} каждый месяц.	Diese Zeitschrift erscheint jeden Monat.	Regelmäßigkeit → unvollendet.
+- Картина была написана {Репиным|Репин,Репина,Репину}.	Das Bild wurde von Repin gemalt.	Urheber → Instrumental.
+- ! Сейчас {построен>строится|построить,строил} новый стадион.	Zurzeit wird ein neues Stadion gebaut.	laufender Vorgang → -ся.
+- = Вопрос обсуждают. → Passiv (Vorgang)	Вопрос обсуждается.|вопрос обсуждается	Vorgang → -ся.
 ## Feste Rektion @C2-5
-Viele Verben und Präpositionen verlangen einen festen Fall. Den lernt man am besten gleich mit dem Wort.
-| Ausdruck | Fall | Beispiel |
-| зависеть от | Genitiv | от погоды |
-| надеяться на | Akkusativ | на помощь |
-| благодаря | Dativ | благодаря тебе |
-| интересоваться | Instrumental | музыкой |
-| привыкнуть к | Dativ | к холоду |
+Kurz: Feste und variable Rektion: Wann verlangt ein Verb einen festen Fall, wann ändert sich der Fall mit der Bedeutung?
+Ziel: Verben mit fester Präposition sicher verwenden (зависеть от, надеяться на, привыкнуть к)
+Ziel: variable Rektion erkennen: ждать автобус / ждать ответа, искать ключи / искать помощи
+Ziel: stilistische Varianten wie говорить о / про einschätzen
+Warum: Auf C2 geht es nicht nur um den richtigen Fall, sondern um feine Bedeutungsunterschiede, die ein anderer Fall mit sich bringt.
+Feste Rektion: Manche Verben verlangen immer dieselbe Präposition und denselben Fall: зависеть от + Gen., надеяться на + Akk., привыкнуть к + Dat., интересоваться + Instr., гордиться + Instr.
+Variable Rektion: Bei ждать, искать, просить, хотеть, требовать steht bei konkreten, bestimmten Dingen der Akkusativ, bei abstrakten oder unbestimmten der Genitiv: ждать автобус (diesen Bus) – ждать ответа (irgendeine Antwort); искать ключи – искать помощи.
+Stil: о + Präp. ist neutral und schriftlich, про + Akk. umgangssprachlich: говорить о работе / про работу. скучать по вам (Norm) – скучать по вас (veraltet, gehoben).
+Abgrenzung: Verben mit Genitiv (бояться, избегать) übst du in B2, Verben mit Dativ und Instrumental ohne Präposition in C1.
+| Verb | konkret / Akkusativ | abstrakt / Genitiv |
+| ждать | ждать автобус | ждать ответа |
+| искать | искать ключи | искать помощи |
+| просить | просить деньги | просить совета |
+| хотеть | хотеть пиццу | хотеть мира |
+Bsp: Я жду автобус.	Ich warte auf den Bus (diesen bestimmten).
+Bsp: Я жду ответа.	Ich warte auf eine Antwort.
+Bsp: Всё зависит от погоды.	Alles hängt vom Wetter ab.
+Bsp: Мы говорили про отпуск.	Wir haben über den Urlaub geredet (umgangssprachlich).
+Fehler: Я жду твой ответа.	Я жду твоего ответа. / Я жду твой ответ.	Entweder ganz Genitiv oder ganz Akkusativ.
+Fehler: Это зависит из погоды.	Это зависит от погоды.	зависеть от + Genitiv.
+Fehler: Я привыкла на холод.	Я привыкла к холоду.	привыкнуть к + Dativ.
+### Stufe 1
 - Всё зависит от {погоды|погода,погоду,погодой}.	Alles hängt vom Wetter ab.	зависеть от + Genitiv.
 - Я надеюсь на {помощь|помощи,помощью,помочь}.	Ich hoffe auf Hilfe.	надеяться на + Akkusativ.
-- {Благодаря|Из-за,Несмотря,Вопреки} тебе я выучила русский.	Dank dir habe ich Russisch gelernt.	благодаря + Dativ (positiver Grund).
 - Она интересуется {музыкой|музыка,музыку,музыке}.	Sie interessiert sich für Musik.	интересоваться + Instrumental.
-- Мы опоздали из-за {пробки|пробка,пробку,пробкой}.	Wir sind wegen eines Staus zu spät gekommen.	из-за + Genitiv (negativer Grund).
+### Stufe 2
 - Я привыкла к {холоду|холод,холода,холодом}.	Ich habe mich an die Kälte gewöhnt.	привыкнуть к + Dativ.
 - Я горжусь {тобой|ты,тебя,тебе}.	Ich bin stolz auf dich.	гордиться + Instrumental.
 - Это зависит от {тебя|ты,тебе,тобой}.	Das hängt von dir ab.	зависеть от + Genitiv.
-- Он боится {темноты|темнота,темноту,темнотой}.	Er hat Angst vor der Dunkelheit.	бояться + Genitiv.
-- Мы благодарны {вам|вы,вас,вами} за помощь.	Wir sind Ihnen dankbar für die Hilfe.	благодарен + Dativ.
+### Stufe 3
+- ! Мы надеемся {на вашей помощи>на вашу помощь|вашей помощью,о вашей помощи}.	Wir hoffen auf Ihre Hilfe.	надеяться на + Akkusativ.
+- ! Он гордится {своих детей>своими детьми|своим детям,свои дети}.	Er ist stolz auf seine Kinder.	гордиться + Instrumental.
+- = ждать + ответ (abstrakt, Genitiv)	ждать ответа	abstrakt → Genitiv.
+- T «Я жду автобус» – «Я жду автобуса».	Wie unterscheiden sich die Sätze?	Akkusativ: ein bestimmter Bus; Genitiv: irgendein Bus, eher schriftlich|kein Unterschied|der zweite Satz ist falsch	variable Rektion: bestimmt → Akk., unbestimmt → Gen.
+- T «Расскажи о своей поездке» – «Расскажи про свою поездку».	Welcher Satz klingt umgangssprachlicher?	der Satz mit про|der Satz mit о|beide gleich förmlich	про + Akk. = umgangssprachlich.
+### Test
+- Он долго искал {работу|работы,работе,работой}, которую ему предложили.	Er hat lange die Stelle gesucht, die man ihm angeboten hatte.	konkret, bestimmt → Akkusativ.
+- Мы просим {вашего|ваше,вашим,вашему} внимания.	Wir bitten um Ihre Aufmerksamkeit.	abstrakt → Genitiv.
+- Я быстро привык к {новой|новую,новая,новым} работе.	Ich habe mich schnell an die neue Arbeit gewöhnt.	привыкнуть к + Dativ.
+- ! Результат зависит {из>от|с,у} тебя.	Das Ergebnis hängt von dir ab.	зависеть от + Genitiv.
+- T E-Mail-Betreff: «Просим вашего согласия» – Chat: «Дай мне твоё согласие».	Warum steht im ersten Satz der Genitiv?	förmlich, abstrakte Bitte|weil es eine Frage ist|weil согласие männlich ist	просить + Genitiv = gehoben, abstrakt.
 ## Partizip Präsens Passiv @C2-6
-Partizip Präsens Passiv: мы-Form + -ый (любим → любимый, уважаем → уважаемый). Viele sind heute feste Adjektive: любимый, уважаемый, незабываемый.
+Kurz: читаемый, любимый – das passive Partizip der Gegenwart (страдательное причастие настоящего времени).
+Ziel: das passive Partizip der Gegenwart aus der мы-Form bilden
+Ziel: es vom aktiven Partizip (читающий) unterscheiden
+Ziel: zu Adjektiven gewordene Formen erkennen (любимый, уважаемый, необходимый)
+Warum: Viele Wörter des Alltags sind ursprünglich passive Partizipien: Lieblings-, sehr geehrt, notwendig. In Fachtexten ist die Form produktiv.
+Die russische Grammatik nennt diese Form страдательное причастие настоящего времени: „passives Partizip der Gegenwart“. Es beschreibt etwas, mit dem gerade etwas gemacht wird: читаемый журнал = eine Zeitschrift, die (viel) gelesen wird.
+Bildung: мы-Form + -ый: читаем → читаемый, любим → любимый, изучаем → изучаемый. Nur von unvollendeten Verben mit Objekt; von vielen Verben (писать, пить) gibt es sie nicht.
+Vergleich: читающий (der liest – aktiv, C1) – читаемый (der gelesen wird – passiv). Uhrzeit: читаемый (jetzt) – прочитанный (schon gelesen, Vergangenheit, B2).
+Viele Formen sind heute einfache Adjektive: любимый (Lieblings-), уважаемый (geehrt), необходимый (notwendig), незабываемый (unvergesslich).
 | мы-Form | Partizip | Deutsch |
 | любим | любимый | geliebt, Lieblings- |
 | уважаем | уважаемый | geehrt |
-| читаем | читаемый | gelesen |
+| читаем | читаемый | (viel) gelesen |
 | изучаем | изучаемый | untersucht, gelernt |
+Bsp: Уважаемые коллеги!	Sehr geehrte Kolleginnen und Kollegen!
+Bsp: Это самый читаемый журнал в стране.	Das ist die meistgelesene Zeitschrift des Landes.
+Bsp: Изучаемый язык – русский.	Die gelernte Sprache ist Russisch.
+Fehler: Это самый читающий журнал.	Это самый читаемый журнал.	Die Zeitschrift liest nicht, sie wird gelesen → passiv.
+Fehler: Уважающий Иван Петрович!	Уважаемый Иван Петрович!	Anrede: sehr geehrt → уважаемый.
+### Stufe 1
 - {Уважаемые|Уважаемый,Уважаемая,Уважаемое} коллеги!	Sehr geehrte Kolleginnen und Kollegen!	Mehrzahl: -ые.
 - {Уважаемая|Уважаемый,Уважаемые,Уважаемое} Анна Петровна!	Sehr geehrte Frau Anna Petrowna!	weiblich: -ая.
 - Это мой {любимый|любимая,любимое,любимые} фильм.	Das ist mein Lieblingsfilm.	männlich: -ый.
 - Это моя {любимая|любимый,любимое,любимые} песня.	Das ist mein Lieblingslied.	weiblich: -ая.
 - Это самый {читаемый|читаемая,читаемое,читаемые} журнал.	Das ist die meistgelesene Zeitschrift.	журнал männlich → -ый.
+### Stufe 2
 - Изучаемый {язык|языка,языку,языком} – русский.	Die Sprache, die gelernt wird, ist Russisch.	Nominativ.
 - Это {необходимая|необходимый,необходимое,необходимые} информация.	Das ist eine notwendige Information.	weiblich: -ая.
 - Это {непобедимая|непобедимый,непобедимое,непобедимые} команда.	Das ist eine unbesiegbare Mannschaft.	weiblich: -ая.
 - Мы говорили о {любимом|любимый,любимым,любимая} писателе.	Wir sprachen über den Lieblingsschriftsteller.	о + Präpositiv männlich: -ом.
 - Это {незабываемое|незабываемый,незабываемая,незабываемые} лето.	Das ist ein unvergesslicher Sommer.	лето sächlich: -ое.
+### Stufe 3
+- ! Это мой {любящий>любимый|любимая,любит} фильм.	Das ist mein Lieblingsfilm.	Lieblings- → любимый.
+- ! Проблема, {обсуждающая>обсуждаемая|обсуждаемый,обсуждаемую} на конференции, очень важна.	Das Problem, das auf der Konferenz besprochen wird, ist sehr wichtig.	Das Problem wird besprochen → passiv.
+- = Метод, который используют учёные → passives Partizip	метод, используемый учёными|Метод, используемый учёными	используют → используем → используемый; Urheber im Instrumental.
+- T «Студент, изучающий русский» – «Русский, изучаемый студентом».	Wer lernt in beiden Sätzen?	in beiden der Student|im ersten der Student, im zweiten die Sprache|niemand	aktiv: wer tut; passiv: womit etwas getan wird.
+- T Brief: «Уважаемая Анна Петровна! Высылаем Вам необходимые документы».	Was schickt man Anna Petrowna?	die notwendigen Dokumente|ihre Lieblingsdokumente|gelesene Dokumente	необходимый = notwendig.
+### Test
+- {Уважаемый|Уважающий,Уважаемая,Уважаемые} господин Иванов!	Sehr geehrter Herr Iwanow!	männlich → уважаемый.
+- Это была {незабываемая|незабываемый,незабываемое,незабываемые} поездка.	Das war eine unvergessliche Reise.	weiblich → -ая.
+- Мы говорили о {любимом|любимый,любимым,любимая} писателе.	Wir haben über den Lieblingsschriftsteller geredet.	о + Präpositiv → -ом.
+- ! Это самая {продающая>продаваемая|продаваемый,продаёт} модель.	Das ist das meistverkaufte Modell.	Das Modell wird verkauft → passiv.
+- T «Решаемая задача» – «Решённая задача».	Was ist der Unterschied?	Die erste wird gerade gelöst, die zweite ist schon gelöst|kein Unterschied|die erste ist unlösbar	-емый = Gegenwart, -нный = Ergebnis.
 ## Aspekt nach bestimmten Verben @C2-7
-Nach начать, кончить, продолжать, перестать, бросить, привыкнуть steht immer unvollendet. Nach успеть, удаться und für eine einmalige Handlung nach забыть meist vollendet.
+Kurz: Welcher Aspekt nach начать, перестать, успеть, удаться, забыть, нельзя?
+Ziel: nach Phasenverben (начать, продолжать, перестать) unvollendet verwenden
+Ziel: nach успеть, удаться vollendet verwenden
+Ziel: Bedeutungsunterschiede durch den Aspekt nach забыть und нельзя erkennen
+Warum: Hier entscheidet der Aspekt nicht frei – manche Verben verlangen einen bestimmten. Fehler fallen Muttersprachlern sofort auf.
+Nach Verben für Beginn, Fortsetzung und Ende (начать, стать, продолжать, кончить, перестать, бросить) und nach привыкнуть, уставать, надоесть steht immer der unvollendete Infinitiv: начать читать, перестать курить.
+Nach успеть, удаться, забыть (einmal) steht meist der vollendete: успеть сделать, удалось купить, не забудь выключить.
+Vergleich: нельзя открывать (verboten) – нельзя открыть (unmöglich). Не забудь позвонить (einmal) – не забывай звонить (immer wieder).
 | Verb | Aspekt danach | Beispiel |
-| начать | unvollendet | начать читать |
-| перестать | unvollendet | перестать курить |
-| продолжать | unvollendet | продолжать работать |
-| успеть | vollendet | успеть сделать |
-| удаться | vollendet | удалось купить |
+| начать, продолжать, перестать | unvollendet | начать читать |
+| привыкнуть, надоесть | unvollendet | привыкнуть вставать рано |
+| успеть, удаться | vollendet | успеть сделать |
+| забыть (einmal) | vollendet | не забудь позвонить |
+Bsp: Я начала учить русский.	Ich habe angefangen, Russisch zu lernen.
+Bsp: Мне удалось купить билеты.	Es ist mir gelungen, Tickets zu kaufen.
+Bsp: Не забывай звонить бабушке.	Vergiss nicht, (immer wieder) die Oma anzurufen.
+Fehler: Он перестал покурить.	Он перестал курить.	nach перестать → unvollendet.
+Fehler: Я не успел делать работу.	Я не успел сделать работу.	nach успеть → vollendet.
+### Stufe 1
 - Я начала {учить|выучить,выучу,выучила} русский.	Ich habe angefangen, Russisch zu lernen.	nach начать → unvollendet.
 - Он перестал {курить|покурить,закурить,выкурить}.	Er hat aufgehört zu rauchen.	nach перестать → unvollendet.
 - Мы продолжаем {работать|поработать,заработать,сработать}.	Wir arbeiten weiter.	nach продолжать → unvollendet.
 - Я не успела {позавтракать|завтракать,завтракала,позавтракала}.	Ich habe es nicht geschafft zu frühstücken.	nach успеть → vollendet.
 - Мне удалось {купить|покупать,купила,покупала} билеты.	Es ist mir gelungen, Fahrscheine zu kaufen.	nach удаться → vollendet.
+### Stufe 2
 - Она кончила {писать|написать,написала,писала} письмо.	Sie ist mit dem Brief fertig geworden.	nach кончить → unvollendet.
 - Я привыкла рано {вставать|встать,встала,вставала}.	Ich bin es gewohnt, früh aufzustehen.	nach привыкнуть → unvollendet.
 - Не забудь {выключить|выключать,выключила,выключал} свет.	Vergiss nicht, das Licht auszumachen.	einmalige Handlung → vollendet.
 - Он бросил {пить|выпить,попить,выпил}.	Er hat mit dem Trinken aufgehört.	nach бросить (aufhören) → unvollendet.
 - Мы не успели {посмотреть|смотреть,смотрели,посмотрели} весь фильм.	Wir haben es nicht geschafft, den ganzen Film zu sehen.	nach успеть → vollendet.
+### Stufe 3
+- ! Мы продолжаем {поработать>работать|заработать,сработать} над проектом.	Wir arbeiten weiter an dem Projekt.	nach продолжать → unvollendet.
+- ! Мне наконец удалось {находить>найти|нашла,искать} квартиру.	Endlich ist es mir gelungen, eine Wohnung zu finden.	nach удаться → vollendet.
+- = начать + lesen (Infinitiv)	начать читать	nach начать nur unvollendet.
+- T «Не забудь выключить плиту» – «Не забывай выключать плиту».	Welcher Satz ist eine allgemeine Ermahnung?	Не забывай выключать плиту|Не забудь выключить плиту|beide gleich	unvollendet = immer wieder.
+- T «Это окно нельзя открывать» – «Это окно нельзя открыть».	Was bedeutet der zweite Satz?	Man kann das Fenster nicht öffnen (es geht nicht)|Man darf es nicht öffnen|Man muss es öffnen	нельзя + vollendet = unmöglich.
+### Test
+- Он бросил {пить|выпить,попить,выпил} кофе.	Er hat aufgehört, Kaffee zu trinken.	nach бросить → unvollendet.
+- Мы не успели {посмотреть|смотреть,смотрели,посмотрели} весь фильм.	Wir haben es nicht geschafft, den ganzen Film zu schauen.	nach успеть → vollendet.
+- Мне надоело {ждать|подождать,ждал,подожду}.	Ich habe genug vom Warten.	nach надоесть → unvollendet.
+- ! Она стала {позвонить>звонить|позвонила,звонила} мне каждый день.	Sie fing an, mich jeden Tag anzurufen.	nach стать (= anfangen) → unvollendet.
+- ~ Sag auf Russisch: Ich habe aufgehört zu rauchen.	Я перестал курить.|Я перестала курить.|Я бросил курить.|Я бросила курить.	nach перестать / бросить → unvollendet.
 ## Zahl, Adjektiv und Nomen @C2-9
-Nach 2, 3, 4 steht das Nomen im Genitiv Singular. Das Adjektiv steht bei männlichen und sächlichen Wörtern im Genitiv Plural (два новых дома), bei weiblichen meist im Nominativ Plural (две новые книги). Ab 5 steht alles im Genitiv Plural.
+Kurz: Zahl + Adjektiv + Nomen: два новых дома, но две новые книги; Kongruenz des Verbs mit Zahlen.
+Ziel: die Form des Adjektivs nach 2–4 sicher wählen
+Ziel: Sonderfälle wie 21, 22 und Adjektive vor der Zahl kennen
+Ziel: das Verb nach Zahlwortgruppen richtig setzen
+Warum: Hier schwanken sogar Muttersprachler – auf C2 lernst du die Norm und die Varianten.
+Nach 2, 3, 4 steht das Nomen im Genitiv Singular. Das Adjektiv: bei männlichen und sächlichen Wörtern Genitiv Plural (два новых дома), bei weiblichen meist Nominativ Plural (две новые книги). Ab 5: alles Genitiv Plural.
+Steht das Adjektiv vor der Zahl, steht es im Nominativ Plural: первые два дня, целые три часа.
+Nach 21, 31 … richtet sich alles nach „1“: двадцать один новый студент. Das Verb steht dann im Singular: пришёл двадцать один студент.
+Abgrenzung: Die Formen der Zahlwörter selbst (двух, тремя) übst du in C1 „Zahlwörter deklinieren“.
 | | männlich | weiblich |
 | 2 | два новых дома | две новые книги |
 | 3 | три больших города | три большие комнаты |
 | 5 | пять новых домов | пять новых книг |
+| 21 | двадцать один новый дом | двадцать одна новая книга |
+Bsp: У нас два новых дома.	Wir haben zwei neue Häuser.
+Bsp: Я купила две новые книги.	Ich habe zwei neue Bücher gekauft.
+Bsp: Первые два дня шёл дождь.	Die ersten zwei Tage hat es geregnet.
+Fehler: два новые дома	два новых дома	männlich nach 2–4 → Genitiv Plural.
+Fehler: двадцать один новых студентов	двадцать один новый студент	nach 21 → wie nach 1.
+### Stufe 1
 - У нас два {новых|новые,новый,нового} дома.	Wir haben zwei neue Häuser.	männlich nach 2: Genitiv Plural.
 - Я купила две {новые|новая,новую,новой} книги.	Ich habe zwei neue Bücher gekauft.	weiblich nach 2: meist Nominativ Plural.
 - Три {больших|большие,большой,большого} города.	Drei große Städte.	männlich: Genitiv Plural.
 - Пять {новых|новые,новый,новым} студентов.	Fünf neue Studierende.	ab 5: Genitiv Plural.
 - Два {старых|старые,старый,старого} друга.	Zwei alte Freunde.	männlich: Genitiv Plural.
+### Stufe 2
 - Два {красивых|красивый,красивого,красивом} окна́.	Zwei schöne Fenster.	sächlich: Genitiv Plural.
 - Три {русских|русские,русский,русского} писателя.	Drei russische Schriftsteller.	männlich: Genitiv Plural.
 - Десять {больших|большие,большой,большим} комнат.	Zehn große Zimmer.	ab 5: Genitiv Plural.
 - Две {маленькие|маленькая,маленькую,маленькой} девочки.	Zwei kleine Mädchen.	weiblich nach 2: meist Nominativ Plural.
 - Два {свободных|свободный,свободного,свободном} места.	Zwei freie Plätze.	sächlich: Genitiv Plural.
+### Stufe 3
+- ! У нас три {свободные>свободных|свободный,свободного} места.	Wir haben drei freie Plätze.	sächlich nach 2–4 → Genitiv Plural.
+- ! {Последних>Последние|Последний,Последним} три года я живу в Вене.	Die letzten drei Jahre wohne ich in Wien.	Adjektiv vor der Zahl → Nominativ Plural.
+- = 21 + новый + студент	двадцать один новый студент	nach 21 → wie nach 1.
+- T «На собрание пришёл двадцать один человек» – «На собрание пришли двадцать один человек».	Welcher Satz folgt der Norm?	der erste (Verb im Singular nach 21)|der zweite|beide	nach 21 → Verb im Singular.
+- T «Две новые машины» – «Две новых машины».	Wie werden die beiden Formen bewertet?	beide kommen vor; bei weiblichen Wörtern ist der Nominativ Plural üblicher|nur die zweite ist richtig|beide sind falsch	weiblich nach 2–4 → meist Nominativ Plural.
+### Test
+- Мы купили четыре {новых|новые,новый,нового} стула.	Wir haben vier neue Sessel gekauft.	männlich nach 2–4 → Genitiv Plural.
+- Здесь работают две {молодые|молодых,молодая,молодой} учительницы.	Hier arbeiten zwei junge Lehrerinnen.	weiblich → meist Nominativ Plural.
+- Мы ждали {целых|целые,целый,целого} пять часов.	Wir haben ganze fünf Stunden gewartet.	ab 5 → Genitiv Plural.
+- ! Пришёл двадцать один {студентов>студент|студента,студенты}.	Es kamen einundzwanzig Studenten.	nach 21 → wie nach 1: студент.
+- = 2 + большой + окно	два больших окна	sächlich nach 2 → Genitiv Plural.
 ## Satzbau: Stil und Inversion @C2-11
+Kurz: Wortstellung als Stilmittel: Inversion, unpersönliche Sätze und verallgemeinernde Wendungen.
+Ziel: neutrale und expressive Wortstellung unterscheiden
+Ziel: unpersönliche Konstruktionen (Мне не спится, Стемнело) verwenden
+Ziel: die stilistische Wirkung einer Umstellung einschätzen
+Warum: Auf C2 klingt man nicht nur richtig, sondern passend: sachlich, emotional oder literarisch.
 Wer mit der Wortstellung spielt, klingt emotional oder literarisch. Ein Adjektiv oder Verb ganz vorne (Хорошая была погода, Пришла весна) ist ein typisches Mittel.
 Unpersönliche Sätze ohne Subjekt sind im Russischen sehr häufig: Мне не спится, Стемнело. Auch verallgemeinernde Wendungen mit ни (что ни говори) gehören zum gehobenen Stil.
+Bsp: Наконец пришла весна.	Endlich ist der Frühling gekommen.
+Bsp: Хорошая была погода!	Herrlich war das Wetter!
+Bsp: Мне сегодня не спится.	Heute kann ich nicht schlafen.
+Fehler: Весна пришла наконец (als Erzählanfang).	Наконец пришла весна.	Neues (весна) ans Ende, Zeitwort vorne.
+Fehler: Я не могу спать сегодня (gefühlvoll gemeint).	Мне сегодня не спится.	unpersönlich = „es will nicht klappen“, emotionaler.
+### Stufe 1
 - > Наконец пришла весна.	Endlich ist der Frühling gekommen.	Verb vor dem Subjekt: neues Ereignis, typisch für Erzählungen.
 - > Мне сегодня не спится. | Сегодня мне не спится.	Ich kann heute nicht einschlafen.	Unpersönlich: Dativ + не + Verb auf -ся.
 - > На улице стемнело.	Draußen ist es dunkel geworden.	Unpersönliches Verb ohne Subjekt.
 - > Хорошая была погода! | Погода была хорошая!	Das war ein schönes Wetter!	Adjektiv vorne → emotionale Betonung.
 - > Ждать я больше не могу. | Я больше не могу ждать.	Warten kann ich nicht mehr.	Infinitiv vorne → Betonung (Inversion).
+### Stufe 2
 - > Знал бы я раньше, не поехал бы.	Hätte ich das früher gewusst, wäre ich nicht gefahren.	Verb + бы vorne statt если, бы in beiden Teilen.
 - > Что ни говори, а он прав.	Was man auch sagt, er hat recht.	что ни + Imperativ = „was auch immer“.
 - > Его чуть не сбила машина.	Ihn hätte fast ein Auto überfahren.	Objekt vorne, das neue Subjekt (машина) am Ende.
 - > Мне сейчас не до шуток. | Не до шуток мне сейчас.	Mir ist jetzt nicht nach Scherzen.	не до + Genitiv, die Person im Dativ.
 - > Куда ни посмотри, везде снег.	Wohin man auch schaut, überall Schnee.	куда ни + Imperativ = „wohin auch immer“.
+### Stufe 3
+- > Тихо было в лесу.	Still war es im Wald.	Inversion: Adjektiv vorne → literarisch.
+- T «Погода была хорошая» – «Хорошая была погода!»	Wie wirkt der zweite Satz?	emotional, mündlich oder literarisch|neutral, sachlich|als Frage	Prädikat vorne → expressiv.
+- T «Мне не работается» – «Я не работаю».	Was bedeutet der erste Satz?	Ich komme heute mit der Arbeit nicht voran / habe keine Lust|Ich bin arbeitslos|Ich darf nicht arbeiten	unpersönlich mit -ся = innerer Zustand.
+- T Ein Nachrichtentext: «В Москве открылась выставка» – Ein Roman: «Открылась в Москве выставка».	Welche Fassung passt zur Nachricht?	«В Москве открылась выставка»|«Открылась в Москве выставка»|beide gleich	Nachrichten: neutrale Wortstellung.
+### Test
+- > Что ни говори, а он прав.	Man kann sagen, was man will, er hat recht.	verallgemeinernd mit ни.
+- > На улице совсем стемнело.	Draußen ist es ganz dunkel geworden.	unpersönlich.
+- > Мне сегодня не спится.	Heute kann ich nicht schlafen.	unpersönlich mit -ся.
+- T «Ждать я больше не могу!» – «Я больше не могу ждать».	Was betont der erste Satz?	das Warten selbst (ich halte es nicht mehr aus)|die Person|die Zeit	Was vorne steht, wird betont.
+- T Drei Fassungen derselben Mitteilung: «Сообщаем вам, что заказ отправлен» – «Отправлен, сообщаем, заказ» – «Заказ, сообщаем, отправлен вам».	Welche passt in einen Geschäftsbrief?	«Сообщаем вам, что заказ отправлен»|«Отправлен, сообщаем, заказ»|«Заказ, сообщаем, отправлен вам»	formell → neutrale Wortstellung.
 ## Feinheiten der Fälle @C2-12
-Einige männliche Wörter haben nach в/на eine betonte Ortsendung -у: в лесу, в саду, в аэропорту. Nach о bleibt aber -е: о лесе.
-Teilmengen („etwas Brot“) stehen im Genitiv, feste Wendungen bewahren alte Formen (ни разу), und Fremdwörter wie кофе ändern sich nie.
-| Erscheinung | Beispiel | Regel |
-| Ort auf -у | в лесу, в аэропорту | nur nach в / на |
-| aber | о лесе | nach о: -е |
-| Teilmenge | купи хлеба | Genitiv = „etwas“ |
-| unveränderlich | кофе, метро, кино | in allen Fällen gleich |
-- Мы гуляли в {лесу|лесе,лес,леса}.	Wir waren im Wald spazieren.	Ort nach в: einige männliche Wörter enden auf -у (в лесу).
-- Самолёт стоит в {аэропорту|аэропорте,аэропорт,аэропорта}.	Das Flugzeug steht am Flughafen.	Ort nach в: в аэропорту.
-- Мы долго говорили о {лесе|лесу,лес,леса}.	Wir haben lange über den Wald gesprochen.	Nach о bleibt -е: о лесе (aber в лесу).
+Kurz: Feinheiten der Fälle: Genitiv oder Akkusativ nach Verneinung, Teilmenge, Instrumental im Prädikat.
+Ziel: nach Verneinung zwischen Genitiv und Akkusativ entscheiden
+Ziel: den Teilungsgenitiv (налей чаю) verwenden
+Ziel: Instrumental und Nominativ im Prädikat (был студентом / был студент) unterscheiden
+Warum: Hier gibt es oft zwei richtige Formen mit feinem Bedeutungsunterschied – genau das macht C2 aus.
+Nach Verneinung kann das Objekt im Genitiv oder Akkusativ stehen: Я не видел этот фильм (diesen bestimmten Film) – Я не видел этого фильма / никакого фильма (verstärkte, allgemeine Verneinung). Bei Abstraktem und mit ни … ist der Genitiv Pflicht: не имею ни малейшего понятия.
+Teilmenge: Купи хлеба (etwas Brot) – Купи хлеб (das Brot). Bei manchen Wörtern gibt es eine Form auf -у: налей чаю, много народу – heute eher umgangssprachlich.
+Prädikat: Он был студентом (eine Zeit lang, Rolle) – Он был студент (Eigenschaft, eher umgangssprachlich). Nach стать, считать, казаться, являться steht immer der Instrumental.
+Die betonte Ortsendung -у (в лесу) und unveränderliche Wörter (кофе) kennst du aus A2.
+| Erscheinung | Beispiel | Bedeutung |
+| Verneinung + Akkusativ | не видел этот фильм | bestimmter Gegenstand |
+| Verneinung + Genitiv | не видел ни одного фильма | allgemein, verstärkt |
+| Teilungsgenitiv | купи хлеба, налей чаю | etwas, eine Menge |
+| Instrumental im Prädikat | стал врачом, считаю его другом | Rolle, Einschätzung |
+Bsp: Я не видел этого фильма.	Ich habe diesen Film (überhaupt) nicht gesehen.
+Bsp: Купи, пожалуйста, хлеба.	Kauf bitte etwas Brot.
+Bsp: Он стал известным врачом.	Er wurde ein bekannter Arzt.
+Fehler: Я не имею никакое понятие.	Я не имею никакого понятия.	verstärkte Verneinung mit никакой → Genitiv.
+Fehler: Он стал известный врач.	Он стал известным врачом.	nach стать → Instrumental.
+### Stufe 1
 - Он ведёт себя как {ребёнок|ребёнка,ребёнком,ребёнку}.	Er benimmt sich wie ein Kind.	Nach как steht derselbe Fall wie beim Verglichenen – hier Nominativ.
 - Я считаю его {другом|друг,друга,другу}.	Ich halte ihn für einen Freund.	считать кого кем → Instrumental.
 - Это стоит тысячу {рублей|рубля,рубли,рублям}.	Das kostet tausend Rubel.	тысяча ist ein Nomen → danach Genitiv Plural.
+### Stufe 2
 - Я ни {разу|раза,раз,разом} не был в Париже.	Ich war kein einziges Mal in Paris.	Feste Wendung ни разу mit alter Genitivform auf -у.
 - Мы ехали по {Невскому|Невский,Невского,Невским} проспекту.	Wir fuhren den Newski-Prospekt entlang.	по + Dativ: entlang.
 - Купи, пожалуйста, {хлеба|хлебом,хлебу,хлебе}.	Kauf bitte etwas Brot.	Teilmenge („etwas“) → Genitiv.
-- Я не пью {кофе|кофея,кофем,кофею}.	Ich trinke keinen Kaffee.	кофе ist unveränderlich – in allen Fällen gleich.
+### Stufe 3
+- ! Он не сказал ни {одно слово>одного слова|одним словом,одному слову}.	Er hat kein einziges Wort gesagt.	ни … → Genitiv.
+- ! Я считаю этот фильм {лучший>лучшим|лучшего,лучшему} в году.	Ich halte diesen Film für den besten des Jahres.	считать кого/что кем/чем → Instrumental.
+- = Налей мне (etwas) Tee.	Налей мне чаю.|Налей мне чая.|налей мне чаю|налей мне чая	Teilmenge → Genitiv (чаю/чая).
+- T «Я не читал эту книгу» – «Я не читал этой книги».	Was drückt der Genitiv aus?	eine stärkere, allgemeinere Verneinung; klingt schriftlicher|einen bestimmten Teil des Buches|Vergangenheit	Verneinung + Genitiv = verstärkt, gehoben.
+- T «Купи молоко» – «Купи молока».	Was ist im zweiten Satz gemeint?	etwas Milch, eine Menge|die bestimmte Milch|keine Milch	Teilungsgenitiv = „etwas“.
+### Test
+- Он оказался хорошим {человеком|человек,человека,человеку}.	Er hat sich als guter Mensch erwiesen.	оказаться + Instrumental.
+- У меня нет ни {малейшего|малейшее,малейший,малейшим} желания.	Ich habe nicht die geringste Lust.	ни … → Genitiv.
+- Дай мне, пожалуйста, {воды|вода,воду,водой}.	Gib mir bitte (etwas) Wasser.	Teilmenge → Genitiv.
+- ! Она стала {известная>известной|известную,известный} певицей.	Sie wurde eine bekannte Sängerin.	nach стать → Instrumental.
+- T «Он был врачом» – «Он был врач».	Welche Variante ist neutral-schriftlich?	«Он был врачом»|«Он был врач»|beide gleich	Instrumental = Norm im Prädikat nach быть (Vergangenheit).
