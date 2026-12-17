@@ -895,8 +895,8 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='4501f952';
-const DV='48137bab';
+const PV='abf69d3e';
+const DV='86418056';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1652,8 +1652,8 @@ function lnCards(){
  $('#lnlv').innerHTML=LN.length?['',...LNLV].map(l=>{const ts=LN.filter(t=>!l||t.lvl===l);return `<button class="chip ${l===lv?'on':''}" data-lnlv="${l}" ${l&&!has(l)?'disabled':''}>${l||'Alle'}${l&&!has(l)?' · bald':` · ${ts.filter(lnDone).length}/${ts.length}`}</button>`}).join(''):'';
  return [...U.map((u,ui)=>[u,ui]),...LX.map(u=>[u,-1])].map(([u,ui],ci)=>{
   const ls=L.filter(l=>l.ui===ui),ts=LN.filter(t=>t.cat===u.name&&(!lv||t.lvl===lv)),op=lnOpen===u.name;
-  if(ui<0&&!LN.some(t=>t.cat===u.name))return '';
-  const n=ls.filter(l=>S.done[l.id]).length+ts.filter(lnDone).length,tot=ls.length+ts.length;
+  if((ui<0||lv)&&!ts.length)return ''; // a level filter shows only categories with situations on that level
+  const n=(lv?0:ls.filter(l=>S.done[l.id]).length)+ts.filter(lnDone).length,tot=(lv?0:ls.length)+ts.length;
   return `<section class="card unit${op?' open':''}" style="--c:${u.c}"><button class="uh wah" data-lno="${esc(u.name)}" aria-expanded="${op}"><span class="ic">${ci+1}</span><div><h2 lang="ru">${u.ru||u.name}</h2><p>${u.ru?u.name+' · ':''}${u.sub}${ts.length?` · ${[...new Set(ts.map(t=>t.lvl))].join(', ')}`:''}</p></div><span class="cnt">${n}/${tot}</span>${chev}</button>${!op?'':`<div class="rows">`
    +(ts.length?`<p class="rsub">Situationen</p>`+ts.map(t=>{const d=lnDone(t);return `<button class="row ${d?'done':'cur'}" data-ln="${t.id}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div style="flex:1"><b>${esc(t.title)}</b><small>${esc(t.desc||'')}</small><br><small>${t.voc.length} Wörter · ${t.ph.length} Sätze · ${t.dlg.length} Dialoge · ${LNK.map(k=>`${LNN[k]} ${lnBest(t,k)!=null?lnBest(t,k)+' %':'–'}`).join(' · ')}${errTag('l-'+t.id)}</small>${pbar(lnPct(t))}</div>${chev}</button>`}).join(''):lv&&LN.some(t=>t.cat===u.name)?`<p class="gmeta wapr">Auf Niveau ${lv} gibt es hier noch keine Situation.</p>`:'')
    +(ls.length?`<p class="rsub">Phrasen-Lektionen</p>`+ls.map(l=>{const gi=L.indexOf(l),dn=S.done[l.id];
@@ -1674,7 +1674,7 @@ function openLn(id){
  <div class="seg lnseg" role="tablist">${tabs.map(([k,l,n])=>`<button role="tab" aria-selected="${lnTab===k}" data-lnt="${k}">${l}${k==='u'?'':`<small> ${n}</small>`}</button>`).join('')}</div>${body}`;
 }
 function lnStage(t,k){
- const it=[...t.voc,...t.ph].map(([r,d])=>[r,tl(r.replace(/\u0301/g,'')),d,'']),ph=t.ph.map(([r,d,e])=>[r,tl(r.replace(/\u0301/g,'')),d,e]),n=+k[1];
+ const it=(k==='s1'?t.voc:t.ph).map(([r,d])=>[r,tl(r.replace(/\u0301/g,'')),d,'']),ph=t.ph.map(([r,d,e])=>[r,tl(r.replace(/\u0301/g,'')),d,e]),n=+k[1];
  const auto=n===1?shuf(t.voc.map(([r,d,info])=>[r,tl(r.replace(/\u0301/g,'')),d,info])).slice(0,4).map(p=>mkQ('ru2de',p)) // easy: recognise words
   :n===2?shuf(ph).slice(0,3).map(p=>mkQ('de2ru',p)).concat(shuf(ph).slice(0,1).map(p=>mkQ('hear',p))) // medium: pick the right sentence, listen
   :shuf(ph.filter(p=>p[0].includes(' '))).slice(0,2).map(p=>mkQ('build',p)).concat(shuf(ph.filter(p=>p[0].split(' ').length<=4)).slice(0,1).map(p=>mkQ('type',p))); // hard: build and write sentences
