@@ -73,6 +73,11 @@ def build(src, dst):
                 if sol and sol[-1].startswith('/') and not (len(sol[-1]) > 1 and sol[-1].endswith('/')): sol[-1] += '|' + x
                 else: sol.append(x.lstrip() if x.lstrip().startswith('/') else x.strip())
             topics[-1]['ex'].append({'fr': 1, 'full': st(sol[0]), 'alt': [x if x.startswith('/') else st(x) for x in sol], 'de': parts[0], 'rule': st(parts[2]), 's': stage})
+        elif ln.startswith('- T '):  # Textverständnis: "Text<TAB>Frage auf Deutsch<TAB>richtig|falsch|falsch<TAB>Regel"
+            parts = ln[4:].split('\t')
+            if len(parts) != 4 or parts[2].count('|') < 1: problems.append(f'line {n}: needs "T Text<TAB>Frage<TAB>richtig|falsch|falsch<TAB>Regel"'); continue
+            ans = [st(x.strip()) for x in parts[2].split('|')]
+            topics[-1]['ex'].append({'tx': 1, 'text': st(parts[0]), 'q': parts[1], 'ok': ans[0], 'wr': ans[1:], 'full': st(parts[0]), 'de': parts[1], 'rule': st(parts[3]), 's': stage})
         elif ln.startswith('- ? '):  # Wer tut was?: read the Russian sentence, pick the German meaning
             parts = ln[4:].split('\t')
             if len(parts) != 4 or not parts[2].strip():
