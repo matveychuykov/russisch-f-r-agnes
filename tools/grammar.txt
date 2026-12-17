@@ -2200,6 +2200,11 @@ Fehler: Я вижу мама.	Я вижу маму.	wen? → Akkusativ.
 - = Москва → wo? в …	в Москве	Präpositiv: -а → -е.
 = A2
 ## Namen und Anrede: ты, вы, Vatersname @A2-16
+Kurz: ты oder вы, Vorname mit Vatersname, Kurznamen wie Маша und Дима.
+Ziel: Vatersnamen (-ович / -овна) bilden und verstehen
+Ziel: Kurzformen und Koseformen erkennen
+Ziel: ты und вы passend zur Situation wählen
+Warum: Wer jemanden richtig anspricht, wirkt höflich – und versteht, wie Russen einander nennen.
 Ein voller russischer Name hat drei Teile: Vorname, Vatersname (отчество) und Familienname – Анна Петровна Иванова. Der Vatersname kommt vom Vornamen des Vaters: Пётр → Петрович (Sohn), Петровна (Tochter).
 Höflich spricht man Erwachsene mit Vorname + Vatersname und вы an: Анна Петровна, вы не знаете …? So redet man Lehrerinnen, Ärzte, Vorgesetzte und ältere Menschen an. „Frau Iwanowa“ (госпожа Иванова) klingt sehr offiziell und ist im Alltag unüblich.
 ты sagt man zu Familie, Freunden, Kindern und Gleichaltrigen; вы zu Fremden, zu Älteren und zu mehreren Personen. Den Wechsel schlägt man so vor: Давай на ты? (Sagen wir du?)
@@ -2214,17 +2219,39 @@ Familiennamen auf -ов, -ев oder -ин haben eine weibliche Form auf -а: И�
 | Елена | Лена | Леночка |
 | Vater Пётр | Sohn Петрович | Tochter Петровна |
 | Vater Иван | Sohn Иванович | Tochter Ивановна |
+Bsp: Здравствуйте, Анна Петровна!	Guten Tag, Anna Petrowna!
+Bsp: Привет, Маша!	Hallo, Mascha!
+Bsp: Давай на ты!	Sagen wir du!
+Fehler: Здравствуйте, Анна Петрович!	Здравствуйте, Анна Петровна!	Frauen: -овна / -евна, Männer: -ович / -евич.
+Fehler: Иван Сергеевич, как ты?	Иван Сергеевич, как вы?	Mit Vorname und Vatersname spricht man jemanden mit вы an.
+### Stufe 1
 - Здравствуйте, Анна {Петровна|Петрович,Петровая,Петровня}!	Guten Tag, Anna Petrowna!	Tochter von Пётр → Петровна.
 - Его зовут Иван {Сергеевич|Сергеевна,Сергеевый,Сергеевичный}.	Er heißt Iwan Sergejewitsch.	Sohn von Сергей → Сергеевич.
 - Мою́ подругу зовут Мария, но все зовут её {Маша|Саша,Миша,Катя}.	Meine Freundin heißt Maria, aber alle nennen sie Mascha.	Мария → Маша.
 - Привет, {Дима|Миша,Саша,Митрий}!	Hallo, Dima (Dmitri)!	Дмитрий → Дима.
 - Анна Петровна, {вы|ты,он,она} не знаете, где вокзал?	Anna Petrowna, wissen Sie, wo der Bahnhof ist?	Vorname + Vatersname → вы (Verb auf -ете).
+### Stufe 2
 - Папа, где {ты|вы,он,она}?	Papa, wo bist du?	Familie → ты.
 - Давай на {ты|вы,тебя,твой}!	Sagen wir du!	давай на ты = lass uns du sagen.
 - Это моя коллега Ольга {Иванова|Иванов,Иванову,Ивановой}.	Das ist meine Kollegin Olga Iwanowa.	Frau: Familienname auf -ова.
 - Спокойной ночи, {Машенька|Машка,Машина,Машенько}!	Gute Nacht, Maschenka!	-енька klingt zärtlich; Машка wäre grob.
 - Извините, вы {Елена Сергеевна|Елена Сергеевич,Елену Сергеевну,Елена Сергеевичевна}?	Entschuldigung, sind Sie Elena Sergejewna?	Frau → Vatersname auf -овна / -евна.
+### Stufe 3
+- ! Здравствуйте, Ольга {Иванович>Ивановна|Иванова,Ивановой}!	Guten Tag, Olga Iwanowna!	Frau → -овна.
+- ! Елена Петровна, {ты>вы|он,она} будете чай?	Elena Petrowna, nehmen Sie Tee?	Vorname + Vatersname → вы.
+- = Vater Иван → Tochter (Vatersname)	Ивановна	Frau → -овна.
+- > Как вас зовут?	Wie heißen Sie?	höflich → вас.
+### Test
+- Его зовут Пётр {Николаевич|Николаевна,Николаев,Николай}.	Er heißt Pjotr Nikolajewitsch.	Mann → -евич.
+- Мама, {ты|вы,он,она} дома?	Mama, bist du zu Hause?	in der Familie → ты.
+- Александра все зовут {Саша|Маша,Миша,Дима}.	Alexandra nennen alle Sascha.	Александра → Саша.
+- ! Здравствуйте, Мария {Сергеевич>Сергеевна|Сергеева,Сергеевой}!	Guten Tag, Maria Sergejewna!	Frau → -евна.
+- = Vater Сергей → Sohn (Vatersname)	Сергеевич	Mann → -евич.
 ## Vergangenheit @A2-1
+Kurz: Vergangenheit für alle Verben – auch unregelmäßige wie шёл, мог.
+Ziel: die Vergangenheit sicher bilden
+Ziel: unregelmäßige Formen kennen: шёл, шла, мог, могла, ел
+Warum: Ohne Vergangenheit kannst du nicht erzählen, was du erlebt hast.
 Die Vergangenheit ist einfach: Infinitiv ohne -ть + -л. Sie richtet sich nicht nach der Person, sondern nach Geschlecht und Zahl.
 Unregelmäßig sind z. B. идти → шёл, шла, шли und мочь → мог, могла, могли.
 | Wer | делать |
@@ -2232,17 +2259,40 @@ Unregelmäßig sind z. B. идти → шёл, шла, шли und мочь → �
 | она / я (Frau) | делала |
 | оно | делало |
 | мы / вы / они | делали |
+Bsp: Вчера я работала.	Gestern habe ich gearbeitet.
+Bsp: Он шёл домой.	Er ging nach Hause.
+Bsp: Она не могла прийти.	Sie konnte nicht kommen.
+Bsp: Мы жили в Вене.	Wir haben in Wien gewohnt.
+Fehler: Он идил домой.	Он шёл домой.	идти ist unregelmäßig: шёл, шла, шли.
+Fehler: Она не можла.	Она не могла.	мочь: мог, могла, могли.
+### Stufe 1
 - Вчера он {работал|работала,работало,работали}.	Gestern hat er gearbeitet.	männlich: -л.
 - Она {читала|читал,читало,читали} книгу.	Sie hat ein Buch gelesen.	weiblich: -ла.
 - Мы {были|был,была,было} в Москве.	Wir waren in Moskau.	Mehrzahl: -ли.
 - Вы {смотрели|смотрел,смотрела,смотрело} этот фильм?	Habt ihr diesen Film gesehen?	вы → -ли.
 - Агнес, ты {спала|спал,спало,спали}?	Agnes, hast du geschlafen?	weiblich: -ла.
+### Stufe 2
 - Он {шёл|шла,шли,шло} домой.	Er ging nach Hause.	идти → шёл (unregelmäßig).
 - Она не {могла|мог,могли,могло} прийти.	Sie konnte nicht kommen.	мочь → могла.
 - Вчера я {купила|купил,купило,купили} новое платье.	Gestern habe ich (als Frau) ein neues Kleid gekauft.	я (Frau) → -ла.
 - Они {жили|жил,жила,жило} в Вене.	Sie haben in Wien gewohnt.	Mehrzahl: -ли.
 - Мама {приготовила|приготовил,приготовило,приготовили} ужин.	Mama hat das Abendessen gekocht.	weiblich: -ла.
+### Stufe 3
+- ! Мы {шёл>шли|шла,шло} в парк.	Wir gingen in den Park.	идти: Mehrzahl → шли.
+- ! Она не {мог>могла|могли,могло} спать.	Sie konnte nicht schlafen.	мочь: weiblich → могла.
+- = идти → она (Vergangenheit)	шла	идти: шла.
+- > Вчера мы были в театре.	Gestern waren wir im Theater.	Mehrzahl → были.
+### Test
+- Вчера она {ходила|ходил,ходило,ходили} в магазин.	Gestern ist sie ins Geschäft gegangen.	weiblich → -ла.
+- Он не {мог|могла,могли,мочь} найти ключи.	Er konnte die Schlüssel nicht finden.	мочь: он мог.
+- Мы {ели|ел,ела,есть} пиццу.	Wir haben Pizza gegessen.	есть: ели.
+- ! Агнес {читал>читала|читало,читали} весь вечер.	Agnes hat den ganzen Abend gelesen.	eine Frau → -ла.
+- ~ Was hast du gestern gemacht? Antworte mit einem Satz.	Вчера я работала.|/^(вчера )?я [а-я ,]*(л|ла|лся|лась)( [а-я ,]+)?$/	Vergangenheit: -л / -ла.
 ## Der Genitiv @A2-2
+Kurz: Genitiv nach нет, у, для, без, из, до, после und nach Mengen.
+Ziel: die Genitiv-Endungen im Singular bilden
+Ziel: die wichtigsten Präpositionen mit Genitiv kennen
+Warum: Der Genitiv ist nach dem Nominativ der häufigste Fall: für Besitz, Fehlen, Herkunft und Mengen.
 Der Genitiv antwortet auf кого? чего? Man braucht ihn nach нет (kein), у (bei / haben), без, для, из, до, после, от – und nach Mengenwörtern wie много, сколько.
 | Nominativ | Genitiv | Beispiel |
 | брат | брата | у брата |
@@ -2250,33 +2300,75 @@ Der Genitiv antwortet auf кого? чего? Man braucht ihn nach нет (kein)
 | машина | машины | нет машины |
 | время | времени | нет времени |
 | окно | окна́ | у окна́ |
+Bsp: У меня нет машины.	Ich habe kein Auto.
+Bsp: Это подарок для сестры.	Das ist ein Geschenk für die Schwester.
+Bsp: Чай без сахара.	Tee ohne Zucker.
+Bsp: Это машина брата.	Das ist das Auto des Bruders.
+Fehler: Подарок для сестра.	Подарок для сестры.	для + Genitiv: -а → -ы.
+Fehler: Чай без сахар.	Чай без сахара.	без + Genitiv: + -а.
+### Stufe 1
 - У меня нет {машины|машина,машину,машиной}.	Ich habe kein Auto.	нет + Genitiv.
 - Это подарок для {сестры|сестра,сестре,сестрой}.	Das ist ein Geschenk für meine Schwester.	для + Genitiv.
 - Я живу у {друга|друг,другу,другом}.	Ich wohne bei einem Freund.	у + Genitiv.
 - Чай без {сахара|сахар,сахаром,сахаре}.	Tee ohne Zucker.	без + Genitiv.
 - Я приехала из {Австрии|Австрия,Австрию,Австрией}.	Ich bin aus Österreich gekommen.	из + Genitiv.
+### Stufe 2
 - Позвони после {урока|урок,уроку,уроком}.	Ruf nach dem Unterricht an.	после + Genitiv.
 - Сколько у тебя {времени|время,временем,временам}?	Wie viel Zeit hast du?	сколько + Genitiv.
 - У {мамы|мама,маму,маме} день рождения.	Mama hat Geburtstag.	у + Genitiv.
 - Здесь нет {магазина|магазин,магазину,магазином}.	Hier gibt es kein Geschäft.	нет + Genitiv.
 - Я иду до {остановки|остановка,остановку,остановкой}.	Ich gehe bis zur Haltestelle.	до + Genitiv.
+### Stufe 3
+- ! Я живу у {подруга>подруги|подругу,подруге}.	Ich wohne bei einer Freundin.	у + Genitiv: nach г → -и.
+- ! Здесь нет {аптека>аптеки|аптеку,аптеке}.	Hier gibt es keine Apotheke.	нет + Genitiv.
+- = мама → Genitiv	мамы	-а → -ы.
+- > Это машина моего брата.	Das ist das Auto meines Bruders.	wessen? → Genitiv.
+### Test
+- Это книга {сестры|сестра,сестре,сестрой}.	Das ist das Buch der Schwester.	wessen? → Genitiv.
+- Кофе без {молока|молоко,молоку,молоком}.	Kaffee ohne Milch.	без + Genitiv.
+- Я из {Германии|Германия,Германию,Германией}.	Ich komme aus Deutschland.	из + Genitiv.
+- ! Подарок для {папа>папы|папу,папе}.	Ein Geschenk für Papa.	для + Genitiv: -а → -ы.
+- = неделя → Genitiv	недели	-я → -и.
 ## пото́м vs. по́сле @A2-23
+Kurz: потом = danach (allein), после = nach + Genitiv.
+Ziel: потом und после unterscheiden
+Warum: Zuerst … dann …, nach der Arbeit … – so beschreibst du Abläufe.
 потом = danach, später – steht allein, ohne Nomen: Сначала я завтракаю, потом иду на работу.
 после = nach – immer mit einem Nomen im Genitiv: после обеда, после работы.
 | потом (allein) | после + Genitiv |
 | Я сделаю это потом. | после урока |
 | Сначала магазин, потом кафе. | после концерта |
+Bsp: Сначала я завтракаю, потом иду на работу.	Zuerst frühstücke ich, dann gehe ich in die Arbeit.
+Bsp: После обеда мы гуляем.	Nach dem Mittagessen gehen wir spazieren.
+Fehler: После я иду домой.	Потом я иду домой.	ohne Nomen → потом.
+Fehler: Потом работы я сплю.	После работы я сплю.	mit Nomen → после + Genitiv.
+### Stufe 1
 - Сначала я завтракаю, {потом|после,до,без} иду на работу.	Zuerst frühstücke ich, dann gehe ich in die Arbeit.	allein → потом.
 - {После|Потом,Сначала,Тогда} обеда мы гуляем.	Nach dem Mittagessen gehen wir spazieren.	mit Nomen → после.
 - Я сделаю это {потом|после,до,без}.	Ich mache das später.	allein → потом.
 - {После|Потом,Сначала,Тогда} урока я пойду домой.	Nach der Stunde gehe ich heim.	mit Nomen → после.
 - Давай поговорим {потом|после,до,без}.	Reden wir später.	allein → потом.
+### Stufe 2
 - Мы встретимся {после|потом,сначала,тогда} концерта.	Wir treffen uns nach dem Konzert.	mit Nomen → после.
 - Сначала магазин, а {потом|после,до,без} кафе.	Zuerst das Geschäft, dann das Café.	„dann“ → потом.
 - {После|Потом,Сначала,Тогда} работы я очень устаю.	Nach der Arbeit bin ich sehr müde.	mit Nomen → после.
 - Позвони мне {потом|после,до,без}, сейчас я занят.	Ruf mich später an, jetzt hab ich zu tun.	allein → потом.
 - {После|Потом,Сначала,Тогда} отпуска снова начинается работа.	Nach dem Urlaub beginnt wieder die Arbeit.	mit Nomen → после.
+### Stufe 3
+- ! {Потом>После|Сначала,Тогда} фильма мы идём в кафе.	Nach dem Film gehen wir ins Café.	mit Nomen → после.
+- ! Сначала душ, а {после>потом|до,без} завтрак.	Zuerst die Dusche, dann das Frühstück.	„dann“ → потом.
+- > Сначала работа, потом отдых.	Zuerst die Arbeit, dann die Erholung.	dann → потом.
+### Test
+- Я позвоню тебе {потом|после,до,без}.	Ich rufe dich später an.	allein → потом.
+- {После|Потом,Сначала,Тогда} ужина мы смотрим фильм.	Nach dem Abendessen schauen wir einen Film.	mit Nomen → после.
+- Сначала читай, а {потом|после,до,без} пиши.	Zuerst lesen, dann schreiben.	dann → потом.
+- ! {Потом>После|Сначала,Тогда} урока я свободна.	Nach der Stunde habe ich frei.	mit Nomen → после.
+- > После работы я иду домой.	Nach der Arbeit gehe ich heim.	после + Genitiv.
 ## Flüchtige Vokale (сон → сна, день → дня, оте́ц → отца́) @A2-25
+Kurz: Beim Ändern fällt oft ein о oder е weg: день → дня, отец → отца.
+Ziel: flüchtige Vokale bei -ок, -ец, -ень erkennen
+Ziel: die Formen mit Endung richtig bilden
+Warum: Sonst erkennst du bekannte Wörter nicht wieder – und schreibst Formen, die es nicht gibt.
 Bei manchen männlichen Nomen fällt das letzte о, е oder ё weg, sobald eine Endung dazukommt: день → дня, отец → отца, сон → сна.
 Typisch für Wörter auf -ок, -ец und -ень: подарок → подарка, американец → американца. Im Nominativ (und Akkusativ bei Dingen) bleibt der Vokal: Я видел сон.
 | Nominativ | Genitiv | Mehrzahl |
@@ -2286,17 +2378,38 @@ Typisch für Wörter auf -ок, -ец und -ень: подарок → подар
 | рынок | рынка | рынки |
 | подарок | подарка | подарки |
 | немец | немца | немцы |
+Bsp: Это машина отца.	Das ist das Auto des Vaters.
+Bsp: У меня нет подарка.	Ich habe kein Geschenk.
+Bsp: Два дня.	Zwei Tage.
+Fehler: машина отеца	машина отца	отец → отца, das е fällt weg.
+Fehler: на рыноке	на рынке	рынок → рынке, das о fällt weg.
+### Stufe 1
 - У меня нет {подарка|подарока,подарок,подарку}.	Ich habe kein Geschenk.	-ок: das о fällt weg.
 - Я был на {рынке|рыноке,рынок,рынку}.	Ich war am Markt.	рынок → на рынке.
 - Это машина моего {отца|отеца,отец,отцу}.	Das ist das Auto meines Vaters.	отец → отца.
 - Два {дня|деня,день,днём} я был дома.	Zwei Tage war ich zu Hause.	день → дня.
 - Спасибо за {подарки|подароки,подарок,подаркы}.	Danke für die Geschenke.	подарок → подарки.
+### Stufe 2
 - Я видел странный {сон|сна,сне,сном}.	Ich hatte einen seltsamen Traum.	ohne Endung bleibt das о: сон.
 - Мне нужно больше {сна|сона,сон,сне}.	Ich brauche mehr Schlaf.	сон → сна.
 - В зоопарке два {льва|лева,лев,львам}.	Im Zoo gibt es zwei Löwen.	лев → льва.
 - Он из Германии, он {немец|немц,немца,немцы}.	Er ist aus Deutschland, er ist Deutscher.	Nominativ: немец.
 - Я познакомилась с {немцем|немецем,немец,немца}.	Ich habe einen Deutschen kennengelernt.	немец → немцем.
+### Stufe 3
+- ! Я жду {отеца>отца|отец,отцу}.	Ich warte auf den Vater.	отец → отца.
+- ! Спасибо за {подароки>подарки|подарок,подарка}.	Danke für die Geschenke.	подарок → подарки.
+- = день → Genitiv	дня	день → дня.
+### Test
+- Мы были на {рынке|рыноке,рынок,рынку}.	Wir waren am Markt.	рынок → на рынке.
+- Через три {дня|деня,день,днём} я дома.	In drei Tagen bin ich zu Hause.	день → дня.
+- У него нет {отца|отеца,отец,отцу}.	Er hat keinen Vater.	отец → отца.
+- ! Мне снился {сна>сон|сне,сном}.	Ich hatte einen Traum.	ohne Endung bleibt das о: сон.
+- = подарок → Mehrzahl	подарки	подарок → подарки.
 ## Unregelmäßige Plurale Vertiefung (челове́к → лю́ди, ребёнок → де́ти, друг → друзья́) @A2-26
+Kurz: Besondere Mehrzahlformen: люди, дети, друзья, братья, дома.
+Ziel: die häufigsten unregelmäßigen Mehrzahlformen kennen
+Ziel: пять человек (nach Zahlen) von много людей unterscheiden
+Warum: Gerade die häufigsten Wörter – Mensch, Kind, Freund – haben eine besondere Mehrzahl.
 Einige häufige Nomen haben eine ganz eigene Mehrzahl: человек → люди, ребёнок → дети, друг → друзья, брат → братья, сын → сыновья, стул → стулья, дерево → деревья.
 Andere bekommen -а statt -ы: дом → дома, город → города, глаз → глаза.
 Nach Zahlen sagt man aber пять человек (nicht людей).
@@ -2309,18 +2422,41 @@ Nach Zahlen sagt man aber пять человек (nicht людей).
 | стул | стулья |
 | дерево | деревья |
 | город | города |
+Bsp: Это мои друзья.	Das sind meine Freunde.
+Bsp: Дети играют.	Die Kinder spielen.
+Bsp: Здесь много людей.	Hier sind viele Leute.
+Bsp: Пять человек.	Fünf Leute.
+Fehler: много человеков	много людей	человек → люди, Genitiv Plural людей.
+Fehler: пять людей	пять человек	nach Zahlen: человек.
+### Stufe 1
 - В парке много {людей|человеков,люди,людям}.	Im Park sind viele Leute.	человек → люди (Genitiv: людей).
 - Мои {друзья|други,друга,друзей} живут в Москве.	Meine Freunde wohnen in Moskau.	друг → друзья.
 - {Дети|Ребёнки,Ребёнок,Детей} играют в саду.	Die Kinder spielen im Garten.	ребёнок → дети.
 - Его {сыновья|сыны,сына,сынов} уже взрослые.	Seine Söhne sind schon erwachsen.	сын → сыновья.
 - На улице стоят большие {деревья|деревы,дерева,деревов}.	Auf der Straße stehen große Bäume.	дерево → деревья.
 - В комнате новые {стулья|стулы,стула,стулов}.	Im Zimmer sind neue Sessel.	стул → стулья.
+### Stufe 2
 - Мои {братья|браты,брата,братов} живут в Вене.	Meine Brüder wohnen in Wien.	брат → братья.
 - У неё красивые {глаза|глазы,глаз,глазов}.	Sie hat schöne Augen.	глаз → глаза.
 - В этом районе новые {дома|домы,домов,дом}.	In diesem Viertel gibt es neue Häuser.	дом → дома.
 - На встрече было пять {человек|людей,люди,человеков}.	Beim Treffen waren fünf Leute.	nach Zahlen: человек.
 - Москва и Вена – большие {города|городы,городов,город}.	Moskau und Wien sind große Städte.	город → города.
+### Stufe 3
+- ! Мои {браты>братья|брата,братов} в Вене.	Meine Brüder sind in Wien.	брат → братья.
+- ! В парке много {человеков>людей|люди,человек}.	Im Park sind viele Leute.	много → людей.
+- = стул → Mehrzahl	стулья	стул → стулья.
+- > У нас двое детей.	Wir haben zwei Kinder.	ребёнок → дети.
+### Test
+- Это мои {друзья|други,друга,друзей}.	Das sind meine Freunde.	друг → друзья.
+- В лесу высокие {деревья|деревы,дерева,деревов}.	Im Wald sind hohe Bäume.	дерево → деревья.
+- Мы ждём трёх {человек|людей,люди,человеков}.	Wir warten auf drei Leute.	nach Zahlen: человек.
+- ! Его {сыны>сыновья|сына,сынов} живут в Москве.	Seine Söhne wohnen in Moskau.	сын → сыновья.
+- = город → Mehrzahl	города	город → города.
 ## Der Dativ @A2-3
+Kurz: Wem? – der Dativ: брату, маме, мне, ему.
+Ziel: die Dativ-Endungen -у/-ю und -е bilden
+Ziel: Verben mit Dativ kennen: звонить, помогать, писать, нравиться
+Warum: Wem schreibst du, wem hilfst du, wem gefällt was? Dafür brauchst du den Dativ.
 Der Dativ antwortet auf кому? чему? (wem?). Typisch: jemandem etwas geben, schreiben, helfen; nach к (zu) und по (durch, entlang).
 Auch Gefallen und Alter stehen im Dativ: мне нравится, мне 20 лет.
 | Nominativ | Dativ |
@@ -2329,17 +2465,40 @@ Auch Gefallen und Alter stehen im Dativ: мне нравится, мне 20 ле
 | Мария | Марии |
 | я / ты | мне / тебе |
 | он / она | ему / ей |
+Bsp: Я пишу брату.	Ich schreibe dem Bruder.
+Bsp: Я звоню маме.	Ich rufe Mama an.
+Bsp: Ей нравится Москва.	Ihr gefällt Moskau.
+Bsp: Я иду к врачу.	Ich gehe zum Arzt.
+Fehler: Я звоню маму.	Я звоню маме.	звонить + Dativ (wem?).
+Fehler: Я помогаю брата.	Я помогаю брату.	помогать + Dativ.
+### Stufe 1
 - Я пишу {брату|брат,брата,братом}.	Ich schreibe meinem Bruder.	писать кому? → Dativ.
 - Помоги {маме|мама,маму,мамой}.	Hilf Mama.	помочь кому? → Dativ.
 - {Ему|Он,Его,Им} двадцать лет.	Er ist zwanzig.	Alter: Dativ.
 - {Ей|Она,Её,Ней} нравится Москва.	Ihr gefällt Moskau.	нравиться: wem? → Dativ.
 - Я иду к {врачу|врач,врача,врачом}.	Ich gehe zum Arzt.	к + Dativ.
+### Stufe 2
 - Мы гуляем по {городу|город,города,городом}.	Wir spazieren durch die Stadt.	по + Dativ.
 - Позвони {Марии|Мария,Марию,Марией}.	Ruf Maria an.	-ия → -ии.
 - Я звоню {сестре|сестра,сестру,сестрой}.	Ich rufe meine Schwester an.	звонить кому? → Dativ.
 - {Мне|Я,Меня,Мной} холодно.	Mir ist kalt.	Zustand: Dativ.
 - Я иду к {подруге|подруга,подругу,подругой}.	Ich gehe zu meiner Freundin.	к + Dativ.
+### Stufe 3
+- ! Я помогаю {сестру>сестре|сестра,сестрой}.	Ich helfe der Schwester.	помогать + Dativ.
+- ! Мы идём к {друг>другу|друга,другом}.	Wir gehen zum Freund.	к + Dativ.
+- = брат → wem?	брату	männlich → + -у.
+- > Я звоню бабушке.	Ich rufe die Oma an.	звонить + Dativ.
+### Test
+- Я пишу {подруге|подруга,подругу,подругой}.	Ich schreibe einer Freundin.	weiblich → -е.
+- Позвони {папе|папа,папу,папой}!	Ruf Papa an!	папа → папе.
+- {Ему|Он,Его,Им} нравится музыка.	Ihm gefällt Musik.	wem? → ему.
+- ! Я иду к {врача>врачу|врач,врачом}.	Ich gehe zum Arzt.	к + Dativ.
+- = мама → wem?	маме	-а → -е.
 ## Der Instrumental @A2-4
+Kurz: Mit wem? Womit? Als was? – der Instrumental.
+Ziel: -ом / -ой (-ем / -ей) bilden
+Ziel: Instrumental nach с, für Werkzeuge und Berufe (работать врачом)
+Warum: Mit Freunden, mit dem Stift, als Lehrerin arbeiten – der Instrumental ist im Alltag überall.
 Der Instrumental antwortet auf кем? чем? (mit wem? womit?). Er steht nach с (mit), под, над, перед, за, между – und bei Berufen: работать кем, быть кем.
 | Nominativ | Instrumental |
 | друг | с другом |
@@ -2347,17 +2506,39 @@ Der Instrumental antwortet auf кем? чем? (mit wem? womit?). Er steht nach 
 | Мария | с Марией |
 | молоко | с молоком |
 | я / ты | со мной / с тобой |
+Bsp: Я пишу ручкой.	Ich schreibe mit einem Kuli.
+Bsp: Она работает врачом.	Sie arbeitet als Ärztin.
+Bsp: Я гуляю с собакой.	Ich gehe mit dem Hund spazieren.
+Fehler: Я пишу с ручкой.	Я пишу ручкой.	Werkzeug: Instrumental ohne с.
+Fehler: Она работает врач.	Она работает врачом.	als was? → Instrumental.
+### Stufe 1
 - Я иду в кино с {другом|друг,друга,другу}.	Ich gehe mit einem Freund ins Kino.	с + Instrumental: -ом.
 - Кофе с {молоком|молоко,молока,молоку}.	Kaffee mit Milch.	-о → -ом.
 - Я живу с {мамой|мама,маму,маме}.	Ich wohne mit Mama.	-а → -ой.
 - Она работает {врачом|врач,врача,врачу}.	Sie arbeitet als Ärztin.	работать кем? → Instrumental.
 - Пойдём со {мной|меня,мне,я}!	Komm mit mir!	с → со мной.
+### Stufe 2
 - Кошка под {столом|стол,стола,столе}.	Die Katze ist unter dem Tisch.	под + Instrumental (wo?).
 - Я пишу {ручкой|ручка,ручку,ручке}.	Ich schreibe mit einem Kuli.	Werkzeug ohne Präposition → Instrumental.
 - Я пью чай с {лимоном|лимон,лимона,лимону}.	Ich trinke Tee mit Zitrone.	с + Instrumental.
 - Он хочет стать {врачом|врач,врача,врачу}.	Er will Arzt werden.	стать кем? → Instrumental.
 - Мы гуляли с {собакой|собака,собаку,собаке}.	Wir waren mit dem Hund spazieren.	-а → -ой.
+### Stufe 3
+- ! Я ем суп {ложка>ложкой|ложку,ложки}.	Ich esse die Suppe mit dem Löffel.	Werkzeug → Instrumental ohne с: ложкой.
+- ! Он работает {учитель>учителем|учителя,учителю}.	Er arbeitet als Lehrer.	als was? → Instrumental.
+- = подруга → mit …	с подругой	-а → -ой.
+- > Я пишу ручкой.	Ich schreibe mit dem Kuli.	Werkzeug → Instrumental.
+### Test
+- Мы гуляем с {собакой|собака,собаку,собаке}.	Wir gehen mit dem Hund spazieren.	с + Instrumental.
+- Она хочет стать {учительницей|учительница,учительницу,учительнице}.	Sie will Lehrerin werden.	стать + Instrumental.
+- Я режу хлеб {ножом|нож,ножа,ноже}.	Ich schneide Brot mit dem Messer.	Werkzeug → Instrumental.
+- ! Пойдём со {меня>мной|мне,я}!	Komm mit mir!	со мной.
+- = брат → mit …	с братом	männlich → -ом.
 ## Reflexivpronomen себя́ und свой @A2-21
+Kurz: свой = sein eigenes (gehört zum Subjekt), себя = sich.
+Ziel: свой und его / её unterscheiden
+Ziel: die Formen von себя (себя, себе, собой) verwenden
+Warum: „Er liebt seine Frau“ kann im Russischen zwei Dinge bedeuten – свой macht es eindeutig.
 свой = „sein eigenes“ und zeigt immer auf das Subjekt des Satzes: Он любит свою жену (seine eigene Frau). Он любит его жену = die Frau eines anderen Mannes!
 Bei я, ты, мы, вы geht beides: Я люблю мою / свою маму. Beim Subjekt selbst steht nie свой: Его брат живёт в Вене.
 себя = sich (selbst). Es hat keinen Nominativ: себя, себе, собой, о себе.
@@ -2366,17 +2547,38 @@ Bei я, ты, мы, вы geht beides: Я люблю мою / свою маму. 
 | Dativ | себе | Купи себе что-нибудь. |
 | Instrumental | собой | Возьми с собой зонт. |
 | Präpositiv | о себе | Расскажи о себе. |
+Bsp: Он любит свою жену.	Er liebt seine (eigene) Frau.
+Bsp: Расскажи о себе.	Erzähl von dir.
+Bsp: Возьми с собой зонт.	Nimm einen Schirm mit.
+Fehler: Он любит его жену (= seine eigene).	Он любит свою жену.	Gehört es dem Subjekt → свой.
+Fehler: Свой брат живёт в Вене.	Его брат живёт в Вене.	Beim Subjekt selbst steht nie свой.
+### Stufe 1
 - Он любит {свою|его,её,себя} жену.	Er liebt seine (eigene) Frau.	zeigt aufs Subjekt → свою.
 - Она взяла {свой|её,его,себя} телефон.	Sie hat ihr (eigenes) Handy genommen.	zeigt aufs Subjekt → свой.
 - Расскажи о {себе|себя,собой,свой}.	Erzähl von dir.	о + Präpositiv → о себе.
 - Возьми с {собой|себя,себе,свой} зонт.	Nimm einen Schirm mit.	с + Instrumental → с собой.
 - Купи {себе|себя,собой,свой} что-нибудь вкусное.	Kauf dir etwas Gutes.	wem? → себе.
+### Stufe 2
 - Он видит {себя|себе,собой,свой} в зеркале.	Er sieht sich im Spiegel.	wen? → себя.
 - Дети убирают {свои|их,его,себя} игрушки.	Die Kinder räumen ihre Spielsachen auf.	zeigt aufs Subjekt → свои.
 - Иван звонит Анне: он любит {её|свой,себя,своё} голос.	Ivan ruft Anna an: Er liebt ihre Stimme.	Annas Stimme, nicht seine eigene → её.
 - Мама пишет {своей|её,его,себе} сестре.	Mama schreibt ihrer (eigenen) Schwester.	Dativ weiblich → своей.
 - {Его|Свой,Себя,Своя} брат живёт в Вене.	Sein Bruder wohnt in Wien.	beim Subjekt selbst nie свой.
+### Stufe 3
+- ! Она звонит {её>своей|свою,себе} маме.	Sie ruft ihre (eigene) Mama an.	gehört zum Subjekt → своей.
+- ! Возьми с {себя>собой|себе,свой} паспорт.	Nimm den Pass mit.	с собой.
+- > Расскажи о себе.	Erzähl von dir.	о себе.
+### Test
+- Иван продаёт {свою|его,её,себя} машину.	Iwan verkauft sein (eigenes) Auto.	gehört zum Subjekt → свою.
+- Я купил {себе|себя,собой,свой} новый телефон.	Ich habe mir ein neues Handy gekauft.	wem? → себе.
+- Она смотрит на {себя|себе,собой,свою} в зеркало.	Sie schaut sich im Spiegel an.	wen? → себя.
+- ! {Свой>Её|Своя,Себя} сестра живёт в Москве.	Ihre Schwester wohnt in Moskau.	beim Subjekt nie свой.
+- ~ Erzähl kurz von dir: Wie heißt du?	Меня зовут Агнес.|/^меня зовут [а-я -]+$/	Меня зовут …
 ## Indeklinable Fremdwörter (ко́фе, метро́, такси́, кино́, пальто́) @A2-31
+Kurz: кофе, метро, такси, кино … ändern sich nie.
+Ziel: unveränderliche Fremdwörter erkennen
+Ziel: wissen, dass кофе männlich ist
+Warum: Diese Wörter benutzt du täglich – und hier gibt es keine Endungen zu lernen.
 Fremdwörter auf -о, -е, -и, -у (кофе, метро, такси, кино, пальто, кафе, меню, радио) ändern sich nie – in keinem Fall und auch nicht in der Mehrzahl.
 Sie sind meist sächlich: новое кафе. Ausnahme: кофе ist männlich – чёрный кофе.
 | Satz | Fall |
@@ -2384,17 +2586,38 @@ Sie sind meist sächlich: новое кафе. Ausnahme: кофе ist männlich 
 | Мы идём в кино. | Akkusativ |
 | У нас нет радио. | Genitiv |
 | Я в новом пальто. | Präpositiv |
+Bsp: Я еду на метро.	Ich fahre mit der U-Bahn.
+Bsp: Мы в кафе.	Wir sind im Café.
+Bsp: Чёрный кофе.	Schwarzer Kaffee.
+Fehler: Я еду на метре.	Я еду на метро.	метро ändert sich nie.
+Fehler: Чёрное кофе.	Чёрный кофе.	кофе ist männlich.
+### Stufe 1
 - Я еду на {метро|метре,метру,метром}.	Ich fahre mit der U-Bahn.	метро ändert sich nie.
 - Мы идём в {кино|кину,кине,кина}.	Wir gehen ins Kino.	кино ändert sich nie.
 - Хочу {кофе|кофю,кофем,кофея}.	Ich will einen Kaffee.	кофе ändert sich nie.
 - Она в новом {пальто|пальте,пальту,пальтом}.	Sie trägt einen neuen Mantel.	пальто ändert sich nie.
 - Вызови {такси|таксю,таксе,таксей}!	Ruf ein Taxi!	такси ändert sich nie.
+### Stufe 2
 - Мы сидим в {кафе|кафу,кафем,кафя}.	Wir sitzen im Café.	кафе ändert sich nie.
 - У нас нет {радио|радия,радиу,радиом}.	Wir haben kein Radio.	радио ändert sich nie.
 - Дайте, пожалуйста, {меню|меня,мене,менем}.	Geben Sie mir bitte die Speisekarte.	меню ändert sich nie.
 - Я люблю {чёрный|чёрное,чёрная,чёрную} кофе.	Ich mag schwarzen Kaffee.	кофе ist männlich.
 - Это {новое|новый,новая,новую} кафе.	Das ist ein neues Café.	кафе ist sächlich.
+### Stufe 3
+- ! Мы ждём {таксю>такси|таксе,таксей}.	Wir warten auf das Taxi.	такси ändert sich nie.
+- ! Я люблю {горячее>горячий|горячая,горячую} кофе.	Ich mag heißen Kaffee.	кофе ist männlich.
+- > Я еду на метро.	Ich fahre mit der U-Bahn.	метро ändert sich nie.
+### Test
+- Мы были в {кино|кине,кину,кином}.	Wir waren im Kino.	кино ändert sich nie.
+- У меня нет {пальто|пальта,пальте,пальтом}.	Ich habe keinen Mantel.	пальто ändert sich nie.
+- Это {вкусный|вкусное,вкусная,вкусную} кофе.	Das ist ein guter Kaffee.	кофе ist männlich.
+- ! Дайте {мене>меню|меня,менем}, пожалуйста.	Die Speisekarte, bitte.	меню ändert sich nie.
+- = кафе → wo? в …	в кафе	кафе ändert sich nie.
 ## Zukunft @A2-5
+Kurz: Zukunft: буду + Infinitiv oder ein vollendetes Verb (позвоню).
+Ziel: буду + Infinitiv bilden
+Ziel: einfache vollendete Zukunft erkennen (позвоню, напишу)
+Warum: Pläne, Versprechen, Verabredungen – alles in der Zukunft.
 Unvollendete Verben bilden die Zukunft mit буду + Infinitiv (я буду работать). Vollendete Verben haben einfach Präsens-Endungen, bedeuten aber Zukunft (я сделаю).
 | Person | буду + Infinitiv | vollendet |
 | я | буду читать | прочитаю |
@@ -2402,17 +2625,39 @@ Unvollendete Verben bilden die Zukunft mit буду + Infinitiv (я буду р�
 | он / она | будет читать | прочитает |
 | мы | будем читать | прочитаем |
 | они | будут читать | прочитают |
+Bsp: Завтра я буду работать.	Morgen werde ich arbeiten.
+Bsp: Я позвоню тебе.	Ich rufe dich an.
+Bsp: Что ты будешь делать?	Was wirst du machen?
+Fehler: Я буду позвоню.	Я позвоню.	vollendete Verben ohne буду.
+Fehler: Завтра я буду работаю.	Завтра я буду работать.	nach буду → Infinitiv.
+### Stufe 1
 - Завтра я {буду|будешь,будет,будут} работать.	Morgen werde ich arbeiten.	я буду.
 - Что ты {будешь|буду,будет,будем} делать?	Was wirst du machen?	ты будешь.
 - Мы {будем|буду,будете,будут} ждать.	Wir werden warten.	мы будем.
 - Я {позвоню|позвонил,позвонить,позвонила} завтра.	Ich rufe morgen an.	vollendet → Zukunft.
 - Они {приедут|приехали,приехать,приедет} в субботу.	Sie kommen am Samstag.	они → -ут.
+### Stufe 2
 - Я обязательно {прочитаю|прочитал,прочитать,прочитала} эту книгу.	Ich werde das Buch sicher lesen.	vollendet → Zukunft.
 - Когда ты {вернёшься|вернулся,вернуться,вернулась}?	Wann kommst du zurück?	vollendet → Zukunft.
 - Они {будут|буду,будешь,будем} жить в Москве.	Sie werden in Moskau wohnen.	они будут.
 - Завтра я {напишу|написал,написать,написала} тебе.	Morgen schreibe ich dir.	vollendet → Zukunft.
 - Вы {будете|будем,буду,будут} кофе?	Nehmen Sie einen Kaffee?	вы будете.
+### Stufe 3
+- ! Мы {буду>будем|будет,будут} ждать.	Wir werden warten.	мы → будем.
+- ! Завтра я буду {читаю>читать|читал,прочитаю} книгу.	Morgen werde ich ein Buch lesen.	nach буду → Infinitiv.
+- = работать → я (Zukunft)	буду работать	буду + Infinitiv.
+- ~ Was machst du morgen? Antworte mit einem Satz in der Zukunft.	Завтра я буду работать.|/^(завтра )?я буду [а-я ]+$/|/^(завтра )?я [а-я]+(у|ю)( [а-я ]+)?$/	буду + Infinitiv oder vollendetes Verb.
+### Test
+- Они {будут|буду,будешь,будем} отдыхать.	Sie werden sich erholen.	они → будут.
+- Я {напишу|написал,написать,пишу} тебе завтра.	Ich schreibe dir morgen.	vollendet → Zukunft.
+- Вы {будете|будем,буду,будут} чай?	Nehmen Sie Tee?	вы → будете.
+- ! Я буду {позвоню>звонить|позвонил,звоню} каждый день.	Ich werde jeden Tag anrufen.	nach буду → Infinitiv.
+- > Что ты будешь делать завтра?	Was machst du morgen?	буду + Infinitiv.
 ## Bedingungssätze (е́сли) @A2-22
+Kurz: если = wenn, falls. Für die Zukunft auch nach если die Zukunft.
+Ziel: Bedingungssätze mit если bilden
+Ziel: если, когда und ли unterscheiden
+Warum: Wenn du Zeit hast, wenn es regnet – Pläne hängen oft an Bedingungen.
 если = wenn, falls (Bedingung). Geht es um die Zukunft, steht auch nach если die Zukunft – anders als im Deutschen: Если будет дождь, мы останемся дома (wörtlich „wenn es regnen wird“).
 Der zweite Satzteil kann mit то beginnen: Если ты устал, то отдохни.
 Achtung: когда = wenn / als (zeitlich). ли = ob. Beides ist nie если.
@@ -2421,48 +2666,111 @@ Achtung: когда = wenn / als (zeitlich). ли = ob. Beides ist nie если.
 | Wenn du kommst, … | Если ты придёшь, … |
 | Wenn du willst, … | Если хочешь, … |
 | Als ich klein war, … | Когда я был маленьким, … |
+Bsp: Если будет дождь, мы останемся дома.	Wenn es regnet, bleiben wir zu Hause.
+Bsp: Если хочешь, пойдём в кино.	Wenn du willst, gehen wir ins Kino.
+Fehler: Если есть дождь завтра …	Если завтра будет дождь …	Zukunft → будет auch nach если.
+Fehler: Я не знаю, если он придёт.	Я не знаю, придёт ли он.	„ob“ → ли, nicht если.
+### Stufe 1
 - Если {будет|есть,был,быть} дождь, мы останемся дома.	Wenn es regnet, bleiben wir zu Hause.	Zukunft auch nach если.
 - Если ты {придёшь|приходишь,пришёл,прийти}, я буду рад.	Wenn du kommst, freue ich mich.	Zukunft auch nach если.
 - {Если|Ли,Что,Чтобы} хочешь, пойдём в кино.	Wenn du willst, gehen wir ins Kino.	Bedingung → если.
 - Если у меня {будет|есть,был,было} время, я позвоню.	Wenn ich Zeit habe, rufe ich an.	Zukunft auch nach если.
 - Если ты устал, {то|что,ли,бы} отдохни.	Wenn du müde bist, ruh dich aus.	если …, то …
+### Stufe 2
 - Я тебе позвоню, {если|ли,что,чтобы} опоздаю.	Ich rufe dich an, falls ich mich verspäte.	falls → если.
 - Если мы {поедем|едем,поехали,ехать} завтра, возьмём машину.	Wenn wir morgen fahren, nehmen wir das Auto.	Zukunft auch nach если.
 - {Когда|Если,Ли,Что} я был маленьким, я жил в деревне.	Als ich klein war, habe ich auf dem Land gewohnt.	zeitlich → когда.
 - Если завтра {будет|будут,было,есть} солнце, мы пойдём на пляж.	Wenn morgen die Sonne scheint, gehen wir an den Strand.	Zukunft auch nach если.
 - Что ты будешь делать, если он не {позвонит|звонил,звонить,позвонил}?	Was machst du, wenn er nicht anruft?	Zukunft auch nach если.
+### Stufe 3
+- ! Если завтра {есть>будет|был,быть} время, я приду.	Wenn ich morgen Zeit habe, komme ich.	Zukunft → будет.
+- ! {Когда>Если|Ли,Что} ты хочешь, я помогу.	Wenn du willst, helfe ich.	Bedingung → если.
+- > Если хочешь, пойдём в кино.	Wenn du willst, gehen wir ins Kino.	если …
+### Test
+- Если ты {устанешь|устал,устать,устаёшь}, отдохни.	Wenn du müde wirst, ruh dich aus.	Zukunft nach если.
+- {Если|Ли,Что,Чтобы} будет холодно, надень шапку.	Wenn es kalt ist, setz eine Haube auf.	Bedingung → если.
+- Мы пойдём гулять, если не {будет|есть,был,быть} дождя.	Wir gehen spazieren, wenn es nicht regnet.	Zukunft → будет.
+- ! Если я {опоздал>опоздаю|опаздывал,опоздать}, я позвоню.	Wenn ich mich verspäte, rufe ich an.	Zukunft nach если.
+- > Если будет дождь, мы будем дома.	Wenn es regnet, sind wir zu Hause.	если + Zukunft.
 ## Bewegungsverben @A2-6
+Kurz: идти / ходить, ехать / ездить – jetzt oder regelmäßig, zu Fuß oder mit Fahrzeug, auch in der Vergangenheit.
+Ziel: die vier Verben in Gegenwart und Vergangenheit verwenden
+Ziel: ходил = „war (hin und zurück)“ verstehen
+Warum: Wohin gehst du, wohin fährst du, wo warst du? Diese Verben kommen in jedem Gespräch vor.
 идти / ехать heißt: jetzt, in eine Richtung, gerade unterwegs. ходить / ездить heißt: regelmäßig oder hin und zurück. идти / ходить zu Fuß, ехать / ездить mit einem Fahrzeug.
 | | einmal / jetzt | regelmäßig |
 | zu Fuß | идти: я иду | ходить: я хожу |
 | mit Fahrzeug | ехать: я еду | ездить: я езжу |
+Bsp: Сейчас я иду в магазин.	Ich gehe gerade ins Geschäft.
+Bsp: Вчера я ходил в театр.	Gestern war ich im Theater.
+Bsp: Мы каждое лето ездим на море.	Wir fahren jeden Sommer ans Meer.
+Fehler: Вчера я шёл в театр (= war dort).	Вчера я ходил в театр.	hin und zurück → ходил.
+Fehler: Я иду в Москву на поезде.	Я еду в Москву на поезде.	mit Fahrzeug → ехать.
+### Stufe 1
 - Сейчас я {иду|хожу,еду,езжу} в магазин.	Ich gehe gerade ins Geschäft.	jetzt + zu Fuß → идти.
 - Каждый день я {хожу|иду,еду,шёл} в спортзал.	Ich gehe jeden Tag ins Fitnessstudio.	regelmäßig + zu Fuß → ходить.
 - Завтра мы {едем|ездим,ходим,шли} в Москву.	Morgen fahren wir nach Moskau.	einmal + Fahrzeug → ехать.
 - Я часто {езжу|еду,иду,ехал} в Вену.	Ich fahre oft nach Wien.	oft + Fahrzeug → ездить.
 - Вчера я {ходил|иду,хожу,езжу} в театр.	Gestern war ich im Theater.	hin und zurück → ходить.
+### Stufe 2
 - Она всегда {ездит|идёт,ходит,едут} на работу на машине.	Sie fährt immer mit dem Auto zur Arbeit.	immer + Fahrzeug → ездить.
 - Мы {шли|ходили,ездили,идём} домой, когда начался дождь.	Wir waren auf dem Heimweg, als es zu regnen begann.	gerade unterwegs → идти (шли).
 - Куда ты сейчас {идёшь|ходишь,ездишь,ходил}?	Wohin gehst du gerade?	jetzt + zu Fuß → идти.
 - Мы каждое лето {ездим|едем,идём,ходим} на море.	Wir fahren jeden Sommer ans Meer.	regelmäßig + Fahrzeug → ездить.
 - Смотри, вон {едет|ездит,ходит,ездила} папа на велосипеде.	Schau, da fährt Papa mit dem Rad.	jetzt + Fahrzeug → ехать.
+### Stufe 3
+- ! Вчера мы {шли>ходили|ходим,идём} в кино.	Gestern waren wir im Kino.	hin und zurück → ходили.
+- ! Летом мы {ехали>ездили|едем,ездим} в Италию.	Im Sommer waren wir in Italien.	hin und zurück (Fahrzeug) → ездили.
+- = ездить → я	езжу	ездить: я езжу.
+- > Я часто езжу в Вену.	Ich fahre oft nach Wien.	oft → ездить.
+### Test
+- Куда ты {идёшь|ходишь,едешь,ездишь} пешком?	Wohin gehst du zu Fuß?	jetzt, zu Fuß → идти.
+- Она каждый день {ездит|едет,ходит,идёт} на работу на автобусе.	Sie fährt jeden Tag mit dem Bus in die Arbeit.	regelmäßig, Fahrzeug → ездить.
+- Вчера я {ходила|шла,хожу,иду} к врачу.	Gestern war ich beim Arzt.	hin und zurück → ходила.
+- ! Сейчас мы {ездим>едем|ходим,идём} в аэропорт.	Wir fahren gerade zum Flughafen.	jetzt, Fahrzeug → ехать.
+- = идти → он (Vergangenheit)	шёл	идти: он шёл.
 ## Wohin? Woher? @A2-7
+Kurz: Wohin? в / на + Akkusativ. Woher? из / с + Genitiv.
+Ziel: wo, wohin und woher unterscheiden
+Ziel: в ↔ из und на ↔ с richtig paaren
+Warum: Wer reist, pendelt oder einkaufen geht, braucht alle drei Fragen.
 Wo? (где) → Präpositiv: в школе. Wohin? (куда) → Akkusativ: в школу. Woher? (откуда) → из / с + Genitiv: из школы, с работы.
 | где? | куда? | откуда? |
 | в школе | в школу | из школы |
 | на работе | на работу | с работы |
 | в Москве | в Москву | из Москвы |
+Bsp: Я иду в школу.	Ich gehe in die Schule.
+Bsp: Я из школы.	Ich komme aus der Schule.
+Bsp: Она пришла с работы.	Sie ist von der Arbeit gekommen.
+Fehler: Я пришла из работы.	Я пришла с работы.	на работу ↔ с работы.
+Fehler: Я еду в Москве.	Я еду в Москву.	wohin? → Akkusativ.
+### Stufe 1
 - Я иду в {школу|школе,школы,школой}.	Ich gehe in die Schule.	wohin → Akkusativ.
 - Дети сейчас в {школе|школу,школы,школой}.	Die Kinder sind gerade in der Schule.	wo → Präpositiv.
 - Я еду в {Москву|Москве,Москвы,Москвой}.	Ich fahre nach Moskau.	wohin → Akkusativ.
 - Мы идём на {концерт|концерте,концерта,концертом}.	Wir gehen auf ein Konzert.	wohin → Akkusativ (männlich bleibt).
 - Она пришла с {работы|работу,работе,работой}.	Sie ist von der Arbeit gekommen.	woher → с + Genitiv.
+### Stufe 2
 - Я приехала из {Вены|Вену,Вене,Веной}.	Ich bin aus Wien gekommen.	woher → из + Genitiv.
 - Положи книгу на {полку|полке,полки,полкой}.	Leg das Buch ins Regal.	wohin → Akkusativ.
 - Книга лежит на {полке|полку,полки,полкой}.	Das Buch liegt im Regal.	wo → Präpositiv.
 - {Куда|Где,Откуда,Когда} ты едешь?	Wohin fährst du?	wohin → куда.
 - Я иду {на|в,из,с} почту.	Ich gehe zur Post.	почта geht mit на.
+### Stufe 3
+- ! Она пришла {из>с|в,на} почты.	Sie ist von der Post gekommen.	на почту ↔ с почты.
+- ! Мы едем в {Вене>Вену|Вены,Веной}.	Wir fahren nach Wien.	wohin? → Akkusativ.
+- = школа → woher? из …	из школы	из + Genitiv.
+- > Я иду на концерт.	Ich gehe auf ein Konzert.	wohin? → на + Akkusativ.
+### Test
+- Я приехал из {Москвы|Москву,Москве,Москвой}.	Ich bin aus Moskau gekommen.	woher? → из + Genitiv.
+- Положи телефон на {стол|столе,стола,столом}.	Leg das Handy auf den Tisch.	wohin? → Akkusativ.
+- {Откуда|Где,Куда,Когда} ты пришла?	Woher bist du gekommen?	woher? → откуда.
+- ! Папа пришёл {из>с|в,на} работы.	Papa ist von der Arbeit gekommen.	на работу ↔ с работы.
+- = почта → wohin? на …	на почту	-а → -у.
 ## Ruhelage vs. Richtung (сле́ва / спра́ва vs. нале́во / напра́во) @A2-24
+Kurz: слева / справа (wo?) – налево / направо (wohin?).
+Ziel: Ruhelage und Richtung unterscheiden
+Warum: „Rechts ist die Apotheke“ und „Geh nach rechts“ – im Russischen zwei Wörter.
 Wie bei в / на gibt es auch hier „wo?“ und „wohin?“:
 Wo? (Ruhe) → слева (links), справа (rechts), впереди (vorne), сзади (hinten). Wohin? (Richtung) → налево, направо, вперёд, назад.
 „Links von …“ = слева от + Genitiv: слева от школы.
@@ -2471,17 +2779,38 @@ Wo? (Ruhe) → слева (links), справа (rechts), впереди (vorne)
 | справа | направо |
 | впереди | вперёд |
 | сзади | назад |
+Bsp: Аптека справа.	Die Apotheke ist rechts.
+Bsp: Поверните направо.	Biegen Sie rechts ab.
+Bsp: Банк слева от школы.	Die Bank ist links von der Schule.
+Fehler: Аптека направо.	Аптека справа.	wo? → справа.
+Fehler: Поверните слева.	Поверните налево.	wohin? → налево.
+### Stufe 1
 - Аптека {справа|направо,налево,вперёд}.	Die Apotheke ist rechts.	wo? → справа.
 - Поверните {налево|слева,справа,сзади}.	Biegen Sie links ab.	wohin? → налево.
 - Банк {слева|налево,направо,назад} от школы.	Die Bank ist links von der Schule.	wo? → слева от + Genitiv.
 - Идите {направо|справа,слева,впереди}.	Gehen Sie nach rechts.	wohin? → направо.
 - {Справа|Направо,Налево,Вперёд} от меня сидит Анна.	Rechts neben mir sitzt Anna.	wo? → справа.
+### Stufe 2
 - Машина повернула {налево|слева,справа,впереди}.	Das Auto ist nach links abgebogen.	wohin? → налево.
 - Метро {слева|налево,направо,назад}, а магазин справа.	Die U-Bahn ist links, und das Geschäft rechts.	wo? → слева.
 - Мой дом {впереди|вперёд,назад,налево}.	Mein Haus ist vorne.	wo? → впереди.
 - Иди {вперёд|впереди,сзади,справа}!	Geh nach vorne!	wohin? → вперёд.
 - Посмотри {направо|справа,слева,сзади}!	Schau nach rechts!	Richtung → направо.
+### Stufe 3
+- ! Метро {направо>справа|налево,вперёд}, рядом с банком.	Die U-Bahn ist rechts, neben der Bank.	wo? → справа.
+- ! Поверните {справа>направо|слева,сзади}.	Biegen Sie rechts ab.	wohin? → направо.
+- > Школа слева от парка.	Die Schule ist links vom Park.	wo? → слева от.
+### Test
+- Касса {слева|налево,направо,вперёд}.	Die Kassa ist links.	wo? → слева.
+- Идите {прямо|справа,слева,сзади}, потом налево.	Gehen Sie geradeaus, dann links.	geradeaus → прямо.
+- {Сзади|Назад,Вперёд,Налево} нас стоит машина.	Hinter uns steht ein Auto.	wo? → сзади.
+- ! Посмотри {слева>налево|справа,впереди}!	Schau nach links!	Richtung → налево.
+- > Аптека справа от банка.	Die Apotheke ist rechts von der Bank.	wo? → справа от.
 ## Endung -у im Präpositiv (в лесу́, в саду́, на полу́) @A2-30
+Kurz: в лесу, в саду, на полу – Präpositiv auf betontes -у.
+Ziel: die häufigen Wörter mit -у kennen
+Ziel: wissen, dass nach о die normale Endung -е steht
+Warum: Diese Wörter kommen im Alltag ständig vor – mit -е klingen sie falsch.
 Einige männliche Wörter haben bei „wo?“ (nach в / на) die Endung -у – immer betont: в лесу, в саду, на полу, в аэропорту, в углу, на берегу, в шкафу, на мосту, в этом году.
 Nach о („über“) steht die normale Endung: о лесе.
 | Nominativ | wo? | über |
@@ -2490,17 +2819,37 @@ Nach о („über“) steht die normale Endung: о лесе.
 | пол | на полу | о поле |
 | шкаф | в шкафу | о шкафе |
 | год | в этом году | о годе |
+Bsp: Мы гуляем в лесу.	Wir gehen im Wald spazieren.
+Bsp: Кот спит на полу.	Der Kater schläft am Boden.
+Bsp: В этом году я еду в Россию.	Dieses Jahr fahre ich nach Russland.
+Fehler: в лесе	в лесу	wo? → в лесу.
+Fehler: о лесу	о лесе	nach о → normale Endung.
+### Stufe 1
 - Мы гуляем в {лесу|лесе,лес,леса}.	Wir gehen im Wald spazieren.	wo? → в лесу.
 - Дети играют в {саду|саде,сад,сада}.	Die Kinder spielen im Garten.	wo? → в саду.
 - Кот спит на {полу|поле,пол,пола}.	Der Kater schläft am Boden.	wo? → на полу.
 - Я жду тебя в {аэропорту|аэропорте,аэропорт,аэропорта}.	Ich warte am Flughafen auf dich.	wo? → в аэропорту.
 - Стул стоит в {углу|угле,угол,угла}.	Der Sessel steht in der Ecke.	wo? → в углу.
+### Stufe 2
 - Мы сидим на {берегу|береге,берег,берега} реки.	Wir sitzen am Flussufer.	wo? → на берегу.
 - Куртка висит в {шкафу|шкафе,шкаф,шкафа}.	Die Jacke hängt im Kasten.	wo? → в шкафу.
 - В этом {году|годе,год,года} я еду в Россию.	Dieses Jahr fahre ich nach Russland.	в этом году.
 - Мы стоим на {мосту|мосте,мост,моста}.	Wir stehen auf der Brücke.	wo? → на мосту.
 - Это книга о {лесе|лесу,лес,леса}.	Das ist ein Buch über den Wald.	nach о: normale Endung -е.
+### Stufe 3
+- ! Куртка в {шкафе>шкафу|шкаф,шкафа}.	Die Jacke ist im Kasten.	wo? → в шкафу.
+- ! В этом {годе>году|год,года} мы едем в Москву.	Dieses Jahr fahren wir nach Moskau.	в этом году.
+- = сад → wo? в …	в саду	wo? → -у.
+### Test
+- Мы ждём в {аэропорту|аэропорте,аэропорт,аэропорта}.	Wir warten am Flughafen.	wo? → -у.
+- Книга лежит на {полу|поле,пол,пола}.	Das Buch liegt am Boden.	wo? → на полу.
+- Дом стоит на {берегу|береге,берег,берега}.	Das Haus steht am Ufer.	wo? → на берегу.
+- ! Мы говорим о {саду>саде|сад,сада}.	Wir reden über den Garten.	nach о → -е.
+- = угол → wo? в …	в углу	wo? → в углу.
 ## с (Genitiv = von herunter/seit vs. Instrumental = mit) @A2-33
+Kurz: с + Genitiv = von … herunter / seit. с + Instrumental = mit.
+Ziel: die zwei Bedeutungen von с unterscheiden
+Warum: Ein kleines Wort, zwei Fälle – die Endung zeigt, was gemeint ist.
 с hat zwei Fälle:
 с + Genitiv = von … herunter / von … weg (Gegenstück zu на + Akkusativ) und „seit“: со стола, с работы, с утра.
 с + Instrumental = mit: с лимоном, с подругой.
@@ -2508,17 +2857,37 @@ Nach о („über“) steht die normale Endung: о лесе.
 | взять чашку со стола | чай с лимоном |
 | прийти с работы | гулять с подругой |
 | с утра (seit der Früh) | хлеб с маслом |
+Bsp: Возьми чашку со стола.	Nimm die Tasse vom Tisch.
+Bsp: Чай с лимоном.	Tee mit Zitrone.
+Bsp: Я жду с утра.	Ich warte seit der Früh.
+Fehler: Возьми книгу с полкой.	Возьми книгу с полки.	von … herunter → Genitiv.
+Fehler: Чай с лимона.	Чай с лимоном.	mit → Instrumental.
+### Stufe 1
 - Возьми чашку со {стола|столом,стол,столе}.	Nimm die Tasse vom Tisch.	von … herunter → Genitiv.
 - Я пью чай с {лимоном|лимона,лимон,лимоне}.	Ich trinke Tee mit Zitrone.	mit → Instrumental.
 - Он пришёл с {работы|работой,работу,работе}.	Er ist von der Arbeit gekommen.	на работу ↔ с работы (Genitiv).
 - Я гуляю с {подругой|подруги,подругу,подруге}.	Ich gehe mit einer Freundin spazieren.	mit → Instrumental.
 - Кот упал с {дивана|диваном,диван,диване}.	Der Kater ist vom Sofa gefallen.	von … herunter → Genitiv.
+### Stufe 2
 - Я жду тебя с {утра|утром,утро,утре}!	Ich warte seit der Früh auf dich!	seit → Genitiv.
 - Мы едем на дачу с {друзьями|друзей,друзья,друзьям}.	Wir fahren mit Freunden auf die Datscha.	mit → Instrumental.
 - Сними книгу с {полки|полкой,полку,полке}.	Nimm das Buch vom Regal.	von … herunter → Genitiv.
 - Хлеб с {маслом|масла,масло,масле}.	Brot mit Butter.	mit → Instrumental.
 - Я работаю здесь с {понедельника|понедельником,понедельник,понедельнике}.	Ich arbeite hier seit Montag.	seit → Genitiv.
+### Stufe 3
+- ! Он пришёл с {работой>работы|работу,работе}.	Er ist von der Arbeit gekommen.	von … weg → Genitiv.
+- ! Я гуляю с {подруги>подругой|подругу,подруге}.	Ich gehe mit einer Freundin spazieren.	mit → Instrumental.
+- > Я работаю здесь с понедельника.	Ich arbeite hier seit Montag.	seit → Genitiv.
+### Test
+- Кот спрыгнул со {стола|столом,стол,столе}.	Der Kater ist vom Tisch gesprungen.	von … herunter → Genitiv.
+- Я пью кофе с {молоком|молока,молоко,молоке}.	Ich trinke Kaffee mit Milch.	mit → Instrumental.
+- Мы ждём с {восьми|восемью,восемь,восьмой} часов.	Wir warten seit acht Uhr.	seit → Genitiv.
+- ! Возьми сумку с {диваном>дивана|диван,диване}.	Nimm die Tasche vom Sofa.	von … herunter → Genitiv.
+- = друг → mit …	с другом	mit → Instrumental.
 ## под und за (Akkusativ = wohin vs. Instrumental = wo) @A2-34
+Kurz: под / за: wohin? → Akkusativ, wo? → Instrumental.
+Ziel: под und за mit dem richtigen Fall verwenden
+Warum: Unter den Tisch oder unter dem Tisch – das funktioniert wie в / на, nur mit Instrumental.
 под (unter) und за (hinter) funktionieren wie в / на:
 Wohin? → Akkusativ: Кот залез под кровать. Wo? → Instrumental: Кот спит под кроватью.
 Fest: за город (aufs Land, wohin?) – за городом (auf dem Land, wo?). Садись за стол – мы сидим за столом.
@@ -2527,34 +2896,77 @@ Fest: за город (aufs Land, wohin?) – за городом (auf dem Land,
 | под стол | под столом |
 | за дом | за домом |
 | за город | за городом |
+Bsp: Кот залез под кровать.	Der Kater ist unters Bett gekrochen.
+Bsp: Кот спит под кроватью.	Der Kater schläft unter dem Bett.
+Bsp: Мы сидим за столом.	Wir sitzen am Tisch.
+Fehler: Кот спит под кровать.	Кот спит под кроватью.	wo? → Instrumental.
+Fehler: Садись за столом!	Садись за стол!	wohin? → Akkusativ.
+### Stufe 1
 - Кот залез под {кровать|кроватью,кровати,кроватей}.	Der Kater ist unters Bett gekrochen.	wohin? → Akkusativ.
 - Кот спит под {кроватью|кровать,кровати,кроватей}.	Der Kater schläft unter dem Bett.	wo? → Instrumental.
 - Поставь сумку под {стол|столом,стола,столе}.	Stell die Tasche unter den Tisch.	wohin? → Akkusativ.
 - Сумка стоит под {столом|стол,стола,столе}.	Die Tasche steht unter dem Tisch.	wo? → Instrumental.
 - Машина стоит за {домом|дом,дома,доме}.	Das Auto steht hinter dem Haus.	wo? → Instrumental.
+### Stufe 2
 - Мяч упал за {диван|диваном,дивана,диване}.	Der Ball ist hinter das Sofa gefallen.	wohin? → Akkusativ.
 - В выходные мы едем за {город|городом,города,городе}.	Am Wochenende fahren wir aufs Land.	wohin? → за город.
 - Мы живём за {городом|город,города,городе}.	Wir wohnen außerhalb der Stadt.	wo? → за городом.
 - Садись за {стол|столом,стола,столе}!	Setz dich an den Tisch!	wohin? → Akkusativ.
 - Мы сидим за {столом|стол,стола,столе}.	Wir sitzen am Tisch.	wo? → Instrumental.
+### Stufe 3
+- ! Мяч лежит под {диван>диваном|дивана,диване}.	Der Ball liegt unter dem Sofa.	wo? → Instrumental.
+- ! Поставь машину за {домом>дом|дома,доме}.	Stell das Auto hinter das Haus.	wohin? → Akkusativ.
+- > Мы живём за городом.	Wir wohnen außerhalb der Stadt.	wo? → Instrumental.
+### Test
+- Положи ключи под {книгу|книгой,книги,книге}.	Leg die Schlüssel unter das Buch.	wohin? → Akkusativ.
+- Ключи лежат под {книгой|книгу,книги,книге}.	Die Schlüssel liegen unter dem Buch.	wo? → Instrumental.
+- Садитесь за {стол|столом,стола,столе}.	Setzen Sie sich an den Tisch.	wohin? → Akkusativ.
+- ! Мы едем за {городом>город|города,городе}.	Wir fahren aufs Land.	wohin? → за город.
+- = стол → wo? под …	под столом	wo? → Instrumental.
 ## Ordnungszahlen und Datum @A2-8
+Kurz: первый, второй, третий … und das Datum: первое мая, пятого июня.
+Ziel: Ordnungszahlen wie Adjektive verwenden
+Ziel: das Datum sagen (Neutrum) und „am …“ (Genitiv) bilden
+Warum: Geburtstag, Termine, Stockwerke – Ordnungszahlen brauchst du ständig.
 Ordnungszahlen sind Adjektive: первый, второй, третий … Das Datum steht sächlich: Сегодня первое мая. „Am …“ steht im Genitiv: первого мая.
 | Zahl | Ordnungszahl | Datum |
 | 1 | первый | первое мая |
 | 2 | второй | второе мая |
 | 3 | третий | третье мая |
 | 5 | пятый | пятого мая (am 5.) |
+Bsp: Сегодня первое мая.	Heute ist der erste Mai.
+Bsp: Я родилась пятого июня.	Ich bin am fünften Juni geboren.
+Bsp: Мы живём на третьем этаже.	Wir wohnen im dritten Stock.
+Fehler: Сегодня первый мая.	Сегодня первое мая.	Das Datum ist sächlich (число): первое.
+Fehler: Встретимся десятое марта.	Встретимся десятого марта.	„am …“ → Genitiv: десятого.
+### Stufe 1
 - Сегодня {первое|первый,первая,первого} мая.	Heute ist der erste Mai.	Datum: sächlich -ое.
 - Я родилась {пятого|пятое,пятый,пятом} июня.	Ich bin am fünften Juni geboren.	„am …“ → Genitiv: -ого.
 - Я {второй|второе,вторая,второго} раз в Москве.	Ich bin zum zweiten Mal in Moskau.	раз männlich → второй.
 - Мы живём на {третьем|третий,третья,третьего} этаже.	Wir wohnen im dritten Stock.	на + Präpositiv: третьем.
 - Она {первая|первый,первое,первые} в очереди.	Sie ist die Erste in der Schlange.	weiblich: первая.
+### Stufe 2
 - Встретимся {десятого|десятое,десятый,десятом} марта.	Treffen wir uns am zehnten März.	„am …“ → Genitiv.
 - Какое сегодня {число|числа,числу,числом}?	Der Wievielte ist heute?	какое число? (Nominativ).
 - Новый год – {первого|первое,первый,первом} января.	Neujahr ist am ersten Jänner.	„am …“ → Genitiv.
 - Я учусь на {втором|второй,второго,вторым} курсе.	Ich bin im zweiten Studienjahr.	на + Präpositiv: втором.
 - Это {третья|третий,третье,третьи} попытка.	Das ist der dritte Versuch.	попытка weiblich → третья.
+### Stufe 3
+- ! Сегодня {второй>второе|второго,вторая} июня.	Heute ist der zweite Juni.	Datum → sächlich: второе.
+- ! Мы встретимся {пятое>пятого|пятый,пятом} мая.	Wir treffen uns am fünften Mai.	„am …“ → Genitiv.
+- = 3. (der dritte, männlich)	третий	3. → третий.
+- ~ Wann hast du Geburtstag? Antworte mit Datum (z. B. am 5. Juni).	Пятого июня.|/^(мой день рождения |у меня день рождения )?[а-я]+(ого|его) [а-я]+я$/	„am …“ → Genitiv: пятого июня.
+### Test
+- Сегодня {десятое|десятый,десятого,десятом} марта.	Heute ist der zehnte März.	Datum → sächlich.
+- Он живёт на {пятом|пятый,пятого,пятое} этаже.	Er wohnt im fünften Stock.	на + Präpositiv.
+- Это мой {первый|первое,первая,первого} урок.	Das ist meine erste Stunde.	урок ist männlich → первый.
+- ! Новый год – {первое>первого|первый,первом} января.	Neujahr ist am ersten Jänner.	„am …“ → Genitiv.
+- = 2. (die zweite, weiblich)	вторая	weiblich → вторая.
 ## Wie spät ist es? Minutenangaben im Alltag @A2-27
+Kurz: Uhrzeit mit Minuten: десять пятнадцать, половина девятого.
+Ziel: die Uhrzeit wie auf der Digitaluhr sagen
+Ziel: половина + nächste Stunde verstehen
+Warum: Züge, Termine, Kino – fast immer mit Minuten.
 Im Alltag sagt man die Uhrzeit wie auf einer Digitaluhr: Stunde + Minuten. 10:15 = десять пятнадцать, 8:30 = восемь тридцать. Unter 10 Minuten mit ноль: 9:05 = девять ноль пять. „Um“: в десять пятнадцать.
 Etwas gehobener: половина девятого (halb neun) – mit der Ordinalzahl der nächsten Stunde im Genitiv, wie im Deutschen „halb neun“. Und без пятнадцати девять (Viertel vor neun) – без + Genitiv.
 | Uhr | Alltag | anders gesagt |
@@ -2562,34 +2974,75 @@ Etwas gehobener: половина девятого (halb neun) – mit der Ordin
 | 8:30 | восемь тридцать | половина девятого |
 | 9:05 | девять ноль пять | пять минут десятого |
 | 8:45 | восемь сорок пять | без пятнадцати девять |
+Bsp: Сейчас десять пятнадцать.	Es ist 10:15.
+Bsp: Поезд в восемь тридцать.	Der Zug ist um 8:30.
+Bsp: Половина девятого.	Halb neun.
+Fehler: половина восьмого (= 8:30)	половина девятого	wie im Deutschen „halb neun“: die nächste Stunde.
+Fehler: девять пять (9:05)	девять ноль пять	unter 10 Minuten → ноль.
+### Stufe 1
 - 10:15 – десять {пятнадцать|пятнадцатый,пятнадцати,пятнадцатого}.	Es ist 10:15.	Alltag: einfach die Zahl.
 - 8:30 – восемь {тридцать|тридцатый,тридцати,тридцатого}.	Es ist 8:30.	Alltag: einfach die Zahl.
 - 9:05 – девять {ноль|один,нолём,нолю} пять.	Es ist 9:05.	unter 10 Minuten: ноль.
 - 7:20 – {семь|седьмой,седьмого,семи} двадцать.	Es ist 7:20.	zuerst die Stunde als Zahl.
 - Поезд уходит в шесть {сорок|сороковой,сорока,сорокового}.	Der Zug fährt um 6:40.	Alltag: einfach die Zahl.
+### Stufe 2
 - 8:30 – половина {девятого|восьмого,девять,восемь}.	Es ist halb neun.	nächste Stunde, Ordinalzahl.
 - 2:30 – половина {третьего|второго,три,два}.	Es ist halb drei.	nächste Stunde, Ordinalzahl.
 - Встретимся в половине {седьмого|шестого,семь,шесть}.	Treffen wir uns um halb sieben.	nächste Stunde, Ordinalzahl.
 - 8:45 – без {пятнадцати|пятнадцать,пятнадцатого,пятнадцатый} девять.	Es ist Viertel vor neun.	без + Genitiv.
 - Урок начинается в десять {тридцать|тридцатого,тридцати,тридцатый}.	Die Stunde beginnt um 10:30.	Alltag: einfach die Zahl.
+### Stufe 3
+- ! 7:30 – половина {седьмого>восьмого|семь,восемь}.	Es ist halb acht.	nächste Stunde: восьмого.
+- ! 6:05 – шесть {пять>ноль|один,нолю} пять.	Es ist 6:05.	unter 10 Minuten → ноль.
+- = 9:20 (Alltag)	девять двадцать	Stunde + Minuten.
+### Test
+- 11:30 – одиннадцать {тридцать|тридцатый,тридцати,тридцатого}.	Es ist 11:30.	Stunde + Minuten.
+- 4:30 – половина {пятого|четвёртого,пять,четыре}.	Es ist halb fünf.	nächste Stunde.
+- Фильм начинается в семь {сорок|сороковой,сорока,сорокового}.	Der Film beginnt um 7:40.	Stunde + Minuten.
+- ! 9:45 – без {пятнадцать>пятнадцати|пятнадцатый,пятнадцатого} десять.	Es ist Viertel vor zehn.	без + Genitiv.
+- = 8:15 (Alltag)	восемь пятнадцать	Stunde + Minuten.
 ## Zeitangaben @A2-9
+Kurz: Alle Zeitangaben gemischt – mit Vergangenheit und Zukunft.
+Ziel: Tageszeit, Wochentag, Monat, Jahreszeit sicher kombinieren
+Warum: In echten Gesprächen wechseln die Zeitangaben ständig.
 Wochentage: в + Akkusativ (в понедельник). Monate: в + Präpositiv (в мае). Tageszeiten und Jahreszeiten ohne Präposition: утром, вечером, ночью, летом, зимой.
 | Frage | Antwort |
 | wann (Tag)? | в субботу |
 | wann (Monat)? | в мае |
 | wann (Tageszeit)? | вечером |
 | wann (Jahreszeit)? | летом |
+Bsp: В субботу вечером мы были в театре.	Am Samstagabend waren wir im Theater.
+Bsp: Летом мы поедем в Италию.	Im Sommer fahren wir nach Italien.
+Bsp: В декабре был снег.	Im Dezember lag Schnee.
+Fehler: В лето мы поедем …	Летом мы поедем …	Jahreszeit ohne в.
+Fehler: В субботе …	В субботу …	Wochentag → Akkusativ.
+### Stufe 1
 - Я работаю в {понедельник|понедельника,понедельнику,понедельнике}.	Ich arbeite am Montag.	в + Akkusativ (männlich bleibt gleich).
 - Мы встретимся в {среду|среда,среде,среды}.	Wir treffen uns am Mittwoch.	в + Akkusativ: -а → -у.
 - У меня день рождения в {мае|май,мая,маю}.	Ich habe im Mai Geburtstag.	Monat: в + Präpositiv.
 - {Вечером|Вечер,Вечера,Вечеру} я смотрю фильмы.	Am Abend schaue ich Filme.	Tageszeit: Instrumental ohne Präposition.
 - {Летом|Лето,Лета,Лету} мы едем на море.	Im Sommer fahren wir ans Meer.	Jahreszeit: Instrumental.
+### Stufe 2
 - {Утром|Утро,Утра,Утру} я пью кофе.	In der Früh trinke ich Kaffee.	утро → утром.
 - Мы поедем в Россию в {декабре|декабрь,декабря,декабрю}.	Wir fahren im Dezember nach Russland.	в + Präpositiv.
 - {Зимой|Зима,Зиму,Зиме} здесь холодно.	Im Winter ist es hier kalt.	зима → зимой.
 - {Ночью|Ночь,Ночи,Ночей} я сплю.	In der Nacht schlafe ich.	ночь → ночью.
 - Я свободна в {субботу|суббота,субботе,субботы}.	Ich habe am Samstag Zeit.	в + Akkusativ.
+### Stufe 3
+- ! {Зима>Зимой|Зиму,Зимы} мы ездили в горы.	Im Winter sind wir in die Berge gefahren.	Jahreszeit ohne в.
+- ! Мы встретились в {пятнице>пятницу|пятница,пятницы}.	Wir haben uns am Freitag getroffen.	Wochentag → Akkusativ.
+- > Летом мы поедем на море.	Im Sommer fahren wir ans Meer.	летом + Zukunft.
+### Test
+- В {октябре|октябрь,октября,октябрю} я была в Москве.	Im Oktober war ich in Moskau.	Monat → Präpositiv.
+- Во {вторник|вторника,вторнике,вторнику} вечером у нас урок.	Am Dienstagabend haben wir Unterricht.	Wochentag → Akkusativ.
+- {Осенью|Осень,Осени,В осень} мы будем в Вене.	Im Herbst werden wir in Wien sein.	Jahreszeit → Instrumental.
+- ! Вчера {вечер>вечером|вечера,вечеру} было весело.	Gestern Abend war es lustig.	Tageszeit → вечером.
+- ~ Wann hast du Urlaub? Antworte mit einem Monat.	В августе.|/^(у меня отпуск )?в (январе|феврале|марте|апреле|мае|июне|июле|августе|сентябре|октябре|ноябре|декабре)( у меня отпуск)?$/	Monat → в + Präpositiv.
 ## позавчера́ (vorgestern) und послеза́втра (übermorgen) @A2-18
+Kurz: позавчера – вчера – сегодня – завтра – послезавтра.
+Ziel: vorgestern und übermorgen verwenden
+Ziel: die passende Zeitform dazu wählen
+Warum: Damit kannst du genau sagen, wann etwas war oder sein wird.
 Die Tage um heute herum: позавчера (vorgestern) – вчера (gestern) – сегодня (heute) – завтра (morgen) – послезавтра (übermorgen).
 Mit Tageszeit einfach dahinter: вчера вечером (gestern Abend), завтра утром (morgen früh).
 | Deutsch | Russisch |
@@ -2598,17 +3051,37 @@ Mit Tageszeit einfach dahinter: вчера вечером (gestern Abend), за�
 | heute | сегодня |
 | morgen | завтра |
 | übermorgen | послезавтра |
+Bsp: Позавчера я был в театре.	Vorgestern war ich im Theater.
+Bsp: Послезавтра у нас экзамен.	Übermorgen haben wir eine Prüfung.
+Fehler: Послезавтра я был дома.	Позавчера я был дома.	Vergangenheit → позавчера.
+Fehler: Позавчера мы поедем.	Послезавтра мы поедем.	Zukunft → послезавтра.
+### Stufe 1
 - {Позавчера|Послезавтра,Завтра,Сегодня} я был в театре.	Vorgestern war ich im Theater.	vorgestern → позавчера.
 - {Послезавтра|Позавчера,Вчера,Сегодня} у нас экзамен.	Übermorgen haben wir eine Prüfung.	übermorgen → послезавтра.
 - Мы приедем {послезавтра|позавчера,вчера,давно}.	Wir kommen übermorgen.	übermorgen → послезавтра.
 - Она звонила {позавчера|послезавтра,завтра,скоро}.	Sie hat vorgestern angerufen.	vorgestern → позавчера.
 - Сегодня среда, значит, {позавчера|послезавтра,завтра,вчера} был понедельник.	Heute ist Mittwoch, also war vorgestern Montag.	vorgestern → позавчера.
+### Stufe 2
 - Сегодня пятница, значит, {послезавтра|позавчера,вчера,завтра} воскресенье.	Heute ist Freitag, also ist übermorgen Sonntag.	übermorgen → послезавтра.
 - {Вчера|Завтра,Послезавтра,Сейчас} вечером мы смотрели фильм.	Gestern Abend haben wir einen Film geschaut.	gestern → вчера.
 - {Завтра|Вчера,Позавчера,Давно} утром я еду в Вену.	Morgen früh fahre ich nach Wien.	morgen → завтра.
 - Я вернусь не завтра, а {послезавтра|позавчера,вчера,давно}.	Ich komme nicht morgen, sondern übermorgen zurück.	übermorgen → послезавтра.
 - Письмо пришло ещё {позавчера|послезавтра,завтра,скоро}.	Der Brief ist schon vorgestern gekommen.	vorgestern → позавчера.
+### Stufe 3
+- ! {Послезавтра>Позавчера|Завтра,Скоро} мы были в кино.	Vorgestern waren wir im Kino.	Vergangenheit → позавчера.
+- ! {Позавчера>Послезавтра|Вчера,Давно} я поеду в Вену.	Übermorgen fahre ich nach Wien.	Zukunft → послезавтра.
+- > Послезавтра у меня день рождения.	Übermorgen habe ich Geburtstag.	послезавтра.
+### Test
+- {Позавчера|Послезавтра,Завтра,Скоро} шёл дождь.	Vorgestern hat es geregnet.	vorgestern → позавчера.
+- Сегодня понедельник, {послезавтра|позавчера,вчера,давно} среда.	Heute ist Montag, übermorgen ist Mittwoch.	übermorgen → послезавтра.
+- {Вчера|Завтра,Послезавтра,Скоро} я работала.	Gestern habe ich gearbeitet.	gestern → вчера.
+- ! Мы уедем {позавчера>послезавтра|вчера,давно}.	Wir fahren übermorgen weg.	Zukunft → послезавтра.
+- = übermorgen	послезавтра	übermorgen → послезавтра.
 ## Von … bis: с … до + Genitiv @A2-13
+Kurz: с … до + Genitiv = von … bis.
+Ziel: с und до mit Genitiv verwenden
+Ziel: со vor вт- und ср- sagen
+Warum: Öffnungszeiten, Urlaub, Arbeitszeiten – „von … bis …“ kommt ständig vor.
 Für einen Zeitraum „von … bis“ verwendet man с + Genitiv und до + Genitiv: с понедельника до пятницы. Beides geht auch allein: с понедельника = ab Montag (oder: seit Montag), до субботы = bis Samstag.
 Achtung: Hier steht с (nicht в!) und der Genitiv – nicht der Akkusativ wie bei „am Montag“ (в понедельник).
 Genitiv der Wochentage: Männliche Tage bekommen -а (понедельника, вторника, четверга), воскресенье wird zu воскресенья. Weibliche Tage ändern -а zu -ы (среды, пятницы, субботы).
@@ -2622,6 +3095,12 @@ Später hörst du auch с … по + Akkusativ (с понедельника по
 | пятница | с пятницы | до пятницы |
 | суббота | с субботы | до субботы |
 | воскресенье | с воскресенья | до воскресенья |
+Bsp: С понедельника до пятницы я работаю.	Von Montag bis Freitag arbeite ich.
+Bsp: Со среды у нас каникулы.	Ab Mittwoch haben wir Ferien.
+Bsp: Я в Вене до субботы.	Ich bin bis Samstag in Wien.
+Fehler: С понедельник до пятница.	С понедельника до пятницы.	с und до brauchen den Genitiv.
+Fehler: С вторника …	Со вторника …	vor вт- → со.
+### Stufe 1
 - Мы работаем с {понедельника|понедельник,понедельнику,понедельником} до пятницы.	Wir arbeiten von Montag bis Freitag.	с + Genitiv: понедельник → понедельника.
 - С {понедельника|понедельник,понедельнике,понедельнику} я начинаю новую работу.	Ab Montag fange ich eine neue Arbeit an.	с + Genitiv: -а.
 - Со {вторника|вторник,вторнике,вторнику} до четверга я в Вене.	Von Dienstag bis Donnerstag bin ich in Wien.	со вторника (со vor вт-).
@@ -2632,6 +3111,7 @@ Später hörst du auch с … по + Akkusativ (с понедельника по
 - Магазин закрыт с {четверга|четверг,четвергом,четвергу}.	Das Geschäft ist ab Donnerstag geschlossen.	с + Genitiv: -а.
 - С {пятницы|пятницу,пятница,пятнице} до понедельника мы в горах.	Von Freitag bis Montag sind wir in den Bergen.	с + Genitiv: пятница → пятницы.
 - С {пятницы|пятницу,пятнице,пятницей} я не работаю.	Ab Freitag arbeite ich nicht.	с + Genitiv: -ы.
+### Stufe 2
 - С {субботы|субботу,суббота,субботе} до вторника у нас гости.	Von Samstag bis Dienstag haben wir Gäste.	с + Genitiv: суббота → субботы.
 - Бабушка у нас с {субботы|субботу,субботе,субботой}.	Oma ist seit Samstag bei uns.	с + Genitiv = seit / ab.
 - С {воскресенья|воскресенье,воскресенью,воскресеньем} до среды я болела.	Von Sonntag bis Mittwoch war ich krank.	с + Genitiv: воскресенье → воскресенья.
@@ -2642,6 +3122,7 @@ Später hörst du auch с … по + Akkusativ (с понедельника по
 - До {пятницы|пятницу,пятница,пятницей} я должна написать письмо.	Bis Freitag muss ich einen Brief schreiben.	до + Genitiv: -ы.
 - До {понедельника|понедельник,понедельнику,понедельнике}!	Bis Montag!	до + Genitiv: понедельник → понедельника.
 - Он в отпуске до {понедельника|понедельник,понедельником,понедельнику}.	Er ist bis Montag auf Urlaub.	до + Genitiv: -а.
+### Stufe 3
 - До {вторника|вторник,вторнику,вторнике} я дома.	Bis Dienstag bin ich zu Hause.	до + Genitiv: вторник → вторника.
 - С субботы до {вторника|вторник,вторником,вторнику} идёт снег.	Von Samstag bis Dienstag schneit es.	до + Genitiv: -а.
 - До {среды|среду,среда,среде} у меня много работы.	Bis Mittwoch habe ich viel Arbeit.	до + Genitiv: среда → среды.
@@ -2650,7 +3131,20 @@ Später hörst du auch с … по + Akkusativ (с понедельника по
 - С воскресенья до {четверга|четверг,четвергом,четвергу} я работаю утром.	Von Sonntag bis Donnerstag arbeite ich in der Früh.	до + Genitiv: -а.
 - До {воскресенья|воскресенье,воскресенью,воскресеньем} погода будет хорошая.	Bis Sonntag wird das Wetter schön.	до + Genitiv: воскресенье → воскресенья.
 - С пятницы до {воскресенья|воскресенье,воскресенью,воскресеньях} я у бабушки.	Von Freitag bis Sonntag bin ich bei Oma.	до + Genitiv: -я.
+- ! С понедельника до {пятница>пятницы|пятницу,пятнице} я в офисе.	Von Montag bis Freitag bin ich im Büro.	до + Genitiv.
+- ! {С>Со|До,По} среды у нас отпуск.	Ab Mittwoch haben wir Urlaub.	vor ср- → со.
+- > С понедельника до среды я дома.	Von Montag bis Mittwoch bin ich zu Hause.	с … до + Genitiv.
+### Test
+- Магазин работает с {понедельника|понедельник,понедельнику,понедельнике} до субботы.	Das Geschäft hat von Montag bis Samstag offen.	с + Genitiv.
+- Я буду в Москве до {четверга|четверг,четвергу,четверге}.	Ich bin bis Donnerstag in Moskau.	до + Genitiv.
+- {Со|С,До,По} вторника я работаю.	Ab Dienstag arbeite ich.	vor вт- → со.
+- ! Подожди до {суббота>субботы|субботу,субботе}!	Warte bis Samstag!	до + Genitiv.
+- = понедельник → bis …	до понедельника	до + Genitiv.
 ## Montags, dienstags: по + Dativ Plural @A2-14
+Kurz: по понедельникам = montags (jede Woche).
+Ziel: по + Dativ Plural für regelmäßige Wochentage bilden
+Ziel: в пятницу (einmal) und по пятницам (immer) unterscheiden
+Warum: Gewohnheiten und Stundenpläne beschreibst du mit по + Wochentag.
 „Montags, dienstags …“ – also jede Woche am selben Tag – heißt по + Dativ Plural: по понедельникам.
 Die Endung ist fast immer -ам: по средам, по пятницам. Nur воскресенье bekommt -ям: по воскресеньям.
 Vergleiche: в понедельник = am Montag (an einem bestimmten Montag, einmal). по понедельникам = montags (jeden Montag, regelmäßig). Dasselbe bedeutet каждый понедельник (jeden Montag).
@@ -2662,17 +3156,38 @@ Vergleiche: в понедельник = am Montag (an einem bestimmten Montag, e
 | пятница | в пятницу | по пятницам |
 | суббота | в субботу | по субботам |
 | воскресенье | в воскресенье | по воскресеньям |
+Bsp: По понедельникам я работаю.	Montags arbeite ich.
+Bsp: По субботам мы на рынке.	Samstags sind wir am Markt.
+Bsp: В эту пятницу я свободна.	Diesen Freitag habe ich frei.
+Fehler: По понедельник …	По понедельникам …	по + Dativ Plural: -ам.
+Fehler: В понедельникам …	По понедельникам …	regelmäßig → по.
+### Stufe 1
 - По {понедельникам|понедельник,понедельнику,понедельниках} музей закрыт.	Montags ist das Museum geschlossen.	regelmäßig → по + Dativ Plural: -ам.
 - По {вторникам|вторник,вторнику,вторниках} я играю в теннис.	Dienstags spiele ich Tennis.	по + Dativ Plural: вторникам.
 - По {средам|среду,среде,средах} у нас онла́йн-урок.	Mittwochs haben wir Online-Unterricht.	среда → по средам.
 - По {четвергам|четверг,четвергу,четвергах} я хожу в бассейн.	Donnerstags gehe ich ins Hallenbad.	по + Dativ Plural: четвергам.
 - По {пятницам|пятницу,пятнице,пятницах} мы едим пиццу.	Freitags essen wir Pizza.	пятница → по пятницам.
+### Stufe 2
 - По {субботам|субботу,субботе,субботах} рынок открыт до обеда.	Samstags hat der Markt bis Mittag offen.	суббота → по субботам.
 - По {воскресеньям|воскресенье,воскресенью,воскресеньях} мы обедаем у бабушки.	Sonntags essen wir bei Oma zu Mittag.	воскресенье → по воскресеньям (-ям).
 - Обычно я работаю {по|в,на,с} субботам.	Normalerweise arbeite ich samstags.	regelmäßig → по.
 - {В|По,На,С} эту пятницу у меня день рождения.	Diesen Freitag habe ich Geburtstag.	ein bestimmter Tag → в + Akkusativ.
 - Мы ходим в театр по {воскресеньям|воскресенье,воскресенья,воскресеньями}.	Sonntags gehen wir ins Theater.	по + Dativ Plural: -ям.
+### Stufe 3
+- ! {В>По|На,С} средам у нас урок.	Mittwochs haben wir Unterricht.	regelmäßig → по.
+- ! По {воскресенье>воскресеньям|воскресенью,воскресеньях} мы спим долго.	Sonntags schlafen wir lange.	по + Dativ Plural: -ям.
+- = пятница → …s (regelmäßig)	по пятницам	по + Dativ Plural.
+- > По вторникам я хожу в бассейн.	Dienstags gehe ich ins Hallenbad.	по + Dativ Plural.
+### Test
+- По {субботам|субботу,субботе,субботах} я сплю долго.	Samstags schlafe ich lange.	по + Dativ Plural.
+- По {четвергам|четверг,четвергу,четвергах} у нас футбол.	Donnerstags haben wir Fußball.	по + Dativ Plural.
+- {В|По,На,С} этот понедельник я дома.	Diesen Montag bin ich zu Hause.	einmal → в + Akkusativ.
+- ! По {пятницу>пятницам|пятнице,пятницах} мы едим рыбу.	Freitags essen wir Fisch.	по + Dativ Plural.
+- = понедельник → …s (regelmäßig)	по понедельникам	по + Dativ Plural.
 ## по + Dativ (entlang / Thema / regelmäßig) @A2-35
+Kurz: по + Dativ: durch (гулять по парку), per (по телефону), Fach (экзамен по истории).
+Ziel: die häufigsten Bedeutungen von по + Dativ kennen
+Warum: по ist eines der häufigsten Wörter – besonders in festen Wendungen wie по телефону.
 по + Dativ hat mehrere Bedeutungen:
 1) durch, herum auf einer Fläche: гулять по парку, ходить по городу. 2) per, über einen Kanal: по телефону, по радио, по интернету. 3) Fach, Thema: экзамен по истории, урок по музыке. 4) regelmäßig: по понедельникам, по утрам (das kennst du schon). Fest: скучать по тебе (dich vermissen).
 | Bedeutung | Beispiel |
@@ -2680,17 +3195,38 @@ Vergleiche: в понедельник = am Montag (an einem bestimmten Montag, e
 | per, über | говорить по телефону |
 | Fach | экзамен по математике |
 | regelmäßig | по утрам |
+Bsp: Мы гуляем по парку.	Wir spazieren durch den Park.
+Bsp: Я говорю по телефону.	Ich telefoniere.
+Bsp: Экзамен по истории.	Die Geschichteprüfung.
+Fehler: Я говорю на телефоне.	Я говорю по телефону.	telefonieren → по телефону.
+Fehler: Мы гуляем по парк.	Мы гуляем по парку.	по + Dativ.
+### Stufe 1
 - Мы гуляем по {парку|парк,парке,парка}.	Wir spazieren durch den Park.	durch → по + Dativ.
 - Я говорю по {телефону|телефон,телефоне,телефона}.	Ich telefoniere.	per → по + Dativ.
 - Завтра экзамен по {математике|математика,математику,математики}.	Morgen ist die Mathe-Prüfung.	Fach → по + Dativ.
 - Туристы ходят по {городу|город,городе,города}.	Die Touristen gehen durch die Stadt.	durch → по + Dativ.
 - Я слышал это по {радио|радию,радиом,радиа}.	Ich habe das im Radio gehört.	радио ändert sich nie.
+### Stufe 2
 - Я скучаю по {тебе|тебя,ты,тобой}.	Ich vermisse dich.	скучать по + Dativ.
 - Мы ездим по {Европе|Европа,Европу,Европы}.	Wir reisen durch Europa.	durch → по + Dativ.
 - У меня урок по {музыке|музыка,музыку,музыкой}.	Ich habe Musikunterricht.	Fach → по + Dativ.
 - Он бегает по {утрам|утро,утром,утру}.	Er läuft jeden Morgen.	regelmäßig → по + Dativ Plural.
 - Мы общаемся по {интернету|интернет,интернете,интернетом}.	Wir kommunizieren übers Internet.	per → по + Dativ.
+### Stufe 3
+- ! Мы ходим по {магазинах>магазинам|магазины,магазинов}.	Wir gehen von Geschäft zu Geschäft.	по + Dativ Plural.
+- ! Он говорит по {телефон>телефону|телефоне,телефона}.	Er telefoniert.	по + Dativ.
+- > Мы гуляем по городу.	Wir spazieren durch die Stadt.	по + Dativ.
+### Test
+- Я скучаю по {маме|мама,маму,мамой}.	Ich vermisse Mama.	скучать по + Dativ.
+- У нас урок по {истории|история,историю,историей}.	Wir haben Geschichteunterricht.	Fach → по + Dativ.
+- Туристы гуляют по {Вене|Вена,Вену,Веной}.	Die Touristen spazieren durch Wien.	по + Dativ.
+- ! Я видел это по {телевизор>телевизору|телевизоре,телевизора}.	Ich habe das im Fernsehen gesehen.	по + Dativ.
+- = телефон → по …	по телефону	по + Dativ.
 ## Wie lange? Akkusativ ohne Präposition @A2-15
+Kurz: Wie lange? Akkusativ ohne Präposition: весь день, одну неделю.
+Ziel: Zeitdauer mit dem Akkusativ ausdrücken
+Ziel: весь / всю / всё passend wählen
+Warum: Wie lange warst du dort? – darauf antwortest du ohne Präposition.
 Auf die Frage „Wie lange?“ (как долго? / сколько времени?) steht die Zeitangabe im Akkusativ – ohne Präposition: весь день (den ganzen Tag), одну неделю (eine Woche lang).
 Bei männlichen und sächlichen Wörtern sieht der Akkusativ aus wie der Nominativ: весь день, весь вечер, один год, всё лето. Weibliche Wörter auf -а ändern -а zu -у: всю неделю, одну минуту, всю зиму. Weibliche auf -ь bleiben gleich: всю ночь.
 Der wichtigste Unterschied: Wann? → зимой (Instrumental). Wie lange? → всю зиму (Akkusativ). Зимой я работаю = Im Winter arbeite ich. Всю зиму я работала = Den ganzen Winter habe ich gearbeitet.
@@ -2703,17 +3239,38 @@ Bei einer Dauer steht meist das unvollendete Verb: мы работали вес�
 | неделя | всю неделю | die ganze Woche |
 | зима | всю зиму | den ganzen Winter |
 | ночь | всю ночь | die ganze Nacht |
+Bsp: Мы работали весь день.	Wir haben den ganzen Tag gearbeitet.
+Bsp: Она жила там одну неделю.	Sie hat eine Woche dort gewohnt.
+Bsp: Ребёнок спал всю ночь.	Das Kind hat die ganze Nacht geschlafen.
+Fehler: Я ждал весь вечером.	Я ждал весь вечер.	Wie lange? → Akkusativ, nicht Instrumental.
+Fehler: Весь неделю …	Всю неделю …	неделя ist weiblich → всю неделю.
+### Stufe 1
 - Мы работали весь {день|дня,днём,дне}.	Wir haben den ganzen Tag gearbeitet.	wie lange? → Akkusativ: весь день.
 - Она жила в Москве одну {неделю|неделя,недели,неделей}.	Sie hat eine Woche in Moskau gelebt.	неделя → одну неделю (-а → -у).
 - Он жил в Вене один {год|года,году,годом}.	Er hat ein Jahr in Wien gelebt.	männlich → bleibt gleich.
 - Ребёнок плакал всю {ночь|ночи,ночью,ночей}.	Das Kind hat die ganze Nacht geweint.	ночь (weiblich auf -ь) bleibt gleich.
 - Мы были на море всё {лето|летом,лета,лете}.	Wir waren den ganzen Sommer am Meer.	wie lange? → всё лето (nicht летом!).
+### Stufe 2
 - Я ждала тебя весь {вечер|вечером,вечера,вечеру}.	Ich habe den ganzen Abend auf dich gewartet.	wie lange? → весь вечер.
 - Подожди одну {минуту|минута,минуты,минутой}!	Warte eine Minute!	минута → одну минуту.
 - Всю {зиму|зима,зимой,зимы} шёл снег.	Den ganzen Winter hat es geschneit.	wie lange? → всю зиму (wann? wäre зимой).
 - {Всю|Вся,Всей,Весь} неделю я болела.	Die ganze Woche war ich krank.	неделя ist weiblich → всю.
 - {Зимой|Зима,Зиму,В зиме} я обычно катаюсь на лыжах.	Im Winter fahre ich normalerweise Ski.	Wann? (regelmäßig) → Instrumental: зимой.
+### Stufe 3
+- ! Мы были там одну {неделя>неделю|недели,неделей}.	Wir waren eine Woche dort.	Wie lange? → Akkusativ.
+- ! Я ждал тебя весь {вечером>вечер|вечера,вечеру}.	Ich habe den ganzen Abend auf dich gewartet.	Wie lange? → Akkusativ.
+- > Она спала всю ночь.	Sie hat die ganze Nacht geschlafen.	всю ночь.
+### Test
+- Он работал всю {неделю|неделя,недели,неделей}.	Er hat die ganze Woche gearbeitet.	Akkusativ: -я → -ю.
+- Мы жили в Москве один {месяц|месяца,месяцем,месяце}.	Wir haben einen Monat in Moskau gewohnt.	männlich → wie Nominativ.
+- {Всё|Весь,Всю,Вся} лето мы были на даче.	Den ganzen Sommer waren wir auf der Datscha.	лето ist sächlich → всё.
+- ! Подожди одну {минута>минуту|минуты,минутой}!	Warte eine Minute!	Akkusativ: -а → -у.
+- = весь → ночь	всю ночь	weiblich → всю.
 ## Unregelmäßige Verben @A2-10
+Kurz: есть, дать, хотеть, жить, мочь – unregelmäßige Verben im Präsens.
+Ziel: die Formen von есть und дать kennen
+Ziel: ехать, жить, мочь sicher konjugieren
+Warum: Die häufigsten Verben sind oft unregelmäßig – genau die brauchst du jeden Tag.
 Einige sehr häufige Verben sind unregelmäßig: есть (essen), дать (geben), ехать (fahren), жить, мочь. Ihre Formen lernt man am besten auswendig.
 | Person | есть (essen) | дать | ехать |
 | я | ем | дам | еду |
@@ -2721,50 +3278,113 @@ Einige sehr häufige Verben sind unregelmäßig: есть (essen), дать (geb
 | он / она | ест | даст | едет |
 | мы | едим | дадим | едем |
 | они | едят | дадут | едут |
+Bsp: Я не ем мясо.	Ich esse kein Fleisch.
+Bsp: Я дам тебе книгу.	Ich gebe dir das Buch.
+Bsp: Мы едим в семь.	Wir essen um sieben.
+Fehler: Я естю мясо.	Я ем мясо.	есть: я ем, ты ешь, он ест.
+Fehler: Они едают.	Они едят.	есть: они едят.
+### Stufe 1
 - Я не {ем|ешь,ест,едят} мясо.	Ich esse kein Fleisch.	я ем.
 - Что ты {ешь|ем,ест,едим}?	Was isst du?	ты ешь.
 - Мы {едим|ем,ешь,едят} в семь.	Wir essen um sieben.	мы едим.
 - Я {дам|дашь,даст,дадут} тебе книгу.	Ich gebe dir das Buch.	я дам.
 - Ты мне {дашь|дам,даст,дадим} ручку?	Gibst du mir den Kuli?	ты дашь.
+### Stufe 2
 - Куда ты {едешь|еду,едет,едут}?	Wohin fährst du?	ты едешь.
 - Они {едут|еду,едешь,едем} домой.	Sie fahren nach Hause.	они едут.
 - Он {живёт|живу,живёшь,живут} в Вене.	Er wohnt in Wien.	он живёт.
 - Она {может|могу,можешь,могут} прийти завтра.	Sie kann morgen kommen.	она может.
 - Кошка {ест|ем,ешь,едим} рыбу.	Die Katze frisst Fisch.	она ест.
+### Stufe 3
+- ! Что вы {едят>едите|ешь,ест} на завтрак?	Was essen Sie zum Frühstück?	есть: вы едите.
+- ! Ты {дам>дашь|даст,дадут} мне книгу?	Gibst du mir das Buch?	дать: ты дашь.
+- = есть → мы	едим	есть: мы едим.
+- > Я не ем рыбу.	Ich esse keinen Fisch.	есть: я ем.
+### Test
+- Он {ест|ем,ешь,едят} суп.	Er isst Suppe.	есть: он ест.
+- Дети {едят|ест,едим,ешь} кашу.	Die Kinder essen Brei.	есть: они едят.
+- Мы {живём|живу,живёт,живут} в Вене.	Wir wohnen in Wien.	жить: мы живём.
+- ! Она не {могу>может|можешь,могут} прийти.	Sie kann nicht kommen.	мочь: она может.
+- = дать → я	дам	дать: я дам.
 ## Partikel 3 то́же / та́кже (auch) @A2-19
+Kurz: тоже = auch (ich auch), также = außerdem (а также).
+Ziel: тоже und также unterscheiden
+Warum: „Ich auch!“ ist eine der häufigsten Antworten überhaupt.
 тоже = auch, „ich auch / er auch“ – dasselbe gilt noch für jemand anderen: Я люблю кофе. – Я тоже. Verneint: Я тоже не знаю (ich auch nicht).
 также = außerdem, auch noch – fügt etwas Neues hinzu, oft а также: Мы купили хлеб, а также молоко.
 | тоже | также |
 | Я тоже. | а также сауна |
 | Он тоже устал. | Он писатель, а также художник. |
+Bsp: Я люблю кофе. – Я тоже.	Ich mag Kaffee. – Ich auch.
+Bsp: Мы купили хлеб, а также молоко.	Wir haben Brot gekauft und außerdem Milch.
+Fehler: Я также. (= Ich auch.)	Я тоже.	„ich auch“ → тоже.
+Fehler: Хлеб, а тоже молоко.	Хлеб, а также молоко.	„und außerdem“ → а также.
+### Stufe 1
 - Я люблю кофе. – Я {тоже|также,ещё,уже}.	Ich mag Kaffee. – Ich auch.	ich auch → тоже.
 - Он устал, и она {тоже|также,ещё,даже} устала.	Er ist müde, und sie auch.	sie auch → тоже.
 - Мы купили хлеб, а {также|тоже,уже,ещё} молоко и сыр.	Wir haben Brot gekauft und außerdem Milch und Käse.	außerdem → а также.
 - Ты {тоже|также,ещё,уже} из Австрии?	Bist du auch aus Österreich?	du auch → тоже.
 - В отеле есть бассейн, а {также|тоже,уже,ещё} сауна.	Im Hotel gibt es ein Schwimmbad und außerdem eine Sauna.	außerdem → а также.
+### Stufe 2
 - Мама {тоже|также,уже,ещё} так думает.	Mama denkt auch so.	sie auch → тоже.
 - Я не знаю. – Я {тоже|также,уже,ещё} не знаю.	Ich weiß nicht. – Ich auch nicht.	ich auch nicht → тоже не.
 - Он писатель, а {также|тоже,ещё,уже} художник.	Er ist Schriftsteller und außerdem Maler.	außerdem → а также.
 - Мой брат {тоже|также,уже,ещё} живёт в Вене.	Mein Bruder wohnt auch in Wien.	er auch → тоже.
 - Вы {тоже|также,уже,ещё} едете в Москву?	Fahren Sie auch nach Moskau?	Sie auch → тоже.
+### Stufe 3
+- ! Я устала. – Я {также>тоже|уже,ещё}.	Ich bin müde. – Ich auch.	ich auch → тоже.
+- ! В городе есть театр, а {тоже>также|уже,ещё} музей.	In der Stadt gibt es ein Theater und außerdem ein Museum.	außerdem → а также.
+- > Я тоже не знаю.	Ich weiß es auch nicht.	auch nicht → тоже не.
+### Test
+- Мой муж {тоже|также,уже,ещё} врач.	Mein Mann ist auch Arzt.	er auch → тоже.
+- Мы были в Вене, а {также|тоже,уже,ещё} в Граце.	Wir waren in Wien und außerdem in Graz.	außerdem → а также.
+- Ты {тоже|также,уже,ещё} хочешь чай?	Willst du auch Tee?	du auch → тоже.
+- ! Я из Австрии. – Я {также>тоже|уже,ещё}!	Ich komme aus Österreich. – Ich auch!	ich auch → тоже.
+- ~ Ich mag Kaffee. Antworte: Ich auch.	Я тоже.|Я тоже люблю кофе.|И я тоже.	ich auch → тоже.
 ## Imperativ @B1-3
+Kurz: Imperativ: читай(те), говори(те), дай(те) – Bitten und Aufforderungen.
+Ziel: den Imperativ für ты und вы bilden
+Ziel: den verneinten Imperativ (не забудь) verwenden
+Warum: Bitten, Tipps, Anweisungen – ohne Imperativ geht es nicht.
 Der Imperativ kommt vom Präsensstamm: -й nach Vokal (читай), sonst meist -и (говори) oder -ь (сядь). Für вы und höflich kommt -те dazu.
 | Infinitiv | du | ihr / Sie |
 | читать | читай | читайте |
 | говорить | говори | говорите |
 | сесть | сядь | сядьте |
 | дать | дай | дайте |
+Bsp: Говорите медленнее, пожалуйста.	Sprechen Sie bitte langsamer.
+Bsp: Дай мне ручку.	Gib mir einen Kuli.
+Bsp: Не забудь ключи!	Vergiss die Schlüssel nicht!
+Fehler: Говорить медленнее, пожалуйста.	Говорите медленнее, пожалуйста.	Bitte an jemanden → Imperativ, nicht Infinitiv.
+Fehler: Садишься, пожалуйста.	Садитесь, пожалуйста.	Imperativ höflich: -итесь.
+### Stufe 1
 - {Говорите|Говорить,Говорят,Говоришь} медленнее, пожалуйста.	Sprechen Sie bitte langsamer.	вы-Imperativ: -ите.
 - {Читай|Читать,Читает,Читаешь} вслух!	Lies laut vor!	-ай → читай.
 - {Садитесь|Садиться,Садятся,Садишься}, пожалуйста.	Setzen Sie sich bitte.	höflich: -итесь.
 - {Дай|Дать,Даёшь,Дают} мне ручку.	Gib mir den Kuli.	дать → дай.
 - Не {забудь|забыть,забудешь,забыл} ключи!	Vergiss die Schlüssel nicht!	забыть → забудь.
+### Stufe 2
 - {Позвони|Позвонить,Позвонишь,Позвонил} мне вечером.	Ruf mich am Abend an.	позвонить → позвони.
 - {Подождите|Подождать,Подождёте,Подождал}, пожалуйста.	Warten Sie bitte.	вы-Imperativ: -ите.
 - {Покажи|Показать,Покажешь,Показал} мне фото!	Zeig mir das Foto!	показать → покажи.
 - {Пиши|Писать,Пишешь,Писал} мне чаще!	Schreib mir öfter!	писать → пиши.
 - {Возьмите|Взять,Возьмёте,Взял} зонт.	Nehmen Sie einen Schirm mit.	вы-Imperativ: -ите.
+### Stufe 3
+- ! {Читаешь>Читай|Читать,Читает} громче!	Lies lauter!	ты → Imperativ: читай.
+- ! {Позвонить>Позвоните|Позвонишь,Позвонил} мне, пожалуйста.	Rufen Sie mich bitte an.	вы → позвоните.
+- = писать → du (Imperativ)	пиши	писать → пиши.
+- > Скажите, пожалуйста, где метро?	Sagen Sie bitte, wo ist die U-Bahn?	вы → скажите.
+### Test
+- {Дайте|Дать,Даёте,Дадите} мне воду, пожалуйста.	Geben Sie mir bitte Wasser.	вы → дайте.
+- {Подожди|Подождать,Подождёшь,Подождал} минуту!	Warte eine Minute!	ты → подожди.
+- Не {говори|говорить,говоришь,говорил} так громко!	Sprich nicht so laut!	не + Imperativ.
+- ! {Открыть>Откройте|Откроете,Открыли} окно, пожалуйста.	Machen Sie bitte das Fenster auf.	вы → откройте.
+- = читать → Sie (Imperativ)	читайте	читать → читайте.
 ## Modalwörter мо́жно und нельзя́ @A2-29
+Kurz: можно = man darf/kann, нельзя = man darf/kann nicht. Mit Aspekt-Vorschau.
+Ziel: um Erlaubnis bitten und Verbote verstehen
+Ziel: нельзя + unvollendet (Verbot) und + vollendet (unmöglich) unterscheiden
+Warum: Darf ich? Darf man hier? – Fragen, die du im Alltag dauernd stellst.
 можно = man darf, man kann. нельзя = man darf nicht, man kann nicht. Die Person steht im Dativ: Мне можно? Тебе нельзя.
 Vorschau auf den Aspekt: нельзя + unvollendetes Verb = Verbot (Здесь нельзя курить). нельзя + vollendetes Verb = unmöglich (Это окно нельзя открыть – es geht nicht auf).
 | Russisch | Deutsch |
@@ -2772,17 +3392,38 @@ Vorschau auf den Aspekt: нельзя + unvollendetes Verb = Verbot (Здесь 
 | Здесь нельзя курить. | Hier darf man nicht rauchen. |
 | Тебе нельзя пить. | Du darfst nicht trinken. |
 | Его нельзя понять. | Man kann ihn nicht verstehen. |
+Bsp: Можно войти?	Darf ich reinkommen?
+Bsp: Здесь нельзя курить.	Hier darf man nicht rauchen.
+Bsp: Это нельзя понять.	Das kann man nicht verstehen.
+Fehler: Я можно войти?	Можно войти?	можно steht ohne я.
+Fehler: Здесь нельзя покурить (= Verbot).	Здесь нельзя курить.	Verbot → unvollendetes Verb.
+### Stufe 1
 - Здесь {нельзя|можно,надо,нужно} курить.	Hier darf man nicht rauchen.	Verbot → нельзя.
 - {Можно|Нельзя,Надо,Нужно} войти?	Darf ich reinkommen?	Erlaubnis → можно.
 - Тебе {нельзя|можно,нужно,надо} пить, ты за рулём.	Du darfst nicht trinken, du fährst.	Verbot → нельзя.
 - Здесь {можно|нельзя,надо,нужно} фотографировать?	Darf man hier fotografieren?	Erlaubnis → можно.
 - Это окно нельзя {открыть|открывать,открыл,открой}: оно сломано.	Dieses Fenster kann man nicht öffnen: Es ist kaputt.	unmöglich → vollendet.
+### Stufe 2
 - В музее нельзя {трогать|тронуть,трогал,трогай} картины.	Im Museum darf man die Bilder nicht anfassen.	Verbot → unvollendet.
 - Его нельзя {понять|понимать,понял,пойми}, он говорит слишком быстро.	Man kann ihn nicht verstehen, er spricht zu schnell.	unmöglich → vollendet.
 - Детям нельзя {смотреть|посмотреть,смотрел,смотри} этот фильм.	Kinder dürfen diesen Film nicht schauen.	Verbot → unvollendet.
 - {Можно|Нельзя,Надо,Нужно} мне воды?	Kann ich Wasser haben?	Bitte → можно.
 - Мне {можно|нельзя,надо,нужно} уйти? – Да, конечно.	Darf ich gehen? – Ja, natürlich.	Erlaubnis → можно.
+### Stufe 3
+- ! Здесь {можно>нельзя|надо,нужно} фотографировать: это запрещено.	Hier darf man nicht fotografieren: Es ist verboten.	Verbot → нельзя.
+- ! В парке нельзя {погулять>гулять|гулял,гуляй} с собакой.	Im Park darf man nicht mit dem Hund spazieren gehen.	Verbot → unvollendet.
+- > Можно мне кофе?	Kann ich einen Kaffee haben?	Bitte → можно.
+### Test
+- {Можно|Нельзя,Надо,Нужно} открыть окно?	Darf ich das Fenster aufmachen?	Erlaubnis → можно.
+- Здесь {нельзя|можно,надо,нужно} парковаться.	Hier darf man nicht parken.	Verbot → нельзя.
+- Эту дверь нельзя {открыть|открывать,открыл,открой}: она закрыта на ключ.	Diese Tür kann man nicht öffnen: Sie ist abgesperrt.	unmöglich → vollendet.
+- ! Детям нельзя {посмотреть>смотреть|смотрел,смотри} этот фильм.	Kinder dürfen diesen Film nicht schauen.	Verbot → unvollendet.
+- ~ Frag höflich, ob du reinkommen darfst.	Можно войти?|Можно?|Можно мне войти?	Erlaubnis → можно.
 ## Verben auf -ся @B1-5
+Kurz: Verben auf -ся / -сь: учиться, начинаться, встречаться.
+Ziel: -ся nach Konsonant und -сь nach Vokal anhängen
+Ziel: häufige Verben auf -ся im Präsens und in der Vergangenheit bilden
+Warum: Viele Alltagsverben haben -ся: lernen, beginnen, sich treffen, sich freuen.
 Verben auf -ся / -сь sind oft reflexiv (sich waschen) oder wechselseitig (sich treffen). Nach Vokal steht -сь, nach Konsonant -ся.
 | Person | учиться | встречаться |
 | я | учусь | встречаюсь |
@@ -2790,17 +3431,39 @@ Verben auf -ся / -сь sind oft reflexiv (sich waschen) oder wechselseitig (si
 | он / она | учится | встречается |
 | мы | учимся | встречаемся |
 | они | учатся | встречаются |
+Bsp: Я учусь в университете.	Ich studiere an der Uni.
+Bsp: Фильм начинается в восемь.	Der Film beginnt um acht.
+Bsp: Не волнуйся!	Mach dir keine Sorgen!
+Fehler: Я учуся.	Я учусь.	nach Vokal → -сь.
+Fehler: Фильм начинает в восемь.	Фильм начинается в восемь.	„beginnt“ (von selbst) → начинается.
+### Stufe 1
 - Я {учусь|учится,учишься,учимся} в университете.	Ich studiere an der Uni.	я → -усь.
 - Мы {встречаемся|встречаюсь,встречается,встречаются} в семь.	Wir treffen uns um sieben.	мы → -емся.
 - Фильм {начинается|начинаюсь,начинаемся,начинаются} в восемь.	Der Film beginnt um acht.	он → -ется.
 - Не {волнуйся|волнуешься,волнуется,волноваться}!	Mach dir keine Sorgen!	Imperativ: -йся.
 - Она {улыбается|улыбаюсь,улыбаемся,улыбаешься}.	Sie lächelt.	она → -ется.
+### Stufe 2
 - Они {познакомились|познакомился,познакомилась,познакомимся} в Вене.	Sie haben sich in Wien kennengelernt.	Vergangenheit Mehrzahl: -лись.
 - Магазин {открывается|открываюсь,открываемся,открываются} в девять.	Das Geschäft öffnet um neun.	он → -ется.
 - Я {умываюсь|умывается,умываешься,умываемся} холодной водой.	Ich wasche mich mit kaltem Wasser.	я → -юсь.
 - Вы {интересуетесь|интересуюсь,интересуется,интересуемся} музыкой?	Interessieren Sie sich für Musik?	вы → -етесь.
 - Дети {смеются|смеётся,смеюсь,смеёмся}.	Die Kinder lachen.	они → -ются.
+### Stufe 3
+- ! Урок {начинает>начинается|начинаются,начинаюсь} в девять.	Der Unterricht beginnt um neun.	„beginnt“ (von selbst) → -ся.
+- ! Я {учуся>учусь|учится,учишься} в Вене.	Ich studiere in Wien.	nach Vokal → -сь.
+- = учиться → ты	учишься	ты → учишься.
+- > Мы встречаемся в семь.	Wir treffen uns um sieben.	мы → встречаемся.
+### Test
+- Он {учится|учусь,учишься,учатся} в школе.	Er geht zur Schule.	он → учится.
+- Магазин {закрывается|закрываюсь,закрываемся,закрываются} в восемь.	Das Geschäft sperrt um acht zu.	он → -ется.
+- Вчера мы {познакомились|познакомился,познакомилась,познакомимся}.	Gestern haben wir uns kennengelernt.	Mehrzahl → -лись.
+- ! Не {волнуешься>волнуйся|волноваться,волнуется}!	Mach dir keine Sorgen!	Imperativ → волнуйся.
+- = учиться → она (Vergangenheit)	училась	nach Vokal → -сь.
 ## Komparativ im Alltag (Formen auf -ее und бо́лее) sowie лу́чше / ху́же @A2-28
+Kurz: Vergleichen: быстрее, лучше, больше … чем.
+Ziel: den Komparativ auf -ее bilden
+Ziel: die unregelmäßigen Formen лучше, хуже, больше, меньше, дороже kennen
+Warum: Besser, billiger, größer – beim Einkaufen und Erzählen vergleichst du ständig.
 Vergleichen: Stamm des Adjektivs + -ее: быстрый → быстрее, интересный → интереснее. Diese Form ändert sich nie. „als“ = чем: Поезд быстрее, чем автобус.
 Häufige unregelmäßige Formen: хороший / хорошо → лучше, плохой / плохо → хуже, большой → больше, маленький → меньше, дорогой → дороже, дешёвый → дешевле.
 Vor einem Nomen auch: более + Adjektiv: более интересный вопрос.
@@ -2812,18 +3475,40 @@ Vor einem Nomen auch: более + Adjektiv: более интересный в�
 | большой | больше |
 | дорогой | дороже |
 | дешёвый | дешевле |
+Bsp: Поезд быстрее, чем автобус.	Der Zug ist schneller als der Bus.
+Bsp: Сегодня лучше, чем вчера.	Heute ist es besser als gestern.
+Bsp: Говори медленнее!	Sprich langsamer!
+Fehler: Москва более большая, чем Вена.	Москва больше, чем Вена.	большой → больше.
+Fehler: Это хорошее, чем то.	Это лучше, чем то.	хороший → лучше.
+### Stufe 1
 - Поезд {быстрее|быстрый,быстро,быстрое}, чем автобус.	Der Zug ist schneller als der Bus.	-ее: быстрее.
 - Сегодня {теплее|тёплый,тепло,тёплое}, чем вчера.	Heute ist es wärmer als gestern.	-ее: теплее.
 - Это кафе {лучше|хороший,хорошее,хорошо}, чем то.	Dieses Café ist besser als das andere.	хороший → лучше.
 - Сегодня мне {хуже|плохо,плохой,плохое}, чем вчера.	Heute geht es mir schlechter als gestern.	плохо → хуже.
 - Москва {больше|большая,большой,большое}, чем Вена.	Moskau ist größer als Wien.	большой → больше.
 - Здесь всё {дороже|дорогое,дорогой,дорого}, чем дома.	Hier ist alles teurer als daheim.	дорогой → дороже.
+### Stufe 2
 - Говори, пожалуйста, {медленнее|медленный,медленно,медленная}.	Sprich bitte langsamer.	-ее: медленнее.
 - Эта книга {интереснее|интересная,интересно,интересный}, чем фильм.	Dieses Buch ist interessanter als der Film.	-ее: интереснее.
 - Он старше, {чем|как,что,если} я.	Er ist älter als ich.	„als“ → чем.
 - Это более {интересный|интереснее,интересно,интересная} вопрос.	Das ist eine interessantere Frage.	более + normales Adjektiv.
 - На рынке молоко {дешевле|дешёвое,дешёвый,дёшево}, чем в магазине.	Am Markt ist die Milch billiger als im Geschäft.	дешёвый → дешевле.
+### Stufe 3
+- ! Сегодня {тёплый>теплее|тепло,тёплое}, чем вчера.	Heute ist es wärmer als gestern.	-ее: теплее.
+- ! Он старше, {как>чем|что,если} я.	Er ist älter als ich.	„als“ → чем.
+- = дорогой → teurer	дороже	дорогой → дороже.
+- > Мне сегодня лучше.	Heute geht es mir besser.	хорошо → лучше.
+### Test
+- Эта сумка {дешевле|дешёвая,дешёвый,дёшево}, чем та.	Diese Tasche ist billiger als die andere.	дешёвый → дешевле.
+- Вена {меньше|маленькая,маленький,мало}, чем Москва.	Wien ist kleiner als Moskau.	маленький → меньше.
+- Читай, пожалуйста, {громче|громкий,громко,громкая}.	Lies bitte lauter.	громкий → громче.
+- ! Мне сегодня {плохо>хуже|плохой,плохое}, чем вчера.	Heute geht es mir schlechter als gestern.	плохо → хуже.
+- = быстрый → schneller	быстрее	-ее: быстрее.
 ## Verben des Lernens und Lehrens @A2-32
+Kurz: учить, учиться, изучать, заниматься, преподавать – lernen und lehren.
+Ziel: die fünf Verben unterscheiden
+Ziel: den passenden Fall danach wählen (учить что, заниматься чем)
+Warum: Über Schule, Studium und Hobbys sprechen – dafür brauchst du genau diese Verben.
 Deutsch „lernen“ hat im Russischen mehrere Verben:
 учить + Akkusativ = etwas lernen (Wörter, ein Gedicht) oder jemandem etwas beibringen. учиться = lernen, zur Schule gehen, studieren (allgemein, ohne Objekt). изучать + Akkusativ = gründlich studieren, erforschen (ein Fach). заниматься + Instrumental = üben, sich beschäftigen, Sport treiben. преподавать = unterrichten (als Lehrer).
 | Verb | Beispiel |
@@ -2832,30 +3517,72 @@ Deutsch „lernen“ hat im Russischen mehrere Verben:
 | изучать что? | изучать историю |
 | заниматься чем? | заниматься спортом |
 | преподавать что? | преподавать русский |
+Bsp: Я учу новые слова.	Ich lerne neue Wörter.
+Bsp: Я учусь в университете.	Ich studiere an der Uni.
+Bsp: Мы занимаемся спортом.	Wir treiben Sport.
+Fehler: Я учу в университете.	Я учусь в университете.	studieren (wo?) → учиться.
+Fehler: Я занимаюсь спорт.	Я занимаюсь спортом.	заниматься + Instrumental.
+### Stufe 1
 - Я {учу|учусь,изучаю,занимаюсь} новые слова.	Ich lerne neue Wörter.	etwas lernen → учить + Akkusativ.
 - Моя сестра {учится|учит,изучает,занимается} в школе.	Meine Schwester geht zur Schule.	zur Schule gehen → учиться.
 - Он {изучает|учится,занимается,преподаётся} историю в университете.	Er studiert Geschichte an der Uni.	ein Fach studieren → изучать.
 - Мы {занимаемся|учим,изучаем,учимся} спортом.	Wir treiben Sport.	заниматься + Instrumental.
 - Она {преподаёт|учится,изучает,занимается} русский язык в школе.	Sie unterrichtet Russisch an einer Schule.	unterrichten → преподавать.
+### Stufe 2
 - Где ты {учишься|учишь,изучаешь,преподаёшь}?	Wo studierst du?	allgemein, ohne Objekt → учиться.
 - Я учу {стихотворение|стихотворением,стихотворения,стихотворению} наизусть.	Ich lerne das Gedicht auswendig.	учить + Akkusativ.
 - Она занимается {музыкой|музыку,музыке,музыка}.	Sie macht Musik.	заниматься + Instrumental.
 - Мама {учит|учится,изучает,занимается} меня готовить.	Mama bringt mir das Kochen bei.	jemandem etwas beibringen → учить.
 - Вечером я {занимаюсь|учу,изучаю,преподаю} русским.	Am Abend lerne ich Russisch.	üben → заниматься + Instrumental.
+### Stufe 3
+- ! Она {учит>учится|учу,учишься} в школе.	Sie geht zur Schule.	wo? → учиться.
+- ! Мы занимаемся {музыка>музыкой|музыку,музыке}.	Wir machen Musik.	заниматься + Instrumental.
+- > Я учу русский язык.	Ich lerne Russisch.	учить + Akkusativ.
+### Test
+- Он {преподаёт|учится,изучает,занимается} в университете.	Er unterrichtet an der Uni.	unterrichten → преподавать.
+- Я {учу|учусь,изучаю,занимаюсь} стихотворение.	Ich lerne ein Gedicht.	etwas lernen → учить.
+- Где вы {учитесь|учите,изучаете,преподаёте}?	Wo studieren Sie?	ohne Objekt → учиться.
+- ! Она {учит>изучает|учится,занимается} историю в университете.	Sie studiert Geschichte an der Uni.	ein Fach studieren → изучать.
+- ~ Was machst du in deiner Freizeit? Antworte: Ich treibe Sport.	Я занимаюсь спортом.|Занимаюсь спортом.	заниматься + Instrumental.
 ## Satzbau: Zeit, Ort und „gefallen“ @A2-11
+Kurz: Wortstellung mit Zeit, Ort und „gefallen“ (мне нравится).
+Ziel: Zeit- und Ortsangaben an den Satzanfang stellen
+Ziel: Sätze mit мне нравится und мне нужно bauen
+Warum: Die Reihenfolge ist im Russischen freier – aber es gibt typische Muster, die natürlich klingen.
 Zeit- und Ortsangaben stehen gern am Satzanfang: Завтра я работаю. Das Neue, Wichtige kommt eher ans Ende.
 Bei нравиться steht die Person im Dativ, die Sache ist das Subjekt: Мне нравится музыка. Auch bei нужно, можно und надо steht die Person im Dativ vorne.
+Bsp: Завтра я иду в кино.	Morgen gehe ich ins Kino.
+Bsp: Мне нравится эта песня.	Mir gefällt dieses Lied.
+Bsp: В субботу у нас гости.	Am Samstag haben wir Gäste.
+Fehler: Я нравлюсь эта песня.	Мне нравится эта песня.	„mir gefällt“ → мне нравится.
+Fehler: Завтра иду я в кино.	Завтра я иду в кино.	Nach der Zeitangabe kommt meist zuerst die Person.
+### Stufe 1
 - > Завтра я иду в кино. | Я завтра иду в кино.	Morgen gehe ich ins Kino.	Zeit vorne oder direkt nach dem Subjekt.
 - > Мне нравится эта песня. | Эта песня мне нравится.	Mir gefällt dieses Lied.	Person im Dativ, die Sache ist das Subjekt.
 - > Мне нужно купить хлеб.	Ich muss Brot kaufen.	мне нужно + Infinitiv.
 - > Вчера мы были в Вене. | Мы вчера были в Вене.	Gestern waren wir in Wien.	Zeit vorne oder nach dem Subjekt.
 - > В субботу у нас гости. | У нас в субботу гости.	Am Samstag haben wir Gäste.	у нас + Nomen, ohne есть bei Ereignissen.
+### Stufe 2
 - > Можно здесь сесть? | Здесь можно сесть?	Darf man sich hier hinsetzen?	можно + Infinitiv, Frage nur durch die Stimme.
 - > Я тоже люблю кофе.	Ich mag auch Kaffee.	тоже steht direkt nach dem Subjekt.
 - > Сколько сто́ит этот билет? | Сколько этот билет сто́ит?	Wie viel kostet dieser Fahrschein?	Fragewort vorne.
 - > Я уже был в Москве.	Ich war schon in Moskau.	уже steht vor dem Verb.
 - > Нам было очень весело.	Wir hatten viel Spaß.	Dativ + было + Adverb, wörtlich „uns war lustig“.
+### Stufe 3
+- > В субботу мы идём в театр.	Am Samstag gehen wir ins Theater.	Zeit am Anfang.
+- > Мне очень нравится Вена.	Mir gefällt Wien sehr.	мне нравится.
+- ! {Я>Мне|Меня,Мой} нравится эта музыка.	Mir gefällt diese Musik.	мне нравится.
+### Test
+- > Вечером я читаю книгу.	Am Abend lese ich ein Buch.	Zeit am Anfang.
+- > Мне нужно позвонить маме.	Ich muss Mama anrufen.	мне нужно.
+- > Ей нравятся цветы.	Ihr gefallen Blumen.	Mehrzahl → нравятся.
+- > Летом у нас отпуск.	Im Sommer haben wir Urlaub.	Zeit am Anfang.
+- ! Мне {нравится>нравятся|нравлюсь,нравишься} эти фильмы.	Mir gefallen diese Filme.	Mehrzahl → нравятся.
 ## ли @A2-20
+Kurz: ли = ob. Я не знаю, придёт ли он.
+Ziel: indirekte Ja-Nein-Fragen mit ли bilden
+Ziel: ли (ob) und если (wenn) unterscheiden
+Warum: „Ich weiß nicht, ob …“ – ein typischer Fehler deutschsprachiger Lernender ist hier если.
 ли macht aus einer Ja-Nein-Frage einen „ob“-Satz: Я не знаю, придёт ли он (ob er kommt).
 ли steht direkt nach dem Wort, nach dem man fragt – meist nach dem Verb. Achtung: „ob“ ist nie если (если = wenn, falls).
 Höflich auch in direkten Fragen: Знаете ли вы, где почта?
@@ -2863,17 +3590,37 @@ Höflich auch in direkten Fragen: Знаете ли вы, где почта?
 | ob er kommt | придёт ли он |
 | ob sie Zeit haben | есть ли у них время |
 | ob ich morgen arbeite | работаю ли я завтра |
+Bsp: Я не знаю, придёт ли он.	Ich weiß nicht, ob er kommt.
+Bsp: Спроси, есть ли у них время.	Frag, ob sie Zeit haben.
+Fehler: Я не знаю, если он придёт.	Я не знаю, придёт ли он.	„ob“ → ли, nach dem Verb.
+Fehler: Я не знаю, ли он придёт.	Я не знаю, придёт ли он.	ли steht nach dem Wort, nach dem man fragt.
+### Stufe 1
 - Я не знаю, придёт {ли|если,что,бы} он.	Ich weiß nicht, ob er kommt.	ob → ли.
 - Спроси, есть {ли|если,что,бы} у них время.	Frag, ob sie Zeit haben.	ob → ли.
 - Она спрашивает, работаю {ли|если,что,бы} я завтра.	Sie fragt, ob ich morgen arbeite.	ob → ли.
 - Я не помню, закрыл {ли|если,что,бы} я дверь.	Ich weiß nicht mehr, ob ich die Tür zugesperrt habe.	ob → ли.
 - Знаете {ли|если,что,бы} вы, где здесь почта?	Wissen Sie, wo hier die Post ist?	höfliche Frage → ли.
+### Stufe 2
 - Интересно, любит {ли|если,что,бы} он меня.	Ich frage mich, ob er mich liebt.	ob → ли.
 - {Если|Ли,Что,Бы} будет дождь, мы останемся дома.	Wenn es regnet, bleiben wir zu Hause.	wenn, falls → если.
 - Я спрошу маму, можно {ли|если,что,бы} нам прийти.	Ich frage Mama, ob wir kommen dürfen.	ob → ли.
 - Скажи, нравится {ли|если,что,бы} тебе подарок.	Sag, ob dir das Geschenk gefällt.	ob → ли.
 - Он не сказал, будет {ли|если,что,бы} он на вечеринке.	Er hat nicht gesagt, ob er auf der Party sein wird.	ob → ли.
+### Stufe 3
+- ! Я не знаю, {если>придёт|придёшь,пришёл} ли он.	Ich weiß nicht, ob er kommt.	„ob“ → Verb + ли.
+- ! Спроси, работает {если>ли|что,бы} магазин.	Frag, ob das Geschäft offen hat.	„ob“ → ли.
+- > Не знаю, дома ли она.	Ich weiß nicht, ob sie zu Hause ist.	ли nach dem gefragten Wort.
+### Test
+- Интересно, понравится {ли|если,что,бы} ей подарок.	Ich frage mich, ob ihr das Geschenk gefällt.	ob → ли.
+- Он спросил, есть {ли|если,что,бы} у меня время.	Er hat gefragt, ob ich Zeit habe.	ob → ли.
+- {Если|Ли,Что,Бы} ты хочешь, приходи.	Wenn du willst, komm.	wenn → если.
+- ! Я не уверена, {если>ли|что,бы} он прав.	Ich bin nicht sicher, ob er recht hat.	ob → ли.
+- > Ты не знаешь, дома ли папа?	Weißt du, ob Papa zu Hause ist?	ли nach dem gefragten Wort.
 ## Alle sechs Fälle @A2-12
+Kurz: Alle sechs Fälle gemischt – an der Frage und der Präposition erkennen.
+Ziel: den Fall aus Frage, Verb oder Präposition ableiten
+Ziel: die richtige Endung ohne Hilfe wählen
+Warum: Im echten Gespräch kommen alle Fälle durcheinander. Hier trainierst du, schnell zu entscheiden.
 Jetzt kommen Genitiv, Dativ und Instrumental dazu. Oft entscheidet die Präposition oder das Verb über den Fall.
 Merkhilfe: у, из, от, без, нет → Genitiv; к, по, звонить, давать → Dativ; с (mit), работать кем, Werkzeug → Instrumental.
 | Fall | Frage | typisch | Beispiel |
@@ -2883,17 +3630,39 @@ Merkhilfe: у, из, от, без, нет → Genitiv; к, по, звонить,
 | Akkusativ | wen? was? | в/на (wohin) | иду в школу |
 | Instrumental | womit? | с, работать | с другом |
 | Präpositiv | wo? worüber? | в, на, о | в Австрии |
+Bsp: У меня нет времени.	Ich habe keine Zeit. (Genitiv)
+Bsp: Я звоню маме.	Ich rufe Mama an. (Dativ)
+Bsp: Я пишу ручкой.	Ich schreibe mit dem Kuli. (Instrumental)
+Bsp: Я живу в Австрии.	Ich wohne in Österreich. (Präpositiv)
+Fehler: Я иду к друга.	Я иду к другу.	к + Dativ.
+Fehler: Я из Москве.	Я из Москвы.	из + Genitiv.
+### Stufe 1
 - У меня нет {времени|время,временем,временю}.	Ich habe keine Zeit.	нет + Genitiv: время → времени.
 - Я звоню {маме|мама,маму,мамой}.	Ich rufe Mama an.	звонить кому? → Dativ: -а → -е.
 - Я пишу {ручкой|ручка,ручку,ручке}.	Ich schreibe mit dem Kuli.	Womit? Werkzeug → Instrumental ohne Präposition: -ой.
 - Мы идём в кино с {другом|друг,друга,другу}.	Wir gehen mit einem Freund ins Kino.	с (mit) + Instrumental: -ом.
 - Это машина {брата|брат,брату,братом}.	Das ist das Auto meines Bruders.	Wessen? Genitiv: -а.
+### Stufe 2
 - Я живу в {Австрии|Австрия,Австрию,Австрией}.	Ich wohne in Österreich.	в + Präpositiv: -ия → -ии.
 - Он работает {врачом|врач,врача,врачу}.	Er arbeitet als Arzt.	работать кем? → Instrumental.
 - Я иду к {другу|друг,друга,другом}.	Ich gehe zu einem Freund.	к + Dativ: -у.
 - Я из {Москвы|Москва,Москву,Москве}.	Ich komme aus Moskau.	из + Genitiv: -а → -ы.
 - Мне нравится {Вена|Вену,Вене,Веной}.	Mir gefällt Wien.	Bei нравиться ist das, was gefällt, das Subjekt → Nominativ.
+### Stufe 3
+- ! Я иду к {подруга>подруге|подругу,подругой}.	Ich gehe zu einer Freundin.	к + Dativ.
+- ! Это машина {брат>брата|брату,братом}.	Das ist das Auto des Bruders.	wessen? → Genitiv.
+- = Москва → aus …	из Москвы	из + Genitiv.
+### Test
+- Я пишу {письмо|письма,письму,письмом} бабушке.	Ich schreibe der Oma einen Brief.	was? → Akkusativ.
+- Мы гуляем с {собакой|собака,собаку,собаке}.	Wir gehen mit dem Hund spazieren.	с + Instrumental.
+- Подарок для {мамы|мама,маме,мамой}.	Ein Geschenk für Mama.	для + Genitiv.
+- ! Я думаю о {работа>работе|работу,работы}.	Ich denke an die Arbeit.	о + Präpositiv.
+- = врач → zu … (к)	к врачу	к + Dativ.
 ## Wer tut was? Alle Fälle @A2-17
+Kurz: Wer tut was? – jetzt mit allen sechs Fällen.
+Ziel: Dativ, Genitiv und Instrumental als Signal erkennen
+Ziel: Sätze mit freier Wortstellung richtig verstehen
+Warum: Mit allen Fällen wird die Wortstellung noch freier. Die Endungen verraten dir, wer was tut.
 Auch Dativ, Instrumental und Genitiv zeigen, wer nicht der Handelnde ist. Маме звонит дочка heißt „Die Tochter ruft Mama an“ – маме ist Dativ (wem?).
 Bei нравиться ist es umgekehrt wie bei „mögen“: Wer mag, steht im Dativ, das Gemochte im Nominativ. Учителю нравится ученик heißt „Der Lehrer mag den Schüler“.
 Ein zweites Signal ist das Verb: Es passt in Person und Zahl zu dem, der handelt. Дире́ктора ждут гости – ждут ist Mehrzahl, also warten die Gäste.
@@ -2903,21 +3672,34 @@ Lies jeden Satz bis zum Ende, bevor du antwortest. Die Person in der Grundform (
 | С мамой гуляет дочка. | Die Tochter geht mit Mama spazieren. | с мамой = Instrumental |
 | Учителю нравится ученик. | Der Lehrer mag den Schüler. | учителю = Dativ |
 | Дире́ктора ждут гости. | Die Gäste warten auf den Direktor. | ждут = Mehrzahl |
+Bsp: Маме звонит дочка.	Die Tochter ruft Mama an.
+Bsp: Ему нравится она.	Sie gefällt ihm.
+Fehler: Маме звонит дочка = Mama ruft die Tochter an.	Маме звонит дочка = Die Tochter ruft Mama an.	маме (-е) = Dativ: wem? Mama wird angerufen.
+Fehler: Ему нравится она = Er gefällt ihr.	Ему нравится она = Sie gefällt ihm.	ему = Dativ; она ist das Subjekt.
+### Stufe 1
 - ? Маме звонит дочка.	Die Tochter ruft Mama an.	Mama ruft die Tochter an.	маме = Dativ (wem?): Mama wird angerufen.
 - ? Брату помогает сестра.	Die Schwester hilft dem Bruder.	Der Bruder hilft der Schwester.	брату = Dativ: dem Bruder wird geholfen.
 - ? Сестре помогает брат.	Der Bruder hilft der Schwester.	Die Schwester hilft dem Bruder.	сестре = Dativ, брат (Grundform) hilft.
 - ? Подруге пишет Анна.	Anna schreibt ihrer Freundin.	Die Freundin schreibt Anna.	подруге = Dativ: der Freundin wird geschrieben.
 - ? С мамой гуляет дочка.	Die Tochter geht mit Mama spazieren.	Mama geht mit der Tochter spazieren.	с мамой = Instrumental (mit wem?), дочка (Grundform) geht.
+### Stufe 2
 - ? У сестры живёт брат.	Der Bruder wohnt bei der Schwester.	Die Schwester wohnt beim Bruder.	у сестры = Genitiv (bei wem?), брат (Grundform) wohnt.
 - ? Учителю нравится ученик.	Der Lehrer mag den Schüler.	Der Schüler mag den Lehrer.	нравиться: wer mag, steht im Dativ (учителю).
 - ? Ученику нравится учитель.	Der Schüler mag den Lehrer.	Der Lehrer mag den Schüler.	ученику = Dativ: der Schüler mag.
 - ? Ей нравится он.	Sie mag ihn.	Er mag sie.	ей = Dativ: ihr gefällt er.
 - ? Ему нравится она.	Er mag sie.	Sie mag ihn.	ему = Dativ: ihm gefällt sie.
+### Stufe 3
 - ? Девочке подарил книгу папа.	Papa hat dem Mädchen ein Buch geschenkt.	Das Mädchen hat Papa ein Buch geschenkt.	девочке = Dativ (wem?), папа (Grundform) schenkt.
 - ? Мне позвонила подруга.	Eine Freundin hat mich angerufen.	Ich habe eine Freundin angerufen.	мне = Dativ: mich ruft man an; позвонила passt zu подруга.
 - ? Бабушке пишет внук.	Der Enkel schreibt der Oma.	Die Oma schreibt dem Enkel.	бабушке = Dativ, внук (Grundform) schreibt.
 - ? Дире́ктора ждут гости.	Die Gäste warten auf den Direktor.	Der Direktor wartet auf die Gäste.	ждут ist Mehrzahl → гости warten; директора = Akkusativ.
 - ? Маму встретили дети.	Die Kinder haben Mama abgeholt.	Mama hat die Kinder abgeholt.	встретили ist Mehrzahl → дети; маму = Akkusativ.
+### Test
+- ? Папе пишет сын.	Der Sohn schreibt Papa.	Papa schreibt dem Sohn.	папе (-е) = Dativ.
+- ? С братом играет сестра.	Die Schwester spielt mit dem Bruder.	Der Bruder spielt mit der Schwester.	с братом = Instrumental.
+- ? Ей нравится Москва.	Ihr gefällt Moskau.	Sie gefällt Moskau.	ей = Dativ.
+- ? У бабушки живёт внучка.	Die Enkelin wohnt bei der Oma.	Die Oma wohnt bei der Enkelin.	у бабушки = Genitiv.
+- ? Другу помогает Анна.	Anna hilft dem Freund.	Der Freund hilft Anna.	другу (-у) = Dativ.
 = B1
 ## Verbalaspekt @B1-1
 Fast jedes Verb hat zwei Formen. Unvollendet: Vorgang, Dauer, Wiederholung, Gewohnheit. Vollendet: einmaliges, abgeschlossenes Ergebnis.
