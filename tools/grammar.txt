@@ -155,7 +155,7 @@ Fehler: Это мой окно.	Это моё окно.	окно endet auf -о �
 - Это {мой|моя,моё,мои} стол.	Das ist mein Tisch.	стол endet auf Konsonant → männlich.
 - Где {моё|мой,моя,мои} яблоко?	Wo ist mein Apfel?	яблоко endet auf -о → sächlich.
 - {Мой|Моя,Моё,Мои} дядя врач.	Mein Onkel ist Arzt.	дядя ist ein Mann → мой.
-- ! Это {мой>моя|моё,мои} ночь.	Das ist meine Nacht.	ночь ist weiblich (Wörter auf -ь merken): моя.
+- ! Это {мой>моя|моё,мои} тетрадь.	Das ist mein Heft.	тетрадь ist weiblich (Wörter auf -ь merken): моя.
 - = море → mein	моё море	море endet auf -е → sächlich: моё.
 ## Mehrzahl @A1-2
 Kurz: Ein Buch, viele Bücher: So wird aus der Einzahl die Mehrzahl.
@@ -451,7 +451,7 @@ Fehler: Мы на площаде.	Мы на площади.	weiblich auf -ь →
 - Мы говорим о {Москве|Москви,Москву,Москва}.	Wir reden über Moskau.	о + Präpositiv: -а → -е.
 ### Stufe 3
 - ! Она живёт в {Италие>Италии|Италию,Италия}.	Sie wohnt in Italien.	-ия → -ии.
-- ! Ключ в {тетраде>тетради|тетрадь,тетрадью}.	Der Schlüssel ist im Heft.	weiblich auf -ь → -и.
+- ! Слово в {тетраде>тетради|тетрадь,тетрадью}.	Das Wort steht im Heft.	weiblich auf -ь → -и.
 - = Россия → в …	в России	-ия → -ии.
 - = музей → в …	в музее	-й fällt weg, dann -е.
 ### Test
@@ -912,7 +912,7 @@ Fehler: Идите прямой.	Идите прямо.	geradeaus → прямо
 - Не {налево|направо,прямо,далеко}, а направо!	Nicht nach links, sondern nach rechts!	nach links → налево.
 ### Stufe 3
 - ! Идите {прямой>прямо|налево,далеко}, а потом направо.	Gehen Sie geradeaus und dann nach rechts.	geradeaus → прямо.
-- ! Это не {близко>далеко|прямо,налево}, это пять минут.	Das ist nicht weit, das sind fünf Minuten.	weit → далеко.
+- ! Это {близко>далеко|прямо,налево}, это час пешком.	Das ist weit, das ist eine Stunde zu Fuß.	weit → далеко.
 - > Поверните налево.	Biegen Sie links ab.	nach links → налево.
 ### Test
 - Метро {близко|далеко,налево,прямо}, две минуты.	Die U-Bahn ist nah, zwei Minuten.	nah → близко.
@@ -1132,7 +1132,7 @@ Fehler: Вечер мы гуляем.	Вечером мы гуляем.	wann? �
 - Что ты делаешь {вечером|вечер,вечера,вечеру}?	Was machst du am Abend?	когда? → вечером.
 - Завтра {утром|утро,утра,утру} я еду в Вену.	Morgen in der Früh fahre ich nach Wien.	завтра + утром.
 ### Stufe 3
-- ! {Вечер>Вечером|Вечера,Утро} я читаю.	Am Abend lese ich.	wann? → вечером, ohne в.
+- ! {В вечер>Вечером|Вечер,Вечера} я читаю.	Am Abend lese ich.	wann? → вечером, ohne в.
 - ! Я работаю {день>днём|дня,дне}.	Ich arbeite tagsüber.	tagsüber → днём.
 - > Утром я пью чай.	In der Früh trinke ich Tee.	утром = in der Früh.
 ### Test
@@ -1214,7 +1214,7 @@ Fehler: Вечером в пятница.	В пятницу вечером.	zuer
 - В субботу {вечером|вечер,вечеру,вечера} у нас гости.	Am Samstagabend haben wir Gäste.	вечер → вечером.
 - В {воскресенье|воскресенья,воскресенью,воскресеньем} утром мы завтракаем вместе.	Am Sonntag in der Früh frühstücken wir zusammen.	sächlich → bleibt gleich.
 ### Stufe 3
-- ! В субботу {вечер>вечером|вечера,вечеру} у нас гости.	Am Samstagabend haben wir Gäste.	вечером ohne в.
+- ! В субботу {в вечер>вечером|вечер,вечера} у нас гости.	Am Samstagabend haben wir Gäste.	вечером ohne в.
 - ! В {пятница>пятницу|пятнице,пятницы} утром я на работе.	Am Freitag in der Früh bin ich in der Arbeit.	пятница → в пятницу.
 - > В воскресенье утром мы гуляем.	Am Sonntag in der Früh gehen wir spazieren.	в + Tag, dann Tageszeit.
 ### Test
@@ -1297,14 +1297,14 @@ Fehler: Летой мы на море.	Летом мы на море.	лето i
 - Этим {летом|лето,лета,лете} мы едем в Италию.	Diesen Sommer fahren wir nach Italien.	прошлым летом: beides Instrumental.
 - {Весной|Весна,В весну,Весне} у меня день рождения.	Im Frühling habe ich Geburtstag.	весна → весной.
 ### Stufe 3
-- ! {Лето>Летом|Лета,Лете} мы на даче.	Im Sommer sind wir auf der Datscha.	wann? → летом, ohne в.
+- ! {В лето>Летом|Лето,Лета} мы на даче.	Im Sommer sind wir auf der Datscha.	wann? → летом, ohne в.
 - ! {Осенем>Осенью|Осень,Осени} идёт дождь.	Im Herbst regnet es.	осень → осенью.
 - > Зимой я катаюсь на лыжах.	Im Winter fahre ich Ski.	зима → зимой.
 ### Test
 - {Весной|Весна,Весны,В весне} тепло.	Im Frühling ist es warm.	весна → весной.
 - {Зимой|Зима,Зиму,В зиме} идёт снег.	Im Winter schneit es.	зима → зимой.
 - Этим {летом|лето,лета,лете} мы едем в Италию.	Diesen Sommer fahren wir nach Italien.	лето → летом.
-- ! {Осень>Осенью|Осени,Осенем} в парке красиво.	Im Herbst ist es im Park schön.	ohne в: осенью.
+- ! {В осени>Осенью|Осень,Осени} в парке красиво.	Im Herbst ist es im Park schön.	ohne в: осенью.
 - ~ Wann ist es kalt? Antworte: Im Winter.	Зимой.|Зимой холодно.|Холодно зимой.	зима → зимой.
 ## Zeitangaben – Überblick @A1-16
 Kurz: Alle Zeitangaben aus A1 auf einen Blick – und gemischt geübt.
@@ -1344,7 +1344,7 @@ Fehler: В пятница.	В пятницу.	Wochentage: в + Akkusativ.
 - Урок начинается в два {часа|часов,час,часу}.	Der Unterricht beginnt um zwei Uhr.	в + Uhrzeit, 2–4 → часа.
 ### Stufe 3
 - ! Мы едем в Вену в {четверге>четверг|четверга,четвергу}.	Wir fahren am Donnerstag nach Wien.	Wochentag → в + Akkusativ.
-- ! {Зима>Зимой|Зимы,Зиму} здесь холодно.	Im Winter ist es hier kalt.	Jahreszeit ohne в.
+- ! {В зиму>Зимой|Зима,Зимы} здесь холодно.	Im Winter ist es hier kalt.	Jahreszeit ohne в.
 - > В субботу вечером мы дома.	Am Samstagabend sind wir zu Hause.	в + Tag, dann Tageszeit.
 ### Test
 - {Утром|Утро,В утро,Утра} я пью кофе.	In der Früh trinke ich Kaffee.	Tageszeit → утром.
@@ -1673,7 +1673,7 @@ Fehler: Он ещё не курит (= nicht mehr).	Он уже не курит.
 - Он {ещё|уже,уже не,ещё не} на работе.	Er ist noch in der Arbeit.	noch → ещё.
 - Мы {уже|ещё,ещё не,уже не} дома.	Wir sind schon zu Hause.	schon → уже.
 - Она {уже не|ещё не,уже,ещё} живёт здесь.	Sie wohnt nicht mehr hier.	nicht mehr → уже не.
-- ! Я {уже>ещё|сейчас,теперь} не знаю.	Ich weiß es noch nicht.	noch nicht → ещё не.
+- ! Я {уже не>ещё не|уже,ещё} знаю.	Ich weiß es noch nicht.	noch nicht → ещё не.
 - = noch einmal	ещё раз	noch einmal → ещё раз.
 ## Grundlagen des Genitivs (Herkunft & nach Zahlen) @A1-43
 Kurz: Genitiv im Alltag: из + Genitiv (woher?) und nach 2, 3, 4.
@@ -1754,7 +1754,7 @@ Fehler: После обед.	После обеда.	после + Genitiv: männl
 ### Test
 - После {урока|урок,уроку,уроке} мы идём домой.	Nach der Stunde gehen wir heim.	männlich + -а.
 - После {работы|работа,работу,работе} я устаю.	Nach der Arbeit bin ich müde.	-а → -ы.
-- После {фильма|фильм,фильму,фильме} мы говорим о фильме.	Nach dem Film reden wir über den Film.	männlich + -а.
+- После {фильма|фильм,фильму,фильме} мы идём в кафе.	Nach dem Film gehen wir ins Café.	männlich + -а.
 - ! После {зима>зимы|зиму,зиме} – весна.	Nach dem Winter kommt der Frühling.	-а → -ы.
 - = обед → nach …	после обеда	männlich + -а.
 ## Pronomen in den Fällen @A1-27
@@ -2244,7 +2244,7 @@ Fehler: Иван Сергеевич, как ты?	Иван Сергеевич, �
 ### Test
 - Его зовут Пётр {Николаевич|Николаевна,Николаев,Николай}.	Er heißt Pjotr Nikolajewitsch.	Mann → -евич.
 - Мама, {ты|вы,он,она} дома?	Mama, bist du zu Hause?	in der Familie → ты.
-- Александра все зовут {Саша|Маша,Миша,Дима}.	Alexandra nennen alle Sascha.	Александра → Саша.
+- Александру все зовут {Саша|Маша,Миша,Дима}.	Alexandra nennen alle Sascha.	Александра → Саша.
 - ! Здравствуйте, Мария {Сергеевич>Сергеевна|Сергеева,Сергеевой}!	Guten Tag, Maria Sergejewna!	Frau → -евна.
 - = Vater Сергей → Sohn (Vatersname)	Сергеевич	Mann → -евич.
 ## Vergangenheit @A2-1
@@ -2524,7 +2524,7 @@ Fehler: Она работает врач.	Она работает врачом.	
 - Он хочет стать {врачом|врач,врача,врачу}.	Er will Arzt werden.	стать кем? → Instrumental.
 - Мы гуляли с {собакой|собака,собаку,собаке}.	Wir waren mit dem Hund spazieren.	-а → -ой.
 ### Stufe 3
-- ! Я ем суп {ложка>ложкой|ложку,ложки}.	Ich esse die Suppe mit dem Löffel.	Werkzeug → Instrumental ohne с: ложкой.
+- ! Я ем суп {с ложкой>ложкой|ложку,ложки}.	Ich esse die Suppe mit dem Löffel.	Werkzeug: Instrumental ohne с.
 - ! Он работает {учитель>учителем|учителя,учителю}.	Er arbeitet als Lehrer.	als was? → Instrumental.
 - = подруга → mit …	с подругой	-а → -ой.
 - > Я пишу ручкой.	Ich schreibe mit dem Kuli.	Werkzeug → Instrumental.
@@ -3029,7 +3029,7 @@ Fehler: В субботе …	В субботу …	Wochentag → Akkusativ.
 - {Ночью|Ночь,Ночи,Ночей} я сплю.	In der Nacht schlafe ich.	ночь → ночью.
 - Я свободна в {субботу|суббота,субботе,субботы}.	Ich habe am Samstag Zeit.	в + Akkusativ.
 ### Stufe 3
-- ! {Зима>Зимой|Зиму,Зимы} мы ездили в горы.	Im Winter sind wir in die Berge gefahren.	Jahreszeit ohne в.
+- ! {В зиму>Зимой|Зима,Зимы} мы ездили в горы.	Im Winter sind wir in die Berge gefahren.	Jahreszeit ohne в.
 - ! Мы встретились в {пятнице>пятницу|пятница,пятницы}.	Wir haben uns am Freitag getroffen.	Wochentag → Akkusativ.
 - > Летом мы поедем на море.	Im Sommer fahren wir ans Meer.	летом + Zukunft.
 ### Test
@@ -3607,14 +3607,14 @@ Fehler: Я не знаю, ли он придёт.	Я не знаю, придёт
 - Скажи, нравится {ли|если,что,бы} тебе подарок.	Sag, ob dir das Geschenk gefällt.	ob → ли.
 - Он не сказал, будет {ли|если,что,бы} он на вечеринке.	Er hat nicht gesagt, ob er auf der Party sein wird.	ob → ли.
 ### Stufe 3
-- ! Я не знаю, {если>придёт|придёшь,пришёл} ли он.	Ich weiß nicht, ob er kommt.	„ob“ → Verb + ли.
+- ! Я не знаю, {если он придёт>придёт ли он|ли он придёт,он придёт ли}.	Ich weiß nicht, ob er kommt.	„ob“ → Verb + ли.
 - ! Спроси, работает {если>ли|что,бы} магазин.	Frag, ob das Geschäft offen hat.	„ob“ → ли.
 - > Не знаю, дома ли она.	Ich weiß nicht, ob sie zu Hause ist.	ли nach dem gefragten Wort.
 ### Test
 - Интересно, понравится {ли|если,что,бы} ей подарок.	Ich frage mich, ob ihr das Geschenk gefällt.	ob → ли.
 - Он спросил, есть {ли|если,что,бы} у меня время.	Er hat gefragt, ob ich Zeit habe.	ob → ли.
 - {Если|Ли,Что,Бы} ты хочешь, приходи.	Wenn du willst, komm.	wenn → если.
-- ! Я не уверена, {если>ли|что,бы} он прав.	Ich bin nicht sicher, ob er recht hat.	ob → ли.
+- ! Я не уверена, прав {если>ли|что,бы} он.	Ich bin nicht sicher, ob er recht hat.	ob → ли.
 - > Ты не знаешь, дома ли папа?	Weißt du, ob Papa zu Hause ist?	ли nach dem gefragten Wort.
 ## Alle sechs Fälle @A2-12
 Kurz: Alle sechs Fälle gemischt – an der Frage und der Präposition erkennen.

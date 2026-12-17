@@ -893,8 +893,8 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='7795106b';
-const DV='308ab182';
+const PV='f269bf40';
+const DV='caf26c60';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1859,7 +1859,7 @@ const stemLen=x=>{if(/[\s-]/.test(x.ok))return 0;let n=x.ok.length;for(const w o
 function gramEx(x){
  if(x.w)return {t:'gap',who:1,g:[x.full,x.ok,x.wr,'',x.rule],p:[x.full,'',x.de,x.rule]}; // Wer tut was?: read the sentence, pick the meaning
  if(x.b)return {t:'build',p:[x.full,'',x.de,x.rule],alt:x.alt}; // sentence building: any listed word order counts
- if(x.fx)return {t:'fix',bad:x.bad,idx:x.idx,g:[x.ru,x.ok,x.wr,x.de,x.rule],p:[x.full,'',x.de,x.rule]}; // find the wrong word, then pick the right form
+ if(x.fx)return {t:'fix',bad:x.bad,idx:x.idx,nw:x.n||1,g:[x.ru,x.ok,x.wr,x.de,x.rule],p:[x.full,'',x.de,x.rule]}; // find the wrong word, then pick the right form
  if(x.fm)return {t:'gapt',form:1,g:[x.task+' = _',x.ok,[],'',x.rule],p:[x.ok,'',x.task,x.rule],alt:x.alt,end:0}; // build the form yourself
  if(x.fr)return {t:'type',fr:1,p:[x.full,'',x.de,x.rule],alt:x.alt}; // own answer: several right ones
  // typing the whole word needs to know which word: only with a hint (the dictionary form); otherwise just the ending
@@ -3127,7 +3127,7 @@ async function fxRanks(n){await fxLoad(n.codePointAt(0));return FXC[n.codePointA
 function recordErr(q,id){
  if(!id||id==='err-*')return;
  const e=S.err[id]||={title:title(lesson).replace(/^Fehler · /,''),name:lesson.u.name,c:lesson.u.c,qs:[]};
- if(!e.qs.some(x=>qkey(x)===qkey(q)))e.qs.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,tr:q.tr,hear:q.hear,bad:q.bad,idx:q.idx,fr:q.fr,form:q.form});
+ if(!e.qs.some(x=>qkey(x)===qkey(q)))e.qs.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,tr:q.tr,hear:q.hear,bad:q.bad,idx:q.idx,nw:q.nw,fr:q.fr,form:q.form});
  e.qs=e.qs.slice(-30);e.at=Date.now();
  const w=errWord(q);if(w){const x=S.errw[w]||={n:0,r:[]};x.n++;if(!x.r.length)fxRanks(w).then(r=>{x.r=r;save()})}
  save();
@@ -3167,7 +3167,7 @@ function practiceErr(id){
 // after a mistake in a grammar lesson: what was chosen, and one more simple example of the same rule
 function fbMore(q){
  const t=topicById(lesson.topic);if(!t)return '';
- const mine=q.t==='fix'?q.bad.split(' ')[picked]:q.t==='gap'?q.o?.[picked]:q.t==='gapt'?q.v:'',right=q.t==='fix'?q.bad.split(' ')[q.idx]:q.t==='gapt'?q.ans:q.t==='gap'?q.g[1]:'';
+ const mine=q.t==='fix'?q.bad.split(' ')[picked]:q.t==='gap'?q.o?.[picked]:q.t==='gapt'?q.v:'',right=q.t==='fix'?q.bad.split(' ').slice(q.idx,q.idx+(q.nw||1)).join(' '):q.t==='gapt'?q.ans:q.t==='gap'?q.g[1]:'';
  const own=mine&&right?(q.t==='fix'?`<p class="note">Du hast «${esc(mine)}» angetippt – falsch war «${esc(right)}», richtig ist «${esc(q.g[1])}».</p>`:`<p class="note">Du hast «${esc(mine)}» gewählt – richtig ist «${esc(right)}».</p>`):'';
  const pool=(t.bsp||[]).concat(t.ex.filter(x=>!x.s||x.s===1).map(x=>[x.full,x.de])).filter(b=>b[0]!==q.p[0]),b=pool.length?pick(pool):null;
  return own+(b?`<p class="note">Noch ein Beispiel: <b lang="ru">${esc(b[0])}</b> – ${esc(b[1])}</p>`:'');
@@ -3178,7 +3178,8 @@ function check(){
   if(!ok&&xs[0].length>4&&Math.min(...xs.map(x=>lev(a,x)))<=(q.tr?Math.max(1,Math.floor(xs[0].length/15)):1))ok=typo=true}
  else if(q.t==='gapt'){ok=n2(q.v)===n2(q.ans)||!q.end&&eqTok(n2(q.v),n2(q.ans))||(q.alt||[]).some(a=>n2(a)===n2(q.v));if(!ok&&!q.end&&!q.pic&&n2(q.ans).length>4&&lev(n2(q.v),n2(q.ans))<=1)ok=typo=true;const bl=ex.querySelector('.blank');if(bl){bl.textContent=q.ans;bl.classList.add('fill')}} // endings count letter by letter: no typo tolerance
  else if(q.t==='odd'){ok=q.o[picked][0]===q.g[1];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');x.insertAdjacentHTML('beforeend',`<small>${esc(q.o[i][2])}</small>`);if(q.o[i][0]===q.g[1])x.classList.add('right');else if(i===picked)x.classList.add('wrong')})}
- else if(q.t==='fix'){ok=picked===q.idx;ex.querySelectorAll('[data-x]').forEach((x,i)=>{x.classList.remove('sel');if(i===q.idx){x.classList.add('right');x.innerHTML=`<s>${esc(q.bad.split(' ')[i])}</s> → ${esc(q.g[1])}`}else if(i===picked)x.classList.add('wrong')});
+ else if(q.t==='fix'){const n=q.nw||1,ws=q.bad.split(' ');ok=picked>=q.idx&&picked<q.idx+n; // the mistake can be several words (с ложкой → ложкой): any of them counts
+  ex.querySelectorAll('[data-x]').forEach((x,i)=>{x.classList.remove('sel');if(i===q.idx){x.classList.add('right');x.innerHTML=`<s>${esc(ws.slice(i,i+n).join(' '))}</s> → ${esc(q.g[1])}`}else if(i>q.idx&&i<q.idx+n)x.hidden=true;else if(i===picked)x.classList.add('wrong')});
   if(!q.fol)Q.splice(qi+1,0,{t:'gap',g:q.g,p:q.p,src:q.src,form:1})} // then: which form is right?
  else if(q.t==='build'){const a=n2(q.sel.map(t=>t.t).join(' '));ok=(q.alt||[q.p[0]]).some(x=>n2(x)===a)}
  else if(q.t==='gap'){ok=q.o[picked]===q.g[1];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');if(q.o[i]===q.g[1])x.classList.add('right');else if(i===picked)x.classList.add('wrong')});const bl=ex.querySelector('.blank');if(bl){bl.textContent=q.g[1];bl.classList.add('fill')}}
@@ -3186,11 +3187,11 @@ function check(){
  if(!ok)lastWrong={ // for „Warum?“ (AI explanation)
   task:q.t==='fix'?'Finde das falsche Wort: '+q.bad:q.t==='odd'?'Welches Wort passt nicht: '+q.g[0].map(x=>x[0]).join(', '):q.t==='gap'||q.t==='gapt'?'Lücke füllen: '+q.g[0]:q.hear?'Diktat: gehört wurde '+q.p[0]:q.t==='type'||q.t==='build'?'Übersetze ins Russische: '+q.p[2]:q.t==='ru2de'?'Was bedeutet: '+q.p[0]:q.t==='hear'?'Hörverstehen, gehört: '+q.p[0]:'Wie sagt man auf Russisch: '+q.p[2],
   given:q.t==='fix'?q.bad.split(' ')[picked]:q.t==='odd'?q.o[picked][0]:q.t==='type'||q.t==='gapt'?q.v:q.t==='build'?q.sel.map(t=>t.t).join(' '):q.t==='gap'?q.o[picked]:q.o[picked]?.[q.f],
-  correct:q.t==='fix'?q.bad.split(' ')[q.idx]+' (richtig: '+q.g[1]+')':q.t==='odd'?q.g[1]:q.t==='gap'?q.g[1]:q.t==='gapt'?q.ans:q.f===2?q.p[2]:q.p[0],full:q.p[0],de:q.p[2],rule:q.p[3]||q.g?.[4]||''};
+  correct:q.t==='fix'?q.bad.split(' ').slice(q.idx,q.idx+(q.nw||1)).join(' ')+' (richtig: '+q.g[1]+')':q.t==='odd'?q.g[1]:q.t==='gap'?q.g[1]:q.t==='gapt'?q.ans:q.f===2?q.p[2]:q.p[0],full:q.p[0],de:q.p[2],rule:q.p[3]||q.g?.[4]||''};
  if(ok){if(q.src)clearErr(q)}else recordErr(q,q.src||lesson.src||lesson.id);
  if(ok&&lesson.more&&good+1===QN){S.done[lesson.id]=Math.max(S.done[lesson.id]||0,3);save();toast(`✓ ${QN} richtig – Lektion geschafft! Üb weiter, solange du willst.`)} // good is counted just below
  if(ok&&lesson.id.startsWith('t-')&&q.p){const k=nk(q.p[0]);S.tw[k]=(S.tw[k]||0)+1}
- if(ok)good++;else{hp--;hpEl.textContent=hp;Q.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,src:q.src,form:q.form,tr:q.tr,hear:q.hear,bad:q.bad,idx:q.idx,fr:q.fr,fol:q.t==='fix'?1:0})} // wrong ones come back at the end
+ if(ok)good++;else{hp--;hpEl.textContent=hp;Q.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,src:q.src,form:q.form,tr:q.tr,hear:q.hear,bad:q.bad,idx:q.idx,nw:q.nw,fr:q.fr,fol:q.t==='fix'?1:0})} // wrong ones come back at the end
  ft.className=ok?'ok':'bad';
  fb.innerHTML=`<b>${typo?'Fast! Kleiner Tippfehler.':ok?pick(['Richtig!','Passt!','Super!','Genau!','Molodez!']):'Nicht ganz.'}</b><div class="sol"><strong>${q.p[0]}</strong> – ${q.p[2]}</div>${q.p[3]?`<p class="note">${q.p[3]}</p>`:''}${!ok&&lesson.topic?fbMore(q):''}${rxHtml(q,ok)}${mnote(q.p[0])}${!ok&&(q.tr||q.fr)?`<p class="note">Deine Antwort: ${esc(q.v)}</p><button class="aiwhy" data-mine>✓ Meine Antwort stimmt auch</button>`:''}${!ok&&KI?'<button class="aiwhy" data-aiwhy>🤖 Warum ist das falsch?</button><div class="aiw" id="aiw"></div>':''}`;
  say(q.p[0]);state='next';go.textContent=hp<=0&&!noHp()?'Ergebnis':'Weiter';go.disabled=false;

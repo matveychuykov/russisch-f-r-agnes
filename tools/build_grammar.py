@@ -57,8 +57,8 @@ def build(src, dst):
             if not m: problems.append(f'line {n}: needs "! Satz mit {{falsch>richtig|falsch2,falsch3}}<TAB>Deutsch<TAB>Regel"'); continue
             pre, post, bad, ok = parts[0][:m.start()], parts[0][m.end():], m.group(1).strip(), m.group(2).strip()
             wr = [bad] + [w.strip() for w in m.group(3).split(',') if w.strip() != bad]
-            if ok in wr or ' ' in bad: problems.append(f'line {n}: the wrong word must be one word and differ from the right one'); continue
-            topics[-1]['ex'].append({'fx': 1, 'bad': st(pre + bad + post), 'idx': len(pre.split()), 'ru': st(pre + '_' + post), 'ok': st(ok), 'wr': [st(w) for w in wr],
+            if ok in wr: problems.append(f'line {n}: the wrong words must differ from the right ones'); continue
+            topics[-1]['ex'].append({'fx': 1, 'bad': st(pre + bad + post), 'idx': len(pre.split()), 'n': len(bad.split()), 'ru': st(pre + '_' + post), 'ok': st(ok), 'wr': [st(w) for w in wr],
                                      'full': st(pre + ok + post), 'de': parts[1], 'rule': st(parts[2]), 's': stage})
         elif ln.startswith('- = '):  # Formenbildung: "Aufgabe<TAB>Lösung|andere richtige Lösung<TAB>Regel"
             parts = ln[4:].split('\t')
