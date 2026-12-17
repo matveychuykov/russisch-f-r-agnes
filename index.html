@@ -469,7 +469,7 @@ body.ownkb #kbt{display:none}
 .txb{font-size:17px;line-height:1.5}.gdesc{font-size:17px;margin:6px 0 4px}.glist{margin:4px 0 8px;padding-left:22px}.glist li{margin:3px 0}.gmeta{color:var(--mut);font-size:14px;margin:6px 0}
 .gerr{border:1px solid var(--sep);border-radius:14px;padding:10px 12px;margin:8px 0}.gerr span{display:block}.gerr .gb{color:var(--bad);text-decoration:line-through}.gerr .gg{color:var(--ok,#2f9e44);font-weight:600}.gerr small{display:block;color:var(--mut);margin-top:4px}
 .gstage{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:0 18px}.gstage small{font-weight:600;opacity:.9}
-.gstage.done{background:color-mix(in srgb,var(--c) 70%,#000)}
+.gstage:disabled{opacity:.45}.gstage.done{background:color-mix(in srgb,var(--c) 70%,#000)}
 .fixs .tile.right{border-color:var(--ok,#2f9e44)}.fixs .tile.wrong{border-color:var(--bad)}.fixs .tile s{color:var(--bad)}.fixs .tile.sel{border-color:var(--acc)}
 .why{margin:6px 0 0;font-size:15px}
 .rx{margin-top:10px;background:var(--card);border-radius:12px;padding:10px 12px;max-height:38vh;overflow:auto;font-size:15px}
@@ -893,7 +893,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='2da11922';
+const PV='da08457d';
 const DV='ac5f68de';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1834,7 +1834,7 @@ const LVC={A0:'#74b816',A1:'#2f9e68',A2:'#1f8f86',B1:'#3a7ee0',B2:'#5b63e0',C1:'
 const lvErr=lv=>Object.keys(S.err).filter(k=>k.startsWith('g-')&&topicById(k.slice(2))?.lvl===lv);
 function lvExtra(lv,ts){
  if(!ts.some(staged))return '';const ne=lvErr(lv).reduce((a,k)=>a+errN(k),0),d=S.done['lt-'+lv];
- return `<p class="rsub">Wiederholen und testen</p>${ne?`<button class="row cur" data-lerr="${lv}"><span class="st">🔁</span><div><b>Fehler wiederholen</b><small>${ne} Aufgaben aus ${lv}, die noch nicht sitzen</small></div>${chev}</button>`:''}<button class="row ${d?'done':'cur'}" data-lt="${lv}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):'🏁'}</span><div><b>Abschlusstest ${lv}</b><small>20 Aufgaben aus allen Lektionen · ab 80 % bestanden${gRes('lt-'+lv)}</small></div>${chev}</button>`;
+ return `<p class="rsub">Wiederholen und testen</p>${ne?`<button class="row cur" data-lerr="${lv}"><span class="st">🔁</span><div><b>Fehler wiederholen</b><small>${ne} Aufgaben aus ${lv}, die noch nicht sitzen</small></div>${chev}</button>`:''}${lvOpen(lv)?`<button class="row ${d?'done':'cur'}" data-lt="${lv}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):'🏁'}</span><div><b>Abschlusstest ${lv}</b><small>20 Aufgaben aus allen Lektionen · ab 80 % bestanden${gRes('lt-'+lv)}</small></div>${chev}</button>`:`<button class="row" disabled><span class="st">🔒</span><div><b>Abschlusstest ${lv}</b><small>Öffnet sich, wenn 80 % der Lektionen abgeschlossen sind: ${lvDone(lv)[0]} von ${lvDone(lv)[1]} (nötig: ${Math.ceil(lvDone(lv)[1]*.8)})</small></div></button>`}`;
 }
 function renderGram(){
  if($('#t-gram').hidden)return;
@@ -1886,11 +1886,16 @@ const STG=['s1','s2','s3','t'],STN={s1:'Stufe 1 · Grundlagen',s2:'Stufe 2 · An
 const staged=t=>t.ex.some(x=>x.s),tMin=t=>t.min||Math.round(5+t.ex.length*.6),tParts=t=>STG.filter(k=>S.done[`g-${t.id}-${k}`]).length;
 const tStat=t=>S.done['g-'+t.id]?2:tParts(t)||STG.some(k=>S.runs[`g-${t.id}-${k}`])||S.runs['g-'+t.id]?1:0,tPct=t=>S.done['g-'+t.id]?100:Math.round(tParts(t)/4*100);
 const pbar=p=>`<span class="pbar"><i style="width:${p}%"></i></span>`,gRes=id=>S.gres?.[id]?` · bestes Ergebnis ${S.gres[id].best} %`:'';
+// the final tests open only once earned: lesson test after all three stages with ≥ 80 %, level test after 80 % of its lessons
+const stOK=(t,k)=>(S.gres?.[`g-${t.id}-${k}`]?.best||0)>=80,testOpen=t=>!!S.done['g-'+t.id]||['s1','s2','s3'].every(k=>stOK(t,k));
+const lvDone=lv=>{const ts=GR.filter(t=>t.lvl===lv&&staged(t));return [ts.filter(t=>S.done['g-'+t.id]).length,ts.length]},lvOpen=lv=>{const [d,n]=lvDone(lv);return n>0&&d>=Math.ceil(n*.8)};
 function stageStart(t,k){
+ if(k==='t'&&!testOpen(t))return;
  const xs=t.ex.filter(x=>String(x.s)===(k==='t'?'t':k.slice(1)));gv.hidden=true;
  start(-1,{id:`g-${t.id}-${k}`,src:'g-'+t.id,topic:t.id,distr:t.ex.flatMap(x=>x.wr||[]).filter(x=>!x.includes(' ')),test:k==='t',noFill:1,title:`${t.title} · ${STN[k]}`,u:{name:t.title,c:tLvC(t),p:t.ex.filter(x=>x.b).map(x=>[x.full])},items:[],extra:gramMix(xs,t.lvl)});
 }
 function levelTest(lv){
+ if(!lvOpen(lv))return;
  const xs=shuf(GR.filter(t=>t.lvl===lv&&staged(t)).flatMap(t=>t.ex.filter(x=>x.s==='t'))).slice(0,20);if(!xs.length)return;
  start(-1,{id:'lt-'+lv,lvTest:lv,distr:xs.flatMap(x=>x.wr||[]).filter(x=>!x.includes(' ')),test:1,noFill:1,title:`Abschlusstest ${lv}`,u:{name:'Abschlusstest '+lv,c:LVC[lv],p:[]},items:[],extra:xs.map(gramEx)});
 }
@@ -1898,7 +1903,8 @@ function lessonHTML(t){
  const st=tStat(t),tb=t.table.length?tbl(t.table[0].map(esc),t.table.slice(1).map(r=>r.map(esc))).replace('class="ft"','class="ft wrap"'):'';
  const bsp=(t.bsp||t.ex.filter(x=>x.s===1).slice(0,3).map(x=>[x.full,x.de]));
  const stage=k=>{const id=`g-${t.id}-${k}`,d=S.done[id],run=S.runs[id],n=t.ex.filter(x=>String(x.s)===(k==='t'?'t':k.slice(1))).length;
-  return `<button class="gstart gstage${d?' done':''}" data-gst="${k}"><span>${d?'✓ ':''}${STN[k]}</span><small>${run?`weiter · ${run.qi} von ${run.Q.length}`:S.gres?.[id]?S.gres[id].best+' %':n+' Aufgaben'}</small></button>`};
+  if(k==='t'&&!testOpen(t))return `<button class="gstart gstage" disabled><span>🔒 ${STN[k]}</span><small>gesperrt</small></button><p class="gmeta">Der Test öffnet sich, sobald du jede Stufe mit mindestens 80 % geschafft hast: ${['s1','s2','s3'].map((s,i)=>`Stufe ${i+1} ${S.gres?.[`g-${t.id}-${s}`]?.best??0} %${stOK(t,s)?' ✓':''}`).join(' · ')}.</p>`;
+  return `<button class="gstart gstage${d&&(k==='t'||stOK(t,k))?' done':''}" data-gst="${k}"><span>${d&&(k==='t'||stOK(t,k))?'✓ ':''}${STN[k]}</span><small>${run?`weiter · ${run.qi} von ${run.Q.length}`:S.gres?.[id]?S.gres[id].best+' %'+(k!=='t'&&!stOK(t,k)?' – 80 % nötig':''):n+' Aufgaben'}</small></button>`};
  return `<p class="gdesc">${esc(t.desc||'')}</p>${t.goals?`<h3 class="wsec">Lernziele</h3><ul class="glist">${t.goals.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`:''}${t.why?`<p class="gp"><b>Warum ist das wichtig?</b> ${esc(t.why)}</p>`:''}
  <p class="gmeta">⏱ ca. ${tMin(t)} Minuten · ${STATN[st]} · ${tPct(t)} %</p>${pbar(tPct(t))}
  <h3 class="wsec">Theorie</h3>${t.text.map(p=>`<p class="gp">${esc(p)}</p>`).join('')}${tb}
