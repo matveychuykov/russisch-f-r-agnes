@@ -273,7 +273,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='a2bbcf12';
+const PV='c0963750';
 const DV='78d51dca';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -433,13 +433,13 @@ async function authCall(path,body,method='POST',tok){
 }
 async function signUp(name,email,pw){
  const j=await authCall('signup?redirect_to='+RED(),{email,password:pw,data:{name}});
- if(j?.access_token){setSession(j.access_token,j.refresh_token,j.expires_at);accMsg='';syncReady=false;pull(true,true);e2Unlock(pw).catch(()=>{})}
+ if(j?.access_token){setSession(j.access_token,j.refresh_token,j.expires_at);accMsg='';syncReady=false;pull(true,true);e2Has=false}
  else if(j){accMsg=j.identities&&!j.identities.length?'Diese E-Mail ist schon registriert – melde dich an.':`Fast geschafft! Wir haben dir eine E-Mail an ${email} geschickt. Tipp auf den Link darin, dann bist du angemeldet.`;if(j.identities&&!j.identities.length)accView='in'}
  renderAcc();
 }
 async function signIn(email,pw){
  const j=await authCall('token?grant_type=password',{email,password:pw});
- if(j?.access_token){setSession(j.access_token,j.refresh_token,j.expires_at);accMsg='';syncReady=false;pull(true,true);await e2Set(null);e2Unlock(pw).catch(()=>{})}
+ if(j?.access_token){setSession(j.access_token,j.refresh_token,j.expires_at);accMsg='';syncReady=false;pull(true,true);await e2Set(null);e2Has=false;e2Reset=false}
  renderAcc();
 }
 async function forgot(email){
@@ -666,7 +666,23 @@ function cardClick(e){
 }
 let selAv='',pendPic=''; // avatar picked in the dialog, not saved yet ('pic' = own photo)
 let accLast='';
-const SUP=`<p class="src sup">🐞 Fehler gefunden oder eine Idee? Schreib an <a href="mailto:chuma.gang2005@gmail.com?subject=Russisch%20ok">chuma.gang2005@gmail.com</a></p>`; // support address, also under the topics on „Lernen“
+const SUP=`<p class="src sup">🐞 Fehler gefunden oder eine Idee? Schreib an <a href="mailto:chuma.gang2005@gmail.com?subject=Russisch%20ok">chuma.gang2005@gmail.com</a></p><p class="src"><button class="lnk" data-acc="dsgvo">Datenschutz</button></p>`;
+// ---- Datenschutzerklärung (im Konto-Fenster über „Datenschutz“ erreichbar). Platzhalter .pl bitte ausfüllen. ----
+const DSGVO=`<h2>Datenschutzerklärung</h2><p class="note">Stand: Dezember 2026</p>
+<h3>1. Verantwortlicher</h3><p>Verantwortlich für die Datenverarbeitung auf „Russisch ok“ (russisch-ok.pages.dev):<br><span class="pl">[DEIN NAME]</span>, <span class="pl">[DEINE ADRESSE]</span>, E-Mail <span class="pl">[DEINE E-MAIL]</span>.</p>
+<h3>2. Welche Daten wir verarbeiten</h3><p><b>Ohne Konto:</b> Dein Lernfortschritt und deine Einstellungen werden nur lokal in deinem Browser gespeichert (localStorage), nicht an uns übertragen.</p>
+<p><b>Mit Konto:</b> E-Mail-Adresse, dein Name/Spitzname, optional ein Profilbild, dein Lernfortschritt sowie – wenn du die Chat-Funktion nutzt – deine Nachrichten und dein 6-stelliger Freundescode. Chat-Nachrichten sind <b>Ende-zu-Ende-verschlüsselt</b>: Sie werden in deinem Browser mit deinem Chat-Passwort verschlüsselt, das unseren Server nie erreicht. Wir können den Inhalt deiner Nachrichten nicht lesen.</p>
+<h3>3. Zwecke und Rechtsgrundlagen</h3><p>Bereitstellung des Kontos, Speichern des Fortschritts und der Chat-Funktion: Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO). Sicherer Betrieb und Schutz vor Missbrauch (z. B. Begrenzung von Freundschaftsanfragen): berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).</p>
+<h3>4. Empfänger / Auftragsverarbeiter</h3><p>Zum Betrieb nutzen wir Dienstleister, die Daten in unserem Auftrag verarbeiten:</p>
+<p>• <b>Supabase</b> (Konten, Datenbank) – Serverstandort <span class="pl">[REGION PRÜFEN, z. B. EU/Frankfurt]</span>.<br>• <b>Cloudflare</b> (Auslieferung der Website und KI-Funktion).</p>
+<h3>5. KI-Funktionen und Übertragung in die USA</h3><p>Wenn du eine KI-Funktion nutzt (Übersetzung einer Nachricht, Worterklärung, Texte, Foto-Scan, Rollenspiel-Chat), wird der dafür nötige Text bzw. das Foto an <b>Google</b> (Gemini API, Google LLC, USA) übertragen und dort verarbeitet. Das betrifft auch den entschlüsselten Text einer Nachricht, wenn du dafür „Übersetzen lassen“ antippst. Dies ist eine Übermittlung in ein Drittland (USA). Nutze diese Funktionen nicht für vertrauliche Inhalte.</p>
+<h3>6. Speicherdauer und Löschung</h3><p>Chat-Nachrichten werden automatisch nach 3 Tagen gelöscht. Dein Konto und dein Fortschritt bleiben gespeichert, bis du sie löschst. Im Konto-Fenster kannst du jederzeit alle deine Daten als JSON herunterladen (Datenübertragbarkeit) oder dein Konto endgültig löschen – dabei werden Profil, Freundschaften und Nachrichten entfernt.</p>
+<h3>7. Deine Rechte</h3><p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch. Wende dich dafür an den Verantwortlichen (siehe 1.). Du hast außerdem das Recht auf Beschwerde bei einer Aufsichtsbehörde, in Österreich der <a href="https://www.dsb.gv.at" target="_blank" rel="noopener">Datenschutzbehörde</a>.</p>
+<h3>8. Keine Tracking- oder Analysedienste</h3><p>Diese Website verwendet keine Werbe-Cookies und keine Analyse- oder Tracking-Dienste. Lokale Speicherung (localStorage) dient nur der Anmeldung, dem Fortschritt und deinen Einstellungen.</p>
+<h3>9. Minderjährige</h3><p>Wenn du unter 16 Jahre alt bist, nutze die Anmeldung und die Chat-Funktion bitte nur mit Zustimmung eines Erziehungsberechtigten.</p>
+<h3>10. Sicherheit</h3><p>Die Übertragung erfolgt verschlüsselt (HTTPS). Passwörter werden bei unserem Dienstleister nur als Hash gespeichert, nie im Klartext. Chat-Nachrichten sind zusätzlich Ende-zu-Ende-verschlüsselt (siehe 2.).</p>`;
+const openDsgvo=()=>{const d=$('#dsd');$('#dsg').innerHTML=DSGVO;d.showModal()};
+$('#dsd').addEventListener('click',e=>{if(e.target===$('#dsd')||e.target.closest('[data-dsx]'))$('#dsd').close()}); // support address, also under the topics on „Lernen“
 function renderAcc(){ // keeps what was typed across re-renders (the password only within the same view)
  const typed=['#accn','#acce','#accp'].map(id=>$(id)?.value),view=AU?accView==='reset'?'reset':'acc':accView,same=view===accLast;accLast=view;
  renderAcc0();renderMsg();
@@ -726,6 +742,7 @@ $('#accd').onclick=e=>{
  const a=e.target.closest('[data-acc]')?.dataset.acc;if(!a||accBusy)return;
  const v=id=>$(id)?.value.trim()||'',bad=m=>{accMsg=m;renderAcc()};
  if(a==='close'){accMsg='';$('#accd').close()}
+ if(a==='dsgvo')return openDsgvo();
  if(a.startsWith('v-')){accView=a.slice(2);accMsg='';renderAcc()}
  if(a==='in'||a==='up'||a==='forgot'){const m=v('#acce'),p=$('#accp')?.value||'';
   if(!/^\S+@\S+\.\S+$/.test(m))return bad('Bitte eine gültige E-Mail-Adresse eingeben.');
@@ -734,8 +751,8 @@ $('#accd').onclick=e=>{
   a==='in'?signIn(m,p):signUp(v('#accn'),m,p)}
  if(a==='prof'){const pic=selAv==='pic'?pendPic||S.pic:'';if(pic!==(S.pic||'')){S.pic=pic;save()} // photo travels with the progress row, not in the login token
   updUser({data:{name:v('#accn'),av:selAv==='pic'?AU.av||'':selAv}},'').then(j=>j&&$('#accd').close())}
- if(a==='setpw'){const p=$('#accp')?.value||'';if(p.length<6)return bad('Das Passwort braucht mindestens 6 Zeichen.');updUser({password:p},'Passwort geändert.').then(j=>j&&e2Rewrap(p))}
- if(a==='out'){e2Set(null);RTW?.close();FR=[];MS=[];DEC={};AU=null;syncReady=false;dirty=false;keepAuth();accView='in';accMsg='Abgemeldet. Deine Daten bleiben auf diesem Gerät.';renderAcc()}
+ if(a==='setpw'){const p=$('#accp')?.value||'';if(p.length<6)return bad('Das Passwort braucht mindestens 6 Zeichen.');updUser({password:p},'Passwort geändert.')}
+ if(a==='out'){e2Set(null);e2Has=false;e2Reset=false;RTW?.close();FR=[];MS=[];DEC={};AU=null;syncReady=false;dirty=false;keepAuth();accView='in';accMsg='Abgemeldet. Deine Daten bleiben auf diesem Gerät.';renderAcc()}
  if(a==='sync'){accMsg='';dirty?push():pull(false)}
  if(a==='export')accExport();
  if(a==='del')accDelete();
@@ -818,7 +835,7 @@ $('#wk').onclick=e=>{if(e.target.closest('[data-wk]')){wkOpen=!wkOpen;renderWeek
 let FR=[],MYCODE='',msNoted=false,DEC={}; // DEC: decrypted messages by id
 const msC=()=>FR.filter(f=>f.status==='accepted').map(f=>({e:f.id,n:f.name||'?'})); // e = the friend's account id
 const frCode=c=>c?c.slice(0,3)+'-'+c.slice(3):'';
-async function frLoad(){try{FR=await api('rpc/my_friends')||[];if(!MYCODE)MYCODE=(await api('profiles?select=code'))[0]?.code||''}catch(e){if(e===404)msErr='In Supabase fehlt noch tools/friends.sql.'}}
+async function frLoad(){try{FR=await api('rpc/my_friends')||[];const p=(await api('profiles?select=code,wkey'))[0]||{};MYCODE=p.code||MYCODE;try{const w=p.wkey&&JSON.parse(p.wkey);e2Has=!!(w&&w.v===2)}catch(e){}}catch(e){if(e===404)msErr='In Supabase fehlt noch tools/friends.sql.'}}
 async function frDo(fn,body,ok){try{await api('rpc/'+fn,{method:'POST',body:JSON.stringify(body)});if(ok)toast(ok)}catch(e){toast(e===400?'Zu viele Versuche – bitte eine Minute warten.':'Das hat nicht geklappt.')}await frLoad();el0();renderMsg()}
 const el0=()=>{const el=$('#msg');if(el)el.dataset.chat=''}; // forces a full re-render
 // ---- end-to-end encryption (tools/chat2.sql): an ECDH P-256 key per account; every friend pair shares one AES-GCM key ----
@@ -832,23 +849,29 @@ const idb=(mode,f)=>new Promise((ok,no)=>{const r=indexedDB.open('poyekhali-e2e'
 const e2Set=(priv,pub)=>{EK=priv;EPUB=pub;EKEYS={};return idb('readwrite',s=>priv?s.put({uid:AU.uid,priv,pub},'me'):s.delete('me')).catch(()=>{})};
 const e2Ready=(async()=>{try{const k=await idb('readonly',s=>s.get('me'));if(k&&AU&&k.uid===AU.uid){EK=k.priv;EPUB=k.pub}}catch(e){}})();
 const kek=async(pw,salt)=>CS.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},await CS.importKey('raw',te(pw),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+// the private key is wrapped with the CHAT password (PBKDF2), which never reaches the server; wkey {v:2} marks this format
 async function e2Wrap(pw){const s=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
- return JSON.stringify({s:b64(s),iv:b64(iv),k:b64(await CS.encrypt({name:'AES-GCM',iv},await kek(pw,s),await CS.exportKey('pkcs8',EK)))})}
-async function e2Unlock(pw){ // after login, or when the chat asks for the password: open my key from the account, or make the first one
- const p=(await api('profiles?select=pub,wkey'))[0]||{};let priv=null;
- if(p.wkey&&p.pub)try{const w=JSON.parse(p.wkey);priv=await CS.importKey('pkcs8',await CS.decrypt({name:'AES-GCM',iv:unb64(w.iv)},await kek(pw,unb64(w.s)),unb64(w.k)),EC,true,['deriveKey'])}catch(e){} // password reset by e-mail: the old key is gone, a new one follows
- if(priv)return e2Set(priv,p.pub);
+ return JSON.stringify({v:2,s:b64(s),iv:b64(iv),k:b64(await CS.encrypt({name:'AES-GCM',iv},await kek(pw,s),await CS.exportKey('pkcs8',EK)))})}
+// fresh key, wrapped with the chat password (first setup or explicit reset); older messages become unreadable
+async function e2NewKey(pw){const had=(await api('profiles?select=pub'))[0]?.pub;
  const kp=await CS.generateKey(EC,true,['deriveKey']);await e2Set(kp.privateKey,b64(await CS.exportKey('raw',kp.publicKey)));
  await api('profiles?id=eq.'+AU.uid,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({pub:EPUB,wkey:await e2Wrap(pw)})});
- if(p.pub)toast('🔑 Neuer Chat-Schlüssel – ältere Nachrichten sind nicht mehr lesbar.');
+ e2Has=true;if(had)toast('🔑 Neuer Chat-Schlüssel gesetzt – ältere Nachrichten sind nicht mehr lesbar.');
 }
-const e2Rewrap=pw=>EK&&e2Wrap(pw).then(wkey=>api('profiles?id=eq.'+AU.uid,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({wkey})})).catch(()=>{}); // new password: same key, new lock
+// open the existing key with the chat password; a wrong password throws and NEVER silently makes a new key
+async function e2Open(pw){const p=(await api('profiles?select=pub,wkey'))[0]||{};let w=null;try{w=p.wkey&&JSON.parse(p.wkey)}catch(e){}
+ if(!(w&&w.v===2&&p.pub))throw 'nokey';
+ let priv;try{priv=await CS.importKey('pkcs8',await CS.decrypt({name:'AES-GCM',iv:unb64(w.iv)},await kek(pw,unb64(w.s)),unb64(w.k)),EC,true,['deriveKey'])}catch(e){throw 'Falsches Chat-Passwort.'}
+ return e2Set(priv,p.pub);
+}
 const e2Pair=pub=>EKEYS[pub]||(EKEYS[pub]=CS.importKey('raw',unb64(pub),EC,false,[]).then(k=>CS.deriveKey({name:'ECDH',public:k},EK,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])));
 async function e2Enc(pub,o){const iv=crypto.getRandomValues(new Uint8Array(12)); // the sender's id is bound in, so a message cannot be passed off as coming from the other side
  return {c:b64(await CS.encrypt({name:'AES-GCM',iv,additionalData:te(AU.uid)},await e2Pair(pub),te(JSON.stringify(o)))),iv:b64(iv)}}
 const e2Dec=async(pub,m)=>JSON.parse(new TextDecoder().decode(await CS.decrypt({name:'AES-GCM',iv:unb64(m.iv),additionalData:te(m.from_id)},await e2Pair(pub),unb64(m.c))));
 // safety code: the same 12 digits on both phones = nobody sits in between (compare in person or on the phone)
-const e2Code=async pub=>{const h=new Uint8Array(await CS.digest('SHA-256',te([EPUB,pub].sort().join(''))));return [0,1,2].map(i=>String(((h[i*3]<<16)|(h[i*3+1]<<8)|h[i*3+2])%10000).padStart(4,'0')).join(' ')};
+// 60 digits from SHA-512 of both public keys (sorted, domain-separated); identical on both phones ⇒ nobody in the middle
+const e2Code=async pub=>{const h=new Uint8Array(await CS.digest('SHA-512',te('russisch-ok-e2e|'+[EPUB,pub].sort().join('|'))));
+ const g=[];for(let i=0;i<12;i++){let n=0;for(let j=0;j<5;j++)n=n*256+h[i*5+j];g.push(String(n%100000).padStart(5,'0'))}return g.join(' ')};
 let SEEN={};try{SEEN=JSON.parse(localStorage.getItem('poyekhali-keys')||'{}')}catch(e){} // friend id → public key I saw last; a change gets a warning
 const seenSave=()=>{try{localStorage.setItem('poyekhali-keys',JSON.stringify(SEEN))}catch(e){}};
 const keyNew=f=>f?.pub&&SEEN[f.id]&&SEEN[f.id]!==f.pub;
@@ -930,7 +953,10 @@ function renderMsg(){
   const cs=msC().map(c=>({...c,last:msOf(c.e).at(-1)}));
   cs.sort((a,b)=>(b.last?.created_at||'').localeCompare(a.last?.created_at||''));
   el.dataset.chat='';el.innerHTML=`<div class="msh"><b>✉️ Nachrichten</b><small>🔒 ${MSDAYS} Tage</small><button class="msbk" data-msclose aria-label="Schließen">✕</button></div>`
-   +(EK?'':`<form class="e2f" data-e2form><p class="hint">🔒 Eure Chats sind Ende-zu-Ende-verschlüsselt. Gib einmal dein Passwort ein, um sie auf diesem Gerät zu öffnen.</p><div class="msin"><input id="e2pw" type="password" autocomplete="current-password" placeholder="Passwort" aria-label="Passwort"><button class="mssend" aria-label="Entsperren"${e2Busy?' disabled':''}>🔓</button></div></form>`)+cs.map(c=>{const n=msOf(c.e).filter(m=>!msMine(m)&&!m.read_at).length,d=msDr[c.e]?.b;
+   +(EK?'':(set=>`<form class="e2f" data-e2form data-e2set="${set?1:''}"><p class="hint">${set?'🔒 Lege ein <b>Chat-Passwort</b> fest, mit dem deine Nachrichten verschlüsselt werden. Es ist <b>getrennt vom Login-Passwort</b>, verlässt nie den Server und kann nicht wiederhergestellt werden – merk es dir gut.':'🔒 Gib dein <b>Chat-Passwort</b> ein, um deine Nachrichten auf diesem Gerät zu öffnen.'}</p>`
+     +(set?`<div class="msin"><input id="e2pw" type="password" autocomplete="new-password" placeholder="Chat-Passwort (mind. 6 Zeichen)" aria-label="Chat-Passwort"></div><div class="msin"><input id="e2pw2" type="password" autocomplete="new-password" placeholder="Nochmal eingeben" aria-label="Chat-Passwort wiederholen"></div><div class="btns"><button class="main" aria-label="Festlegen"${e2Busy?' disabled':''}>Chat-Passwort festlegen</button></div>`
+       :`<div class="msin"><input id="e2pw" type="password" autocomplete="current-password" placeholder="Chat-Passwort" aria-label="Chat-Passwort"><button class="mssend" aria-label="Öffnen"${e2Busy?' disabled':''}>🔓</button></div><button type="button" class="lnk" data-e2reset>Passwort vergessen? Neuen Schlüssel anlegen</button>`)
+     +`</form>`)(!e2Has||e2Reset))+cs.map(c=>{const n=msOf(c.e).filter(m=>!msMine(m)&&!m.read_at).length,d=msDr[c.e]?.b;
    return `<button class="msrow" data-mschat="${esc(c.e)}"><span class="msav" data-on="${esc(c.e)}">${esc((c.n||'?')[0].toUpperCase())}</span><span class="msrt"><b>${esc(c.n)}</b><small>${d?'✏️ Entwurf: '+esc(d):c.last?(msMine(c.last)?'Du: ':'')+esc(c.last.body):'Noch keine Nachricht'}</small></span>${n?`<em class="msun">${n}</em>`:''}</button>`}).join('')
    +FR.filter(f=>f.status!=='accepted').map(f=>{const [t,sub,btn]=f.status==='blocked'?[f.name,'blockiert','Freigeben']:f.mine?['Anfrage gesendet','wartet auf Antwort','Zurückziehen']:[f.name,'fragt an','Ablehnen'];
     return `<div class="msrow"><span class="msav">${f.status==='blocked'?'🚫':'?'}</span><span class="msrt"><b>${esc(t||'?')}</b><small>${sub}</small></span>${f.status==='pending'&&!f.mine?`<button class="frb on" data-fra="${f.id}">Annehmen</button>`:''}<button class="frb" data-frd="${f.id}">${btn}</button></div>`}).join('')
@@ -940,22 +966,21 @@ function renderMsg(){
  const dr=msDr[msChat]||{},a=document.activeElement?.id,fr=FR.find(x=>x.id===msChat);if(fr?.pub&&!SEEN[fr.id]){SEEN[fr.id]=fr.pub;seenSave()}
  el.innerHTML=`<div class="mschv"><div class="mschd"><button class="msbk" data-msback aria-label="Zurück">←</button><span class="msav sm" data-on="${esc(msChat)}">${esc((msNameOf(msChat)||'?')[0].toUpperCase())}</span><span class="msnm"><b>${esc(msNameOf(msChat))}</b><small id="mssub" hidden></small></span><button class="msbk" data-e2code aria-label="Sicherheitscode" title="Sicherheitscode">🔒</button><button class="msbk" data-frb aria-label="Blockieren" title="Blockieren">🚫</button></div>`
   +(msSafe?`<p class="hint e2c">Sicherheitscode mit ${esc(msNameOf(msChat))}: <b>${msSafe}</b><br>Vergleicht ihn, wenn ihr euch seht oder telefoniert. Gleich = niemand liest mit.</p>`:'')
-  +(keyNew(fr)?`<p class="wfb e2c">⚠️ ${esc(msNameOf(msChat))} hat einen neuen Schlüssel (neues Passwort?). Vergleicht den Sicherheitscode. <button class="frb" data-e2ok>Verstanden</button></p>`:'')
+  +(keyNew(fr)?`<p class="wfb e2c">⚠️ ${esc(msNameOf(msChat))} hat einen neuen Schlüssel. Zum Schutz ist das Senden gesperrt, bis ihr den Sicherheitscode (🔒 oben) vergleicht. <button class="frb" data-e2ok>Code stimmt – freigeben</button></p>`:'')
   +`<div class="msbox" id="msbox">${msBubbles(msChat)}</div><form class="msgf" data-msform>${msErr?`<p class="wfb">${esc(msErr)}</p>`:''}
    <div class="msderow"${dr.d||msDeOpen?'':' hidden'}><input id="msde" placeholder="Übersetzung (freiwillig), z. B. Du bist super!" value="${esc(dr.d||'')}"></div>
    <div class="msin"><button type="button" class="msdet${dr.d||msDeOpen?' on':''}" data-msdet aria-label="Übersetzung dazuschreiben" title="Übersetzung dazuschreiben">🇦🇹</button><textarea id="msbody" rows="1" lang="ru" placeholder="Напиши́ по-ру́сски…" enterkeyhint="send">${esc(dr.b||'')}</textarea><button class="mssend" aria-label="Senden" ${msBusy?'disabled':''}>➤</button></div></form>`+'</div>';
  msGrow();const b=$('#msbox');if(b)b.scrollTop=b.scrollHeight;if(a&&$('#'+a))$('#'+a).focus();msFit();msSeen();rtShow();
 }
-let msDeOpen=false,frOpen=false,msSafe='',e2Busy=false;
+let msDeOpen=false,frOpen=false,msSafe='',e2Busy=false,e2Has=false,e2Reset=false;
 const frBoxes=()=>{const i=$('#frcode');if(!i)return;const v=i.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);i.value=v;document.querySelectorAll('.frc').forEach((b,k)=>{b.textContent=v[k]||'';b.classList.toggle('cur',k===Math.min(v.length,5))})};
 const msGrow=()=>{const t=$('#msbody');if(!t)return;t.style.height='auto';t.style.height=Math.min(t.scrollHeight,120)+'px'}; // grows up to ~5 lines
 const msFit=()=>{const d=$('#msgd'),vv=window.visualViewport;if(!d?.open||!vv)return;d.style.setProperty('--vvh',vv.height+'px');d.style.setProperty('--vvt',vv.offsetTop+'px');const b=$('#msbox');if(b&&document.activeElement?.id==='msbody')b.scrollTop=b.scrollHeight}; // the chat sits above the phone keyboard
 if(window.visualViewport){visualViewport.addEventListener('resize',msFit);visualViewport.addEventListener('scroll',msFit)}
-async function e2Ask(pw){ // the chat asks for the password once per device
+async function e2Ask(pw,create){ // chat password, entered on this device; never sent to the server
  if(!pw||e2Busy)return;e2Busy=true;msErr='';el0();renderMsg();
- try{const r=await fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify({email:AU.email,password:pw})});
-  if(!r.ok)throw r.status===400?'Passwort falsch.':'Keine Verbindung.';const j=await r.json();setSession(j.access_token,j.refresh_token,j.expires_at);await e2Unlock(pw);DEC={};msSig='';e2Busy=false;return msLoad(true)}
- catch(e){msErr=typeof e==='string'?e:'Das hat nicht geklappt.'}
+ try{create?await e2NewKey(pw):await e2Open(pw);e2Reset=false;DEC={};msSig='';e2Busy=false;return msLoad(true)}
+ catch(e){msErr=e==='nokey'?'Für dieses Konto gibt es noch keinen Schlüssel – lege ein Chat-Passwort fest.':typeof e==='string'?e:'Das hat nicht geklappt.'}
  e2Busy=false;el0();renderMsg();
 }
 async function msSend(){ // only from an open chat with a friend, always end-to-end encrypted
@@ -963,6 +988,7 @@ async function msSend(){ // only from an open chat with a friend, always end-to-
  if(!body)return;
  if(!EK){msErr='Erst oben das Passwort eingeben – dann sind deine Chats auf diesem Gerät entschlüsselt.';el0();return renderMsg()}
  if(!f?.pub){msErr=msNameOf(to)+' muss „Russisch ok“ einmal mit den Nachrichten öffnen, dann könnt ihr verschlüsselt schreiben.';el0();return renderMsg()}
+ if(keyNew(f)){msErr=msNameOf(to)+' hat einen neuen Sicherheitscode. Tipp oben auf 🔒, vergleicht ihn und bestätigt, bevor ihr weiterschreibt.';el0();return renderMsg()}
  const tmp={id:'tmp'+Date.now(),tmp:1,from_id:AU.uid,to_id:to,body,de:de||null,created_at:new Date().toISOString()};
  msTmp.push(tmp);delete msDr[to];msDrSave();$('#msbody').value='';$('#msde').value='';msDeOpen=false;$('.msderow').hidden=true;$('.msdet')?.classList.remove('on');msGrow();msBox(true); // shows at once, keyboard stays open
  msErr='';
@@ -973,7 +999,7 @@ async function msSend(){ // only from an open chat with a friend, always end-to-
  if($('#msbody')&&!$('#msbody').value){$('#msbody').value=body;$('#msde').value=de;msDr[to]={b:body,d:de};msDrSave();msGrow()} // nothing typed is lost
  el0();renderMsg();
 }
-$('#msgd').addEventListener('submit',e=>{e.preventDefault();if(e.target.closest('[data-e2form]'))return e2Ask($('#e2pw').value);if(e.target.closest('[data-msform]'))msSend();else if(e.target.closest('[data-frform]')){const c=$('#frcode').value.replace(/[^A-Za-z0-9]/g,'');if(c.length!==6)return toast('Der Code hat 6 Zeichen.');frOpen=false;frDo('friend_request',{c},'Wenn es den Code gibt, ist die Anfrage jetzt unterwegs.');$('#frcode').value=''}});
+$('#msgd').addEventListener('submit',e=>{e.preventDefault();if(e.target.closest('[data-e2form]')){const pw=$('#e2pw').value;if(e.target.closest('[data-e2form]').dataset.e2set){const p2=$('#e2pw2')?.value||'';if(pw.length<6){msErr='Das Chat-Passwort braucht mindestens 6 Zeichen.';el0();return renderMsg()}if(pw!==p2){msErr='Die beiden Eingaben sind nicht gleich.';el0();return renderMsg()}return e2Ask(pw,true)}return e2Ask(pw,false)}if(e.target.closest('[data-msform]'))msSend();else if(e.target.closest('[data-frform]')){const c=$('#frcode').value.replace(/[^A-Za-z0-9]/g,'');if(c.length!==6)return toast('Der Code hat 6 Zeichen.');frOpen=false;frDo('friend_request',{c},'Wenn es den Code gibt, ist die Anfrage jetzt unterwegs.');$('#frcode').value=''}});
 $('#msgd').addEventListener('keydown',e=>{if(e.target.id==='msbody'&&e.key==='Enter'&&!e.shiftKey&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();msSend()}}); // computer: Enter sends, Shift+Enter = new line
 $('#msgd').addEventListener('input',e=>{const id=e.target.id;if(id==='frcode')return frBoxes();if(id==='msbody'){msGrow();if(Date.now()-msTyp>2000){msTyp=Date.now();rtCast(msChat,'typing')}}if(!['msbody','msde'].includes(id))return;
  {const k=msChat;msDr[k]={b:$('#msbody').value,d:$('#msde').value};if(!msDr[k].b&&!msDr[k].d)delete msDr[k]}msDrSave()});
@@ -988,6 +1014,7 @@ $('#msgd').addEventListener('click',async e=>{
  if('msback' in d){msChat='';msErr='';return renderMsg()}
  if('e2code' in d){const f=FR.find(x=>x.id===msChat);msSafe=msSafe?'':!EK?'erst Passwort eingeben':!f?.pub?'noch kein Schlüssel':await e2Code(f.pub);el0();return renderMsg()}
  if('e2ok' in d){const f=FR.find(x=>x.id===msChat);SEEN[f.id]=f.pub;seenSave();el0();return renderMsg()}
+ if('e2reset' in d){e2Reset=true;msErr='';el0();return renderMsg()}
  if('frnew' in d){frOpen=!frOpen;msErr='';renderMsg();if(frOpen)$('#frcode').focus();return}
  if(d.fra)return frDo('friend_accept',{o:d.fra},'Ihr könnt jetzt schreiben.');
  if(d.frd)return frDo('friend_remove',{o:d.frd});
