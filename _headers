@@ -1,0 +1,10 @@
+# Sicherheits-Header für Cloudflare Pages (gelten für alle Pfade).
+# CSP: Skripte nur aus eigenen Dateien (kein Inline → XSS kann keinen Schlüssel stehlen),
+# Verbindungen nur zu Supabase und dem KI-Worker, Seite nicht in fremde Frames einbettbar.
+/*
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://kpwncoazmhrzrsuqnodo.supabase.co wss://kpwncoazmhrzrsuqnodo.supabase.co https://russisch-ki.matveychuykov27102005.workers.dev; manifest-src 'self'; worker-src 'self'; form-action 'self'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000
