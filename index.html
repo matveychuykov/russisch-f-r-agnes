@@ -194,7 +194,7 @@ u.unk{text-decoration:underline dotted color-mix(in srgb,var(--acc) 70%,transpar
 .stars{color:#f5b300;letter-spacing:1px}
 .srch{display:flex;gap:8px;margin-bottom:6px}
 .tok{margin:14px 0 2px;font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
-#q{flex:1;font:16px 'Golos Text',sans-serif;padding:11px 14px;border:0;border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
+#q{flex:1;font:16px 'Golos Text',sans-serif;padding:11px 14px;text-overflow:ellipsis;border:0;border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}#q::placeholder{text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
 .kbt{width:44px;height:44px;flex:none;border:0;border-radius:12px;background:var(--card);display:grid;place-items:center;padding:0}
 .kbt[aria-pressed=true]{background:var(--acc);color:#fff}
 .list{list-style:none;margin:0;padding:0;background:var(--card);border-radius:16px;overflow:hidden}
@@ -572,10 +572,11 @@ p,small,h1,h2,h3{text-wrap:pretty}#gcount{text-wrap:balance}
 body{overflow-wrap:break-word} /* long words never push the layout wider */
 .ri{white-space:nowrap}
 [data-fren]{min-height:44px;padding-inline:6px}
-.pill,.chip,.seg button,.kbt,.tvbtn button,.dkgo,#go,.next button,.mssend,.more{white-space:nowrap}
+.pill,.chip,.kbt,.tvbtn button,.dkgo,#go,.next button,.mssend,.more{white-space:nowrap}
 /* highlights: rules box in lessons is the key info, give it a calm accent ground */
 .rx{background:var(--acc-soft);box-shadow:inset 3px 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}
 .hint,.tip,.note{line-height:1.5}
+.seg button{overflow-wrap:normal;text-wrap:balance;padding-inline:4px;font-size:clamp(12px,3.7vw,15px)} /* segments wrap between words, never inside one */
 </style>
 </head>
 <body>
@@ -919,7 +920,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='618c5fff';
+const PV='c931b872';
 const DV='78d51dca';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
