@@ -1,4 +1,4 @@
-"""Builds the word groups for the exercise „Was passt nicht?“ and writes them into index.html (between /*ODD*/ markers).
+"""Builds the word groups for the exercise „Was passt nicht?“ and writes them into app.js (between /*ODD*/ markers).
 Each group: [family, German name, [[russian, emoji, German], ...]]. The odd word always comes from another family.
 Usage: python3 tools/odd.py <path-to-russian-dictionary>"""
 import json, os, re, sys
@@ -43,7 +43,7 @@ for fam, de, ws in G:
     assert len(ws) >= 4, de
     out.append([fam, de, [[stress.text(r), e, d] for r, e, d in ws]])
 js = json.dumps(out, ensure_ascii=False, separators=(',', ':'))
-p = os.path.join(os.path.dirname(__file__), '..', 'index.html')
+p = os.path.join(os.path.dirname(__file__), '..', 'app.js')
 s = open(p, encoding='utf-8').read()
 s2, n = re.subn(r'/\*ODD\*/.*?/\*ODD\*/', lambda m: '/*ODD*/' + js + '/*ODD*/', s, flags=re.S)
 assert n == 1, 'marker missing'
