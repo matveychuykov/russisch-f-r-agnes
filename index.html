@@ -581,6 +581,54 @@ body{overflow-wrap:break-word} /* long words never push the layout wider */
 .accst{clear:both;padding-top:6px;margin-bottom:16px;border-bottom:1px solid var(--sep)}
 #accd .achg{grid-template-columns:1fr 1fr}
 .seg button{overflow-wrap:normal;text-wrap:balance;padding-inline:4px;font-size:clamp(12px,3.7vw,15px)} /* segments wrap between words, never inside one */
+/* microinteractions (fx-*): short, spring-y, all switched off by reduced motion below */
+.fx-shake{animation:fxshake .38s cubic-bezier(.36,.07,.19,.97)}
+@keyframes fxshake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.fx-pop{animation:fxpop .45s cubic-bezier(.3,1.6,.5,1)}@keyframes fxpop{0%{transform:scale(.6)}55%{transform:scale(1.25)}100%{transform:scale(1)}}
+.fx-unpop{animation:fxunpop .3s ease-out}@keyframes fxunpop{40%{transform:scale(.75)}}
+.fx-bounce{animation:fxbounce .42s cubic-bezier(.3,1.6,.5,1)}@keyframes fxbounce{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+/* busy -> done on account buttons */
+.fx-busy,.fx-done{position:relative;color:transparent!important;pointer-events:none}
+.fx-busy::after,.fx-done::after{content:'';position:absolute;inset:0;margin:auto}
+.fx-busy::after{width:18px;height:18px;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--sc,var(--ink)) 25%,transparent);border-top-color:var(--sc,var(--ink));animation:spin .7s linear infinite}
+.fx-done::after{width:18px;height:9px;border-left:3px solid var(--sc,var(--ok));border-bottom:3px solid var(--sc,var(--ok));transform:translateY(-3px) rotate(-45deg);animation:fxchk .4s cubic-bezier(.3,1.6,.5,1)}
+.main.fx-busy,.main.fx-done{--sc:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes fxchk{from{opacity:0;transform:translateY(-3px) rotate(-45deg) scale(.3)}}
+#go:disabled{pointer-events:none} /* lets the tap reach the footer, which says why */
+button{overflow-wrap:normal} /* labels never split mid-word */
+.foldf input{font:inherit;font-size:16px;min-height:44px;padding:10px 12px;border:0;border-radius:12px;background:var(--bg);color:var(--ink)}
+.foldf .btns{flex-wrap:wrap}.foldf .btns button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--bg);color:var(--ink);box-shadow:var(--sh-1)}
+.foldf .btns .main{background:var(--acc);color:#fff}.foldf .btns .del{color:var(--bad);order:3;flex-basis:100%;margin:0}
+.foldf{background:var(--card)}
+/* error state */
+.note.err{color:var(--bad);font-weight:600}
+input[aria-invalid=true]{box-shadow:inset 0 0 0 2px var(--bad)}
+/* hold to confirm: fills while pressed */
+[data-hold]{position:relative;overflow:hidden;isolation:isolate}
+[data-hold]::before{content:'';position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--bad) 28%,transparent);transform:scaleX(0);transform-origin:left;transition:transform .15s}
+[data-hold].fx-holding::before{transform:scaleX(1);transition:transform .8s linear}
+/* slide to confirm */
+.slide{position:relative;display:block;height:56px;border-radius:999px;background:color-mix(in srgb,var(--bad) 12%,var(--card));overflow:hidden;margin:10px 0 6px;--v:0}
+.slide::before{content:'';position:absolute;inset:0 auto 0 0;width:calc(28px + (100% - 28px) * var(--v) / 100);background:color-mix(in srgb,var(--bad) 30%,transparent);border-radius:inherit}
+.slide span{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;color:var(--bad);pointer-events:none;padding-left:40px;opacity:calc(1 - var(--v) / 45)}
+.slide input{-webkit-appearance:none;appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0!important;background:none!important;border:0!important;padding:0!important;box-shadow:none!important;cursor:grab}
+.slide input::-webkit-slider-thumb{-webkit-appearance:none;width:48px;height:48px;border-radius:50%;background:var(--bad) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:var(--sh-2);margin-left:4px}
+.slide input::-moz-range-thumb{width:48px;height:48px;border:0;border-radius:50%;background:var(--bad) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/22px no-repeat}
+.slide input::-webkit-slider-runnable-track{background:none;border:0}.slide input::-moz-range-track{background:none}
+.slide input:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:999px}
+/* plus menu button in word details + copied state */
+.wha .pls{font-size:22px;font-weight:600;color:var(--ink)}
+.is-ok{width:auto!important;padding:0 12px!important;border-radius:999px!important;white-space:nowrap;color:var(--ok)!important;font-size:15px!important;font-weight:700;animation:fxbounce .42s cubic-bezier(.3,1.6,.5,1)}
+/* grows from where you tapped: word details and grammar topics */
+#wv,#gv{animation:grow .34s cubic-bezier(.2,.9,.25,1);transform-origin:var(--ox,50%) var(--oy,40%)}
+@keyframes grow{from{opacity:0;transform:scale(.88)}}
+/* liquid glass, sparingly: the backdrop behind dialogs */
+dialog::backdrop{background:rgb(0 0 0/.28);-webkit-backdrop-filter:blur(8px) saturate(140%);backdrop-filter:blur(8px) saturate(140%)}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ .fx-busy::after{animation-duration:1.4s!important;animation-iteration-count:infinite!important} /* still shows it is working */
+ [data-hold].fx-holding::before{transition-duration:.8s!important} /* the fill is the progress, not decoration */
+}
 </style>
 </head>
 <body>
@@ -924,7 +972,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='b7cf65f2';
+const PV='52abec6c';
 const DV='78d51dca';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1064,7 +1112,7 @@ async function pull(first,merge){
  catch(e){if(e!=='auth')accMsg='Keine Verbindung zum Konto'+syncErr(e)+' – die Daten bleiben hier gespeichert.'}
  renderAcc();
 }
-let accView='in',accBusy=false;
+let accView='in',accBusy=false,accAct='',accOk='',accErr=false,accDel=false;
 const RED=()=>encodeURIComponent(location.origin+location.pathname);
 // GoTrue error → German message
 const authErr=(j,st)=>{const c=j.error_code||j.code||j.error||'';
@@ -1078,8 +1126,8 @@ const authErr=(j,st)=>{const c=j.error_code||j.code||j.error||'';
 async function authCall(path,body,method='POST',tok){
  accBusy=true;renderAcc();
  try{const r=await fetch(SB+'/auth/v1/'+path,{method,headers:{apikey:SBK,'Content-Type':'application/json',...(tok?{Authorization:'Bearer '+tok}:{})},body:JSON.stringify(body)});
-  const j=await r.json().catch(()=>({}));return r.ok?j:(accMsg=authErr(j,r.status),null)}
- catch(e){accMsg='Keine Verbindung.';return null}
+  const j=await r.json().catch(()=>({}));if(r.ok)accOk=accAct;else accErr=true;return r.ok?j:(accMsg=authErr(j,r.status),null)}
+ catch(e){accErr=true;accMsg='Keine Verbindung – prüf dein Internet und versuch es nochmal.';return null}
  finally{accBusy=false}
 }
 async function signUp(name,email,pw){
@@ -1322,6 +1370,11 @@ function renderAcc(){ // keeps what was typed across re-renders (the password on
  const typed=['#accn','#acce','#accp'].map(id=>$(id)?.value),view=AU?accView==='reset'?'reset':'acc':accView,same=view===accLast;accLast=view;
  renderAcc0();renderMsg();
  ['#accn','#acce','#accp'].forEach((id,i)=>{const el=$(id);if(el&&typed[i]!=null&&(same||i===1))el.value=typed[i]});
+ const ab=accAct&&$(`#accb [data-acc="${accAct}"]`);
+ if(accBusy)ab?.classList.add('fx-busy');
+ else if(accOk){accOk='';if(ab){ab.classList.add('fx-done');setTimeout(()=>ab.classList.remove('fx-done'),1300)}}
+ if(accErr){accErr=false;const n=[...$('#accb').querySelectorAll('.note')].find(x=>x.textContent===accMsg);n?.classList.add('err');shake(n);
+  const fs=[/E-Mail/.test(accMsg)&&$('#acce'),/Passwort/.test(accMsg)&&$('#accp')].filter(Boolean);fs.forEach(f=>{f.setAttribute('aria-invalid','true');shake(f)});fs[0]?.focus()}
 }
 const kbSet=()=>`<hr><label>Tastatur beim Schreiben</label><div class="seg"><button data-kb="site" class="${KBM==='site'?'on':''}">Russisch hier im Bild</button><button data-kb="own" class="${KBM==='own'?'on':''}">Meine eigene</button></div><p class="note">${KBM==='own'?'Du schreibst mit der Tastatur deines Geräts – dafür muss dort Russisch als Sprache hinzugefügt sein.':'Eine russische Tastatur erscheint direkt in der Übung.'} Gilt nur für dieses Gerät.</p>`;
 function renderAcc0(){
@@ -1343,7 +1396,7 @@ function renderAcc0(){
   <hr><label for="accp">Passwort ändern</label>${pw('accp','Neues Passwort (mind. 6 Zeichen)','new-password')}
   <div class="btns"><button data-acc="setpw"${dis}>Passwort ändern</button></div>
   <hr><div class="btns"><button data-acc="sync">Jetzt abgleichen</button><button data-acc="out">Abmelden</button></div>
-  <hr><label>Meine Daten</label><div class="btns"><button data-acc="export"${dis}>Daten als JSON herunterladen</button></div><div class="btns"><button class="danger" data-acc="del"${dis}>Konto endgültig löschen</button></div>
+  <hr><label>Meine Daten</label><div class="btns"><button data-acc="export"${dis}>Daten als JSON herunterladen</button></div>${accDel?`<div class="sld"><p class="note err">Fortschritt (auch auf diesem Gerät), Freunde und Nachrichten sind dann weg – das lässt sich nicht rückgängig machen.</p><label class="slide"><input type="range" min="0" max="100" value="0" aria-label="Konto löschen: ganz nach rechts schieben"><span>Zum Löschen schieben</span></label><div class="btns"><button data-acc="delx">Abbrechen</button></div></div>`:`<div class="btns"><button class="danger" data-acc="del"${dis}>Konto endgültig löschen</button></div>`}
   <div class="btns"><button data-acc="close">Schließen</button></div>${SUP}`;return}
  const tabs=`<div class="tabs"><button data-acc="v-in" class="${accView==='in'?'on':''}">Anmelden</button><button data-acc="v-up" class="${accView==='up'?'on':''}">Registrieren</button></div>`;
  const intro=`<p class="note">Mit Konto ist dein Fortschritt auf allen Geräten gleich. Ohne Konto bleibt alles nur auf diesem Gerät.</p>`;
@@ -1360,7 +1413,7 @@ function renderAcc0(){
 let accOv='';
 const openAcc=()=>{selAv=S.pic?'pic':AU?.av||'';pendPic='';renderAcc();$('#accd').showModal();document.activeElement?.blur();
  accOv=document.body.style.overflow;document.body.style.overflow='hidden';document.documentElement.style.overflow='hidden'}; // only the dialog scrolls
-$('#accd').addEventListener('close',()=>{document.body.style.overflow=accOv;document.documentElement.style.overflow=''});
+$('#accd').addEventListener('close',()=>{accDel=false;document.body.style.overflow=accOv;document.documentElement.style.overflow=''});
 $('#acc').onclick=openAcc;
 const firstEmoji=v=>{const g=[...(Intl.Segmenter?new Intl.Segmenter().segment(v):[...v].map(x=>({segment:x})))].map(x=>x.segment).find(x=>/\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(x));return g||''};
 $('#accd').addEventListener('input',e=>{if(e.target.id!=='accemo')return;const ei=e.target,g=firstEmoji(ei.value);ei.value=g;ei.classList.toggle('on',!!g);
@@ -1374,8 +1427,8 @@ $('#accd').onclick=e=>{
  if(e.target===$('#accd'))return $('#accd').close(); // tap outside
  const kb=e.target.closest('[data-kb]');if(kb){setKBM(kb.dataset.kb);return renderAcc()}
  const av=e.target.closest('[data-av]');if(av){selAv=av.dataset.av;document.querySelectorAll('#accd .avs button').forEach(x=>x.classList.toggle('on',x===av));const ei=$('#accemo');if(ei){ei.value='';ei.classList.remove('on')}return}
- const a=e.target.closest('[data-acc]')?.dataset.acc;if(!a||accBusy)return;
- const v=id=>$(id)?.value.trim()||'',bad=m=>{accMsg=m;renderAcc()};
+ const a=e.target.closest('[data-acc]')?.dataset.acc;if(!a||accBusy)return;accAct=a;
+ const v=id=>$(id)?.value.trim()||'',bad=m=>{accMsg=m;accErr=true;renderAcc()};
  if(a==='close'){accMsg='';$('#accd').close()}
  if(a.startsWith('v-')){accView=a.slice(2);accMsg='';renderAcc()}
  if(a==='in'||a==='up'||a==='forgot'){const m=v('#acce'),p=$('#accp')?.value||'';
@@ -1384,13 +1437,16 @@ $('#accd').onclick=e=>{
   if(p.length<6)return bad('Das Passwort braucht mindestens 6 Zeichen.');
   a==='in'?signIn(m,p):signUp(v('#accn'),m,p)}
  if(a==='prof'){const pic=selAv==='pic'?pendPic||S.pic:'';if(pic!==(S.pic||'')){S.pic=pic;save()} // photo travels with the progress row, not in the login token
-  updUser({data:{name:v('#accn'),av:selAv==='pic'?AU.av||'':selAv}},'').then(j=>j&&$('#accd').close())}
+  updUser({data:{name:v('#accn'),av:selAv==='pic'?AU.av||'':selAv}},'').then(j=>j&&setTimeout(()=>$('#accd').close(),750))} // let the ✓ show first
  if(a==='setpw'){const p=$('#accp')?.value||'';if(p.length<6)return bad('Das Passwort braucht mindestens 6 Zeichen.');updUser({password:p},'Passwort geändert.').then(j=>j&&e2Rewrap(p))}
  if(a==='out'){e2Set(null);RTW?.close();FR=[];MS=[];DEC={};AU=null;syncReady=false;dirty=false;keepAuth();accView='in';accMsg='Abgemeldet. Deine Daten bleiben auf diesem Gerät.';renderAcc()}
  if(a==='sync'){accMsg='';dirty?push():pull(false)}
  if(a==='export')accExport();
- if(a==='del')accDelete();
+ if(a==='del'){accDel=true;renderAcc()}
+ if(a==='delx'){accDel=false;renderAcc()}
 };
+$('#accd').addEventListener('input',e=>{if(e.target.matches('.slide input'))e.target.parentElement.style.setProperty('--v',e.target.value)});
+$('#accd').addEventListener('change',e=>{const r=e.target;if(!r.matches('.slide input'))return;if(+r.value>=95){r.disabled=true;accDel=false;accDelete()}else{r.value=0;r.parentElement.style.setProperty('--v',0)}});
 // ---- my data (DSGVO): everything the account holds as one JSON file; deleting removes it on the server (tools/chat2.sql: delete_me) ----
 async function accExport(){
  accBusy=true;renderAcc();
@@ -1404,8 +1460,7 @@ async function accExport(){
  catch(e){accMsg='Export hat nicht geklappt'+syncErr(e)+'.'}
  accBusy=false;renderAcc();
 }
-async function accDelete(){
- if(prompt(`Konto ${AU.email} endgültig löschen? Fortschritt (auch auf diesem Gerät), Freunde und Nachrichten sind dann weg – das lässt sich nicht rückgängig machen.\n\nZum Bestätigen LÖSCHEN eintippen:`)?.trim().toUpperCase()!=='LÖSCHEN')return;
+async function accDelete(){ // confirmed by the slider in the account dialog
  accBusy=true;renderAcc();
  try{await api('rpc/delete_me',{method:'POST',body:'{}'});await e2Set(null);RTW?.close();
   for(const k of ['poyekhali','poyekhali-auth','poyekhali-msdraft','poyekhali-keys'])localStorage.removeItem(k);location.reload()}
@@ -1624,7 +1679,7 @@ async function msSend(){ // only from an open chat with a friend, always end-to-
  if($('#msbody')&&!$('#msbody').value){$('#msbody').value=body;$('#msde').value=de;msDr[to]={b:body,d:de};msDrSave();msGrow()} // nothing typed is lost
  el0();renderMsg();
 }
-$('#msgd').addEventListener('submit',e=>{e.preventDefault();if(e.target.closest('[data-e2form]'))return e2Ask($('#e2pw').value);if(e.target.closest('[data-msform]'))msSend();else if(e.target.closest('[data-frform]')){const c=$('#frcode').value.replace(/[^A-Za-z0-9]/g,'');if(c.length!==6)return toast('Der Code hat 6 Zeichen.');frOpen=false;frDo('friend_request',{c},'Wenn es den Code gibt, ist die Anfrage jetzt unterwegs.');$('#frcode').value=''}});
+$('#msgd').addEventListener('submit',e=>{e.preventDefault();if(e.target.closest('[data-e2form]'))return e2Ask($('#e2pw').value);if(e.target.closest('[data-msform]'))msSend();else if(e.target.closest('[data-frform]')){const c=$('#frcode').value.replace(/[^A-Za-z0-9]/g,'');if(c.length!==6){shake($('.frbx'));return toast('Der Code hat 6 Zeichen – z. B. ABC-234.')}frOpen=false;frDo('friend_request',{c},'Wenn es den Code gibt, ist die Anfrage jetzt unterwegs.');$('#frcode').value=''}});
 $('#msgd').addEventListener('keydown',e=>{if(e.target.id==='msbody'&&e.key==='Enter'&&!e.shiftKey&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();msSend()}}); // computer: Enter sends, Shift+Enter = new line
 $('#msgd').addEventListener('input',e=>{const id=e.target.id;if(id==='frcode')return frBoxes();if(id==='msbody'){msGrow();if(Date.now()-msTyp>2000){msTyp=Date.now();rtCast(msChat,'typing')}}if(!['msbody','msde'].includes(id))return;
  {const k=msChat;msDr[k]={b:$('#msbody').value,d:$('#msde').value};if(!msDr[k].b&&!msDr[k].d)delete msDr[k]}msDrSave()});
@@ -1817,6 +1872,7 @@ function toggleSave(v){
  const k=v.dataset.save,c=v.dataset.cat;
  putWord(k,c,!S[c].includes(k));
  save();renderDict();renderSaved();wvSync(k);
+ const on=S[c].includes(k);document.querySelectorAll('[data-save]').forEach(b=>{if(b.dataset.save===k&&b.dataset.cat===c)fx(b,on?'fx-pop':'fx-unpop')});
 }
 const wvSync=k=>{wvc.querySelectorAll('[data-save],[data-pick]').forEach(b=>{if(b.dataset.save===k)b.outerHTML=svb(k,'saved','star');else if(b.dataset.pick===k)b.outerHTML=pkb(k,'star')})};
 // second button: choose the lists for a word (all lists in one place instead of one icon each)
@@ -1847,7 +1903,7 @@ $('#pkd').onclick=e=>{const d=$('#pkd');if(e.target===d||e.target.closest('[data
  const r=e.target.closest('[data-pk]');if(!r)return;putWord(pkK,r.dataset.pk,!S[r.dataset.pk].includes(pkK));save();d.innerHTML=pickHTML()};
 $('#pkd').onsubmit=e=>{e.preventDefault();const n=$('#pkn').value.trim().slice(0,24);if(!n)return;const id='f'+Date.now().toString(36);S.fold.push({id,n,e:''});S[id]=[];putWord(pkK,id,true);save();$('#pkd').innerHTML=pickHTML()};
 $('#pkd').onclose=()=>{renderDict();renderSaved();wvSync(pkK)};
-wvc.onclick=e=>{if(e.target.closest('[data-aiwgo]'))return aiwAsk(+$('#aiwd').dataset.r);const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const s=e.target.closest('[data-s]');if(s)return say(s.dataset.s);const w=e.target.closest('[data-w]');if(w)openWord(+w.dataset.w)};
+wvc.onclick=e=>{const pl=e.target.closest('[data-wplus]');if(pl){const w=D[pl.dataset.wplus-1];return popMenu(pl,[{label:'Wort kopieren · '+w.bare,run:()=>copyTxt(w.bare,pl)},{label:'Mit Betonung · '+w.acc.replace(/'/g,'\u0301'),run:()=>copyTxt(w.acc.replace(/'/g,'\u0301'),pl)},{label:'Übersetzung kopieren',run:()=>copyTxt(w.de,pl)},{label:'📁 In Ordner legen …',grp:1,run:()=>wvc.querySelector('[data-pick]')?.click()}])}if(e.target.closest('[data-aiwgo]'))return aiwAsk(+$('#aiwd').dataset.r);const v=e.target.closest('[data-save]');if(v)return toggleSave(v);const s=e.target.closest('[data-s]');if(s)return say(s.dataset.s);const w=e.target.closest('[data-w]');if(w)openWord(+w.dataset.w)};
 function route(){
  const m=location.hash.match(/^#w(\d+)$/);
  if(!m){if(!wv.hidden){wv.hidden=true;document.body.style.overflow=''}return}
@@ -1881,7 +1937,7 @@ async function aiwAsk(r,question){
 async function showWord(r){
  const w=D[r-1];if(!w)return;
  wv.hidden=false;document.body.style.overflow='hidden';wv.scrollTop=0;
- const head=`<div class="wh"><div><h2 class="wbig">${esc(w.acc)}</h2></div><div class="wha">${svb(w.k,'saved','star')}${pkb(w.k,'star')}<button class="spk lg" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button></div></div><div class="wmeta"><span class="lv lv-${w.lv}">${w.lv}</span><span>${POSL[w.p]}</span>${w.lv==='Slang'?'':`<span class="wf">${bars(w.r)} Platz ${w.r.toLocaleString('de-AT')} von ${D.length.toLocaleString('de-AT')}</span>`}</div>`;
+ const head=`<div class="wh"><div><h2 class="wbig">${esc(w.acc)}</h2></div><div class="wha">${svb(w.k,'saved','star')}${pkb(w.k,'star')}<button class="spk pls" data-wplus="${r}" aria-label="Mehr: kopieren" aria-haspopup="menu">＋</button><button class="spk lg" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button></div></div><div class="wmeta"><span class="lv lv-${w.lv}">${w.lv}</span><span>${POSL[w.p]}</span>${w.lv==='Slang'?'':`<span class="wf">${bars(w.r)} Platz ${w.r.toLocaleString('de-AT')} von ${D.length.toLocaleString('de-AT')}</span>`}</div>`;
  wvc.innerHTML=head+'<p class="empty">Lade …</p>';
  let f=null;try{f=(await chunk(Math.floor((r-1)/500)))[(r-1)%500]}catch(e){}
  if(location.hash!=='#w'+r)return;
@@ -2976,7 +3032,7 @@ let fEdit=null; // null | 'new' | list id being renamed
 function foldForm(){
  const own=S.fold.find(f=>f.id===fEdit),nw=fEdit==='new',name=nw?'':own?own.n:(S.wln?.[fEdit]||WL.find(x=>x[0]===fEdit)[1]);
  return `<form class="card foldf" data-foldf><b>${nw?'Neuer Ordner':'Ordner umbenennen'}</b><div class="foldr">${nw||own?`<input id="fe" maxlength="2" value="${esc(own?.e||'📁')}" aria-label="Emoji">`:''}<input id="fn" maxlength="24" value="${esc(name)}" placeholder="Name, z. B. Urlaub" required></div>
-  <div class="btns">${own?'<button type="button" class="del" data-fdel>Löschen</button>':''}<button type="button" data-fcancel>Abbrechen</button><button class="main">Speichern</button></div></form>`;
+  <div class="btns">${own?'<button type="button" class="del" data-fdel data-hold="Zum Löschen gedrückt halten">Halten zum Löschen</button>':''}<button type="button" data-fcancel>Abbrechen</button><button class="main">Speichern</button></div></form>`;
 }
 function renderSaved(){
  if($('#t-saved').hidden)return;
@@ -3039,19 +3095,35 @@ function tmItems(t){ // read another tab's content without showing it: laid out 
  let els=q();if(!els.length&&pre&&TMR[t]){TMR[t]();els=q()}
  if(pre){sec.hidden=true;sec.classList.remove('tmpre');if(t==='welt')wStop()}
  return els}
+// microinteractions: tiny helpers, the motion itself lives in CSS (fx-*)
+const fx=(el,c)=>{if(!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c);el.addEventListener('animationend',()=>el.classList.remove(c),{once:true})};
+const shake=el=>fx(el,'fx-shake');
+function flashOk(btn,txt){if(!btn||btn.dataset.ok)return;btn.dataset.ok=btn.innerHTML;btn.innerHTML=`<span>✓ ${txt}</span>`;btn.classList.add('is-ok');
+ setTimeout(()=>{if(btn.dataset.ok){btn.innerHTML=btn.dataset.ok;delete btn.dataset.ok;btn.classList.remove('is-ok')}},1400)}
+async function copyTxt(t,btn){try{await navigator.clipboard.writeText(t);flashOk(btn,'Kopiert!')}catch(e){toast('Kopieren geht hier nicht – halte den Text gedrückt und wähle „Kopieren“.')}}
+let tmRun=[];
+function popMenu(a,items,above){ // items: {label,run,grp}; above: open upwards (tab bar)
+ const m=$('#tabm'),tm=m.firstChild,r=a.getBoundingClientRect();
+ tmRun=items.map(x=>x.run);
+ tm.innerHTML=items.map((x,i)=>`<button role="menuitem" data-tm="${i}"${x.grp?' class="grp"':''}>${esc(x.label)}</button>`).join('');
+ m.hidden=false;tmAt=Date.now();getSelection()?.removeAllRanges();document.documentElement.style.overflow='hidden';
+ tm.style.bottom=above?'':'auto';tm.style.top=above?'':Math.max(12,Math.min(r.bottom+8,innerHeight-tm.offsetHeight-12))+'px';
+ tm.style.left=Math.max(12,Math.min(innerWidth-tm.offsetWidth-12,r.left+r.width/2-tm.offsetWidth/2))+'px';
+ tm.style.transformOrigin=(r.left+r.width/2-tm.offsetLeft)+'px '+(above?'100%':'0');
+ tm.querySelector('button')?.focus({preventScroll:true});
+}
+function tmGo(t,i){ // jump to entry i of tab t (only now switch tabs)
+ if(t!==curTab){showTab(t);scrollTo(0,0)}
+ const el=[...$('#t-'+t).querySelectorAll(TM[t])].filter(e=>e.offsetParent)[i];if(!el)return;
+ if(el.id==='q')el.focus();else if(el.matches('button'))el.click();else el.scrollIntoView({behavior:'smooth',block:'start'})}
 function tabMenu(b,n=0){
  const t=b.dataset.tab;tmTab=t;if(!n)navigator.vibrate?.(10);
  tmEls=tmItems(t);
  if(!tmEls.length)return n<10&&setTimeout(()=>tabMenu(b,n+1),150); // Welt and Grammatik load their content on first open
  const tx=x=>{if(!x)return'';const c=x.cloneNode(true);c.querySelectorAll('small').forEach(s=>s.before(' · '));return c.textContent.trim().replace(/\s+/g,' ').slice(0,44)},
   lab=e=>e.id==='q'?'🔍 Suchen':e.matches('.next')?'▶️ '+tx(e.querySelector('h3')):e.matches('.pod')?'🃏 '+tx(e.querySelector('.podh span')):tx(e.matches('h2')||e.matches('button')&&!e.querySelector('b')?e:e.querySelector('.achh span,b,h3')||e);
- const m=$('#tabm'),tm=m.firstChild,r=b.getBoundingClientRect();
  const grp=e=>e.tagName==='H2'?'h':e.closest('.seg,.chips')?.className||'x'; // iOS-style band between groups
- tm.innerHTML=tmEls.map((e,i)=>`<button role="menuitem" data-tm="${i}"${i&&grp(e)!==grp(tmEls[i-1])?' class="grp"':''}>${esc(lab(e))}</button>`).join('');
- m.hidden=false;tmAt=Date.now();getSelection()?.removeAllRanges();document.documentElement.style.overflow='hidden';
- tm.style.left=Math.max(12,Math.min(innerWidth-tm.offsetWidth-12,r.left+r.width/2-tm.offsetWidth/2))+'px';
- tm.style.transformOrigin=(r.left+r.width/2-tm.offsetLeft)+'px 100%';
- tm.querySelector('button')?.focus({preventScroll:true});
+ popMenu(b,tmEls.map((e,i)=>({label:lab(e),grp:i&&grp(e)!==grp(tmEls[i-1]),run:()=>tmGo(t,i)})),true);
 }
 const tmClose=()=>{$('#tabm').hidden=true;document.documentElement.style.overflow=''};
 $('#tabm').addEventListener('touchmove',e=>{const tm=e.target.closest('.tm');if(!tm||tm.scrollHeight<=tm.clientHeight)e.preventDefault()},{passive:false}); // background stays put (iOS ignores overflow:hidden)
@@ -3064,10 +3136,22 @@ document.addEventListener('selectstart',e=>{if(!$('#tabm').hidden||e.target.clos
 document.addEventListener('pointerup',()=>{if(!$('#tabm').hidden)getSelection()?.removeAllRanges()});
 tb.addEventListener('contextmenu',e=>{e.preventDefault();const b=e.target.closest('[data-tab]');if(b&&e.button===2)tabMenu(b)}); // no "save image" menu on the icons
 $('#tabm').addEventListener('click',e=>{if(Date.now()-tmAt<400)return; // the finger lifting after the long press is no choice
- const i=e.target.closest('[data-tm]')?.dataset.tm;tmClose();if(i===undefined)return;
- if(tmTab!==curTab){showTab(tmTab);scrollTo(0,0)}
- const el=[...$('#t-'+tmTab).querySelectorAll(TM[tmTab])].filter(e=>e.offsetParent)[i];if(!el)return;
- if(el.id==='q')el.focus();else if(el.matches('button'))el.click();else el.scrollIntoView({behavior:'smooth',block:'start'})});
+ const i=e.target.closest('[data-tm]')?.dataset.tm;tmClose();if(i!==undefined)tmRun[i]?.()});
+// grow-from-tap origin, bouncy segment switches, hold-to-confirm
+addEventListener('pointerdown',e=>{const r=document.documentElement.style;r.setProperty('--ox',e.clientX+'px');r.setProperty('--oy',e.clientY+'px')},true);
+const BNC='.seg button,#accd .tabs button,.chip,.kbt';
+addEventListener('click',e=>{const b=e.target.closest?.(BNC);if(!b)return;const{clientX:x,clientY:y}=e;requestAnimationFrame(()=>fx(x||y?document.elementFromPoint(x,y)?.closest(BNC):b,'fx-bounce'))});
+let holdT=0,holdB=null;
+const holdStop=()=>{clearTimeout(holdT);holdB?.classList.remove('fx-holding');holdB=null};
+const holdGo=b=>{if(holdB)return;holdB=b;b.classList.add('fx-holding');holdT=setTimeout(()=>{holdStop();b.dataset.held=Date.now();navigator.vibrate?.(15);b.click()},800)};
+addEventListener('pointerdown',e=>{const b=e.target.closest?.('[data-hold]');if(b)holdGo(b)});
+addEventListener('keydown',e=>{const b=e.target.closest?.('[data-hold]');if(b&&(e.key===' '||e.key==='Enter')){e.preventDefault();if(!e.repeat)holdGo(b)}});
+for(const ev of ['pointerup','pointercancel','keyup'])addEventListener(ev,holdStop);
+addEventListener('pointerout',e=>{if(holdB&&!holdB.contains(e.relatedTarget))holdStop()});
+addEventListener('click',e=>{const b=e.target.closest?.('[data-hold]');if(!b)return;const h=+b.dataset.held||0; // only the click sent by a finished hold gets through
+ if(h&&Date.now()-h<60){return}e.stopImmediatePropagation();e.preventDefault();if(Date.now()-h>1500){toast(b.dataset.hold);shake(b)}},true);
+$('#ft').addEventListener('click',e=>{const g=$('#go');if(!g.disabled||e.target.closest('button'))return;const r=g.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;
+ toast($('#ov input.typed,#ov textarea')?'Schreib zuerst deine Antwort ins Feld.':$('#ov [data-b]')?'Leg zuerst die Wörter in die richtige Reihenfolge.':'Wähl zuerst eine Antwort.');shake(g)});
 $('#tabm').addEventListener('keydown',e=>{if(e.key==='Escape')tmClose()});
 // on-screen keyboard for dictionary search
 const dk=$('#dk'),qi_=$('#q'),kbt=$('#kbt');
