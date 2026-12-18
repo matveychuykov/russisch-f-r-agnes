@@ -576,6 +576,10 @@ body{overflow-wrap:break-word} /* long words never push the layout wider */
 /* highlights: rules box in lessons is the key info, give it a calm accent ground */
 .rx{background:var(--acc-soft);box-shadow:inset 3px 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}
 .hint,.tip,.note{line-height:1.5}
+/* Konto: close cross that stays reachable while scrolling, stats on top */
+.dlgx{position:sticky;top:0;float:right;z-index:2;margin:-8px -8px 0 8px;width:36px;height:36px;border:0;border-radius:50%;background:var(--card);color:var(--mut);font-size:16px;font-weight:700;display:grid;place-items:center;cursor:pointer}
+.accst{clear:both;padding-top:6px;margin-bottom:16px;border-bottom:1px solid var(--sep)}
+#accd .achg{grid-template-columns:1fr 1fr}
 .seg button{overflow-wrap:normal;text-wrap:balance;padding-inline:4px;font-size:clamp(12px,3.7vw,15px)} /* segments wrap between words, never inside one */
 </style>
 </head>
@@ -585,7 +589,7 @@ body{overflow-wrap:break-word} /* long words never push the layout wider */
   <header class="hd"><div><h1>Russisch ok</h1><p>Russisch für Agnesь</p></div>
    <div class="pills"><span class="pill fl" title="Tage in Folge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5 5.5 5.6 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.3 1.1-3.9 2.3-5 0 2.2 1 3.3 2.2 3.3 0-3.2-1-5.2 1-8.8z"/></svg><b id="ss">0</b></span><span class="pill xp" title="XP"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><b id="sx">0</b></span><button class="pill acc msgp" id="msgb" aria-label="Nachrichten" hidden><b class="abadge" id="abadge" hidden></b>✉️</button><button class="pill acc" id="acc" aria-label="Konto"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg><span class="uav"></span><i></i></button></div>
   </header>
-  <section class="card wk" id="wk"></section><section class="card ach" id="ach"></section><article class="card pod rev" id="rev" hidden></article><div class="toast" id="toast" role="status"></div>
+  <article class="card pod rev" id="rev" hidden></article><div class="toast" id="toast" role="status"></div>
   <article class="card pod" id="pod"></article>
   <article class="card next" id="next"></article>
   <h2 class="sec">Alle Themen</h2>
@@ -623,7 +627,7 @@ body{overflow-wrap:break-word} /* long words never push the layout wider */
 </nav>
 <div id="tabm" hidden><div class="tm" role="menu"></div></div>
 
-<dialog id="accd"><div id="accb"></div></dialog>
+<dialog id="accd"><button class="dlgx" data-acc="close" aria-label="Schließen">✕</button><div class="accst"><section class="card wk" id="wk"></section><section class="card ach" id="ach"></section></div><div id="accb"></div></dialog>
 <dialog id="hlp" aria-label="Wörterbuch und Tabellen"><div class="hlph"><div class="seg" role="tablist"><button role="tab" data-hm="d">📖 Wörterbuch</button><button role="tab" data-hm="t">📋 Regeln</button></div><button class="wbx" data-hx aria-label="Schließen">✕</button></div><div class="refs"><input id="hq" type="search" autocomplete="off" autocorrect="off" spellcheck="false"></div><div id="hr"></div></dialog>
 <dialog id="pkd" aria-label="Ordner wählen"></dialog>
 <dialog id="bkd" aria-label="Liste einfügen"></dialog>
@@ -920,7 +924,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='c931b872';
+const PV='b7cf65f2';
 const DV='78d51dca';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -3026,7 +3030,7 @@ function showTab(tab,keepHash){
 }
 document.querySelector('.tabbar').onclick=e=>{const b=e.target.closest('[data-tab]');if(tmLong){tmLong=false;return}if(b){showTab(b.dataset.tab);scrollTo(0,0)}};
 // long press on a tab (like iPhone): menu with what is in that tab; right click does the same on a computer
-const TM={learn:'.wk,.ach,.pod,.next,h2:not(.sec)',welt:'.wbon,.wact button',gram:'.seg button,h2',saved:'.seg button,.chips button',dict:'#q,#chips .chip'};
+const TM={learn:'.pod,.next,h2:not(.sec)',welt:'.wbon,.wact button',gram:'.seg button,h2',saved:'.seg button,.chips button',dict:'#q,#chips .chip'};
 let tmEls=[],tmT=0,tmLong=false,tmAt=0,tmXY=null,tmTab='';
 const TMR={gram:()=>renderGram(),saved:()=>renderSaved(),welt:()=>renderWelt()};
 function tmItems(t){ // read another tab's content without showing it: laid out off screen for a moment
