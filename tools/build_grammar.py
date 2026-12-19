@@ -58,6 +58,14 @@ def build(src, dst):
             topics[-1]['dlg'][-1]['l'].append([who.strip(), st(x[0]), x[1]])
         elif ln.startswith('|'):
             topics[-1]['table'].append([st(c.strip()) for c in ln.strip().strip('|').split('|')])
+        elif ln.startswith('- O '):  # Dialog sortieren: "Zeile / Zeile / Zeile<TAB>Aufgabe auf Deutsch<TAB>Regel"
+            parts = ln[4:].split('\t'); lines = [x.strip() for x in parts[0].split(' / ')]
+            if len(parts) != 3 or len(lines) < 3: problems.append(f'line {n}: needs "O Zeile / Zeile / Zeile<TAB>Aufgabe<TAB>Regel"'); continue
+            topics[-1]['ex'].append({'ord': 1, 'lines': [st(x) for x in lines], 'de': parts[1], 'rule': parts[2], 's': stage})
+        elif ln.startswith('- M '):  # Wörter zuordnen: "russisch=deutsch; russisch=deutsch; …<TAB>Regel"
+            parts = ln[4:].split('\t'); pr = [x.strip().split('=') for x in parts[0].split(';')]
+            if len(parts) != 2 or len(pr) < 3 or any(len(x) != 2 for x in pr) or len({x[0] for x in pr}) < len(pr): problems.append(f'line {n}: needs "M ru=de; ru=de; ru=de<TAB>Regel"'); continue
+            topics[-1]['ex'].append({'mt': 1, 'ru': [st(x[0].strip()) for x in pr], 'de': [x[1].strip() for x in pr], 'rule': parts[1], 's': stage})
         elif ln.startswith('- > '):
             parts = ln[4:].split('\t')
             alts = [x.strip() for x in parts[0].split(' | ')]

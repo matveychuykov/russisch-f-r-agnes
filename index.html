@@ -37,6 +37,8 @@
 @font-face{font-family:'Golos Text';font-weight:400 900;font-display:swap;src:url(fonts/golos-text-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Golos Text';font-weight:400 900;font-display:swap;src:url(fonts/golos-text-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Golos Text';font-weight:400 900;font-display:swap;src:url(fonts/golos-text-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Lernen: sort dialog lines, match words */
+.ans.ord,.bank.ord{flex-direction:column;align-items:stretch}.ans.ord .tile,.bank.ord .tile{text-align:left;white-space:normal;width:100%}.mtl{margin:6px 0 10px;padding-left:22px;font-size:var(--fs-body);line-height:1.6}
 /* header: message pill and account pill are equal circles, icons centred on one line */
 .pills{align-items:center}#msgb,#acc,#acc.haspic{width:38px;height:38px;padding:0;justify-content:center;align-items:center;flex:none}#msgb svg.lic{margin:0;vertical-align:middle;transform:none;width:20px;height:20px;color:var(--ink)}#acc .uav{width:26px;height:26px;font-size:20px;line-height:1;text-align:center}#acc.haspic .uav{width:38px;height:38px}
 </style>
@@ -1092,8 +1094,8 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='66840363';
-const DV='dfc88c50';
+const PV='ff4af762';
+const DV='cd5910a2';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -2206,6 +2208,8 @@ function renderGram(){
 const stemLen=x=>{if(/[\s-]/.test(x.ok))return 0;let n=x.ok.length;for(const w of x.wr){let i=0;while(i<n&&i<w.length&&x.ok[i].toLowerCase()===w[i].toLowerCase())i++;n=i}return n>=2&&x.ok.length-n<=4&&x.ok.length>n?n:0};
 function gramEx(x){
  if(x.w)return {t:'gap',who:1,g:[x.full,x.ok,x.wr,'',x.rule],p:[x.full,'',x.de,x.rule]}; // Wer tut was?: read the sentence, pick the meaning
+ if(x.ord)return {t:'build',parts:x.lines,ord:1,p:[x.lines.join(' — '),'',x.de,x.rule]}; // put dialog lines in order
+ if(x.mt)return {t:'build',parts:x.ru,mt:x.de,p:[x.ru.join(' · '),'',x.de.join(' · '),x.rule]}; // match words: tap the Russian word for each German one
  if(x.b)return {t:'build',p:[x.full,'',x.de,x.rule],alt:x.alt}; // sentence building: any listed word order counts
  if(x.rd)return {t:'type',rd:1,p:[x.full,'',x.de,x.rule],alt:x.alt}; // translate Russian → German, typed
  if(x.tx)return {t:'gap',tx:1,g:[x.text,x.ok,x.wr,x.q,x.rule],p:[x.text,'',x.q+' → '+x.ok,x.rule]}; // read a short text, answer a question
@@ -2228,7 +2232,7 @@ const NEED=[[/Genitiv (Mehrzahl|Plural)/,'B1-10'],[/Zukunft|vollendet/,'A2-5'],[
 const known=r=>(r||'').replace(/\u0301/g,'').split('/').every(x=>{const t=NEED.find(([k])=>k.test(x));return !t||!!S.done['g-'+t[1]]});
 const sentOK=x=>x.need?!!S.done['g-'+x.need]:known(x.rule);
 const BEG=l=>/^A/.test(l||''); // A1/A2: no whole sentences to write or copy
-const gramMix=(ex,lvl)=>ex.map((x,i)=>i%5<2&&!x.w&&!x.b&&!x.fx&&!x.fm&&!x.fr&&!x.tx&&!x.rd&&!BEG(lvl)?trEx(x):gramEx(x)); // only plain gap sentences become translations // from B1: 4 of 10 written in full
+const gramMix=(ex,lvl)=>ex.map((x,i)=>i%5<2&&!x.w&&!x.b&&!x.ord&&!x.mt&&!x.fx&&!x.fm&&!x.fr&&!x.tx&&!x.rd&&!BEG(lvl)?trEx(x):gramEx(x)); // only plain gap sentences become translations // from B1: 4 of 10 written in full
 const gv=$('#gv'),gvc=$('#gvc');
 // staged lessons (A1 first): Stufe 1–3 + Abschlusstest; done = test passed (≥ 80 %)
 const STG=['s1','s2','s3','t'],STN={s1:'Stufe 1 · Grundlagen',s2:'Stufe 2 · Anwendung',s3:'Stufe 3 · Vertiefung',t:'Abschlusstest'},STATN=['Neu','In Bearbeitung','Abgeschlossen'],stp=i=>`<span class="stp s${i}">${STATN[i]}</span>`;
@@ -3481,7 +3485,10 @@ function show(){
   ex.innerHTML=`<p class="k">Neu in dieser Lektion</p><ul class="list ilist">${lesson.items.map(p=>`<li><button class="spk" data-s="${esc(p[0])}" aria-label="Anhören">${I.spk}</button><div class="wt"><span class="r">${p[0]}</span><small>${esc(p[2])}</small></div></li>`).join('')}</ul>${ks.length?`<p class="k">Regeln dazu</p>${ks.map(k=>`<details class="rx" open><summary>${RX[k][0]}</summary>${RX[k][1]}</details>`).join('')}`:''}`;
   ex.scrollTop=0;state='next';go.textContent='Los geht’s';go.disabled=false;return;
  }
- if(q.t==='build'){
+ if(q.t==='build'&&q.parts){ // sort dialog lines / match words: the tiles are whole parts, no distractors
+  q.bank=shuf(q.parts.map(t=>({t,used:false})));q.sel=[];
+  h=q.mt?`<p class="k">Ordne zu: Tippe zu jedem deutschen Wort das russische – der Reihe nach</p><ol class="mtl">${q.mt.map(d=>`<li>${esc(d)}</li>`).join('')}</ol><div class="ans" id="ans"></div><div class="bank" id="bank"></div>`:`<p class="k">Bring das Gespräch in die richtige Reihenfolge</p><div class="de">${esc(q.p[2])}</div><div class="ans ord" id="ans"></div><div class="bank ord" id="bank"></div>`;
+ }else if(q.t==='build'){
   const w=norm(q.p[0]).split(' ');
   const notIn=x=>!w.some(y=>n2(y)===n2(x)),near=x=>w.some(y=>n2(y).slice(0,3)===n2(x).slice(0,3)); // no "Без" next to "без"
   const fm=shuf([...new Set((lesson.distr||[]).filter(notIn))]),oth=shuf([...new Set(lesson.u.p.flatMap(p=>norm(p[0]).split(' ')))].filter(notIn));
@@ -3580,7 +3587,7 @@ function rxHtml(q,ok){
  if(!['gap','gapt','build'].includes(q.t))return '';
  const r=nk(q.p[3]||''),w=why(q),k=[],add=x=>{if(x&&RX[x]&&!k.includes(x))k.push(x)};
  for(const[re,x]of RXR)if(re.test(r))add(x);
- add(w?.k);add(RXT[lesson.u.name]);if(q.t==='build')add('wordorder');
+ add(w?.k);add(RXT[lesson.u.name]);if(q.t==='build'&&!q.parts)add('wordorder');
  const nw=k.find(x=>!S.seen[x]),key=nw||k[0];
  if(nw){S.seen[nw]=1;save()}
  return (w?.t?`<p class="why"><b>Warum?</b> ${w.t}</p>`:'')+(key?`<details class="rx"${nw||!ok?' open':''}><summary>Regel dazu: ${RX[key][0]}</summary>${RX[key][1]}</details>`:'');
@@ -3593,7 +3600,7 @@ async function fxRanks(n){await fxLoad(n.codePointAt(0));return FXC[n.codePointA
 function recordErr(q,id){
  if(!id||id==='err-*')return;
  const e=S.err[id]||={title:title(lesson).replace(/^Fehler · /,''),name:lesson.u.name,c:lesson.u.c,qs:[]};
- if(!e.qs.some(x=>qkey(x)===qkey(q)))e.qs.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,tr:q.tr,hear:q.hear,bad:q.bad,idx:q.idx,nw:q.nw,fr:q.fr,rd:q.rd,form:q.form});
+ if(!e.qs.some(x=>qkey(x)===qkey(q)))e.qs.push({t:q.t,parts:q.parts,ord:q.ord,mt:q.mt,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,tr:q.tr,hear:q.hear,bad:q.bad,idx:q.idx,nw:q.nw,fr:q.fr,rd:q.rd,form:q.form});
  e.qs=e.qs.slice(-30);e.at=Date.now();
  const w=errWord(q);if(w){const x=S.errw[w]||={n:0,r:[]};x.n++;if(!x.r.length)fxRanks(w).then(r=>{x.r=r;save()})}
  save();
@@ -3649,6 +3656,7 @@ function check(){
  else if(q.t==='fix'){const n=q.nw||1,ws=q.bad.split(' ');ok=picked>=q.idx&&picked<q.idx+n; // the mistake can be several words (с ложкой → ложкой): any of them counts
   ex.querySelectorAll('[data-x]').forEach((x,i)=>{x.classList.remove('sel');if(i===q.idx){x.classList.add('right');x.innerHTML=`<s>${esc(ws.slice(i,i+n).join(' '))}</s> → ${esc(q.g[1])}`}else if(i>q.idx&&i<q.idx+n)x.hidden=true;else if(i===picked)x.classList.add('wrong')});
   if(!q.fol)Q.splice(qi+1,0,{t:'gap',g:q.g,p:q.p,src:q.src,form:1})} // then: which form is right?
+ else if(q.t==='build'&&q.parts)ok=q.sel.length===q.parts.length&&q.sel.every((t,i)=>t.t===q.parts[i]);
  else if(q.t==='build'){const a=n2(q.sel.map(t=>t.t).join(' '));ok=(q.alt||[q.p[0]]).some(x=>n2(x)===a)}
  else if(q.t==='gap'){ok=q.o[picked]===q.g[1];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');if(q.o[i]===q.g[1])x.classList.add('right');else if(i===picked)x.classList.add('wrong')});const bl=ex.querySelector('.blank');if(bl){bl.textContent=q.g[1];bl.classList.add('fill')}}
  else{ok=q.o[picked][q.f]===q.p[q.f];ex.querySelectorAll('.opt').forEach((x,i)=>{x.classList.remove('sel');if(q.o[i][q.f]===q.p[q.f])x.classList.add('right');else if(i===picked)x.classList.add('wrong')})}
@@ -3659,7 +3667,7 @@ function check(){
  if(ok){if(q.src)clearErr(q)}else recordErr(q,q.src||lesson.src||lesson.id);
  if(ok&&lesson.more&&good+1===QN){S.done[lesson.id]=Math.max(S.done[lesson.id]||0,3);save();toast(`✓ ${QN} richtig – Lektion geschafft! Üb weiter, solange du willst.`)} // good is counted just below
  if(ok&&lesson.id.startsWith('t-')&&q.p){const k=nk(q.p[0]);S.tw[k]=(S.tw[k]||0)+1}
- if(ok){good++;S.cnt.ok=cnt('ok')+1}else{hp--;hpEl.textContent=hp;Q.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,src:q.src,form:q.form,tr:q.tr,ctx:q.ctx,hear:q.hear,bad:q.bad,idx:q.idx,nw:q.nw,fr:q.fr,rd:q.rd,fol:q.t==='fix'?1:0})} // wrong ones come back at the end
+ if(ok){good++;S.cnt.ok=cnt('ok')+1}else{hp--;hpEl.textContent=hp;Q.push({t:q.t,parts:q.parts,ord:q.ord,mt:q.mt,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,src:q.src,form:q.form,tr:q.tr,ctx:q.ctx,hear:q.hear,bad:q.bad,idx:q.idx,nw:q.nw,fr:q.fr,rd:q.rd,fol:q.t==='fix'?1:0})} // wrong ones come back at the end
  ft.className=ok?'ok':'bad';
  fb.innerHTML=`<b>${typo?'Fast! Kleiner Tippfehler.':ok?pick(['Richtig!','Passt!','Super!','Genau!','Molodez!']):'Nicht ganz.'}</b><div class="sol"><strong>${q.p[0]}</strong> – ${q.p[2]}</div>${!ok&&!(q.tr||q.fr||q.rd)&&['gapt','type','build'].includes(q.t)&&lastWrong?.given?`<p class="note mine">Deine Antwort: <s>${esc(lastWrong.given)}</s></p>`:''}${q.p[3]?`<p class="note">${q.p[3]}</p>`:''}${!ok&&lesson.topic?fbMore(q):''}${rxHtml(q,ok)}${mnote(q.p[0])}${!ok&&(q.tr||q.fr||q.rd)?`<p class="note">Deine Antwort: ${esc(q.v)}</p><button class="aiwhy" data-mine>✓ Meine Antwort stimmt auch</button>`:''}${!ok&&KI?'<button class="aiwhy" data-aiwhy>'+ic('spark',18)+'Warum ist das falsch?</button><div class="aiw" id="aiw"></div>':''}`;
  say(q.p[0]);state='next';go.textContent=hp<=0&&!noHp()?'Ergebnis':'Weiter';go.disabled=false;
@@ -3721,7 +3729,7 @@ function curRules(){
  const id=lesson.topic||String(lesson.id||'').replace(/^gt?-/,''),t=(lesson.topic||/^gt?-/.test(lesson.id||''))&&(topicById(id)||(PRON||[]).find(x=>x.id===id));
  const k=[],add=x=>{if(x&&RX[x]&&!k.includes(x))k.push(x)};
  for(const[re,x]of RXR)if(re.test(nk((q.p&&q.p[3])||'')))add(x);
- add(why(q)?.k);add(RXT[lesson.u?.name]);if(q.t==='build')add('wordorder');
+ add(why(q)?.k);add(RXT[lesson.u?.name]);if(q.t==='build'&&!q.parts)add('wordorder');
  const tb=t&&t.table.length?tbl(t.table[0].map(esc),t.table.slice(1).map(r=>r.map(esc))).replace('class="ft"','class="ft wrap"'):'';
  const h=(t?`<section class="refc open"><div class="refh"><b>${esc(t.title)}</b></div><div class="refb">${t.text.map(p=>`<p>${esc(p)}</p>`).join('')}${tb}</div></section>`:'')
   +k.map(x=>`<section class="refc open"><div class="refh"><b>${RX[x][0]}</b></div><div class="refb">${RX[x][1]}</div></section>`).join('');
