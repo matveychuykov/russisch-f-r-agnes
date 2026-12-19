@@ -1085,7 +1085,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='d0a5eebd';
+const PV='450d05f0';
 const DV='78d51dca';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1208,7 +1208,10 @@ async function token(){
 }
 const api=async(path,o={})=>{const t=await token();if(!t)throw 'auth';const r=await fetch(SB+'/rest/v1/'+path,{...o,headers:{apikey:SBK,Authorization:'Bearer '+t,'Content-Type':'application/json',...(o.headers||{})}});if(!r.ok)throw r.status;return r.status===204||o.method==='POST'?null:r.json()};
 function pushSoon(){if(!AU)return;dirty=true;if(syncReady){clearTimeout(pushT);pushT=setTimeout(push,1500)}}
-async function push(){if(!AU||!syncReady)return;try{await api('progress',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:AU.uid,data:S,updated_at:new Date().toISOString()})});dirty=false;lastSync=Date.now();accMsg=''}catch(e){accMsg='Synchronisieren gerade nicht möglich'+syncErr(e)+' – die Daten bleiben hier gespeichert.'}renderAcc()}
+async function push(){if(!AU||!syncReady)return;try{
+ const c=(await api('progress?select=data'))[0]?.data;if(c?._t&&c._t!==S._c)adopt(mergeS(c,S)); // another device saved since our last sync: combine instead of overwriting its progress
+ S._c=S._t;try{localStorage.setItem('poyekhali',JSON.stringify(S))}catch(e){} // _c = the cloud version this device knows; shortcut: two pushes in the same second can still race, fine for one learner
+ await api('progress',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:AU.uid,data:S,updated_at:new Date().toISOString()})});dirty=false;lastSync=Date.now();accMsg=''}catch(e){accMsg='Synchronisieren gerade nicht möglich'+syncErr(e)+' – die Daten bleiben hier gespeichert.'}renderAcc()}
 function adopt(d){for(const k of Object.keys(S))delete S[k];Object.assign(S,{done:{},xp:0,streak:0,last:'',saved:[]},d);fixS();try{localStorage.setItem('poyekhali',JSON.stringify(S))}catch(e){}
  renderHome();renderGram();renderSaved();renderDict()}
 // on login both sides are combined, so progress made on this device before logging in is not lost
@@ -1229,6 +1232,8 @@ function mergeS(a,b){ // b = newer side
  if(!n.pic&&o.pic)n.pic=o.pic;
  {const st={...(o.st||{})};for(const d in b.st||{})st[d]=(st[d]||[0,0,0,0]).map((x,i)=>Math.max(x,b.st[d][i]||0));n.st=st}
  n.ach=[...new Set([...(o.ach||[]),...(b.ach||[])])];n.srs={...(o.srs||{}),...(b.srs||{})};
+ for(const f of ['tw','cnt']){n[f]={...(o[f]||{})};for(const k in b[f]||{})n[f][k]=Math.max(n[f][k]||0,b[f][k]||0)} // word progress and counters: the higher number wins
+ n.gres={...(o.gres||{})};for(const k in b.gres||{}){const x=n.gres[k],y=b.gres[k];n.gres[k]=x?{...y,best:Math.max(x.best||0,y.best||0)}:y} // stage results unlock the final tests
  n._t=Date.now();return n;
 }
 const syncErr=e=>e===404||e===406?' (Tabelle „progress“ fehlt in Supabase)':e===401||e===403?' (Zugriff verweigert – Policy „own row“ prüfen)':typeof e==='number'?` (Fehler ${e})`:'';
@@ -1774,7 +1779,7 @@ function rtShow(){ // only the small online/typing marks, no re-render
 }
 // chats: every message from or to me of the last MSDAYS days, grouped by the other person's e-mail
 const MSDAYS=3;
-let MS=[],msAt=0,msChat='',msErr='',msBusy=false,msTr={},msTap='',msDr={},msSig='',msTmp=[];
+let msGc=0,MS=[],msAt=0,msChat='',msErr='',msBusy=false,msTr={},msTap='',msDr={},msSig='',msTmp=[];
 try{msDr=JSON.parse(localStorage.getItem('poyekhali-msdraft')||'{}')}catch(x){}
 const msDrSave=()=>{try{localStorage.setItem('poyekhali-msdraft',JSON.stringify(msDr))}catch(x){}}; // drafts survive re-renders and reloads
 const msMine=m=>AU&&m.from_id===AU.uid,msWho=m=>msMine(m)?m.to_id:m.from_id;
@@ -1787,6 +1792,7 @@ async function msLoad(force){
   await e2Ready;for(const m of MS)if(m.c){if(DEC[m.id]){Object.assign(m,DEC[m.id]);continue}const f=FR.find(x=>x.id===msWho(m));
    try{if(!EK||!f?.pub)throw 0;const o=await e2Dec(f.pub,m);DEC[m.id]={body:String(o.b||''),de:o.d||null}}catch(e){DEC[m.id]=EK?{body:'🔒 Nicht lesbar – mit einem älteren Schlüssel verschlüsselt.',bad:1}:{body:'🔒 Verschlüsselt',bad:1}}Object.assign(m,DEC[m.id]);if(!EK)delete DEC[m.id]}
   rtStart();rtSync();
+  if(!msGc){msGc=1;api(`messages?created_at=lt.${since}`,{method:'DELETE',headers:{Prefer:'return=minimal'}}).catch(()=>{})} // „3 Tage gespeichert“: older ones of mine go from the server (tools/messages-cleanup.sql does it nightly as well)
   const un=msUn();if(un.length&&!msNoted){msNoted=true;try{if(!sessionStorage.getItem('poyekhali-msnote')){sessionStorage.setItem('poyekhali-msnote','1');toast(`✉️ ${un.length===1?'Neue Nachricht von '+msNameOf(un[0].from_id):un.length+' neue Nachrichten'} – tipp oben auf den Brief`)}}catch(x){}}}
  catch(e){msErr=msErr||(e===404||e===400?'In Supabase fehlt noch die Tabelle „messages“ (SQL aus tools/messages.sql ausführen).':'')}
  msSeen();
@@ -3674,8 +3680,10 @@ function finish(w){
   showAd();
  }
 }
+let goT=0;
 go.onclick=()=>{
- if(state==='ask')return check();
+ if(state==='ask'){goT=Date.now();return check()}
+ if(Date.now()-goT<450)return; // a double tap on „Prüfen“ must not skip the feedback
  if(state==='next'){if(hp<=0&&!noHp())return finish(false);if(++qi>=Q.length){if(!lesson.more)return finish(true);Q.push(...lesson.more())}return show()} // more(): no rounds, practise until ✕
  if(state==='end'){if(!win)return start(gi0,gi0<0?lesson:null);if(gi0>=0&&gi0+1<L.length&&open(gi0+1)){renderHome();return start(gi0+1)}close()}
 };
