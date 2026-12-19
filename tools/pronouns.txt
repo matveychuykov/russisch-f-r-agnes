@@ -85,17 +85,17 @@
 - Мне {нечего|ничего,что-то,всё} сказать.	Ich habe nichts zu sagen.	нечего + Infinitiv.
 - {Никакой|Никакая,Никакое,Никакие} проблемы нет.	Es gibt überhaupt kein Problem.	нет + Genitiv weiblich: никакой.
 ## Unbestimmte Pronomen
--то: bestimmt, aber unbekannt (кто-то позвонил). -нибудь: egal wer / was, oft in Fragen, Bitten und der Zukunft. кое-: ich weiß es, sage es aber nicht.
+-то: bestimmt, aber unbekannt (кто-то позвонил). -нибудь: egal wer / was, oft in Fragen, Bitten und der Zukunft. ко́е-: ich weiß es, sage es aber nicht.
 - {Кто-то|Кто-нибудь,Никто,Кто} стучит в дверь.	Jemand klopft an die Tür.	bestimmt, aber unbekannt → -то.
-- Ты {что-нибудь|кое-что,ничто,нечто} знаешь об этом?	Weißt du etwas darüber?	Frage → -нибудь.
-- Я {где-то|где-нибудь,нигде,кое-где} потеряла кольцо.	Ich habe irgendwo meinen Ring verloren.	Vergangenheit, bestimmter Ort → -то.
-- Купи {что-нибудь|кое-что,ничего,нечто} на ужин.	Kauf irgendwas zum Abendessen.	egal was → -нибудь.
+- Ты {что-нибудь|ко́е-что,ничто,нечто} знаешь об этом?	Weißt du etwas darüber?	Frage → -нибудь.
+- Я {где-то|где-нибудь,нигде,ко́е-где} потеряла кольцо.	Ich habe irgendwo meinen Ring verloren.	Vergangenheit, bestimmter Ort → -то.
+- Купи {что-нибудь|ко́е-что,ничего,нечто} на ужин.	Kauf irgendwas zum Abendessen.	egal was → -нибудь.
 - Мне {кто-то|кто-нибудь,никто,некто} позвонил.	Jemand hat mich angerufen.	Vergangenheit → -то.
-- Спроси {кого-нибудь|кое-кого,никого,некого}.	Frag irgendjemanden.	egal wen → -нибудь.
+- Спроси {кого-нибудь|ко́е-кого,никого,некого}.	Frag irgendjemanden.	egal wen → -нибудь.
 - Давай встретимся {когда-нибудь|когда-то,никогда,некогда}.	Treffen wir uns irgendwann.	Zukunft, egal wann → -нибудь.
 - Он {почему-то|почему-нибудь,никак,незачем} не пришёл.	Er ist aus irgendeinem Grund nicht gekommen.	Grund unbekannt → -то.
-- Я хочу тебе {кое-что|что-нибудь,ничего,нечто} показать.	Ich will dir etwas (Bestimmtes) zeigen.	кое- = ich weiß es, verrate es noch nicht.
-- Пусть {кто-нибудь|кое-кто,никто,некто} откроет окно.	Jemand soll das Fenster aufmachen.	egal wer → -нибудь.
+- Я хочу тебе {ко́е-что|что-нибудь,ничего,нечто} показать.	Ich will dir etwas (Bestimmtes) zeigen.	ко́е- = ich weiß es, verrate es noch nicht.
+- Пусть {кто-нибудь|ко́е-кто,никто,некто} откроет окно.	Jemand soll das Fenster aufmachen.	egal wer → -нибудь.
 ## весь, каждый, сам, любой
 весь (ganz, alle), каждый (jeder), сам (selbst), любой (beliebig) richten sich nach Geschlecht, Zahl und Fall.
 - Я ждал тебя {весь|вся,всё,все} день.	Ich habe den ganzen Tag auf dich gewartet.	день männlich → весь.

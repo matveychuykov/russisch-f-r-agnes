@@ -15,6 +15,7 @@ const SBK = 'sb_publishable_w2egZiwDuWc-GY_reKtEoQ_I2Ij-q1P';
 // tried in this order; 404 (unknown) or 500/503 (busy) moves on to the next model
 const MODELS = ['gemini-flash-latest', 'gemini-3.5-flash', 'gemini-flash-lite-latest', 'gemini-2.5-flash'];
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
+const LIMIT = 200; // KI requests per account and day
 
 const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Authorization, Content-Type', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
@@ -62,6 +63,10 @@ export default {
     // only logged-in users of the site
     const u = await fetch(SB + '/auth/v1/user', { headers: { apikey: SBK, Authorization: req.headers.get('Authorization') || '' } });
     if (!u.ok) return json({ error: 'Bitte anmelden' }, 401);
+
+    // daily limit per account (tools/ki-limit.sql); without that SQL the call fails and the worker just goes on
+    const hit = await fetch(SB + '/rest/v1/rpc/ki_hit', { method: 'POST', headers: { apikey: SBK, Authorization: req.headers.get('Authorization') || '', 'Content-Type': 'application/json' }, body: '{}' }).then(r => r.ok ? r.json() : 0).catch(() => 0);
+    if (hit > LIMIT) return json({ error: `Für heute sind die ${LIMIT} KI-Anfragen aufgebraucht – morgen geht es weiter.` }, 429);
 
     let body;
     try { body = await req.json(); } catch { return json({ error: 'kein JSON' }, 400); }

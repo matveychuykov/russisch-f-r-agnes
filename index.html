@@ -30,9 +30,13 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Russisch ok">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/golos-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* Golos Text served from here, not from Google (no IP address goes to Google; SIL OFL, fonts/OFL.txt) */
+@font-face{font-family:'Golos Text';font-weight:400 900;font-display:swap;src:url(fonts/golos-text-cyrillic-ext-wght-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Golos Text';font-weight:400 900;font-display:swap;src:url(fonts/golos-text-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Golos Text';font-weight:400 900;font-display:swap;src:url(fonts/golos-text-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Golos Text';font-weight:400 900;font-display:swap;src:url(fonts/golos-text-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <style>
 /* VOICE everyday, personal: a small app made for one person
    IDEA a polished iOS app: large title, inset cards, tab bar
@@ -40,7 +44,7 @@
    COLOUR white ground, near-black ink, warm coral accent, one soft colour per topic
    TYPE Golos Text throughout (Cyrillic), heavy weights for titles
    LAYOUT one 640px column on every screen; bottom tab bar Lernen / Wörterbuch */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e11);--card:light-dark(#f5f5f8,#1b1b20);--ink:light-dark(#1c1c1e,#f2f2f5);--mut:light-dark(#6e6e73,#98989f);--sep:light-dark(#e8e8ed,#2a2a31);--acc:#f0625a;--ok:light-dark(#22a05a,#4cd07a);--bad:light-dark(#e5484d,#ff6b6b);--acc-ink:light-dark(#d4433b,#ff8a82);--acc-soft:color-mix(in srgb,var(--acc) 10%,var(--bg));--sh-1:0 1px 3px light-dark(rgb(0 0 0/.08),rgb(0 0 0/.5));--sh-2:0 6px 20px light-dark(rgb(30 20 20/.08),rgb(0 0 0/.45));--sh-3:0 16px 44px light-dark(rgb(30 20 20/.16),rgb(0 0 0/.6));--r-xs:6px;--r-s:10px;--r-m:14px;--r-l:20px;--r-xl:24px;--r-pill:999px;--fs-cap:12px;--fs-fn:13px;--fs-sub:15px;--fs-call:16px;--fs-body:17px;--fs-t3:20px;--fs-t2:22px;--fs-t1:28px;--fs-lt:34px;--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;--warn:light-dark(#d97706,#fbbf24);--gold:#f5b300;--tap:44px;--btn-h:52px;--btn-h-s:44px}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e11);--card:light-dark(#f5f5f8,#1b1b20);--ink:light-dark(#1c1c1e,#f2f2f5);--mut:light-dark(#6e6e73,#98989f);--sep:light-dark(#e8e8ed,#2a2a31);--acc:#d04038; /* 4.7:1 with white text (was #f0625a, 3.2:1) */--ok:light-dark(#22a05a,#4cd07a);--bad:light-dark(#e5484d,#ff6b6b);--acc-ink:light-dark(#d4433b,#ff8a82);--acc-soft:color-mix(in srgb,var(--acc) 10%,var(--bg));--sh-1:0 1px 3px light-dark(rgb(0 0 0/.08),rgb(0 0 0/.5));--sh-2:0 6px 20px light-dark(rgb(30 20 20/.08),rgb(0 0 0/.45));--sh-3:0 16px 44px light-dark(rgb(30 20 20/.16),rgb(0 0 0/.6));--r-xs:6px;--r-s:10px;--r-m:14px;--r-l:20px;--r-xl:24px;--r-pill:999px;--fs-cap:12px;--fs-fn:13px;--fs-sub:15px;--fs-call:16px;--fs-body:17px;--fs-t3:20px;--fs-t2:22px;--fs-t1:28px;--fs-lt:34px;--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;--warn:light-dark(#d97706,#fbbf24);--gold:#f5b300;--tap:44px;--btn-h:52px;--btn-h-s:44px}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -56,7 +60,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.15;white-space:nowrap}
 .hd p{color:var(--mut);margin-top:4px;font-size:var(--fs-call)}
 .pills{display:flex;gap:8px;flex:none}
-.pill.acc{border:0;color:var(--ink);position:relative;padding:6px 8px}
+.pill.acc{border:0;color:var(--ink);position:relative;padding:6px 8px}.acc::after{content:'';position:absolute;inset:-5px} /* 44 px to tap without moving the header */
 @media (max-width:400px){.pills{gap:6px}.pill{padding:6px 10px 6px 8px}}
 .hd p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#gcount{white-space:normal}
 .pill.acc i{position:absolute;top:5px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--ok);display:none}
@@ -1085,8 +1089,8 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='450d05f0';
-const DV='78d51dca';
+const PV='3d45f7d1';
+const DV='05824309';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1112,8 +1116,8 @@ function sameSent(a,b,free){ // free: any word order
  if(!free)return x.every((t,i)=>eqTok(t,y[i]));
  const used=y.map(()=>false);return x.every(t=>{const j=y.findIndex((u,k)=>!used[k]&&eqTok(t,u));if(j<0)return false;used[j]=true;return true});
 }
-const n3=s=>n2(s.replace(/[–—«»"„“:;]/g,' ')); // whole sentences: dashes and quotes don't count
-const n2=s=>norm(s).toLowerCase().replace(/ё/g,'е').replace(/\u0301/g,'');
+const n3=s=>n2(s.replace(/[–—«»"„“:;]|\s-\s/g,' ')); // a plain - between spaces is a dash too // whole sentences: dashes and quotes don't count
+const n2=s=>norm(s).toLowerCase().replace(/ё/g,'е').replace(/\u0301/g,'').replace(/[aceopxyk]/g,c=>'асеорхук'['aceopxyk'.indexOf(c)]); // Latin look-alikes typed on a German keyboard count as the Cyrillic letter
 const lev=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]};
 // ЙЦУКЕН by physical key position: [e.code, Cyrillic, QWERTZ label]
 const KB=[
@@ -1209,7 +1213,7 @@ async function token(){
 const api=async(path,o={})=>{const t=await token();if(!t)throw 'auth';const r=await fetch(SB+'/rest/v1/'+path,{...o,headers:{apikey:SBK,Authorization:'Bearer '+t,'Content-Type':'application/json',...(o.headers||{})}});if(!r.ok)throw r.status;return r.status===204||o.method==='POST'?null:r.json()};
 function pushSoon(){if(!AU)return;dirty=true;if(syncReady){clearTimeout(pushT);pushT=setTimeout(push,1500)}}
 async function push(){if(!AU||!syncReady)return;try{
- const c=(await api('progress?select=data'))[0]?.data;if(c?._t&&c._t!==S._c)adopt(mergeS(c,S)); // another device saved since our last sync: combine instead of overwriting its progress
+ const c=(await api('progress?select=data&user_id=eq.'+AU.uid))[0]?.data;if(c?._t&&c._t!==S._c)adopt(mergeS(c,S)); // another device saved since our last sync: combine instead of overwriting its progress
  S._c=S._t;try{localStorage.setItem('poyekhali',JSON.stringify(S))}catch(e){} // _c = the cloud version this device knows; shortcut: two pushes in the same second can still race, fine for one learner
  await api('progress',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:AU.uid,data:S,updated_at:new Date().toISOString()})});dirty=false;lastSync=Date.now();accMsg=''}catch(e){accMsg='Synchronisieren gerade nicht möglich'+syncErr(e)+' – die Daten bleiben hier gespeichert.'}renderAcc()}
 function adopt(d){for(const k of Object.keys(S))delete S[k];Object.assign(S,{done:{},xp:0,streak:0,last:'',saved:[]},d);fixS();try{localStorage.setItem('poyekhali',JSON.stringify(S))}catch(e){}
@@ -1241,7 +1245,7 @@ const syncErr=e=>e===404||e===406?' (Tabelle „progress“ fehlt in Supabase)':
 async function pull(first,merge){
  if(!AU)return;
  if(!first&&dirty)return push();
- try{const rows=await api('progress?select=data');const c=rows[0]?.data;
+ try{const rows=await api('progress?select=data&user_id=eq.'+AU.uid);const c=rows[0]?.data;
   if(c&&merge&&S._t){adopt(mergeS(...((c._t||0)>S._t?[S,c]:[c,S])));dirty=true}
   else if(c&&(c._t||0)>(first?T0:(S._t||0)))adopt(c);
   syncReady=true;lastSync=Date.now();accMsg='';
@@ -1932,7 +1936,7 @@ const LX=[{name:'Studium & Arbeit',ru:'Учёба и рабо́та',sub:'Uni, B
 const LNLV=['A1','A2','B1','B2'],LNK=['s1','s2','s3'],LNN={s1:'Leicht',s2:'Mittel',s3:'Schwer'};
 const lnBest=(t,k)=>S.gres?.[`l-${t.id}-${k}`]?.best,lnStat=t=>lnDone(t)?2:LNK.some(k=>lnBest(t,k)!=null||S.runs[`l-${t.id}-${k}`])?1:0,lnDone=t=>LNK.every(k=>(lnBest(t,k)||0)>=80),lnPct=t=>Math.round(LNK.reduce((a,k)=>a+Math.min(lnBest(t,k)||0,100),0)/3);
 const lnById=id=>(LN||[]).find(t=>t.id===id),lnCat=t=>U.find(u=>u.name===t.cat)||LX.find(u=>u.name===t.cat)||{c:'#3a86f0',name:t.cat};
-function lnLoad(){if(LN)return;LN=[];fetch('lernen.json?v='+DV).then(r=>r.json()).then(x=>{LN=x;renderHome();const h=location.hash.slice(1);if(h.startsWith('l-'))openLn(h.slice(2))}).catch(()=>{})}
+function lnLoad(){if(LN)return;LN=[];fetch('lernen.json?v='+DV).then(r=>r.json()).then(x=>{LN=x;lvFix();renderHome();const h=location.hash.slice(1);if(h.startsWith('l-'))openLn(h.slice(2))}).catch(()=>{})}
 function lnCards(){
  lnLoad();const lv=S.lnLv||'',has=l=>LN.some(t=>t.lvl===l);
  $('#lnlv').innerHTML=LN.length?['',...LNLV].map(l=>{const ts=LN.filter(t=>!l||t.lvl===l);return `<button class="chip ${l===lv?'on':''}" data-lnlv="${l}" ${l&&!has(l)?'disabled':''}>${l||'Alle'}${l&&!has(l)?' · bald':` · ${ts.filter(lnDone).length}/${ts.length}`}</button>`}).join(''):'';
@@ -1985,12 +1989,15 @@ const LV=[[750,'A1'],[1500,'A2'],[3000,'B1'],[6000,'B2'],[10000,'C1'],[Infinity,
 const TR={а:'a',б:'b',в:'w',г:'g',д:'d',е:'e',ё:'jo',ж:'sch',з:'s',и:'i',й:'j',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'ch',ц:'z',ч:'tsch',ш:'sch',щ:'schtsch',ъ:'',ы:'y',ь:'',э:'e',ю:'ju',я:'ja'};
 const tl=s=>[...s.toLowerCase()].map((c,i,a)=>c==='е'&&(i===0||/[аеёиоуыэюяъь]/.test(a[i-1]))?'je':TR[c]??c).join('');
 const fz=s=>s.toLowerCase().replace(/[^a-zäöüß]/g,'').replace(/(.)\1+/g,'$1').replace(/[oa]/g,'a').replace(/[eiy]/g,'i').replace(/j/g,'').replace(/w/g,'v'); // loose match for hand-typed transliteration
+// a word taught in a Lernen situation gets at most that situation's level (frequency alone put привет on B1, здравствуйте on C1)
+function lvFix(){if(!D?.length||!LN?.length)return;const O=['A0','A1','A2','B1','B2','C1','C2'];
+ for(const t of LN)for(const v of t.voc||[]){const w=D[DK.get(v[0].replace(/\u0301/g,'').toLowerCase().replace(/ё/g,'е'))-1],l=t.lvl==='A0'?'A1':t.lvl;if(w&&O.includes(w.lv)&&O.indexOf(l)<O.indexOf(w.lv))w.lv=l}}
 function loadDict(){
  if(D!==null)return;D=[];
  fetch('dict.tsv?v='+DV).then(r=>{if(!r.ok)throw r.status;return r.text()}).then(t=>{
-  D=t.trim().split('\n').map((l,i)=>{const [a,p,de,pt,fl]=l.split('\t'),bare=a.replace(/'/g,''),dl=de.toLowerCase(),tr=tl(bare);
+  D=t.trim().split('\n').map((l,i)=>{const [a,p,de,pt,fl]=l.split('\t'),bare=a.replace(/'/g,''),dl=de.toLowerCase().replace(/ß/g,'ss'),tr=tl(bare);
    return{acc:a.replace(/'/g,'́'),bare,k:bare.toLowerCase().replace(/ё/g,'е'),tr,f:fz(tr),p,de,dl,dw:dl.split(/[^a-zäöüß]+/).filter(Boolean),pt:pt==='-'?'':pt,r:i+1,lv:fl==='S'?'Slang':/^[ABC][12]$/.test(fl)?fl:LV.find(x=>i+1<=x[0])[1]}}); // S = youth slang from tools/slang.tsv; A1 … C2 = word groups from tools/phrases.tsv
-  DK=new Map(D.map(w=>[w.k,w.r]));renderDict();renderSaved();renderRev();renderPod();route()}).catch(()=>{D=false;renderDict()});
+  DK=new Map(D.map(w=>[w.k,w.r]));lvFix();renderDict();renderSaved();renderRev();renderPod();route()}).catch(()=>{D=false;renderDict()});
 }
 // inflected forms (книги → книга) from fx/<code point>.tsv, one file per first letter, loaded on demand
 const FXC={};
@@ -2003,7 +2010,7 @@ function fxGet(n){
 }
 let FH=new Set(); // ranks found through a form, for the "Form: …" note
 function search(q){
- const cyr=/[а-яё]/i.test(q),n=q.toLowerCase().replace(/ё/g,'е').replace(/\u0301/g,''),nf=fz(n),res=[];
+ const cyr=/[а-яё]/i.test(q),n=q.toLowerCase().replace(/ё/g,'е').replace(/\u0301/g,'').replace(/ß/g,'ss'),nf=fz(n),res=[];
  FH=new Set(cyr&&/^[а-я][а-я-]+$/.test(n)?[...fxGet(n),...ppForms(n).map(k=>DK.get(k))].filter(Boolean):[]);
  for(const w of D){
   if(lvl&&w.lv!==lvl)continue;let s=-1;
@@ -2011,6 +2018,7 @@ function search(q){
   else{if(w.dw.includes(n))s=w.dw[0]===n?0:.1;else if(w.f===nf)s=.2;else if(w.dw.some(x=>x.startsWith(n))||(nf.length>2&&w.f.startsWith(nf)))s=1;else if(n.length>3&&w.dl.includes(n))s=3}
   if(s>=0)res.push([s,w]);
  }
+ if(!res.length&&!cyr&&/ae|oe|ue/.test(n))return search(n.replace(/ae/g,'ä').replace(/oe/g,'ö').replace(/ue/g,'ü')); // schluessel → Schlüssel (no umlaut keys); ß and ss are the same anyway
  return res.sort((a,b)=>a[0]-b[0]||a[1].r-b[1].r).map(x=>x[1]);
 }
 const bars=r=>{const n=r<=500?4:r<=2000?3:r<=6000?2:1;return `<span class="fq" title="Häufigkeit: Platz ${r}" aria-label="Häufigkeit ${n} von 4">${[1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`};
@@ -2088,7 +2096,7 @@ async function bulkAdd(text,c){
  const toks=[...new Set(text.split(/[\n,;]+/).map(t=>t.trim()).filter(Boolean))].slice(0,300),ok=[],miss=[];
  for(const t of toks){const n=nk(t);let r=0;
   if(/[а-яё]/i.test(t)){r=DK.get(n);if(/^[а-я-]+$/.test(n)){await fxLoad(n.codePointAt(0));const f=FXC[n.codePointAt(0)]?.get(n)?.[0];if(f&&(!r||f<r))r=f}} // inflected form of a more frequent word wins: кошки → кошка
-  else{const l0=lvl;lvl='';const res=search(t).slice(0,10),tl_=t.toLowerCase();r=(res.find(w=>w.dl.split(/[;,]/)[0].trim()===tl_)||res[0])?.r;lvl=l0} // German: the word whose first meaning it is (schön → красивый)
+  else{const l0=lvl;lvl='';const res=search(t).slice(0,10),tl_=t.toLowerCase().replace(/ß/g,'ss');r=(res.find(w=>w.dl.split(/[;,]/)[0].trim()===tl_)||res[0])?.r;lvl=l0} // German: the word whose first meaning it is (schön → красивый)
   const w=r&&D[r-1];if(w){putWord(w.k,c,true);ok.push(w.acc)}else miss.push(t)}
  save();renderSaved();renderDict();return {ok,miss};
 }
@@ -2601,7 +2609,7 @@ const wCoins=n=>{WS().c+=n;save();$('#wcoins').innerHTML=COIN+' '+WS().c};
 async function renderWelt(){
  if(!henT)henT=setInterval(henLife,7000);
  $('#wcoins').innerHTML=COIN+' '+WS().c;
- if(!WP){wEl.innerHTML='<p class="empty" lang="ru">Загру́жается …</p>';try{const j=await (await fetch('welt.json?v='+DV)).json();WP=j.places||j;WQ=j.quests||[];for(const p of WP){p.icon=`<img class="ico" src="img/pin/${p.id}.webp" alt="">`;for(const i of p.shop?.items||[])i.icon=`<img src="img/ya/${i.id}.webp" alt="">`}}catch(e){wEl.innerHTML='<p class="empty" lang="ru">Не получи́лось загрузи́ть.</p>';return}}
+ if(!WP){wEl.innerHTML='<p class="empty" lang="ru">Загру́жается …</p>';try{const j=await (await fetch('welt.json?v='+DV)).json();WP=j.places||j;WQ=j.quests||[];for(const p of WP){p.icon=`<img class="ico" src="img/pin/${p.id}.webp" alt="">`;for(const i of p.shop?.items||[])i.icon=`<img src="img/ya/${i.id}.webp" alt="">`}}catch(e){wEl.innerHTML='<p class="empty"><span lang="ru">Не получи́лось загрузи́ть.</span><br><small>Die Welt konnte nicht geladen werden. Mit Internet nochmal öffnen.</small></p>';return}}
  if(WS().open.includes('pc')&&!WS().pcRef){WS().pcRef=1;WS().open=WS().open.filter(x=>x!=='pc');if(WS().at==='pc')WS().at='cafe';wCoins(wP('pc').cost);toast(`💻 Компью́тер тепе́рь в ко́мнате – ${wP('pc').cost} моне́т обра́тно`)} // the computer moved from the map into the room
  if(!wView)return wRoom();
  ({map:()=>wMap(),tv:wTv,place:wPlace,scene:wScene,game:wGameView,chat:wChat,shop:wShop,roulette:wRoulette,hshop:wHshop,shelf:wShelf})[wView.k]();
@@ -3662,13 +3670,14 @@ $('#adx').onclick=()=>{$('#ad').hidden=true};
 function finish(w){
  state='end';win=w;delete S.runs[lesson.id];save();pb.style.width='100%';ft.className='';fb.innerHTML='';go.disabled=false;
  if(w){
-  const stars=hp>=5?3:hp>=3?2:1,gain=10+good*2,t=ymd(new Date());
+  const stars=hp>=5?3:hp>=3?2:1,t=ymd(new Date());let gain=10+good*2;
   const tr_=lesson.id.startsWith('t-')&&topById(lesson.id.slice(2)),tLeft=tr_?tr_.ws.filter(w=>!twL(w)).length:0;
   const miss=Math.max(0,5-hp),n0=Math.max(1,Q.length-miss),pct=Math.round(Math.max(0,n0-miss)/n0*100),passed=!lesson.test||pct>=80; // first-try score: every mistake came back once at the end
   if(lesson.topic||lesson.lvTest||lesson.ltop){const r=S.gres||={},o=r[lesson.id]||{};r[lesson.id]={best:Math.max(o.best||0,pct),last:pct,at:Date.now()}}
   if(!tLeft&&passed)S.done[lesson.id]=Math.max(S.done[lesson.id]||0,stars);
   if(lesson.test&&lesson.topic&&passed)S.done['g-'+lesson.topic]=Math.max(S.done['g-'+lesson.topic]||0,stars); // the final test completes the lesson (Wortschatz: done only when every word is learned)
-  S.xp+=gain;stAdd(2,1);stAdd(3,gain);if(lesson.id.startsWith('err-'))S.cnt.ef=cnt('ef')+1;
+  if(!passed)gain=0; // a failed final test is no finished lesson: no XP, not counted
+  else{S.xp+=gain;stAdd(2,1);stAdd(3,gain)}if(lesson.id.startsWith('err-'))S.cnt.ef=cnt('ef')+1;
   if(S.last!==t){S.streak=streakNow()+1;S.last=t}
   save();
   ex.innerHTML=`<div class="end"><img class="huhn" src="img/ui/win.webp" alt="Die Henne jubelt" width="200" height="200"><h2>${passed?CHK+'Geschafft!':'Noch nicht bestanden'}</h2><p>${title(lesson)}</p>${lesson.dlgEnd?.length?ctxHTML({ctx:lesson.dlgEnd}).replace(/<p class="k">.*?<\/p>/,''):''}${lesson.topic||lesson.lvTest||lesson.ltop?`<p class="twend">${pct} % beim ersten Versuch richtig${lesson.test?passed?' – bestanden ✓':' – zum Bestehen brauchst du 80 %':''}</p>${lesson.test&&!passed?'<p class="hint">Wiederhole die Stufen oder deine Fehler und versuch es dann nochmal.</p>':''}`:''}${tr_?`<p class="twend">${tr_.ws.length-tLeft} von ${tr_.ws.length} Wörtern gelernt</p>${tLeft?`<p class="hint">Noch ${tLeft} Wörter – die Lektion ist erst danach fertig.</p><button class="gstart" data-tnext="${lesson.id.slice(2)}">Nächste Runde · 10 Wörter</button>`:'<p class="hint">Lektion fertig!</p>'}`:`<div class="bigstars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>`}<div class="nums"><div><b>+${gain}</b>XP</div><div><b>${S.streak}</b>Tage Serie</div>${noHp()?`<div><b>${Math.max(0,5-hp)}</b>Fehler</div>`:`<div><b>${hp}</b>Herzen übrig</div>`}</div></div>`;
