@@ -25,6 +25,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e0e11" media="(prefers-color-scheme: dark)">
+<script>/* chosen theme before first paint – no flash */try{const t=localStorage.getItem('poyekhali-theme');if(t=='light'||t=='dark'){document.documentElement.dataset.theme=t;document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=t=='dark'?'#0e0e11':'#ffffff')}}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -629,7 +630,7 @@ button:disabled{cursor:not-allowed}
 /* dashboard: greeting, daily goal ring, recently opened */
 .today{background:var(--card);padding:var(--sp-4) var(--sp-5)}
 .tdtop{display:flex;gap:var(--sp-4);align-items:center}
-.goal{--p:0;flex:none;width:76px;height:76px;border-radius:50%;border:0;padding:0;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,var(--card) 79%,transparent 80% 100%),conic-gradient(var(--acc) calc(var(--p)*100%),color-mix(in srgb,var(--acc) 15%,var(--bg)) 0);color:var(--ink);cursor:pointer}
+.goal{--p:0;flex:none;width:76px;height:76px;border-radius:50%;border:0;padding:0;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,var(--card) 79%,transparent 80% 100%),conic-gradient(var(--acc) calc(var(--p)*var(--k)*100%),color-mix(in srgb,var(--acc) 15%,var(--bg)) 0);color:var(--ink);cursor:pointer}
 .goal b{font-size:var(--fs-t2);font-weight:800;line-height:1}.goal small{font-size:var(--fs-cap);color:var(--mut);line-height:1.15}
 .tdy h2{font-size:var(--fs-t3);font-weight:800;letter-spacing:-.02em;margin:0}
 .tdy p{margin:2px 0 0;font-size:var(--fs-sub)}.tdy small{display:block;margin-top:4px;color:var(--mut);font-size:var(--fs-fn)}
@@ -666,6 +667,31 @@ button:disabled{cursor:not-allowed}
 #scd,#accd,#msgd,#hlp,#pkd,#bkd{border-radius:var(--r-xl);padding:var(--sp-6)}
 .sheet{border-top:0;border-radius:var(--r-xl) var(--r-xl) 0 0}
 
+/* motion: dialogs, progress, completion, loading (all off with reduced motion) */
+dialog{opacity:1;translate:0 0;transition:opacity .2s,translate .28s cubic-bezier(.2,.9,.25,1),overlay .28s allow-discrete,display .28s allow-discrete}
+dialog:not([open]){opacity:0;translate:0 14px}
+@starting-style{dialog[open]{opacity:0;translate:0 14px}}
+dialog::backdrop{opacity:1;transition:opacity .25s,overlay .28s allow-discrete,display .28s allow-discrete}
+dialog:not([open])::backdrop{opacity:0}
+@starting-style{dialog[open]::backdrop{opacity:0}}
+.bar i,.pbar i{transform-origin:left;transition:transform .7s cubic-bezier(.2,.9,.25,1)}
+@starting-style{.bar i,.pbar i{transform:scaleX(0)}}
+@property --k{syntax:'<number>';inherits:false;initial-value:1}
+.goal{--k:1;transition:--k .9s cubic-bezier(.2,.9,.25,1)}
+@starting-style{.goal{--k:0}}
+.chk{width:56px;height:56px;display:block;margin:0 auto 8px;fill:none;stroke:var(--ok);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.chk circle{stroke-dasharray:145;stroke-dashoffset:145;transform-origin:center;animation:chkring .7s cubic-bezier(.4,0,.2,1) forwards,chkspin .7s linear}
+.chk path{stroke-dasharray:40;stroke-dashoffset:40;animation:chkdraw .35s .6s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes chkring{to{stroke-dashoffset:0}}@keyframes chkspin{from{transform:rotate(-120deg)}}@keyframes chkdraw{to{stroke-dashoffset:0}}
+.end h2 .chk{width:48px;height:48px}
+#celd{width:min(88vw,360px);border:0;border-radius:var(--r-xl);padding:var(--sp-8) var(--sp-6) var(--sp-6);background:var(--bg);color:var(--ink);box-shadow:var(--sh-3);text-align:center}
+.cel .celi{display:block;font-size:44px;line-height:1;margin:-4px 0 6px}
+.cel h2{font-size:var(--fs-t1);font-weight:800;letter-spacing:-.02em;margin:0 0 6px}.cel p{margin:0 0 6px}
+.cel .main{width:100%;margin-top:var(--sp-4);min-height:var(--btn-h);border:0;border-radius:var(--r-pill);background:var(--acc);color:#fff;font:inherit;font-size:var(--fs-body);font-weight:700}
+.skel{display:grid;gap:var(--sp-3);padding:var(--sp-2) 0}
+.skel i{display:block;height:64px;border-radius:var(--r-l);background:linear-gradient(90deg,var(--card) 30%,color-mix(in srgb,var(--card) 60%,var(--bg)) 50%,var(--card) 70%) 0 0/300% 100%;animation:shim 1.3s linear infinite}
+.skel i:nth-child(2){opacity:.8}.skel i:nth-child(3){opacity:.6}.skel i:nth-child(4){opacity:.4}
+@keyframes shim{from{background-position:100% 0}to{background-position:0 0}}
 /* microinteractions (fx-*): short, spring-y, all switched off by reduced motion below */
 .fx-shake{animation:fxshake .38s cubic-bezier(.36,.07,.19,.97)}
 @keyframes fxshake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
@@ -765,6 +791,7 @@ dialog::backdrop{background:rgb(0 0 0/.28);-webkit-backdrop-filter:blur(8px) sat
 <dialog id="hlp" aria-label="Wörterbuch und Tabellen"><div class="hlph"><div class="seg" role="tablist"><button role="tab" data-hm="d">Wörterbuch</button><button role="tab" data-hm="t">Regeln</button></div><button class="wbx" data-hx aria-label="Schließen"><svg class="lic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5l11 11 M17.5 6.5l-11 11"/></svg></button></div><div class="refs"><input id="hq" type="search" autocomplete="off" autocorrect="off" spellcheck="false"></div><div id="hr"></div></dialog>
 <dialog id="pkd" aria-label="Ordner wählen"></dialog>
 <dialog id="bkd" aria-label="Liste einfügen"></dialog>
+<dialog id="celd" aria-label="Meilenstein"><div class="cel"></div></dialog>
 <dialog id="msgd"><div class="msgc" id="msg"></div></dialog>
 <button id="upd" hidden>Neue Version da – tippen zum Aktualisieren</button>
 <div id="dk" class="sheet" hidden><div><div class="sh"><span>Russische Tastatur</span><button id="dkx">Fertig</button></div><div id="dkb"></div></div></div>
@@ -1058,7 +1085,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='5d9c0d2f';
+const PV='e9ab46ae';
 const DV='78d51dca';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1481,7 +1508,11 @@ function renderAcc(){ // keeps what was typed across re-renders (the password on
  if(accErr){accErr=false;const n=[...$('#accb').querySelectorAll('.note')].find(x=>x.textContent===accMsg);n?.classList.add('err');shake(n);
   const fs=[/E-Mail/.test(accMsg)&&$('#acce'),/Passwort/.test(accMsg)&&$('#accp')].filter(Boolean);fs.forEach(f=>{f.setAttribute('aria-invalid','true');shake(f)});fs[0]?.focus()}
 }
-const kbSet=()=>`<hr><label>Tastatur beim Schreiben</label><div class="seg"><button data-kb="site" class="${KBM==='site'?'on':''}">Russisch hier im Bild</button><button data-kb="own" class="${KBM==='own'?'on':''}">Meine eigene</button></div><p class="note">${KBM==='own'?'Du schreibst mit der Tastatur deines Geräts – dafür muss dort Russisch als Sprache hinzugefügt sein.':'Eine russische Tastatur erscheint direkt in der Übung.'} Gilt nur für dieses Gerät.</p>`;
+const theme=()=>{try{return localStorage.getItem('poyekhali-theme')||'system'}catch(e){return 'system'}};
+function setTheme(t){try{t==='system'?localStorage.removeItem('poyekhali-theme'):localStorage.setItem('poyekhali-theme',t)}catch(e){}
+ const r=document.documentElement;t==='system'?delete r.dataset.theme:r.dataset.theme=t;
+ const m=document.querySelectorAll('meta[name=theme-color]');m[0].content=t==='dark'?'#0e0e11':'#ffffff';m[1].content=t==='light'?'#ffffff':'#0e0e11'}
+const kbSet=()=>`<hr><label>Darstellung</label><div class="seg">${[['system','Automatisch'],['light','Hell'],['dark','Dunkel']].map(([k,v])=>`<button data-thm="${k}" class="${theme()===k?'on':''}">${v}</button>`).join('')}</div><p class="note">${theme()==='system'?'Folgt der Einstellung deines Geräts.':'Gilt auf diesem Gerät.'}</p><label>Tastatur beim Schreiben</label><div class="seg"><button data-kb="site" class="${KBM==='site'?'on':''}">Russisch hier im Bild</button><button data-kb="own" class="${KBM==='own'?'on':''}">Meine eigene</button></div><p class="note">${KBM==='own'?'Du schreibst mit der Tastatur deines Geräts – dafür muss dort Russisch als Sprache hinzugefügt sein.':'Eine russische Tastatur erscheint direkt in der Übung.'} Gilt nur für dieses Gerät.</p>`;
 function renderAcc0(){
  const pb=$('#acc');pb?.classList.toggle('on',!!AU);pb?.classList.toggle('hasav',!!(AU&&(S.pic||AU.av)));pb?.classList.toggle('haspic',!!(AU&&S.pic));if(pb)pb.querySelector('.uav').innerHTML=AU?S.pic?`<img src="${S.pic}" alt="">`:esc(AU.av||''):'';
  const b=$('#accb');if(!b)return;
@@ -1531,6 +1562,7 @@ $('#accd').onchange=async e=>{if(e.target.id!=='accf')return;const f=e.target.fi
 $('#accd').onclick=e=>{
  if(e.target===$('#accd'))return $('#accd').close(); // tap outside
  const kb=e.target.closest('[data-kb]');if(kb){setKBM(kb.dataset.kb);return renderAcc()}
+ const th=e.target.closest('[data-thm]');if(th){setTheme(th.dataset.thm);return renderAcc()}
  const av=e.target.closest('[data-av]');if(av){selAv=av.dataset.av;document.querySelectorAll('#accd .avs button').forEach(x=>x.classList.toggle('on',x===av));const ei=$('#accemo');if(ei){ei.value='';ei.classList.remove('on')}return}
  const a=e.target.closest('[data-acc]')?.dataset.acc;if(!a||accBusy)return;accAct=a;
  const v=id=>$(id)?.value.trim()||'',bad=m=>{accMsg=m;accErr=true;renderAcc()};
@@ -1573,13 +1605,20 @@ async function accDelete(){ // confirmed by the slider in the account dialog
 }
 // ---- achievements („Erfolge“): checked after every save, each pays coins once ----
 const gDone=()=>Object.keys(S.done).filter(k=>k.startsWith('g-')).length,lDone=()=>L.filter(l=>S.done[l.id]).length,wc=()=>S.world,cnt=k=>S.cnt[k]||0;
-const ACH=[
- ['l1','🐣','Erster Schritt','Schließe deine erste Lektion ab',()=>lDone()>=1,10],
- ['l10','📗','Fleißig','Schließe 10 Lektionen ab',()=>lDone()>=10,25],
- ['l30','📚','Bücherwurm','Schließe 30 Lektionen ab',()=>lDone()>=30,50],
+const lessonsDone=()=>lDone()+(LN||[]).filter(lnDone).length,lnLvDone=l=>{const ts=(LN||[]).filter(t=>t.lvl===l);return ts.length>0&&ts.every(lnDone)};
+const ACH=[ // [id, icon, name, how, reached?, coins, milestone → gets its own moment instead of a toast]
+ ['l1','🐣','Erster Schritt','Schließe deine erste Lektion ab',()=>lessonsDone()>=1,10],
+ ['l10','📗','Fleißig','Schließe 10 Lektionen ab',()=>lessonsDone()>=10,25],
+ ['l30','📚','Bücherwurm','Schließe 30 Lektionen ab',()=>lessonsDone()>=30,50],
+ ['lvA1','🌱','A1 geschafft','Schließe alle A1-Situationen ab',()=>lnLvDone('A1'),50,1],
+ ['lvA2','🌿','A2 geschafft','Schließe alle A2-Situationen ab',()=>lnLvDone('A2'),75,1],
+ ['lvB1','🌳','B1 geschafft','Schließe alle B1-Situationen ab',()=>lnLvDone('B1'),100,1],
+ ['lvB2','🏔️','B2 geschafft','Schließe alle B2-Situationen ab',()=>lnLvDone('B2'),150,1],
+ ['r100','✅','Treffsicher','Gib 100 richtige Antworten',()=>cnt('ok')>=100,20],
+ ['r1k','🎯','Volltreffer','Gib 1000 richtige Antworten',()=>cnt('ok')>=1000,60,1],
  ['s3','🔥','Dranbleiben','Lerne 3 Tage hintereinander',()=>streakNow()>=3,15],
  ['s7','🔥','Eine Woche','Lerne 7 Tage hintereinander',()=>streakNow()>=7,30],
- ['s30','🌋','Unaufhaltsam','Lerne 30 Tage hintereinander',()=>streakNow()>=30,100],
+ ['s30','🌋','Unaufhaltsam','Lerne 30 Tage hintereinander',()=>streakNow()>=30,100,1],
  ['x100','⭐','100 XP','Sammle 100 XP',()=>S.xp>=100,10],
  ['x1k','🌟','1000 XP','Sammle 1000 XP',()=>S.xp>=1000,40],
  ['k10','🧠','Kenne ich!','10 Wörter in „Kann ich schon“',()=>S.known.length>=10,10],
@@ -1606,9 +1645,15 @@ let achOpen=false;
 window.achCheck=()=>{
  const neu=ACH.filter(a=>!S.ach.includes(a[0])&&a[4]());if(!neu.length)return;
  for(const a of neu){S.ach.push(a[0]);S.world.c+=a[5]}
- save();toast(neu.length===1?`🏆 Erfolg: ${neu[0][1]} ${neu[0][2]} · +${neu[0][5]} Münzen`:`🏆 ${neu.length} Erfolge freigeschaltet · +${neu.reduce((s,a)=>s+a[5],0)} Münzen`);
+ save();const ms=neu.find(a=>a[6]),rest=neu.filter(a=>a!==ms);if(ms)celebrate(ms);
+ if(rest.length)toast(rest.length===1?`🏆 Erfolg: ${rest[0][1]} ${rest[0][2]} · +${rest[0][5]} Münzen`:`🏆 ${rest.length} Erfolge freigeschaltet · +${rest.reduce((s,a)=>s+a[5],0)} Münzen`);
  renderAch();if($('#wcoins'))$('#wcoins').innerHTML=COIN+' '+S.world.c;
 };
+// spinner that turns into a check (lesson end, milestones)
+const CHK='<svg class="chk" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M15 27l7 7 15-16"/></svg>';
+$('#celd').onclick=e=>{if(e.target.closest('[data-celx]')||e.target.id==='celd')$('#celd').close()};
+function celebrate(a){const d=$('#celd');d.querySelector('.cel').innerHTML=`${CHK}<b class="celi">${a[1]}</b><h2>${a[2]}</h2><p>${a[0].startsWith('lv')?`Alle ${(LN||[]).filter(t=>t.lvl===a[0].slice(2)).length} ${a[0].slice(2)}-Situationen abgeschlossen.`:{r1k:'1000 richtige Antworten gegeben.',s30:'30 Tage hintereinander gelernt.'}[a[0]]||a[3]}</p><p class="hint">Meilenstein · +${a[5]} Münzen</p><button class="main" data-celx autofocus>Weiter</button>`;if(!d.open)d.showModal()}
+function skel(){return '<div class="skel" role="status" aria-label="Wird geladen …"><i></i><i></i><i></i><i></i></div>'}
 function toast(t){const e=$('#toast'),dl=[$('#msgd'),$('#accd')].find(d=>d.open);(dl||document.body).appendChild(e);e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),3500)}
 let wkOpen=false;
 function renderWeek(){
@@ -2119,7 +2164,7 @@ function lvExtra(lv,ts){
 }
 function renderGram(){
  if($('#t-gram').hidden)return;
- if(!GR){$('#gram').innerHTML='<p class="empty">Wird geladen …</p>';fetch('grammar.json?v='+DV).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(g=>{GR=g;renderGram();if(wantTopic){openTopic(wantTopic);wantTopic=null}}).catch(()=>{$('#gram').innerHTML='<p class="empty">Grammatik konnte nicht geladen werden.</p>'});return}
+ if(!GR){$('#gram').innerHTML=skel();fetch('grammar.json?v='+DV).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(g=>{GR=g;renderGram();if(wantTopic){openTopic(wantTopic);wantTopic=null}}).catch(()=>{$('#gram').innerHTML='<p class="empty">Grammatik konnte nicht geladen werden.</p>'});return}
  const done=GR.filter(t=>S.done['g-'+t.id]).length;
  $('#gcount').textContent=S.gmode==='ref'?'Deine gelernten Regeln, dazu Tabellen zum Nachschauen':S.gmode==='top'?'Die 2000 häufigsten Wörter, Wörter mit zwei Bedeutungen und Wurzelfamilien':S.gmode==='wa'?'Zehn Wortarten und zwei besondere Verbformen, nach Niveau A1–C2':`${GR.length} Themen von A0 bis B2, dazu Feinschliff · ${done} geschafft`;
  const seg=`<div class="seg" role="tablist">${[['lv','Niveau'],['wa','Wortarten'],['top','Wortschatz'],['ref','Regeln']].map(([m,l])=>`<button role="tab" aria-selected="${S.gmode===m||(!S.gmode&&m==='lv')}" data-gm="${m}">${l}</button>`).join('')}</div>`;
@@ -2276,7 +2321,7 @@ function waDrills(k){
 }
 const WAD={n:'1000 Substantive in echten Sätzen',v:'500 Verben in echten Sätzen',a:'300 Adjektive in echten Sätzen',p:'Pronomen nach Art',x:'500 Adverbien: Was heißt …?',r:'Präpositionen mit Bildern',k:'100 Bindewörter'};
 function waHTML(){
- if(!WAL)return '<p class="empty">Wird geladen …</p>';
+ if(!WAL)return skel();
  const lv=S.waLv||'',lvs=Object.keys(LVN).filter(l=>WAL.some(t=>t.lvl===l)),dn=ts=>ts.filter(t=>S.done['g-'+t.id]).length;
  const chips=`<div class="chips">${['',...lvs].map(l=>{const ts=WAL.filter(t=>!l||t.lvl===l);return `<button class="chip ${l===lv?'on':''}" data-walv="${l}">${l||'Alle'} · ${dn(ts)}/${ts.length}</button>`}).join('')}</div>`;
  const all=WAL.filter(t=>!lv||t.lvl===lv),sum=`<p class="gmeta">${lv?`Niveau ${lv}: `:'Alle Niveaus: '}${dn(all)} von ${all.length} Lektionen abgeschlossen</p>${pbar(all.length?Math.round(dn(all)/all.length*100):0)}`;
@@ -2297,7 +2342,7 @@ let TOP=null;
 const topRows=()=>TOP&&TOP.words.length?[...Array(Math.ceil(TOP.words.length/100)).keys()].map(i=>({k:'f'+i,b:`Top ${i*100+1}–${Math.min(TOP.words.length,i*100+100)}`,ws:TOP.words.slice(i*100,i*100+100)})):[];
 const topCats=()=>TOP?TOP.cats.map(([c,n,e])=>({k:'c'+c,b:`${e} ${n}`,ws:TOP.words.filter(w=>w[2]===c)})).filter(r=>r.ws.length):[];
 function topHTML(){
- if(!TOP||!TOP.words.length)return '<p class="empty">Wird geladen …</p>';
+ if(!TOP||!TOP.words.length)return skel();
  const kn=new Set(S.known),unit=(name,sub,c,ic,rs)=>{const n=rs.filter(r=>S.done['t-'+r.k]).length;
   return `<section class="card unit${waOpen===name?' open':''}" style="--c:${c}"><button class="uh wah" data-wao="${name}" aria-expanded="${waOpen===name}"><span class="ic">${ic}</span><div><h2>${name}</h2><p>${sub}</p></div><span class="cnt">${n}/${rs.length}</span>${chev}</button>${waOpen!==name?'':`<div class="rows">${rs.map(r=>{const d=S.done['t-'+r.k],k=r.ws.filter(w=>kn.has(nk(w[0]))).length;
    return `<button class="row ${d?'done':'cur'}" data-top="${r.k}"><span class="st">${d?I.ok.replace('22','16').replace('22','16'):''}</span><div><b>${esc(r.b)}</b><small>${errN('t-'+r.k)?`<span class="eb">${errN('t-'+r.k)} Fehler</span> · `:''}${d?'✓ fertig · ':''}${r.ws.filter(twL).length}/${r.ws.length} Wörter gelernt</small></div>${chev}</button>`}).join('')}</div>`}</section>`};
@@ -3121,7 +3166,7 @@ const txUnk=t=>{const kn=new Set(S.known);let n=0,u=0;for(const ru of t.s.map(x=
 const txKnownW=(t,w)=>{const ks=t.w[w.replace(/́/g,'').toLowerCase().replace(/ё/g,'е')];return !ks||ks.some(k=>S.known.includes(k))};
 async function openTexts(){
  rvShelf=false;rv.hidden=false;document.body.style.overflow='hidden';rvText=null;
- if(!TX){rvc.innerHTML='<p class="empty">Wird geladen …</p>';try{TX=await (await fetch('texts.json?v='+DV)).json()}catch(e){rvc.innerHTML='<p class="empty">Texte konnten nicht geladen werden.</p>';return}}
+ if(!TX){rvc.innerHTML=skel();try{TX=await (await fetch('texts.json?v='+DV)).json()}catch(e){rvc.innerHTML='<p class="empty">Texte konnten nicht geladen werden.</p>';return}}
  renderTexts();
 }
 function renderTexts(){
@@ -3205,7 +3250,7 @@ function renderSaved(){
   return}
  const n=S[c].length,lab=L.find(x=>x[0]===c)[1];
  if(!n){$('#saved').innerHTML=seg+`<p class="empty">${{saved:'Tipp im Wörterbuch auf ☆ bei einem Wort – oder füg mit „Liste einfügen“ viele Wörter auf einmal ein.',rnd:'Wörter, die du nebenbei entdeckt hast: im Wörterbuch aufs Ordner-Symbol tippen und „Zufallsfunde“ wählen.',known:'Wortkarten auf der Startseite, bei denen du „Kenne ich“ tippst, landen hier.',learn:'Wortkarten auf der Startseite, bei denen du „Noch nicht“ tippst, landen hier.'}[c]||'Tipp im Wörterbuch bei einem Wort aufs Ordner-Symbol und wähl diesen Ordner – oder füg mit „Liste einfügen“ viele Wörter auf einmal ein.'}</p>`;return}
- if(!D||!D.length){loadDict();$('#saved').innerHTML='<p class="empty">Wird geladen …</p>';return}
+ if(!D||!D.length){loadDict();$('#saved').innerHTML=skel();return}
  const list=S[c].map(k=>D[DK.get(k)-1]).filter(Boolean);sCat=c;
  if(c==='learn'&&lSess){$('#saved').innerHTML=seg+learnCard(list[0]);return}
   if(c==='learn'){$('#saved').innerHTML=seg+`<div class="card prac"><div><b>Möchte ich lernen · üben</b><small>Karten: Wort ansehen, umdrehen, ✓ gewusst oder ✕ noch nicht</small></div><button data-lstart>Üben</button></div><ul class="list">${list.map(w=>wrow(w)).join('')}</ul>`;return}
@@ -3564,7 +3609,7 @@ function check(){
  if(ok){if(q.src)clearErr(q)}else recordErr(q,q.src||lesson.src||lesson.id);
  if(ok&&lesson.more&&good+1===QN){S.done[lesson.id]=Math.max(S.done[lesson.id]||0,3);save();toast(`✓ ${QN} richtig – Lektion geschafft! Üb weiter, solange du willst.`)} // good is counted just below
  if(ok&&lesson.id.startsWith('t-')&&q.p){const k=nk(q.p[0]);S.tw[k]=(S.tw[k]||0)+1}
- if(ok)good++;else{hp--;hpEl.textContent=hp;Q.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,src:q.src,form:q.form,tr:q.tr,ctx:q.ctx,hear:q.hear,bad:q.bad,idx:q.idx,nw:q.nw,fr:q.fr,rd:q.rd,fol:q.t==='fix'?1:0})} // wrong ones come back at the end
+ if(ok){good++;S.cnt.ok=cnt('ok')+1}else{hp--;hpEl.textContent=hp;Q.push({t:q.t,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,src:q.src,form:q.form,tr:q.tr,ctx:q.ctx,hear:q.hear,bad:q.bad,idx:q.idx,nw:q.nw,fr:q.fr,rd:q.rd,fol:q.t==='fix'?1:0})} // wrong ones come back at the end
  ft.className=ok?'ok':'bad';
  fb.innerHTML=`<b>${typo?'Fast! Kleiner Tippfehler.':ok?pick(['Richtig!','Passt!','Super!','Genau!','Molodez!']):'Nicht ganz.'}</b><div class="sol"><strong>${q.p[0]}</strong> – ${q.p[2]}</div>${!ok&&!(q.tr||q.fr||q.rd)&&['gapt','type','build'].includes(q.t)&&lastWrong?.given?`<p class="note mine">Deine Antwort: <s>${esc(lastWrong.given)}</s></p>`:''}${q.p[3]?`<p class="note">${q.p[3]}</p>`:''}${!ok&&lesson.topic?fbMore(q):''}${rxHtml(q,ok)}${mnote(q.p[0])}${!ok&&(q.tr||q.fr||q.rd)?`<p class="note">Deine Antwort: ${esc(q.v)}</p><button class="aiwhy" data-mine>✓ Meine Antwort stimmt auch</button>`:''}${!ok&&KI?'<button class="aiwhy" data-aiwhy>'+ic('spark',18)+'Warum ist das falsch?</button><div class="aiw" id="aiw"></div>':''}`;
  say(q.p[0]);state='next';go.textContent=hp<=0&&!noHp()?'Ergebnis':'Weiter';go.disabled=false;
@@ -3583,10 +3628,11 @@ function finish(w){
   const miss=Math.max(0,5-hp),n0=Math.max(1,Q.length-miss),pct=Math.round(Math.max(0,n0-miss)/n0*100),passed=!lesson.test||pct>=80; // first-try score: every mistake came back once at the end
   if(lesson.topic||lesson.lvTest||lesson.ltop){const r=S.gres||={},o=r[lesson.id]||{};r[lesson.id]={best:Math.max(o.best||0,pct),last:pct,at:Date.now()}}
   if(!tLeft&&passed)S.done[lesson.id]=Math.max(S.done[lesson.id]||0,stars);
-  if(lesson.test&&lesson.topic&&passed)S.done['g-'+lesson.topic]=Math.max(S.done['g-'+lesson.topic]||0,stars); // the final test completes the lesson // Wortschatz: done only when every word is learnedS.xp+=gain;stAdd(2,1);stAdd(3,gain);if(lesson.id.startsWith('err-'))S.cnt.ef=cnt('ef')+1;
+  if(lesson.test&&lesson.topic&&passed)S.done['g-'+lesson.topic]=Math.max(S.done['g-'+lesson.topic]||0,stars); // the final test completes the lesson (Wortschatz: done only when every word is learned)
+  S.xp+=gain;stAdd(2,1);stAdd(3,gain);if(lesson.id.startsWith('err-'))S.cnt.ef=cnt('ef')+1;
   if(S.last!==t){S.streak=streakNow()+1;S.last=t}
   save();
-  ex.innerHTML=`<div class="end"><img class="huhn" src="img/ui/win.webp" alt="Die Henne jubelt" width="200" height="200"><h2>${passed?'Geschafft!':'Noch nicht bestanden'}</h2><p>${title(lesson)}</p>${lesson.dlgEnd?.length?ctxHTML({ctx:lesson.dlgEnd}).replace(/<p class="k">.*?<\/p>/,''):''}${lesson.topic||lesson.lvTest||lesson.ltop?`<p class="twend">${pct} % beim ersten Versuch richtig${lesson.test?passed?' – bestanden ✓':' – zum Bestehen brauchst du 80 %':''}</p>${lesson.test&&!passed?'<p class="hint">Wiederhole die Stufen oder deine Fehler und versuch es dann nochmal.</p>':''}`:''}${tr_?`<p class="twend">${tr_.ws.length-tLeft} von ${tr_.ws.length} Wörtern gelernt</p>${tLeft?`<p class="hint">Noch ${tLeft} Wörter – die Lektion ist erst danach fertig.</p><button class="gstart" data-tnext="${lesson.id.slice(2)}">Nächste Runde · 10 Wörter</button>`:'<p class="hint">Lektion fertig!</p>'}`:`<div class="bigstars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>`}<div class="nums"><div><b>+${gain}</b>XP</div><div><b>${S.streak}</b>Tage Serie</div>${noHp()?`<div><b>${Math.max(0,5-hp)}</b>Fehler</div>`:`<div><b>${hp}</b>Herzen übrig</div>`}</div></div>`;
+  ex.innerHTML=`<div class="end"><img class="huhn" src="img/ui/win.webp" alt="Die Henne jubelt" width="200" height="200"><h2>${passed?CHK+'Geschafft!':'Noch nicht bestanden'}</h2><p>${title(lesson)}</p>${lesson.dlgEnd?.length?ctxHTML({ctx:lesson.dlgEnd}).replace(/<p class="k">.*?<\/p>/,''):''}${lesson.topic||lesson.lvTest||lesson.ltop?`<p class="twend">${pct} % beim ersten Versuch richtig${lesson.test?passed?' – bestanden ✓':' – zum Bestehen brauchst du 80 %':''}</p>${lesson.test&&!passed?'<p class="hint">Wiederhole die Stufen oder deine Fehler und versuch es dann nochmal.</p>':''}`:''}${tr_?`<p class="twend">${tr_.ws.length-tLeft} von ${tr_.ws.length} Wörtern gelernt</p>${tLeft?`<p class="hint">Noch ${tLeft} Wörter – die Lektion ist erst danach fertig.</p><button class="gstart" data-tnext="${lesson.id.slice(2)}">Nächste Runde · 10 Wörter</button>`:'<p class="hint">Lektion fertig!</p>'}`:`<div class="bigstars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>`}<div class="nums"><div><b>+${gain}</b>XP</div><div><b>${S.streak}</b>Tage Serie</div>${noHp()?`<div><b>${Math.max(0,5-hp)}</b>Fehler</div>`:`<div><b>${hp}</b>Herzen übrig</div>`}</div></div>`;
   go.textContent=gi0>=0&&gi0+1<L.length?'Nächste Lektion':'Fertig';
   if(!noHp())showAd('ads/win1.webp');
  }else{
@@ -3603,7 +3649,7 @@ go.onclick=()=>{
 $('#x').onclick=close;
 ex.addEventListener('click',e=>{const t=e.target.closest('[data-tnext]');if(t&&state==='end')practiceTop(t.dataset.tnext)});
 fb.addEventListener('click',e=>{const b=e.target.closest('[data-aiwhy]');if(b)aiWhy(b);
- const m=e.target.closest('[data-mine]');if(m&&state==='next'){const q=Q[qi];Q.pop();hp++;good++;hpEl.textContent=hp;clearErr({...q,src:q.src||lesson.src||lesson.id});ft.className='ok';m.outerHTML='<p class="note">Gezählt als richtig. Russisch erlaubt oft mehrere Lösungen.</p>';go.textContent='Weiter'}}); // a free translation can be right in another way
+ const m=e.target.closest('[data-mine]');if(m&&state==='next'){const q=Q[qi];Q.pop();hp++;good++;S.cnt.ok=cnt('ok')+1;hpEl.textContent=hp;clearErr({...q,src:q.src||lesson.src||lesson.id});ft.className='ok';m.outerHTML='<p class="note">Gezählt als richtig. Russisch erlaubt oft mehrere Lösungen.</p>';go.textContent='Weiter'}}); // a free translation can be right in another way
 // ---- help during an exercise: dictionary and grammar tables ----
 const hlp=$('#hlp');let hM='d';
 function hRender(){
