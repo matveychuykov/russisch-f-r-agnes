@@ -86,9 +86,9 @@ u.unk{text-decoration:underline dotted color-mix(in srgb,var(--acc) 70%,transpar
 .msbk{border:0;background:none;font:inherit;font-size:var(--fs-t3);padding:6px 10px;cursor:pointer;color:inherit}
 .msbox{max-height:56svh;min-height:30svh;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
 .mb{max-width:82%;display:grid;gap:2px}.mb.me{align-self:flex-end;justify-items:end}.mb.they{align-self:flex-start}
-.mbt{border:0;font:inherit;font-size:var(--fs-body);line-height:1.3;padding:8px 12px;border-radius:var(--r-l);text-align:left;cursor:pointer;color:inherit;background:color-mix(in srgb,var(--mut) 14%,var(--bg))}
+.mbt{white-space:pre-wrap;overflow-wrap:anywhere;border:0;font:inherit;font-size:var(--fs-body);line-height:1.3;padding:8px 12px;border-radius:var(--r-l);text-align:left;cursor:pointer;color:inherit;background:color-mix(in srgb,var(--mut) 14%,var(--bg))}
 .mb.me .mbt{background:var(--acc);color:#fff;border-bottom-right-radius:6px}.mb.they .mbt{border-bottom-left-radius:6px}
-.mb small{font-size:var(--fs-cap);color:var(--mut);padding:0 6px}.mbx{padding:4px 6px}.mbx p{margin:0 0 6px;color:var(--mut)}
+.mb small{font-size:var(--fs-cap);color:var(--mut);padding:0 6px}.mbx{padding:4px 6px}.mbx p{margin:0 0 6px;color:var(--mut);white-space:pre-wrap}.mscnt{display:block;text-align:right;font-size:var(--fs-cap);color:var(--mut);padding:2px 14px 0}.mscnt.warn{color:var(--warn)}.mscnt.bad{color:var(--bad);font-weight:700}
 .msempty{text-align:center;padding:20px 8px}.msde summary{color:var(--mut);cursor:pointer;font-size:var(--fs-sub);padding:2px 0}.msde input{margin-top:6px;width:100%}
 .msgf{padding:12px 14px 16px}
 .room{position:relative;aspect-ratio:854/885;margin:0 auto 10px;max-width:560px;user-select:none;-webkit-user-select:none}.rbg{position:absolute;inset:0;width:100%;height:100%}
@@ -315,7 +315,8 @@ u.unk{text-decoration:underline dotted color-mix(in srgb,var(--acc) 70%,transpar
 .wpin i{font-style:normal;font-size:var(--fs-t1);width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:light-dark(#fff,#2a2a31);box-shadow:var(--sh-2)}
 .wpin.lock i{filter:grayscale(1) brightness(1.08);background:#f4f4f4}.wpin.lock small{font-size:var(--fs-cap);color:var(--mut)}.wpin.here i{outline:3px solid var(--acc)}
 .when{position:absolute;font-size:40px;transform:translate(10%,-125%);transition:left .9s ease-in-out,top .9s ease-in-out;pointer-events:none;z-index:2;filter:drop-shadow(0 2px 2px rgb(0 0 0/.25))}
-.when.walk{animation:hop .3s ease-in-out infinite alternate}@keyframes hop{to{margin-top:-6px}}
+.when.walk{animation:hop .3s ease-in-out infinite alternate}
+.room .when{pointer-events:auto;cursor:pointer}.room .when:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:var(--r-s)}@keyframes hop{to{margin-top:-6px}}
 .ach,.wk,.msgc{padding:0;overflow:hidden}.msgi{margin:12px 12px 0;background:color-mix(in srgb,#f5b301 12%,var(--bg));border-radius:var(--r-l);padding:14px 16px}.msgi.rd{background:var(--bg)}.msgc>.msgi:last-child{margin-bottom:12px}.msgh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.msgh small{color:var(--mut)}
 .msgt{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;font-size:var(--fs-t3);line-height:1.5;padding:8px 0;color:inherit;cursor:pointer}.msgde{margin:0 0 8px;color:var(--mut)}.msgb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.msgb button:not(.spk){border:0;border-radius:var(--r-m);padding:8px 12px;font:inherit;font-weight:600;font-size:var(--fs-sub);background:var(--card,#fff);color:inherit;cursor:pointer}.msgb button.main{background:var(--acc);color:#fff;margin-left:auto}
 .msgf{display:grid;gap:6px;padding:0 16px 16px}.msgf label{font-size:var(--fs-fn);font-weight:600;color:var(--mut);margin-top:4px}.msgf input,.msgf textarea{font:inherit;font-size:var(--fs-body);border:1.5px solid color-mix(in srgb,var(--mut) 35%,transparent);border-radius:var(--r-m);padding:10px 12px;background:var(--bg);color:inherit;width:100%;box-sizing:border-box}.mscs{margin:2px 0 4px;flex-wrap:wrap}.msx{margin-left:8px;opacity:.5;font-size:var(--fs-cap);padding:2px}.msga{display:block;border:0;background:none;font:inherit;color:var(--mut);padding:0 16px 14px;cursor:pointer}
@@ -373,7 +374,7 @@ img.coin{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;object-fit:co
 .ygrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.ycard{border:0;background:none;text-align:left;padding:0;color:var(--ink);display:flex;flex-direction:column;gap:2px;font-size:var(--fs-fn)}.ycard b{font-size:var(--fs-call);color:#c026d3}.ycard small{color:var(--mut)}
 .yimg{display:grid;place-items:center;font-size:44px;background:light-dark(#f4f0ff,#221d33);border-radius:var(--r-m);aspect-ratio:1/1;min-width:52px}.yimg.big{font-size:64px;width:110px;flex:none}
 .yitem{display:flex;gap:12px;align-items:center;margin:8px 0}.yprice{font-size:var(--fs-t2);font-weight:800;color:#c026d3;margin:6px 0}.ylab{margin:12px 0 6px;font-weight:700;font-size:var(--fs-sub)}
-.yopts{display:flex;flex-wrap:wrap;gap:8px}.yopts.col{flex-direction:column}.yopts button.on{border:2px solid #7b2ff7;background:#efe7ff;color:#4c1d95}.yopts.col button{text-align:left}
+.yopts{display:flex;flex-wrap:wrap;gap:8px}.yimg.big{position:relative}.yimg .ysw{position:absolute;right:6px;bottom:6px;width:22px;height:22px;margin:0}.ysw{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);border:1px solid rgb(0 0 0/.25);vertical-align:-2px;margin-right:6px}.ynote{font-size:var(--fs-fn);color:var(--mut);margin:8px 2px 0;line-height:1.4}.ynote .hde,.ysim{display:block}.ysim{color:var(--mut);margin-top:8px;font-size:var(--fs-fn)}.yrev{border:1px solid var(--sep);border-radius:var(--r-m);padding:10px 12px}.yrev>b{color:#f59f00;font-size:var(--fs-t3);letter-spacing:2px}.yrev small{margin-left:8px;color:var(--mut)}.yrev p{margin:6px 0;white-space:pre-wrap}.yrev textarea{width:100%;margin:6px 0 8px}.yrev .yopts button{padding:8px 14px}.yrev .yon{background:#7b2ff7;color:#fff;border-color:#7b2ff7}.ystars{display:flex;gap:4px}.ystars button{border:0;background:none;font-size:30px;line-height:1;color:var(--sep);padding:2px;min-width:var(--tap)}.ystars button.on{color:#f59f00}.yopts.col{flex-direction:column}.yopts button.on{border:2px solid #7b2ff7;background:#efe7ff;color:#4c1d95}.yopts.col button{text-align:left}
 .yqty{display:flex;align-items:center;gap:14px}.yqty button{width:40px;height:40px;border-radius:var(--r-m);border:1px solid var(--sep);background:var(--card);font-size:var(--fs-t3);color:var(--ink)}
 .ybtn{display:block;width:100%;margin-top:14px;border:0;border-radius:var(--r-m);padding:14px;background:#7b2ff7;color:#fff;font-weight:800;font-size:var(--fs-call)}.ybtn .hde{color:#e9d5ff}
 .ylink{border:0;background:none;color:#7b2ff7;font-weight:700;padding:4px 0;font-size:var(--fs-sub)}.yrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--sep)}.yrow .yimg{font-size:var(--fs-t1);width:48px}.yrow div{flex:1}.yrow small{display:block;color:var(--mut)}.ydel{border:0;background:none;color:var(--bad);font-size:var(--fs-body)}
@@ -395,7 +396,7 @@ img.coin{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;object-fit:co
 .rlc{position:absolute;left:65px;top:65px;width:70px;height:70px;border-radius:50%;background:#e9b949;display:grid;place-items:center;font-size:var(--fs-t2);font-weight:800;color:#5a3a12;box-shadow:inset 0 0 0 4px #c8952e}
 .rlc2 button.red.on{border-color:#d63031;background:#ffe3e3;color:#a11}.rlc2 button.black.on{border-color:#222;background:#e9e9ee;color:#111}
 .rl .ybtn small{color:#e9d5ff}.rlm{text-align:center;font-weight:700;font-size:var(--fs-body);margin:12px 0 0}.rl .ybtn[disabled]{opacity:.55}
-.wrew{text-align:center;padding:24px}.wrew .em{font-size:56px}.wrew h2{margin:8px 0}
+.wrew{text-align:center;padding:24px}.wrew .btns{display:flex;gap:10px;margin-top:14px}.wrew .btns button{flex:1;min-height:48px;border:1px solid var(--sep);border-radius:var(--r-m);background:var(--card);color:var(--ink);font-weight:700;font-size:var(--fs-sub)}.wrew .btns .main{background:#7b2ff7;border-color:#7b2ff7;color:#fff}.wrew .yopts{justify-content:center}.wrew .em{font-size:56px}.wrew h2{margin:8px 0}
 .wchv{position:fixed;z-index:3;top:0;left:0;right:0;bottom:calc(65px + env(safe-area-inset-bottom,0px));max-width:640px;margin:0 auto;box-sizing:border-box;display:flex;flex-direction:column;background:var(--bg);padding:calc(12px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px))}
 .inchat .tabbar{display:none}.wchv.kb .wst.sm{height:min(15svh,96px)}.wchv.kb .wtop{margin-bottom:4px}.wchv.kb .wmsgs>.hint{display:none}.inchat .wchv{bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}
 .wchv .wst.sm{flex:none;height:min(26svh,200px);aspect-ratio:auto}.wmsgs{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 0;margin-top:8px;display:flex;flex-direction:column}.wmsgs .bub.npc{align-self:flex-start}.wmsgs .bub.me{align-self:flex-end}
@@ -520,8 +521,8 @@ body.ownkb #kbt{display:none}
 .prac button,.next button,#go,.dkgo,.tvbtn .main,#scd .btns .main,#accd .btns .main,.mssend,.pkn button,.spk.lg,.fcb .no,.fcb .yes{background-image:linear-gradient(rgb(255 255 255/.28),rgb(255 255 255/0) 55%);box-shadow:inset 0 1px 0 rgb(255 255 255/.5),inset 0 -1px 0 rgb(0 0 0/.08),0 6px 18px -6px color-mix(in srgb,var(--acc) 60%,transparent)}
 .dkgo.sec{background-image:none;box-shadow:inset 0 0 0 2px var(--acc)}
 .prac button,.next button,#go,.dkgo,.tvbtn button,#scd .btns button,#accd .btns button,.fcb button,.more,.rtools button,.pkn button,.kbt{border-radius:var(--r-pill)}
-button{transition:transform .35s cubic-bezier(.3,1.6,.5,1),filter .2s}
-button:active:not(:disabled){transform:scale(.95);filter:brightness(1.06)}
+button{transition:scale .35s cubic-bezier(.3,1.6,.5,1),filter .2s}
+button:active:not(:disabled){scale:.95;filter:brightness(1.06)} /* scale, not transform: room things, map pins and bubbles are placed with transform – overriding it made them jump away under the finger and the tap got lost */
 .tabbar{left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto;padding:6px;border:0;border-radius:var(--r-pill);background:light-dark(rgb(255 255 255/.78),rgb(40 40 46/.72));-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 0 var(--gl-hi),inset 0 0 0 .5px var(--gl-edge),0 8px 30px var(--gl-sh)}
 .tabbar button{border-radius:var(--r-pill);min-height:52px}
 .tabbar button.on{background:color-mix(in srgb,var(--acc) 12%,transparent)}
@@ -538,7 +539,6 @@ p,small,h1,h2,h3{text-wrap:pretty}#gcount{text-wrap:balance}
 .ilist{margin-bottom:30px}.ilist+.k{margin-bottom:12px}
 /* update bar: solid, above the floating tab bar */
 #upd{bottom:calc(92px + env(safe-area-inset-bottom,0px));background:var(--acc);color:#fff;background-image:linear-gradient(rgb(255 255 255/.25),rgb(255 255 255/0) 55%);box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 8px 24px -6px color-mix(in srgb,var(--acc) 70%,transparent);animation:updin .45s cubic-bezier(.3,1.6,.5,1)}
-#upd:active{transform:translateX(-50%) scale(.95)}
 @keyframes updin{from{opacity:0;transform:translate(-50%,20px)}}
 /* Tagesbonus: button on its own row, text gets the full width */
 .wbon button{flex-basis:100%}
@@ -1085,7 +1085,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='e9ab46ae';
+const PV='d0a5eebd';
 const DV='78d51dca';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1795,12 +1795,14 @@ async function msLoad(force){
 }
 // read receipts: a message counts as read once it was on the screen of the open chat (not just because the chat opened)
 let msRd=new Set(),msRdT=0;
-const msObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&document.visibilityState==='visible'){msRd.add(e.target.dataset.un);msObs.unobserve(e.target)}clearTimeout(msRdT);msRdT=setTimeout(msReadNow,400)},{threshold:.6});
+const msObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&document.visibilityState==='visible'&&(e.intersectionRatio>=.6||e.intersectionRect.height>=(e.rootBounds?.height||400)*.5)){ /* a long message taller than the chat counts once it fills half of it */msRd.add(e.target.dataset.un);msObs.unobserve(e.target)}clearTimeout(msRdT);msRdT=setTimeout(msReadNow,400)},{threshold:[.1,.3,.6]});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&msChat&&$('#msgd')?.open)msSeen()}); // seen while the app was in the background: count it when it comes back
 function msSeen(){msObs.disconnect();document.querySelectorAll('#msbox [data-un]').forEach(x=>msObs.observe(x))}
 async function msReadNow(){
  const ids=[...msRd].filter(id=>MS.some(m=>m.id===id&&!m.read_at));msRd.clear();if(!ids.length)return;const at=new Date().toISOString();
  MS.forEach(m=>{if(ids.includes(m.id))m.read_at=at});const s=msUn().length,bd=$('#abadge');if(bd){bd.hidden=!s;bd.textContent=s}
- try{await api(`messages?id=in.(${ids.join(',')})`,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({read_at:at})});const m=MS.find(x=>x.id===ids[0]);if(m)rtCast(m.from_id,'msg')}catch(x){} // the sender's ✓✓ updates at once
+ try{await api(`messages?id=in.(${ids.join(',')})`,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({read_at:at})});const m=MS.find(x=>x.id===ids[0]);if(m)rtCast(m.from_id,'msg')} // the sender's ✓✓ updates at once
+ catch(x){MS.forEach(m=>{if(ids.includes(m.id)&&m.read_at===at)m.read_at=null});const n=msUn().length;if(bd){bd.hidden=!n;bd.textContent=n}setTimeout(msSeen,15000)} // not saved: stays unread, tried again on the next look
 }
 setInterval(()=>{if(AU&&msChat&&$('#msgd').open&&document.visibilityState==='visible')msPoll()},10000); // an open chat refreshes itself
 const msPoll=()=>msLoad('poll'); // re-renders only when something changed
@@ -1835,11 +1837,13 @@ function renderMsg(){
   +(keyNew(fr)?`<p class="wfb e2c">⚠️ ${esc(msNameOf(msChat))} hat einen neuen Schlüssel (neues Passwort?). Vergleicht den Sicherheitscode. <button class="frb" data-e2ok>Verstanden</button></p>`:'')
   +`<div class="msbox" id="msbox">${msBubbles(msChat)}</div><form class="msgf" data-msform>${msErr?`<p class="wfb">${esc(msErr)}</p>`:''}
    <div class="msderow"${dr.d||msDeOpen?'':' hidden'}><input id="msde" placeholder="Übersetzung (freiwillig), z. B. Du bist super!" value="${esc(dr.d||'')}"></div>
-   <div class="msin"><button type="button" class="msdet${dr.d||msDeOpen?' on':''}" data-msdet aria-label="Übersetzung dazuschreiben" title="Übersetzung dazuschreiben">🇦🇹</button><textarea id="msbody" rows="1" lang="ru" placeholder="Напиши́ по-ру́сски…" enterkeyhint="send">${esc(dr.b||'')}</textarea><button class="mssend" aria-label="Senden" ${msBusy?'disabled':''}>➤</button></div></form>`+'</div>';
- msGrow();const b=$('#msbox');if(b)b.scrollTop=b.scrollHeight;if(a&&$('#'+a))$('#'+a).focus();msFit();msSeen();rtShow();
+   <div class="msin"><button type="button" class="msdet${dr.d||msDeOpen?' on':''}" data-msdet aria-label="Übersetzung dazuschreiben" title="Übersetzung dazuschreiben">🇦🇹</button><textarea id="msbody" rows="1" lang="ru" placeholder="Напиши́ по-ру́сски…" aria-describedby="mscnt">${esc(dr.b||'')}</textarea><button class="mssend" aria-label="Senden" ${msBusy?'disabled':''}>➤</button></div><small class="mscnt" id="mscnt" aria-live="polite"></small></form>`+'</div>';
+ msGrow();msCnt();const b=$('#msbox');if(b)b.scrollTop=b.scrollHeight;if(a&&$('#'+a))$('#'+a).focus();msFit();msSeen();rtShow();
 }
 let msDeOpen=false,frOpen=false,msSafe='',e2Busy=false;
 const frBoxes=()=>{const i=$('#frcode');if(!i)return;const v=i.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);i.value=v;document.querySelectorAll('.frc').forEach((b,k)=>{b.textContent=v[k]||'';b.classList.toggle('cur',k===Math.min(v.length,5))})};
+const MSMAX=1000,msCnt=()=>{const c=$('#mscnt'),b=$('#msbody')?.value.trim().length||0,d=$('#msde')?.value.trim().length||0,n=Math.max(b,d);if(!c)return; // same limit as messages.sql (body/de ≤ 1000)
+ c.textContent=!b&&!d?'':(d>b?'Übersetzung: ':'')+n+' / '+MSMAX+' Zeichen'+(n>MSMAX?` – ${n-MSMAX} zu viel, bitte kürzen`:'');c.className='mscnt'+(n>MSMAX?' bad':n>MSMAX*.9?' warn':'');const sb=$('.msgf .mssend');if(sb)sb.disabled=msBusy||n>MSMAX};
 const msGrow=()=>{const t=$('#msbody');if(!t)return;t.style.height='auto';t.style.height=Math.min(t.scrollHeight,120)+'px'}; // grows up to ~5 lines
 const msFit=()=>{const d=$('#msgd'),vv=window.visualViewport;if(!d?.open||!vv)return;d.style.setProperty('--vvh',vv.height+'px');d.style.setProperty('--vvt',vv.offsetTop+'px');const b=$('#msbox');if(b&&document.activeElement?.id==='msbody')b.scrollTop=b.scrollHeight}; // the chat sits above the phone keyboard
 if(window.visualViewport){visualViewport.addEventListener('resize',msFit);visualViewport.addEventListener('scroll',msFit)}
@@ -1853,21 +1857,23 @@ async function e2Ask(pw){ // the chat asks for the password once per device
 async function msSend(){ // only from an open chat with a friend, always end-to-end encrypted
  const to=msChat,body=$('#msbody').value.trim(),de=$('#msde').value.trim(),f=FR.find(x=>x.id===to);
  if(!body)return;
+ if(body.length>MSMAX||de.length>MSMAX){msErr=`Zu lang: höchstens ${MSMAX} Zeichen${de.length>MSMAX?' in der Übersetzung':''}. Nichts wurde gesendet oder gekürzt.`;el0();return renderMsg()}
  if(!EK){msErr='Erst oben das Passwort eingeben – dann sind deine Chats auf diesem Gerät entschlüsselt.';el0();return renderMsg()}
  if(!f?.pub){msErr=msNameOf(to)+' muss „Russisch ok“ einmal mit den Nachrichten öffnen, dann könnt ihr verschlüsselt schreiben.';el0();return renderMsg()}
  const tmp={id:'tmp'+Date.now(),tmp:1,from_id:AU.uid,to_id:to,body,de:de||null,created_at:new Date().toISOString()};
  msTmp.push(tmp);delete msDr[to];msDrSave();$('#msbody').value='';$('#msde').value='';msDeOpen=false;$('.msderow').hidden=true;$('.msdet')?.classList.remove('on');msGrow();msBox(true); // shows at once, keyboard stays open
- msErr='';
- try{await api('messages',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({to_id:to,...await e2Enc(f.pub,{b:body.slice(0,1000),d:de.slice(0,1000)||null})})}); // sender comes from the account (tools/friends.sql)
+ msErr='';$('.msgf .wfb')?.remove(); // an old error must not stay under a message that went out
+ try{const enc=await e2Enc(f.pub,{b:body,d:de||null});if(enc.c.length>8000)throw 'long'; // chat2.sql: c ≤ 8000 – lots of emoji can pass 1000 chars and still be too big
+  await api('messages',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({to_id:to,...enc})}); // sender comes from the account (tools/friends.sql)
   rtCast(to,'msg');await msLoad(true);msTmp=msTmp.filter(m=>m!==tmp);msBox(true);return}
- catch(e){msErr=e===404||e===400?'In Supabase fehlt noch tools/chat2.sql.':e===401||e===403?'Senden nicht erlaubt – seid ihr noch befreundet?':'Senden hat nicht geklappt – Text steht wieder im Feld.'}
+ catch(e){msErr=e==='long'||e===400?'Nachricht zu lang oder vom Server abgelehnt – nichts wurde gesendet, Text steht wieder im Feld.':e===404?'In Supabase fehlt noch tools/chat2.sql.':e===401||e===403?'Senden nicht erlaubt – seid ihr noch befreundet?':'Senden hat nicht geklappt – Text steht wieder im Feld.'}
  msTmp=msTmp.filter(m=>m!==tmp);
- if($('#msbody')&&!$('#msbody').value){$('#msbody').value=body;$('#msde').value=de;msDr[to]={b:body,d:de};msDrSave();msGrow()} // nothing typed is lost
+ if($('#msbody')&&!$('#msbody').value){$('#msbody').value=body;$('#msde').value=de;msDr[to]={b:body,d:de};msDrSave();msGrow();msCnt()} // nothing typed is lost
  el0();renderMsg();
 }
 $('#msgd').addEventListener('submit',e=>{e.preventDefault();if(e.target.closest('[data-e2form]'))return e2Ask($('#e2pw').value);if(e.target.closest('[data-msform]'))msSend();else if(e.target.closest('[data-frform]')){const c=$('#frcode').value.replace(/[^A-Za-z0-9]/g,'');if(c.length!==6){shake($('.frbx'));return toast('Der Code hat 6 Zeichen – z. B. ABC-234.')}frOpen=false;frDo('friend_request',{c},'Wenn es den Code gibt, ist die Anfrage jetzt unterwegs.');$('#frcode').value=''}});
 $('#msgd').addEventListener('keydown',e=>{if(e.target.id==='msbody'&&e.key==='Enter'&&!e.shiftKey&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();msSend()}}); // computer: Enter sends, Shift+Enter = new line
-$('#msgd').addEventListener('input',e=>{const id=e.target.id;if(id==='frcode')return frBoxes();if(id==='msbody'){msGrow();if(Date.now()-msTyp>2000){msTyp=Date.now();rtCast(msChat,'typing')}}if(!['msbody','msde'].includes(id))return;
+$('#msgd').addEventListener('input',e=>{const id=e.target.id;if(id==='frcode')return frBoxes();if(id==='msbody'||id==='msde')msCnt();if(id==='msbody'){msGrow();if(Date.now()-msTyp>2000){msTyp=Date.now();rtCast(msChat,'typing')}}if(!['msbody','msde'].includes(id))return;
  {const k=msChat;msDr[k]={b:$('#msbody').value,d:$('#msde').value};if(!msDr[k].b&&!msDr[k].d)delete msDr[k]}msDrSave()});
 let msOv='',msTyp=0;
 $('#msgb').onclick=()=>{msChat='';msErr='';$('#msg').dataset.chat='';renderMsg();$('#msgd').showModal();document.activeElement?.blur();msOv=document.body.style.overflow;document.body.style.overflow=document.documentElement.style.overflow='hidden';msFit();msLoad(true)};
@@ -2695,7 +2701,7 @@ function wRoom(){
  wEl.innerHTML=`<div class="room" id="wmap"><img class="rbg" src="img/room/zimmer.webp" alt="">
   <div class="rwin ${x.tod} ${x.k}" style="clip-path:${RWIN}">${sky?Array.from({length:14},(_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:-${(i*.7)%6}s">${sky}</i>`).join(''):''}</div>
   ${items.map(o=>`<button class="ri${o.go?' go':''}" data-ro="${o.id}" style="left:${o.x}%;top:${o.y}%;width:${o.w}%;z-index:${Math.round(o.y)}" aria-label="${esc(o.ru)} – ${esc(o.de)}">${o.html||`<img src="${o.img}" alt="">`}</button>`).join('')}
-  <span class="when" id="when" style="left:${rHen[0]}%;top:${rHen[1]}%;z-index:${Math.round(rHen[1])+1}">${hen()}</span></div>
+  <span class="when" id="when" role="button" tabindex="0" aria-label="Henne – antippen, dann spricht sie" style="left:${rHen[0]}%;top:${rHen[1]}%;z-index:${Math.round(rHen[1])+1}">${hen()}</span></div>
   ${wSky().line}<p class="hint">${R('Нажми́ на ве́щи в ко́мнате: по́лка с кни́гами, компью́тер, телеви́зор, ка́рта на стене́, корзи́нка ку́рицы.','Tipp auf die Sachen im Zimmer: Bücherregal, Computer, Fernseher, Karte an der Wand, Körbchen der Henne.')}</p>`
   +wBonus()+`<div class="wact" style="margin-top:14px"><button data-wrl><span class="em"><img src="img/ui/roulette.webp" alt=""></span><div><b>${R('Руле́тка','Roulette')}</b><small>${R('Ставь моне́ты на кра́сное и́ли чёрное.','Setz Münzen auf Rot oder Schwarz.')}</small></div></button></div>`;
 }
@@ -2776,10 +2782,15 @@ let henT=0;
 function henLife(){
  const h=$('#when');if(!h||(wView&&wView.k!=='map')||curTab!=='welt'||document.hidden||h.classList.contains('walk'))return;
  if(Math.random()<.55){h.classList.remove('hop2');void h.offsetWidth;h.classList.add('hop2');return}
+ henSay();
+}
+function henSay(loud){
+ const h=$('#when');if(!h)return;
  const x=wWx(),pool=[...HSAY,...(HSAYW[x.k]||[]),...(x.tod==='night'?HSAYW.night:[])],[ru,de]=pool[Math.floor(Math.random()*pool.length)];
  $('#wmap').querySelector('.hsay')?.remove();
  const b=document.createElement('button');b.className='hsay';b.style.left=h.style.left;b.classList.add(parseFloat(h.style.left)<55?'sr':'sl');b.style.top=h.style.top;b.innerHTML=`${esc(ru)}${DE(de)}`;
  b.onclick=()=>{b.classList.toggle('open');say(ru,.8)};$('#wmap').appendChild(b);setTimeout(()=>b.isConnected&&!b.classList.contains('open')&&b.remove(),5000);
+ if(loud){b.classList.add('open');say(ru,.8)}
 }
 function wMap(sel){
  const here=wP(WS().at)||WP[0];
@@ -2883,22 +2894,28 @@ function wPick(i){
 }
 // online shop „Ягодка“ (made-up marketplace): the whole interface in Russian, a task in German, the order is checked at the end
 const nz=t=>t.replace(/́/g,'').toLowerCase().replace(/ё/g,'е');
+const YCOL={'чёрный':'#222','серый':'#9aa0a6','красный':'#e03131','синий':'#1c64f2','зелёный':'#2f9e44','белый':'#fff','бежевый':'#e6d3ae','коричневый':'#8b5a2b'},yCol=c=>YCOL[c.replace(/\u0301/g,'')]||'#ccc';
 function wShop(){
  const p=wP(wView.id),sh=p.shop,v=wView;
  if(v.m===undefined){v.m=(Math.random()*sh.missions.length)|0;v.page='home';v.cart=[];v.help=false}
- const m=sh.missions[v.m],L=(ru,de)=>`${ru}${v.help?`<small class="hde">${esc(de)}</small>`:''}`,it=id=>sh.items.find(i=>i.id===id),n=v.cart.reduce((a,c)=>a+c.qty,0);
+ const RA=(ru,de)=>`<span lang="ru">${ru}</span><small class="hde">${esc(de)}</small>`,m=sh.missions[v.m],L=(ru,de)=>`${ru}${v.help?`<small class="hde">${esc(de)}</small>`:''}`,it=id=>sh.items.find(i=>i.id===id),n=v.cart.reduce((a,c)=>a+c.qty,0);
  const card=i=>`<button class="ycard" data-yi="${i.id}"><span class="yimg">${i.icon}</span><b>${i.price.toLocaleString('ru-RU')} ₽</b><span>${i.n}</span><small>★ ${i.r}</small></button>`;
  let body='';
  if(v.page==='home')body=`<h3>${L('Категории','Kategorien')}</h3><div class="ycats">${sh.cats.map(([c,de])=>`<button data-ycat="${esc(nz(c))}">${L(c,de)}</button>`).join('')}</div><h3>${L('Популярное','Beliebt')}</h3><div class="ygrid">${sh.items.slice(0,6).map(card).join('')}</div>`;
  if(v.page==='list'){const q=nz(v.q||''),st=q.slice(0,Math.max(3,q.length-2));const r=sh.items.filter(i=>nz(i.cat)===q||nz(i.n).split(/[\s«»]+/).some(w=>w.startsWith(st)));
   body=`<h3>${L(`Результаты: «${esc(v.q)}»`,'Suchergebnisse')}</h3>${r.length?`<div class="ygrid">${r.map(card).join('')}</div>`:`<p>${L('Ничего не найдено. Попробуйте другое слово.','Nichts gefunden. Versuch ein anderes Wort.')}</p>`}`}
  if(v.page==='item'){const i=it(v.item),sel=v.sel;
-  body=`<button class="ylink" data-ypage="home">${ic('back')}${L('Назад','Zurück')}</button><div class="yitem"><span class="yimg big">${i.icon}</span><div><h3 style="margin:0">${i.n}</h3><small>★ ${i.r} · ${L('много отзывов','viele Bewertungen')}</small><p class="yprice">${i.price.toLocaleString('ru-RU')} ₽</p></div></div>
-   ${i.colors.length?`<p class="ylab">${L('Цвет','Farbe')}</p><div class="yopts">${i.colors.map(c=>`<button class="${sel.color===c?'on':''}" data-ycol="${c}">${c}</button>`).join('')}</div>`:''}
+  const rv=WS().rev?.[i.id],got=WS().got?.[i.id],ed=v.rvEd===i.id,stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+  body=`<button class="ylink" data-ypage="home">${ic('back')}${L('Назад','Zurück')}</button><div class="yitem"><span class="yimg big">${i.icon}${sel.color?`<i class="ysw" style="--c:${yCol(sel.color)}" title="${sel.color}"></i>`:''}</span><div><h3 style="margin:0">${i.n}</h3><small>★ ${i.r} · ${L('рейтинг магази́на','Shop-Bewertung (Spiel)')}</small><p class="yprice">${i.price.toLocaleString('ru-RU')} ₽</p></div></div>
+   ${i.colors.length?`<p class="ylab">${L('Цвет','Farbe')}: <b>${sel.color||'—'}</b></p><div class="yopts">${i.colors.map(c=>`<button class="${sel.color===c?'on':''}" aria-pressed="${sel.color===c}" data-ycol="${c}"><i class="ysw" style="--c:${yCol(c)}"></i>${c}</button>`).join('')}</div>
+   ${sel.color?`<p class="ynote">${RA(`Фо́то то́лько одно́ – цвет «${sel.color}» на нём не пока́зан.`,`Es gibt nur ein Foto. Die Farbe „${sel.color.replace(/\u0301/g,'')}“ ist darauf nicht zu sehen – bestellt wird die markierte Farbe.`)}</p>`:''}`:''}
    ${i.sizes.length?`<p class="ylab">${L('Размер','Größe')}</p><div class="yopts">${i.sizes.map(z=>`<button class="${sel.size===z?'on':''}" data-ysz="${z}">${z}</button>`).join('')}</div>`:''}
    <p class="ylab">${L('Количество','Menge')}</p><div class="yqty"><button data-yq="-1">−</button><b>${sel.qty}</b><button data-yq="1">+</button></div>
-   ${v.warn?`<p class="wfb">${esc(v.warn)}</p>`:''}<button class="ybtn" data-yadd>${L('Добавить в корзину','In den Warenkorb')}</button>`}
- if(v.page==='cart')body=`<h3>${L('Корзина','Warenkorb')}</h3>${v.cart.length?v.cart.map((c,k)=>{const i=it(c.id);return `<div class="yrow"><span class="yimg">${i.icon}</span><div><b>${i.n}</b><small>${[c.color,c.size&&L('размер','Größe')+' '+c.size].filter(Boolean).join(', ')} · ${c.qty} ${L('шт.','Stk.')}</small></div><button class="ydel" data-ydel="${k}" aria-label="Entfernen">✕</button></div>`}).join('')+
+   ${v.warn?`<p class="wfb">${esc(v.warn)}</p>`:''}<button class="ybtn" data-yadd>${L('Добавить в корзину','In den Warenkorb')}</button>
+   <p class="ylab">${L('Твой отзыв','Deine Bewertung')}</p>${rv&&!ed?`<div class="yrev"><b aria-label="${rv.s} von 5 Sternen">${stars(rv.s)}</b><small>${new Date(rv.at).toLocaleDateString('de-AT')}</small>${rv.t?`<p>${esc(rv.t)}</p>`:''}<div class="yopts"><button data-yrved>${L('Измени́ть','Ändern')}</button><button data-yrvdel>${L('Удали́ть','Löschen')}</button></div></div>`
+   :got||ed?`<div class="yrev"><div class="ystars" role="radiogroup" aria-label="Sterne">${[1,2,3,4,5].map(k=>`<button role="radio" aria-checked="${v.rvS===k}" aria-label="${k} Sterne" class="${k<=(v.rvS||0)?'on':''}" data-yst="${k}">★</button>`).join('')}</div><textarea id="yrvt" maxlength="500" rows="3" lang="ru" placeholder="Напиши́ па́ру слов…">${esc(v.rvT||'')}</textarea>${v.rvW?`<p class="wfb">${esc(v.rvW)}</p>`:''}<div class="yopts">${ed?`<button data-yrvx>${L('Отме́на','Abbrechen')}</button>`:''}<button class="yon" data-yrvsave>${L('Сохрани́ть','Speichern')}</button></div></div>`
+   :`<p class="ynote">${RA('Оцени́ть мо́жно то́лько това́р, кото́рый ты получи́ла.','Bewerten kannst du nur, was du bestellt und als erhalten markiert hast.')}</p>`}`}
+ if(v.page==='cart')body=`<h3>${L('Корзина','Warenkorb')}</h3>${v.cart.length?v.cart.map((c,k)=>{const i=it(c.id);return `<div class="yrow"><span class="yimg">${i.icon}</span><div><b>${i.n}</b><small>${c.color?`<i class="ysw" style="--c:${yCol(c.color)}"></i>`:''}${[c.color,c.size&&L('размер','Größe')+' '+c.size].filter(Boolean).join(', ')} · ${c.qty} ${L('шт.','Stk.')}</small></div><button class="ydel" data-ydel="${k}" aria-label="Entfernen">✕</button></div>`}).join('')+
    `<p class="yprice">${L('Итого','Summe')}: ${v.cart.reduce((a,c)=>a+it(c.id).price*c.qty,0).toLocaleString('ru-RU')} ₽</p><button class="ybtn" data-ypage="checkout">${L('Оформить заказ','Zur Kassa')}</button>`:`<p>${L('В корзине пока пусто.','Der Warenkorb ist leer.')}</p>`}`;
  if(v.page==='checkout')body=`<button class="ylink" data-ypage="cart">${ic('back')}${L('Корзина','Warenkorb')}</button><h3>${L('Способ доставки','Lieferart')}</h3>
    <div class="yopts"><button class="${v.deliv==='pvz'?'on':''}" data-ydl="pvz">${L('Пункт выдачи','Abholpunkt')}</button><button class="${v.deliv==='kur'?'on':''}" data-ydl="kur">${L('Курьер до двери','Kurier bis zur Tür')}</button></div>
@@ -2909,9 +2926,13 @@ function wShop(){
   if(!v.paid){v.paid=1;if(ok)WS().sc[p.id]=1;wCoins(ok?25:5)}
   body=`<div class="wrew"><div class="em">${ok?'📦':'🤔'}</div><h3>${L(ok?'Заказ оформлен!':'Заказ оформлен, но…','Bestellung aufgegeben'+(ok?'!':', aber …'))}</h3>
    ${ok?`<p>${R('Всё то́чно как в зада́нии.','Alles genau wie in der Aufgabe.')} +25 ${COIN}</p>`:`<ul class="yerr">${v.errs.map(e=>`<li>${Array.isArray(e)?R(esc(e[0]),e[1]):esc(e)}</li>`).join('')}</ul><p>+5 ${COIN}</p>`}
+   ${v.recv?`<p>${R('Заказ полу́чен. Оцени́ това́р:','Bestellung erhalten. Bewerte die Ware:')}</p><div class="yopts col">${[...new Set(v.cart.map(c=>c.id))].map(id=>`<button data-yi="${id}">${WS().rev?.[id]?'✓ ':'★ '}${it(id).n}</button>`).join('')}</div>`
+   :v.probR?`<p class="ynote">${RA(`Обраще́ние при́нято: ${v.probR}.`,'Meldung aufgenommen (nur simuliert, es wird nichts verschickt). Nicht erhaltene Ware kann man nicht bewerten.')}</p>`
+   :v.prob?`<p>${R('Что случи́лось?','Was ist passiert?')}</p><div class="yopts col">${['посы́лка не пришла́','посы́лка повреждена́','пришёл не тот това́р'].map(r=>`<button data-yprobr="${r}">${r}</button>`).join('')}</div>`
+   :`<p>${R('Посы́лка пришла́?','Ist das Paket angekommen?')}</p><div class="yopts col"><button data-ygot>📦 ${R('Да, получи́ла','Ja, erhalten')}</button><button data-yprob>⚠️ ${R('Пробле́ма с доста́вкой','Problem mit der Lieferung')}</button></div>`}
    <div class="btns"><button data-wback="${p.id==='pc'?'room':'place'}" lang="ru">Гото́во</button><button class="main" data-yagain lang="ru">Но́вое зада́ние</button></div></div>`}
  wEl.innerHTML=`<div class="wtop"><button data-wback="${p.id==='pc'?'room':'place'}" lang="ru">${ic('back')}${p.id==='pc'?'Ко́мната':esc(pRu(p))}</button><button class="yhelp${v.help?' on':''}" data-yhelp style="margin-left:auto">🇦🇹 ${v.help?'Перево́д: да':'Перево́д: нет'}</button></div>
-  <div class="card ytask"><b>${R('Зада́ние','Aufgabe')}</b><p>${m.ru?R(m.ru,m.de):esc(m.de)}</p></div>
+  <div class="card ytask"><b>${R('Зада́ние','Aufgabe')}</b><p>${m.ru?R(m.ru,m.de):esc(m.de)}</p><small class="ysim">🧪 Lernspiel: nichts wird wirklich gekauft oder geliefert. Deine Bewertungen bleiben auf diesem Gerät.</small></div>
   <div class="ywin"><div class="ybar"><span></span><span></span><span></span><i>yagodka.ru</i></div>
    <div class="yhd"><button class="ylogo" data-ypage="home">🍓 Я́годка</button><form class="ysrch" data-ysearch><input id="yq" placeholder="Иска́ть на Я́годке" value="${esc(v.q||'')}" autocomplete="off" lang="ru"><button aria-label="Suchen">${ic('search')}</button></form><button class="ycart" data-ypage="cart">🛒<b>${n||''}</b></button></div>
    <div class="ybody">${body}</div></div>`;
@@ -2991,6 +3012,7 @@ async function wSend(){
  catch(e){v.err=typeof e==='string'?e:'Нет свя́зи с ИИ.'}
  v.busy=false;if(wView===v)wChat();
 }
+wEl.addEventListener('keydown',e=>{if(e.target.id==='when'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.click()}});
 wEl.onclick=e=>{if(wView?.k==='tv'&&tvClick(e))return;
  const t=e.target;
  const sp=t.closest('[data-s]');if(sp)return say(sp.dataset.s,.85);
@@ -3013,6 +3035,10 @@ wEl.onclick=e=>{if(wView?.k==='tv'&&tvClick(e))return;
  const buy=t.closest('[data-wbuy]');if(buy){const p=wP(buy.dataset.wbuy);if(WS().c>=p.cost){WS().open.push(p.id);wCoins(-p.cost);wGo(p.id)}return}
  const bk=t.closest('[data-wback]');if(bk){const to=bk.dataset.wback;wStop();wGame=null;wView=to==='room'?null:to==='map'?{k:'map'}:{k:'place',id:wView.id};scrollTo(0,0);return renderWelt()}
  const ro=t.closest('[data-ro]');if(ro)return roomTap(ro.dataset.ro);
+ if(t.closest('.room #when')){const h=$('#when');h.classList.remove('hop2');void h.offsetWidth;h.classList.add('hop2');return henSay(true)} // tap the hen: she hops and talks
+ if(t.matches('.room .rbg')){const r=t.getBoundingClientRect(),h=$('#when'); // tap the floor: she walks there
+  rHen=[Math.min(92,Math.max(8,(e.clientX-r.left)/r.width*100)),Math.min(95,Math.max(58,(e.clientY-r.top)/r.height*100))];
+  if(h){h.classList.add('walk');h.style.left=rHen[0]+'%';h.style.top=rHen[1]+'%';h.style.zIndex=Math.round(rHen[1])+1;clearTimeout(h._w);h._w=setTimeout(()=>h.classList.remove('walk'),950)}return}
  const wg2=t.closest('[data-wgo]');if(wg2){wView={k:'map'};scrollTo(0,0);return wMap()}
  const d=t.closest('[data-wdo]');if(d){const k=d.dataset.wdo;wStop();wGame=null;wView={k,id:wView.id,i:0,log:[]};scrollTo(0,0);return renderWelt()}
  const sb=t.closest('[data-wsay]');if(sb){sb.classList.toggle('open');if(sb.classList.contains('open')){say(sb.dataset.wsay,.85);const st_=wEl.querySelector('.wst');if(st_)talk(st_,sb.dataset.wsay)}return}
@@ -3022,9 +3048,16 @@ wEl.onclick=e=>{if(wView?.k==='tv'&&tvClick(e))return;
   if('yhelp' in d){v.help=!v.help;return wShop()}
   if(d.ypage){v.page=d.ypage;v.warn='';scrollTo(0,0);return wShop()}
   if(d.ycat){v.q=sh.cats.find(c=>nz(c[0])===d.ycat)[0].replace(/́/g,'');v.page='list';return wShop()}
-  if(d.yi){const i=sh.items.find(x=>x.id===d.yi);v.item=i.id;v.sel={color:'',size:'',qty:1};v.page='item';v.warn='';scrollTo(0,0);return wShop()}
-  if(d.ycol){v.sel.color=d.ycol;v.warn='';return wShop()}
-  if(d.ysz){v.sel.size=d.ysz;v.warn='';return wShop()}
+  if(d.yi){const i=sh.items.find(x=>x.id===d.yi),o=WS().ysel?.[i.id]||{};v.item=i.id;v.sel={color:i.colors.includes(o.color)?o.color:'',size:i.sizes.includes(o.size)?o.size:'',qty:1};v.rvEd=null;v.rvW='';v.page='item';v.warn='';scrollTo(0,0);return wShop()}
+  if(d.ycol||d.ysz){d.ycol?v.sel.color=d.ycol:v.sel.size=d.ysz;(WS().ysel||={})[v.item]={color:v.sel.color,size:v.sel.size};save();v.warn='';return wShop()} // remembered per item, also after reload
+  if(d.yst){v.rvT=$('#yrvt')?.value||'';v.rvS=+d.yst;v.rvW='';return wShop()}
+  if('yrvsave' in d){const t=($('#yrvt')?.value||'').trim().slice(0,500);v.rvT=t;if(!v.rvS){v.rvW='Выбери от 1 до 5 звёзд.';return wShop()}(WS().rev||={})[v.item]={s:v.rvS,t,at:Date.now()};save();v.rvEd=null;v.rvW='';return wShop()}
+  if('yrved' in d){const r=WS().rev[v.item];v.rvEd=v.item;v.rvS=r.s;v.rvT=r.t;return wShop()}
+  if('yrvx' in d){v.rvEd=null;v.rvW='';return wShop()}
+  if('yrvdel' in d){if(!confirm('Bewertung löschen?'))return;delete WS().rev[v.item];save();v.rvS=0;v.rvT='';return wShop()}
+  if('ygot' in d){v.recv=1;const g=WS().got||={};v.cart.forEach(c=>g[c.id]=1);save();return wShop()}
+  if('yprob' in d){v.prob=1;return wShop()}
+  if(d.yprobr){v.probR=d.yprobr;return wShop()}
   if(d.yq){v.sel.qty=Math.max(1,Math.min(9,v.sel.qty+ +d.yq));return wShop()}
   if('yadd' in d){const i=sh.items.find(x=>x.id===v.item);
    if(i.colors.length&&!v.sel.color||i.sizes.length&&!v.sel.size){v.warn=v.help?'Выберите цвет и размер. (Wähle Farbe und Größe.)':'Выберите цвет и размер.';return wShop()}
