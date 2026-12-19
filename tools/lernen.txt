@@ -42,6 +42,12 @@ P: Познакомься, это Лена.	Darf ich vorstellen, das ist Lena.	W
 P: До встречи!	Bis bald!	Wenn man sich bald wiedersieht.	Увидимся!
 P: Хорошего дня!	Schönen Tag noch!	Beim Abschied, auch im Geschäft.
 P: Можно на ты?	Können wir du sagen?	Fragt man, wenn man vom вы zum ты wechseln will.	Давай на ты.
+P: Доброе утро!	Guten Morgen!	Bis etwa 11 Uhr. Danach: Добрый день!
+P: Добрый вечер!	Guten Abend!	Ab etwa 18 Uhr.
+P: Спасибо, всё хорошо.	Danke, alles gut.	Kurze Antwort auf Как дела?	Всё отлично, спасибо.
+P: А тебя как зовут?	Und wie heißt du?	Die Frage zurückgeben.
+P: Извините, как ваше имя?	Entschuldigung, wie ist Ihr Name?	Höflich nachfragen, wenn man den Namen nicht verstanden hat.
+P: Ты здесь живёшь?	Wohnst du hier?	Einfache Frage beim Kennenlernen.
 Dialog: Auf einer Party
 >> Агнес: Привет! Я Агнес.	Hallo! Ich bin Agnes.
 >> Макси́м: Привет! Меня зовут Макси́м. Очень приятно.	Hallo! Ich heiße Maxim. Freut mich.
@@ -56,6 +62,13 @@ Dialog: Im Büro
 >> Агнес: Приятно познакомиться.	Freut mich, Sie kennenzulernen.
 >> Анна Петровна: До свидания, Агнес! Хорошего дня!	Auf Wiedersehen, Agnes! Schönen Tag noch!
 >> Агнес: Спасибо, до свидания!	Danke, auf Wiedersehen!
+Dialog: Im Stiegenhaus
+>> Соседка: Добрый вечер! Вы новая соседка?	Guten Abend! Sind Sie die neue Nachbarin?
+>> Агнес: Добрый вечер! Да, я живу в квартире пять.	Guten Abend! Ja, ich wohne in Wohnung fünf.
+>> Соседка: Очень приятно. Я Нина Петровна.	Freut mich. Ich bin Nina Petrowna.
+>> Агнес: Очень приятно! Меня зовут Агнес.	Freut mich! Ich heiße Agnes.
+>> Соседка: Если что, я в квартире шесть. До свидания!	Falls etwas ist, ich bin in Wohnung sechs. Auf Wiedersehen!
+>> Агнес: Спасибо! До свидания!	Danke! Auf Wiedersehen!
 ### Leicht
 - {Привет|Пока,Спасибо}, Маша! Как дела?	Hallo, Mascha! Wie geht's?	Zur Begrüßung unter Freunden: привет.
 - Меня {зовут|живу,откуда} Агнес.	Ich heiße Agnes.	Меня зовут … = Ich heiße …
@@ -106,6 +119,12 @@ P: Давай обменяемся номерами.	Lass uns Nummern austausche
 P: Напиши мне в телеграме.	Schreib mir auf Telegram.	В России пишут чаще в телеграме или ватсапе.
 P: Было очень приятно поговорить.	Es war sehr nett, mit dir zu reden.	Am Ende eines Gesprächs.
 P: Мы с тобой на ты?	Sagen wir du zueinander?	Umgangssprachlich, um das Du zu klären.
+P: Ты откуда родом?	Woher stammst du ursprünglich?	родом = von der Herkunft her.	Где ты родилась?
+P: Я родилась в Граце, но живу в Вене.	Ich bin in Graz geboren, wohne aber in Wien.	Mann: родился.
+P: Чем ты занимаешься?	Was machst du so (beruflich)?	Lockere Frage nach Arbeit oder Studium.	Ты работаешь или учишься?
+P: Сколько языков ты знаешь?	Wie viele Sprachen sprichst du?	знать язык = eine Sprache können.
+P: Мне кажется, мы уже где-то встречались.	Mir kommt vor, wir haben uns schon irgendwo getroffen.	Natürlicher Gesprächseinstieg.
+P: Передавай привет родителям!	Grüß deine Eltern von mir!	передавать привет + Dativ.
 Dialog: Im Sprachcafé
 >> Оле́г: Привет! Ты не русская, да?	Hallo! Du bist keine Russin, oder?
 >> Агнес: Нет, я из Австрии. Я учу русский уже два года.	Nein, ich bin aus Österreich. Ich lerne seit zwei Jahren Russisch.
@@ -171,6 +190,12 @@ P: Счёт, пожалуйста.	Die Rechnung, bitte.	Kurz und üblich.	Мож
 P: Можно картой?	Kann ich mit Karte zahlen?	картой = mit der Karte.	Можно оплатить картой?
 P: Сколько с меня?	Was bin ich schuldig?	Wörtlich: Wie viel von mir?	Сколько стоит?
 P: Спасибо, всё было очень вкусно!	Danke, alles war sehr lecker!	Ein schönes Kompliment beim Gehen.
+P: Мне, пожалуйста, чёрный чай.	Für mich bitte schwarzen Tee.	мне = für mich.
+P: Есть что-нибудь сладкое?	Gibt es etwas Süßes?	что-нибудь + Adjektiv.
+P: Большой или маленький?	Groß oder klein?	Typische Frage an der Theke.
+P: Можно ещё воды?	Kann ich noch Wasser haben?	ещё = noch.
+P: Где здесь туалет?	Wo ist hier die Toilette?	Fragt man ohne Scheu.
+P: Это очень вкусно!	Das ist sehr lecker!	Lob.
 Dialog: Bestellung an der Theke
 >> Бариста: Здравствуйте! Что будете заказывать?	Guten Tag! Was darf es sein?
 >> Агнес: Один капучино, пожалуйста.	Einen Cappuccino, bitte.
@@ -236,6 +261,12 @@ P: Суп, к сожалению, холодный.	Die Suppe ist leider kalt.	�
 P: Можно нам ещё одну вилку?	Können wir noch eine Gabel haben?	нам = für uns.
 P: Мы заплатим отдельно.	Wir zahlen getrennt.	Beim Zahlen in der Gruppe.	Можно раздельный счёт?
 P: Всё было замечательно, спасибо!	Alles war wunderbar, danke!	Lob am Ende.
+P: У вас есть свободный столик у окна?	Haben Sie einen freien Tisch am Fenster?	у окна = am Fenster.
+P: Можно посмотреть винную карту?	Kann ich die Weinkarte sehen?	винная карта = Weinkarte.
+P: Что вы будете пить?	Was möchten Sie trinken?	Frage des Kellners.	Что будете пить?
+P: Мне, пожалуйста, среднюю прожарку.	Für mich bitte medium.	прожарка = Garstufe beim Steak.
+P: Можно упаковать с собой?	Kann man das zum Mitnehmen einpacken?	Reste mitnehmen ist in Russland üblich.
+P: Принесите, пожалуйста, ещё хлеба.	Bringen Sie bitte noch etwas Brot.	Teilmenge → Genitiv: хлеба.
 Dialog: Reservierung am Telefon
 >> Ресторан: Ресторан «Пушкин», добрый вечер!	Restaurant „Puschkin“, guten Abend!
 >> Агнес: Добрый вечер! Я хотела бы заброни́ровать сто́лик на двоих на субботу.	Guten Abend! Ich möchte einen Tisch für zwei für Samstag reservieren.
@@ -253,6 +284,14 @@ Dialog: Ein Problem beim Essen
 >> Официант: Пожалуйста, ваш заказ.	Bitte, Ihre Bestellung.
 >> Агнес: Извините, но в салате лук. Я просила без лу́ка.	Entschuldigung, aber im Salat ist Zwiebel. Ich hatte ohne Zwiebel gebeten.
 >> Официант: Ой, простите! Сейчас поменяем.	Oh, Verzeihung! Wir tauschen ihn gleich.
+Dialog: Mit Freunden bestellen
+>> Официант: Добрый вечер! Вы уже выбрали?	Guten Abend! Haben Sie schon gewählt?
+>> Агнес: Почти. А что у вас сегодня суп дня?	Fast. Was ist heute die Tagessuppe?
+>> Официант: Грибной суп. Очень рекомендую.	Pilzsuppe. Sehr zu empfehlen.
+>> Агнес: Отлично, тогда суп и салат. А тебе, Миша?	Super, dann die Suppe und einen Salat. Und für dich, Mischa?
+>> Миша: Мне пельмени со сметаной.	Für mich Pelmeni mit Sauerrahm.
+>> Официант: Что будете пить?	Was möchten Sie trinken?
+>> Агнес: Морс, пожалуйста. Два стакана.	Mors, bitte. Zwei Gläser.
 ### Leicht
 - Я хочу {заброни́ровать|заказывать,посоветовать} сто́лик на вечер.	Ich möchte für den Abend einen Tisch reservieren.	заброни́ровать = reservieren.
 - У меня аллергия {на|от,для} орехи.	Ich bin gegen Nüsse allergisch.	аллергия на + Akkusativ.
@@ -301,6 +340,12 @@ P: На какой станции выходить?	An welcher Station muss ich 
 P: Вы выхо́дите?	Steigen Sie aus?	Im vollen Bus, wenn man zur Tür will.
 P: Я заблудилась.	Ich habe mich verlaufen.	Mann: заблудился.
 P: Покажите на карте, пожалуйста.	Zeigen Sie es mir bitte auf der Karte.	Hilft, wenn man die Antwort nicht versteht.
+P: Где касса?	Wo ist die Kassa?	Am Bahnhof oder in der Metro.
+P: Сколько стоит билет?	Wie viel kostet die Fahrkarte?	Grundfrage.
+P: Это моя остановка.	Das ist meine Haltestelle.	Beim Aussteigen.
+P: Следующая станция – «Арбатская».	Nächste Station: Arbatskaja.	Durchsage in der Metro.
+P: Как доехать до центра?	Wie komme ich (mit Verkehrsmitteln) ins Zentrum?	доехать = hinfahren; пройти = zu Fuß.
+P: Можно такси?	Kann ich ein Taxi haben?	Im Hotel oder Restaurant.
 Dialog: Auf der Straße
 >> Агнес: Извините, где здесь метро?	Entschuldigung, wo ist hier die U-Bahn?
 >> Прохожий: Идите прямо, потом направо.	Gehen Sie geradeaus, dann rechts.
@@ -364,6 +409,12 @@ P: Во сколько завтрак?	Um wie viel Uhr gibt es Frühstück?	Во
 P: В номере не работает душ.	In meinem Zimmer funktioniert die Dusche nicht.	не работает = funktioniert nicht.
 P: Можно оставить у вас багаж до вечера?	Kann ich das Gepäck bis zum Abend bei Ihnen lassen?	Nach dem Check-out praktisch.
 P: Вызовите, пожалуйста, такси.	Rufen Sie bitte ein Taxi.	вызвать такси = ein Taxi rufen.
+P: Во сколько отправляется поезд?	Um wie viel Uhr fährt der Zug ab?	отправляться = abfahren.
+P: Нужно ли бронировать заранее?	Muss man im Voraus reservieren?	нужно ли = muss man?
+P: Можно поздний выезд?	Ist ein später Check-out möglich?	выезд = Check-out.
+P: В номере очень шумно, можно поменять?	Im Zimmer ist es sehr laut, kann man es tauschen?	поменять = tauschen.
+P: Где можно поменять деньги?	Wo kann man Geld wechseln?	поменять деньги = Geld wechseln.
+P: Я еду в командировку на три дня.	Ich fahre für drei Tage auf Dienstreise.	командировка = Dienstreise.
 Dialog: Am Fahrkartenschalter
 >> Агнес: Здравствуйте! Мне нужен билет до Петербурга на пятницу.	Guten Tag! Ich brauche eine Fahrkarte nach Petersburg für Freitag.
 >> Кассир: На утро или на вечер?	Morgens oder abends?
@@ -428,6 +479,12 @@ P: Вы говорите по-немецки?	Sprechen Sie Deutsch?	Wenn man Hil
 P: Я немного говорю по-русски.	Ich spreche ein bisschen Russisch.	Bescheiden und ehrlich.
 P: Ну ладно, мне пора́.	Na gut, ich muss los.	So beendet man ein Gespräch.
 P: Было приятно поговорить!	Es war nett zu plaudern!	Freundlicher Abschluss.
+P: Какой сегодня день?	Welcher Tag ist heute?	Einfacher Gesprächsfaden.
+P: Сегодня пятница, ура!	Heute ist Freitag, hurra!	Freude aufs Wochenende.
+P: Завтра будет снег.	Morgen schneit es.	будет = wird sein.
+P: Ты любишь зиму?	Magst du den Winter?	любить + Akkusativ.
+P: Я люблю лето и море.	Ich liebe den Sommer und das Meer.	Vorlieben nennen.
+P: Здесь очень красиво!	Hier ist es sehr schön!	Kompliment an Ort und Gastgeber.
 Dialog: An der Bushaltestelle
 >> Женщина: Какой холод сегодня!	Was für eine Kälte heute!
 >> Агнес: Да, очень холодно. И идёт снег.	Ja, sehr kalt. Und es schneit.
@@ -491,6 +548,12 @@ P: К сожалению, в субботу я не могу.	Leider kann ich am
 P: А может быть, в воскресенье?	Und vielleicht am Sonntag?	Gegenvorschlag.
 P: Это не для меня.	Das ist nichts für mich.	Wenn einem etwas nicht gefällt.
 P: Мне это очень интересно.	Das finde ich sehr interessant.	Interesse zeigen.
+P: У тебя есть хобби?	Hast du ein Hobby?	хобби ist unveränderlich.
+P: Я занимаюсь танцами уже пять лет.	Ich tanze schon seit fünf Jahren.	заниматься + Instrumental.
+P: Какую музыку ты слушаешь?	Welche Musik hörst du?	Akkusativ: какую музыку.
+P: Мне нравится читать детективы.	Ich lese gern Krimis.	нравится + Infinitiv.
+P: Я не очень спортивная.	Ich bin nicht sehr sportlich.	Mann: спортивный.
+P: Пойдём как-нибудь вместе на каток?	Gehen wir mal zusammen Eislaufen?	как-нибудь = irgendwann mal.
 Dialog: Hobbys
 >> Дима: Что ты делаешь в свободное время?	Was machst du in deiner Freizeit?
 >> Агнес: Я много читаю и занимаюсь йогой. А ещё я увлекаюсь фотографией.	Ich lese viel und mache Yoga. Und ich begeistere mich für Fotografie.
@@ -554,6 +617,14 @@ P: Забей, всё нормально.	Vergiss es, alles okay.	Wenn sich jema
 P: Было круто, давай ещё раз!	Das war cool, lass uns das wieder machen!	Nach einem gemeinsamen Abend.
 P: Ну всё, давай, пока!	Also gut, mach's gut, tschüss!	Typisches Telefon-Ende unter Freunden.
 P: Мне лень.	Ich hab keine Lust (bin zu faul).	Ehrlich und umgangssprachlich.
+P: Ну ты даёшь!	Na, du bist mir einer!	Staunen oder milder Vorwurf. Umgangssprachlich.
+P: Без разницы.	Ist egal.	Umgangssprachlich; kann gleichgültig klingen.	Мне всё равно.
+P: Погнали!	Los geht's!	Umgangssprachlich, sehr verbreitet.	Поехали!
+P: Ща буду.	Bin gleich da.	ща = сейчас, nur im Chat oder sehr locker.
+P: Чё как?	Was geht?	Sehr locker unter Freunden; nie zu Fremden.	Как дела?
+P: Не вопрос!	Kein Problem!	Locker für „Gerne, klar“.	Без проблем!
+P: Ты чего такой грустный?	Warum bist du so traurig?	чего = почему (umgangssprachlich).
+P: Я в шоке!	Ich bin geschockt!	Für echte und gespielte Überraschung.
 Dialog: Am Telefon mit Katja
 >> Катя: Алло, ты где?	Hallo, wo bist du?
 >> Агнес: Я дома. Чем занимаешься?	Ich bin zu Hause. Was machst du gerade?
@@ -567,6 +638,13 @@ Dialog: Verspätung
 >> Катя: Да ладно, бывает. Слушай, а в субботу Миша делает вечеринку.	Ach, passiert halt. Hör mal, am Samstag macht Mischa eine Party.
 >> Агнес: Круто! Ты точно пойдёшь?	Cool! Gehst du sicher hin?
 >> Катя: Конечно! Пойдём вместе.	Klar! Gehen wir zusammen.
+Dialog: Spontaner Abend
+>> Лёша: Чё как? Какие планы на вечер?	Was geht? Was hast du heute Abend vor?
+>> Агнес: Да никаких. А что?	Gar nichts. Warum?
+>> Лёша: Го в бар у метро? Там сегодня живая музыка.	Gehen wir in die Bar bei der U-Bahn? Dort ist heute Livemusik.
+>> Агнес: Не вопрос! Во сколько?	Kein Problem! Um wie viel Uhr?
+>> Лёша: В восемь. Позови Катю тоже.	Um acht. Lad Katja auch ein.
+>> Агнес: Окей. Ща ей напишу. Погнали!	Okay. Ich schreib ihr gleich. Los geht's!
 ### Leicht
 - {Класс|Блин,Лень}! Пойдём вместе!	Super! Gehen wir zusammen!	класс = super.
 - {Блин|Класс,Круто}, я забыла телефон!	Mist, ich habe mein Handy vergessen!	блин = Mist.
@@ -615,6 +693,12 @@ P: Как жаль!	Wie schade!	Mitgefühl.
 P: Как здорово! Я так рада!	Wie toll! Ich freue mich so!	Freude zeigen.
 P: У меня хорошее настроение.	Ich habe gute Laune.	настроение = Stimmung.
 P: Мне скучно.	Mir ist langweilig.	Ein Lieblingssatz von Kindern.
+P: Я рада!	Ich freue mich!	Mann: рад.
+P: Мне страшно.	Ich habe Angst.	мне + страшно.
+P: Я злюсь.	Ich bin wütend.	злиться = wütend sein.
+P: Я тебя люблю.	Ich liebe dich.	Auch für Familie und Freunde.
+P: Не плачь!	Weine nicht!	Trösten.
+P: Ты молодец!	Gut gemacht! / Du bist toll!	Lob für Erwachsene und Kinder.
 Dialog: Eine Freundin ist traurig
 >> Агнес: Лена, как ты? Что случилось?	Lena, wie geht's dir? Was ist passiert?
 >> Лена: Мне грустно. Мой кот болеет.	Ich bin traurig. Meine Katze ist krank.
@@ -627,6 +711,12 @@ Dialog: Gute Nachrichten
 >> Агнес: Как здорово! Я так рада!	Wie toll! Ich freue mich so!
 >> Макси́м: Я тоже очень счастлив. Пойдём в кафе?	Ich bin auch sehr glücklich. Gehen wir ins Café?
 >> Агнес: Давай!	Gerne!
+Dialog: Eine schlechte Note
+>> Сын соседки: Я получил двойку.	Ich habe eine schlechte Note bekommen.
+>> Агнес: Ой! Тебе грустно?	Oh! Bist du traurig?
+>> Сын соседки: Да. И мама злится.	Ja. Und Mama ist wütend.
+>> Агнес: Не плачь. Ты молодец, ты много учишься.	Wein nicht. Du bist toll, du lernst viel.
+>> Сын соседки: Спасибо. Мне уже лучше.	Danke. Es geht mir schon besser.
 ### Leicht
 - Мне {грустно|грустный,грусть}, у меня болит голова.	Mir geht's nicht gut, ich habe Kopfweh.	мне + -о: мне грустно.
 - Я очень {устала|устал быть,усталая быть}. Хочу спать.	Ich bin sehr müde. Ich will schlafen.	устала = bin müde (Frau).
@@ -676,6 +766,12 @@ P: Я очень удивилась, когда узнала.	Ich war sehr über
 P: Ты на меня обиделась?	Bist du mir böse?	Zu einem Mann: обиделся.
 P: Извини, я не хотела тебя обидеть.	Entschuldige, ich wollte dich nicht kränken.	Sich entschuldigen.
 P: Мне всё равно.	Mir ist es egal.	Kann unhöflich wirken – Vorsicht.
+P: Честно говоря, мне не понравилось.	Ehrlich gesagt hat es mir nicht gefallen.	честно говоря = ehrlich gesagt.
+P: Я так не думаю.	Ich glaube nicht.	Einfacher Widerspruch.
+P: Мне кажется, это хорошая идея.	Mir scheint, das ist eine gute Idee.	мне кажется = mir scheint.
+P: А что ты об этом думаешь?	Und was hältst du davon?	думать о + Präpositiv.
+P: Да, ты права.	Ja, du hast recht.	Zu einem Mann: прав.
+P: Это зависит от погоды.	Das hängt vom Wetter ab.	зависеть от + Genitiv.
 Dialog: Welcher Film?
 >> Миша: Давай посмотрим ужастик сегодня вечером.	Lass uns heute Abend einen Horrorfilm anschauen.
 >> Агнес: Хм, я не совсем согласна. Я боюсь ужастиков.	Hm, ich bin nicht ganz einverstanden. Ich habe Angst vor Horrorfilmen.
@@ -737,6 +833,12 @@ P: Ему десять лет.	Er ist zehn.	ему = ihm.
 P: Я единственный ребёнок.	Ich bin ein Einzelkind.	Frau: единственная дочь.
 P: Как зовут твою маму?	Wie heißt deine Mama?	зовут + Akkusativ: маму.
 P: Какая красивая семья!	Was für eine schöne Familie!	Kompliment beim Foto.
+P: Это мой папа, а это моя мама.	Das ist mein Papa und das ist meine Mama.	а = und (Gegenüberstellung).
+P: У меня нет детей.	Ich habe keine Kinder.	нет + Genitiv.
+P: Мой брат живёт в Германии.	Mein Bruder wohnt in Deutschland.	в + Präpositiv.
+P: Как зовут твою сестру?	Wie heißt deine Schwester?	зовут + Akkusativ.
+P: Бабушке девяносто лет!	Oma ist neunzig!	Alter mit Dativ.
+P: У нас дома есть собака.	Bei uns zu Hause gibt es einen Hund.	Haustiere gehören zur Familie.
 Dialog: Familienfoto
 >> Лена: Это твоя семья?	Ist das deine Familie?
 >> Агнес: Да. Это мои родители, а это мой брат.	Ja. Das sind meine Eltern und das ist mein Bruder.
@@ -800,6 +902,12 @@ P: Мы с братом очень дружим.	Mein Bruder und ich verstehen u
 P: Мы видимся не очень часто.	Wir sehen uns nicht sehr oft.	видеться = sich sehen.
 P: Она работает медсестрой.	Sie arbeitet als Krankenschwester.	работать + Instrumental.
 P: Я скучаю по родителям.	Ich vermisse meine Eltern.	скучать по + Dativ.
+P: Мы с сестрой очень похожи.	Meine Schwester und ich sind uns sehr ähnlich.	мы с сестрой = ich und meine Schwester.
+P: По выходным мы обедаем всей семьёй.	Am Wochenende essen wir mit der ganzen Familie zu Mittag.	всей семьёй = mit der ganzen Familie.
+P: Мой папа любит готовить.	Mein Papa kocht gern.	любить + Infinitiv.
+P: У нас большая дружная семья.	Wir haben eine große, eng verbundene Familie.	дружный = einträchtig.
+P: Дедушка рассказывает интересные истории.	Opa erzählt spannende Geschichten.	рассказывать = erzählen.
+P: Мои родители в разводе.	Meine Eltern sind geschieden.	в разводе = geschieden.
 Dialog: Wem ähnelst du?
 >> Наташа: Это фото твоей мамы? Ты очень на неё похожа!	Ist das ein Foto deiner Mama? Du siehst ihr sehr ähnlich!
 >> Агнес: Все так говорят! Но характер у меня как у папы.	Das sagen alle! Aber vom Charakter bin ich wie mein Papa.
@@ -815,6 +923,13 @@ Dialog: Familientraditionen
 >> Макси́м: Большая семья! А у нас главный праздник – Новый год.	Eine große Familie! Bei uns ist das wichtigste Fest Neujahr.
 >> Агнес: Да, я знаю. А какая у вас семейная традиция?	Ja, ich weiß. Und was habt ihr für eine Familientradition?
 >> Макси́м: Мы смотрим старые фильмы и едим оливье!	Wir schauen alte Filme und essen Olivier-Salat!
+Dialog: Sonntagsessen
+>> Мама Андрея: Агнес, садись! Мы обедаем всей семьёй каждое воскресенье.	Agnes, setz dich! Wir essen jeden Sonntag mit der ganzen Familie zu Mittag.
+>> Агнес: Спасибо! Как вкусно пахнет! Вы сами готовили?	Danke! Das riecht so gut! Haben Sie selbst gekocht?
+>> Мама Андрея: Нет, сегодня готовил папа. Он у нас любит готовить.	Nein, heute hat Papa gekocht. Bei uns kocht er gern.
+>> Агнес: Как здорово! У меня дома тоже готовит папа.	Wie toll! Bei mir zu Hause kocht auch Papa.
+>> Мама Андрея: А у тебя большая семья?	Und hast du eine große Familie?
+>> Агнес: Нет, только родители и брат. Но бабушка с дедушкой живут рядом.	Nein, nur meine Eltern und mein Bruder. Aber Oma und Opa wohnen in der Nähe.
 ### Leicht
 - Ты очень {похожа|похож,похоже} на маму.	Du siehst deiner Mama sehr ähnlich.	похожа zur Frau.
 - Дедушка уже на {пенсии|пенсия,пенсию}.	Opa ist schon in Pension.	на пенсии.
@@ -863,6 +978,12 @@ P: Можно картой?	Kann ich mit Karte zahlen?	Auch im Geschäft üblich
 P: Где здесь молоко?	Wo ist hier die Milch?	Im Supermarkt nach etwas suchen.
 P: Это слишком дорого.	Das ist zu teuer.	слишком = zu.
 P: У вас есть свежий хлеб?	Haben Sie frisches Brot?	у вас есть = haben Sie.
+P: Это сколько стоит?	Wie viel kostet das?	Umgangssprachlich häufige Wortstellung.
+P: Дайте, пожалуйста, вот это.	Geben Sie mir bitte das da.	Mit Zeigen – funktioniert immer.
+P: Где у вас фрукты?	Wo haben Sie Obst?	у вас = bei Ihnen.
+P: Это свежее?	Ist das frisch?	Auf dem Markt wichtig.
+P: Мне нужен хлеб.	Ich brauche Brot.	нужен (m), нужна (f), нужно (n).
+P: Сдачи не надо.	Stimmt so.	Beim Bezahlen, wenn man das Wechselgeld nicht will.
 Dialog: Auf dem Markt
 >> Продавщица: Девушка, что вам?	Junge Frau, was darf's sein?
 >> Агнес: Сколько стоят яблоки?	Wie viel kosten die Äpfel?
@@ -926,6 +1047,12 @@ P: Есть скидка?	Gibt es Rabatt?	Bei Aktionen.	Это со скидко
 P: Я хотела бы вернуть эти джинсы.	Ich möchte diese Jeans zurückgeben.	Mann: хотел бы.
 P: Можно обменять на другой размер?	Kann ich das gegen eine andere Größe tauschen?	обменять = umtauschen.
 P: Чек у меня есть.	Den Kassenbon habe ich.	Beim Umtausch wichtig.
+P: Мне нужен подарок для мамы.	Ich brauche ein Geschenk für Mama.	для + Genitiv.
+P: Эти туфли очень удобные.	Diese Schuhe sind sehr bequem.	туфли = Halbschuhe (Mehrzahl).
+P: Покажите, пожалуйста, вон ту сумку.	Zeigen Sie mir bitte die Tasche dort drüben.	вон та = die dort.
+P: Это натуральная кожа?	Ist das echtes Leder?	кожа = Leder (und Haut).
+P: Сейчас скидки до пятидесяти процентов.	Jetzt gibt es Rabatte bis zu fünfzig Prozent.	до + Genitiv.
+P: Я просто смотрю, спасибо.	Ich schaue nur, danke.	Höflich ablehnen, wenn die Verkäuferin fragt.
 Dialog: Im Bekleidungsgeschäft
 >> Продавец: Здравствуйте! Вам помочь?	Guten Tag! Kann ich Ihnen helfen?
 >> Агнес: Да, я ищу тёплую куртку.	Ja, ich suche eine warme Jacke.
@@ -991,6 +1118,12 @@ P: Пейте после еды.	Nehmen Sie es nach dem Essen.	Tabletten „trin
 P: Где ближайшая аптека?	Wo ist die nächste Apotheke?	ближайшая = nächste.
 P: Мне плохо.	Mir geht's schlecht.	Kurz, wenn man sich krank fühlt.
 P: Выздоравливай!	Gute Besserung!	Zu вы: Выздоравливайте!
+P: У меня болит спина.	Ich habe Rückenschmerzen.	у меня болит + Körperteil.
+P: Мне нужен пластырь.	Ich brauche ein Pflaster.	нужен = brauche (m).
+P: Это для ребёнка.	Das ist für ein Kind.	Wichtig bei Medikamenten!
+P: У вас есть что-нибудь от аллергии?	Haben Sie etwas gegen Allergie?	от + Genitiv = gegen.
+P: Сколько раз в день?	Wie oft am Tag?	Kurze Rückfrage.
+P: Мне уже лучше, спасибо.	Mir geht's schon besser, danke.	уже лучше = schon besser.
 Dialog: In der Apotheke
 >> Агнес: Здравствуйте! У меня болит горло и насморк.	Guten Tag! Ich habe Halsweh und Schnupfen.
 >> Фармацевт: Температура есть?	Haben Sie Fieber?
@@ -1054,6 +1187,12 @@ P: Сколько раз в день принимать?	Wie oft am Tag soll ich
 P: Мне нужен больничный.	Ich brauche eine Krankmeldung.	Für die Arbeit.
 P: Вам нужно три дня полежать дома.	Sie müssen drei Tage zu Hause liegen.	Typischer Rat des Arztes.
 P: Приходи́те через неделю.	Kommen Sie in einer Woche wieder.	через неделю = in einer Woche.
+P: Мне нужна справка для работы.	Ich brauche eine Bestätigung für die Arbeit.	справка = Bescheinigung.
+P: Я плохо сплю уже неделю.	Ich schlafe schon eine Woche schlecht.	уже + Zeitraum.
+P: Нужно сдать анализ крови?	Muss ich einen Bluttest machen?	сдать анализ = eine Probe abgeben.
+P: Можно записаться на утро?	Kann ich einen Termin am Vormittag bekommen?	на утро = für den Vormittag.
+P: У меня нет аппетита.	Ich habe keinen Appetit.	нет + Genitiv.
+P: Мне нужно к зубному.	Ich muss zum Zahnarzt.	зубной (врач) = Zahnarzt, umgangssprachlich verkürzt.
 Dialog: Termin am Telefon
 >> Регистратура: Поликлиника, слушаю вас.	Ambulatorium, ich höre.
 >> Агнес: Здравствуйте! Я хотела бы записаться к терапевту.	Guten Tag! Ich möchte einen Termin beim Allgemeinmediziner.
@@ -1070,6 +1209,13 @@ Dialog: Im Behandlungszimmer
 >> Агнес: Сколько раз в день принимать лекарство?	Wie oft am Tag soll ich das Medikament nehmen?
 >> Врач: Два раза, утром и вечером. Приходи́те через неделю.	Zweimal, morgens und abends. Kommen Sie in einer Woche wieder.
 >> Агнес: Спасибо, доктор. И мне нужен больничный.	Danke, Herr Doktor. Und ich brauche eine Krankmeldung.
+Dialog: Zahnweh
+>> Регистратура: Стоматология, слушаю вас.	Zahnarztpraxis, ich höre.
+>> Агнес: Здравствуйте! У меня сильно болит зуб. Можно записаться на сегодня?	Guten Tag! Ich habe starkes Zahnweh. Kann ich heute noch einen Termin bekommen?
+>> Регистратура: На сегодня всё занято. Есть завтра в девять утра.	Heute ist alles voll. Es gibt morgen um neun Uhr früh.
+>> Агнес: А если очень сильно болит? Я плохо спала всю ночь.	Und wenn es sehr stark weh tut? Ich habe die ganze Nacht schlecht geschlafen.
+>> Регистратура: Тогда приходите в шесть вечера, врач вас посмотрит между пациентами.	Dann kommen Sie um sechs Uhr abends, der Arzt schaut Sie zwischen den Patienten an.
+>> Агнес: Спасибо большое! Буду в шесть.	Vielen Dank! Ich bin um sechs da.
 ### Leicht
 - Я хочу {записаться|записать,писаться} к врачу.	Ich möchte einen Arzttermin.	записаться = sich anmelden.
 - У меня {кружится|кружит,крутится} голова.	Mir ist schwindlig.	кружится голова.
@@ -1118,6 +1264,12 @@ P: Пришли, пожалуйста, адрес.	Schick bitte die Adresse.	п�
 P: Хорошо, договорились.	Gut, abgemacht.	Bestätigung.
 P: Спасибо, ты лучшая!	Danke, du bist die Beste!	Zu einem Mann: ты лучший!
 P: Спокойной ночи!	Gute Nacht!	Letzte Nachricht am Abend.
+P: Как дела? Что делаешь?	Wie geht's? Was machst du?	Typischer Chat-Beginn.
+P: Я на работе, позвоню позже.	Ich bin in der Arbeit, ich rufe später an.	позже = später.
+P: Окей, жду!	Okay, ich warte!	Im Chat sehr häufig.
+P: Удачи!	Viel Glück!	Kurzer Wunsch.
+P: Смотри фото!	Schau dir das Foto an!	Beim Teilen.
+P: Напиши, когда будешь дома.	Schreib, wenn du zu Hause bist.	когда будешь = wenn du sein wirst.
 Dialog: Chat mit Mascha
 >> Маша: Привет! Ты где?	Hallo! Wo bist du?
 >> Агнес: Привет! Я ещё на работе.	Hallo! Ich bin noch in der Arbeit.
@@ -1179,6 +1331,12 @@ P: У меня садится батарея.	Mein Akku wird gleich leer.	сад
 P: Ты мне звонил? У меня пропущенный.	Hast du mich angerufen? Ich habe einen verpassten Anruf.	пропущенный = verpasster Anruf.
 P: Я сейчас не могу говорить, я на совещании.	Ich kann gerade nicht reden, ich bin in einer Besprechung.	Kurz absagen.
 P: Ну, всё, пока, целую!	Also, tschüss, Bussi!	Locker, unter Familie und engen Freunden.
+P: Можно говорить?	Kannst du reden? / Passt es gerade?	Erste Frage am Telefon.	Удобно говорить?
+P: Извини, я не могу долго говорить.	Sorry, ich kann nicht lange reden.	Höflich kurz halten.
+P: Я перезвоню вечером, хорошо?	Ich rufe am Abend zurück, okay?	перезвонить = zurückrufen.
+P: Ты меня слышишь?	Hörst du mich?	Bei schlechter Verbindung.
+P: Связь пропадает.	Die Verbindung bricht ab.	пропадать = verschwinden.
+P: Скинь мне свой номер.	Schick mir deine Nummer.	скинуть = schicken (umgangssprachlich).
 Dialog: Jemanden verlangen
 >> Женщина: Алло!	Hallo!
 >> Агнес: Здравствуйте! Можно попросить Ивана?	Guten Tag! Kann ich Iwan sprechen?
@@ -1241,6 +1399,12 @@ P: Ты прекрасно выглядишь!	Du siehst toll aus!	Klassisches K
 P: У тебя красивая улыбка.	Du hast ein schönes Lächeln.	Kompliment ohne Kitsch.
 P: Ты мне нравишься.	Du gefällst mir.	Ehrlich und direkt.
 P: Мне было очень хорошо с тобой.	Ich hatte eine sehr schöne Zeit mit dir.	Am Ende eines Dates.
+P: Ты красивая!	Du bist schön!	Zu einem Mann: красивый.
+P: Мне с тобой хорошо.	Ich bin gern mit dir zusammen.	мне хорошо = mir geht's gut.
+P: Давай погуляем!	Gehen wir spazieren!	давай + Verb (1. Person Mehrzahl).
+P: Можно тебя проводить?	Darf ich dich nach Hause begleiten?	проводить = begleiten.
+P: Ты любишь танцевать?	Tanzt du gern?	любить + Infinitiv.
+P: Увидимся завтра?	Sehen wir uns morgen?	увидеться = sich sehen.
 Dialog: Einladung
 >> Андре́й: Агнес, ты свободна в субботу?	Agnes, hast du am Samstag Zeit?
 >> Агнес: Да, а что?	Ja, warum?
@@ -1254,6 +1418,13 @@ Dialog: Beim Treffen
 >> Андре́й: Ты прекрасно выглядишь.	Du siehst toll aus.
 >> Агнес: Спасибо, ты тоже! Ну что, пойдём?	Danke, du auch! Also, gehen wir?
 >> Андре́й: Пойдём!	Gehen wir!
+Dialog: Nach dem Kino
+>> Андрей: Тебе понравился фильм?	Hat dir der Film gefallen?
+>> Агнес: Очень! А тебе?	Sehr! Und dir?
+>> Андрей: Мне тоже. Давай погуляем немного?	Mir auch. Gehen wir ein bisschen spazieren?
+>> Агнес: Давай! Сегодня тепло.	Gerne! Heute ist es warm.
+>> Андрей: Можно тебя потом проводить?	Darf ich dich danach nach Hause begleiten?
+>> Агнес: Можно. Мне с тобой хорошо.	Ja. Ich bin gern mit dir zusammen.
 ### Leicht
 - Ты {свободна|свободный,свобода} в субботу?	Hast du am Samstag Zeit?	zu einer Frau: свободна.
 - Пойдём в {кино|кина,кином}?	Gehen wir ins Kino?	кино ist unveränderlich.
@@ -1303,6 +1474,12 @@ P: Я по тебе соскучилась.	Ich habe dich vermisst.	Mann: сос
 P: Когда увидимся?	Wann sehen wir uns?	Interesse zeigen.
 P: Обещаю, в следующий раз точно!	Versprochen, nächstes Mal sicher!	Nach einer Absage.
 P: Ты такой милый!	Du bist so lieb!	Zu einer Frau: такая милая.
+P: Прости, я сегодня очень устала.	Sorry, ich bin heute sehr müde.	Mann: устал.
+P: Может, в другой день?	Vielleicht an einem anderen Tag?	Vorsichtiger Gegenvorschlag.
+P: У меня изменились планы.	Meine Pläne haben sich geändert.	измениться = sich ändern.
+P: Я буду рада тебя видеть.	Ich freue mich, dich zu sehen.	Mann: рад.
+P: Напиши, как доберёшься.	Schreib, wenn du angekommen bist.	добраться = ankommen.
+P: Мне было с тобой очень весело.	Ich hatte viel Spaß mit dir.	весело = lustig.
 Dialog: Verschieben
 >> Агнес: Андре́й, привет! Извини, сегодня у меня не получится.	Andrej, hallo! Sorry, heute klappt es bei mir nicht.
 >> Андре́й: Жаль! Что случилось?	Schade! Was ist passiert?
@@ -1365,6 +1542,12 @@ P: Какой красивый подарок, спасибо!	Was für ein sch�
 P: За тебя!	Auf dich!	Kurzer Trinkspruch.
 P: За здоровье!	Auf die Gesundheit!	Klassischer Trinkspruch.
 P: Сколько тебе исполнилось?	Wie alt bist du geworden?	исполниться = (Alter) vollenden.
+P: С днём рождения, мама!	Alles Gute zum Geburtstag, Mama!	Name oder Anrede danach.
+P: Будь счастлива!	Sei glücklich!	Zu einem Mann: Будь счастлив!
+P: Спасибо, что пришли!	Danke, dass ihr gekommen seid!	Gastgeber zu den Gästen.
+P: Давай фото на память!	Machen wir ein Erinnerungsfoto!	на память = zur Erinnerung.
+P: Торт очень вкусный!	Die Torte ist sehr lecker!	Lob für den Gastgeber.
+P: С Восьмым марта!	Alles Gute zum Frauentag!	Am 8. März gratuliert man allen Frauen.
 Dialog: Geburtstag
 >> Агнес: Лена, с днём рождения!	Lena, alles Gute zum Geburtstag!
 >> Лена: Спасибо!	Danke!
@@ -1426,6 +1609,12 @@ P: Желаю успехов во всём!	Ich wünsche dir Erfolg in allem!	у
 P: За дружбу!	Auf die Freundschaft!	Kurzer Toast.
 P: Всё было очень вкусно, спасибо за вечер!	Alles war sehr lecker, danke für den Abend!	Beim Abschied.
 P: Мы отмечаем в ресторане.	Wir feiern im Restaurant.	отмечать = feiern.
+P: Что тебе подарить?	Was soll ich dir schenken?	подарить = schenken.
+P: Это от всех нас.	Das ist von uns allen.	Bei einem gemeinsamen Geschenk.
+P: Можно я скажу пару слов?	Darf ich ein paar Worte sagen?	Bevor man einen Toast spricht.
+P: Давайте выпьем за именинницу!	Trinken wir auf das Geburtstagskind!	именинница (f), именинник (m).
+P: Мы отмечаем в узком кругу.	Wir feiern im kleinen Kreis.	в узком кругу = im kleinen Kreis.
+P: Вечеринка удалась!	Die Party war ein voller Erfolg!	удаться = gelingen.
 Dialog: Einladung
 >> Макси́м: Агнес, в субботу у меня день рождения. Приходи!	Agnes, am Samstag habe ich Geburtstag. Komm vorbei!
 >> Агнес: Спасибо за приглашение! Обязательно приду. Где отмечаешь?	Danke für die Einladung! Ich komme auf jeden Fall. Wo feierst du?
@@ -1487,6 +1676,12 @@ P: Что значит это слово?	Was bedeutet dieses Wort?	значит
 P: У тебя есть ручка?	Hast du einen Kuli?	Unter Studierenden.
 P: Когда экзамен?	Wann ist die Prüfung?	Kurze Frage.
 P: Пойдём в столовую?	Gehen wir in die Mensa?	In der Pause.
+P: У меня сегодня три пары.	Ich habe heute drei Lehrveranstaltungen.	пара = Doppelstunde an der Uni.
+P: Где деканат?	Wo ist das Dekanat?	Verwaltung der Fakultät.
+P: Я забыла тетрадь дома.	Ich habe das Heft zu Hause vergessen.	Mann: забыл.
+P: Можно ваш конспект?	Kann ich Ihre Mitschrift haben?	конспект = Mitschrift.
+P: Лекция отменяется.	Die Vorlesung fällt aus.	отменяться = ausfallen.
+P: Я на первом курсе.	Ich bin im ersten Studienjahr.	на курсе = im Studienjahr.
 Dialog: Erster Tag
 >> Агнес: Извините, где аудитория двести пять?	Entschuldigung, wo ist Hörsaal zweihundertfünf?
 >> Студент: На втором этаже, направо.	Im ersten Stock, rechts.
@@ -1550,6 +1745,12 @@ P: Можно перенести срок?	Kann man die Frist verschieben?	Höfl
 P: Я отправлю тебе письмо.	Ich schicke dir eine E-Mail.	письмо = auch E-Mail.
 P: Пойдём на обед?	Gehen wir zu Mittag?	In der Mittagspause.
 P: Хороших выходных!	Schönes Wochenende!	Freitags beim Gehen.
+P: У меня сегодня выходной.	Ich habe heute frei.	выходной = freier Tag.
+P: Я работаю с девяти до шести.	Ich arbeite von neun bis sechs.	с … до … + Genitiv.
+P: Где мой пропуск?	Wo ist mein Ausweis?	пропуск = Zutrittsausweis.
+P: Можно взять отпуск в августе?	Kann ich im August Urlaub nehmen?	взять отпуск.
+P: Сегодня у нас корпоратив.	Heute haben wir eine Firmenfeier.	корпоратив = Firmenfeier.
+P: Я на больничном.	Ich bin im Krankenstand.	больничный = Krankenstand.
 Dialog: Hilfe unter Kollegen
 >> Агнес: Оля, можешь мне помочь с этим отчётом?	Olja, kannst du mir mit diesem Bericht helfen?
 >> Оля: Конечно. Какой срок?	Natürlich. Bis wann ist die Frist?
@@ -1564,6 +1765,13 @@ Dialog: Termin mit dem Chef
 >> Начальник: В четверг после обеда. Отправьте ему письмо.	Am Donnerstag am Nachmittag. Schicken Sie ihm eine E-Mail.
 >> Агнес: Хорошо. И ещё: можно в пятницу работать удалённо?	Gut. Und noch etwas: Kann ich am Freitag im Homeoffice arbeiten?
 >> Начальник: Да, без проблем. Хороших выходных!	Ja, kein Problem. Schönes Wochenende!
+Dialog: Erster Arbeitstag
+>> Оля: Привет! Ты новенькая? Я Оля, из отдела маркетинга.	Hallo! Bist du neu? Ich bin Olja aus dem Marketing.
+>> Агнес: Привет! Да, я сегодня первый день. Агнес.	Hallo! Ja, heute ist mein erster Tag. Agnes.
+>> Оля: Добро пожаловать! Тебе уже дали пропуск?	Willkommen! Hast du schon einen Ausweis bekommen?
+>> Агнес: Ещё нет. Где его можно получить?	Noch nicht. Wo kann man ihn bekommen?
+>> Оля: На первом этаже, у охраны. Пойдём на обед вместе? В час.	Im Erdgeschoss, beim Sicherheitsdienst. Gehen wir zusammen Mittagessen? Um eins.
+>> Агнес: С удовольствием! Спасибо!	Sehr gern! Danke!
 ### Leicht
 - Я работаю {в офисе|на офисе,в офис} в центре.	Ich arbeite in einem Büro im Zentrum.	в + Präpositiv.
 - У меня сегодня много {работы|работа,работу}.	Ich habe heute viel Arbeit.	много + Genitiv.
@@ -1612,6 +1820,12 @@ P: Кухня маленькая, но уютная.	Die Küche ist klein, aber 
 P: Книги стоят на полке.	Die Bücher stehen im Regal.	на полке = im Regal.
 P: Ключи лежат на столе.	Die Schlüssel liegen auf dem Tisch.	лежать = liegen.
 P: Чувствуй себя как дома!	Fühl dich wie zu Hause!	Herzliche Gastfreundschaft.
+P: Проходи на кухню!	Komm in die Küche!	Russen sitzen gern in der Küche.
+P: Где выключатель?	Wo ist der Lichtschalter?	выключатель = Schalter.
+P: Тут холодно, закрой окно.	Hier ist es kalt, mach das Fenster zu.	закрыть = schließen.
+P: У меня маленькая кухня.	Ich habe eine kleine Küche.	у меня = ich habe.
+P: Сними обувь, пожалуйста.	Zieh bitte die Schuhe aus.	In russischen Wohnungen üblich.	Разувайся.
+P: Вот тапочки.	Hier sind Hausschuhe.	Gäste bekommen oft тапочки.
 Dialog: Besuch
 >> Агнес: Привет! Проходи, пожалуйста!	Hallo! Komm bitte herein!
 >> Лена: Привет! Какая светлая квартира!	Hallo! Was für eine helle Wohnung!
@@ -1673,6 +1887,12 @@ P: На кухне течёт кран.	In der Küche tropft der Wasserhahn.	т�
 P: Извините, можно немного потише?	Entschuldigung, könnten Sie etwas leiser sein?	потише = etwas leiser.
 P: Мы недавно переехали, мы ваши новые соседи.	Wir sind vor Kurzem eingezogen, wir sind Ihre neuen Nachbarn.	Sich vorstellen.
 P: Если что-то нужно, обращайтесь!	Wenn Sie etwas brauchen, melden Sie sich!	Freundliches Angebot.
+P: Кто сегодня готовит ужин?	Wer kocht heute das Abendessen?	готовить = kochen.
+P: Надо пропылесосить.	Man muss staubsaugen.	пропылесосить = staubsaugen.
+P: В субботу генеральная уборка.	Am Samstag ist Großputz.	генеральная уборка = Großputz.
+P: Сколько стоит квартира в месяц?	Wie viel kostet die Wohnung im Monat?	в месяц = pro Monat.
+P: Соседи сверху очень шумные.	Die Nachbarn oben sind sehr laut.	сверху = oben.
+P: Можно повесить полку здесь?	Darf ich hier ein Regal aufhängen?	повесить = aufhängen.
 Dialog: Wohnungsbesichtigung
 >> Агнес: Здравствуйте! Я по объявлению. Квартира ещё свободна?	Guten Tag! Ich rufe wegen der Anzeige an. Ist die Wohnung noch frei?
 >> Хозяйка: Да, свободна. Однокомнатная, тридцать пять метров.	Ja, frei. Eine Einzimmerwohnung, fünfunddreißig Quadratmeter.
@@ -1733,6 +1953,12 @@ P: Какое у тебя впечатление о городе?	Welchen Eindru
 P: Давай будем на связи.	Lass uns in Kontakt bleiben.	на связи = erreichbar, in Kontakt.	Не пропадай!
 P: Рада была тебя снова увидеть!	Schön, dich wiederzusehen!	Mann: рад был.
 P: Сколько лет, сколько зим!	Lange nicht gesehen!	Wörtlich: So viele Sommer, so viele Winter!
+P: Мы раньше учились в одной школе.	Wir sind früher in dieselbe Schule gegangen.	в одной школе = in derselben Schule.
+P: Ты совсем не изменилась!	Du hast dich überhaupt nicht verändert!	Kompliment beim Wiedersehen. Mann: не изменился.
+P: Как давно мы не виделись!	Wie lange haben wir uns nicht gesehen!	Ausruf beim Wiedersehen.	Давно не виделись!
+P: Что у тебя нового?	Was gibt's Neues bei dir?	Klassische Frage nach längerer Zeit.	Какие новости?
+P: Да всё по-старому.	Ach, alles beim Alten.	Häufige, leicht ironische Antwort.	Ничего нового.
+P: Мы с ней на ты, хотя она старше.	Wir duzen uns, obwohl sie älter ist.	на ты / на вы = duzen / siezen.
 Dialog: Auf einer Hochzeit
 >> Ирина: Вы, наверное, подруга невесты? Как вы познакомились?	Sie sind wohl eine Freundin der Braut? Wie haben Sie sich kennengelernt?
 >> Агнес: Мы вместе учились в Вене. А потом Катя вернулась в Москву, и я переехала сюда тоже.	Wir haben zusammen in Wien studiert. Dann ist Katja nach Moskau zurückgekehrt und ich bin auch hierher gezogen.
@@ -1794,6 +2020,12 @@ P: Не буду вас больше задерживать.	Ich will Sie nicht 
 P: Было очень приятно с вами пообщаться.	Es war sehr angenehm, sich mit Ihnen zu unterhalten.	Formeller Abschied.
 P: Передавайте привет Анне Серге́евне.	Grüßen Sie Anna Sergejewna von mir.	передавать привет + Dativ.
 P: Извините, что перебиваю.	Entschuldigen Sie, dass ich unterbreche.	Höflich ins Gespräch einsteigen.
+P: Разрешите представиться: Агнес Хубер, отдел продаж.	Gestatten, Agnes Huber, Vertriebsabteilung.	Sehr formell, z. B. bei Konferenzen.
+P: Мы, кажется, общались по почте.	Wir hatten, glaube ich, per E-Mail Kontakt.	общаться по почте = per Mail kommunizieren.
+P: Наслышана о вас!	Ich habe schon viel von Ihnen gehört!	Gehobenes Kompliment. Mann: Наслышан.
+P: Не возражаете, если я присоединюсь?	Haben Sie etwas dagegen, wenn ich mich dazugeselle?	Höflich in eine Gruppe einsteigen.
+P: Простите, запамятовала ваше имя.	Verzeihen Sie, Ihr Name ist mir entfallen.	Gehoben, leicht scherzhaft. Neutral: Простите, я забыла ваше имя.
+P: Позвольте откланяться.	Gestatten Sie, dass ich mich verabschiede.	Sehr förmlich, fast altmodisch – mit einem Lächeln gesagt wirkt es charmant.
 Dialog: Auf einer Konferenz
 >> Агнес: Извините, что перебиваю. Вы ведь выступали сегодня с докладом?	Entschuldigen Sie, dass ich unterbreche. Sie haben doch heute einen Vortrag gehalten?
 >> Елена Ви́кторовна: Да, это была я. Елена Ви́кторовна Соколова.	Ja, das war ich. Jelena Wiktorowna Sokolowa.
@@ -1854,6 +2086,12 @@ P: Я бы туда больше не пошла.	Ich würde da nicht mehr hinge
 P: Там прекрасная атмосфера, но обслуживание медленное.	Dort ist die Atmosphäre schön, aber der Service langsam.	Gemischtes Urteil.
 P: Обязательно попробуй их пельмени!	Probier unbedingt ihre Pelmeni!	обязательно = unbedingt.
 P: Ничего страшного, бывает.	Nicht schlimm, kann passieren.	Eine Entschuldigung annehmen.
+P: Обслуживание здесь всегда на высоте.	Der Service ist hier immer ausgezeichnet.	на высоте = top.
+P: Порции маленькие, зато всё свежее.	Die Portionen sind klein, dafür ist alles frisch.	зато = dafür.
+P: Я бы оставила хороший отзыв.	Ich würde eine gute Bewertung schreiben.	Mann: оставил бы.
+P: Попросите, пожалуйста, повара сделать менее острым.	Bitten Sie den Koch, es weniger scharf zu machen.	менее = weniger.
+P: Здесь лучше бронировать заранее, всегда полно народу.	Hier reserviert man besser vorher, es ist immer voll.	полно народу = sehr voll (umgangsspr.).
+P: Мне не понравилось, что пришлось так долго ждать.	Mir hat nicht gefallen, dass man so lange warten musste.	пришлось = man musste.
 Dialog: Eine Beschwerde
 >> Агнес: Извините, мы ждём горячее уже сорок минут.	Entschuldigung, wir warten schon vierzig Minuten auf das Hauptgericht.
 >> Официант: Простите, на кухне сегодня много заказов. Сейчас уточню.	Verzeihung, die Küche hat heute viele Bestellungen. Ich frage gleich nach.
@@ -1914,6 +2152,12 @@ P: В Австрии принято обедать в двенадцать.	In �
 P: Мне кажется, это скорее мода, чем забота о здоровье.	Mir scheint, das ist eher eine Mode als Sorge um die Gesundheit.	скорее …, чем … = eher … als.
 P: Тут я с тобой не соглашусь.	Da stimme ich dir nicht zu.	Klarer, aber höflicher Widerspruch.
 P: Допу́стим, но как же традиции?	Angenommen, aber was ist mit den Traditionen?	допу́стим = angenommen.
+P: Я за то, чтобы есть меньше, но лучше.	Ich bin dafür, weniger, aber besser zu essen.	я за то, чтобы … = ich bin dafür, dass …
+P: Это скорее вопрос вкуса, чем здоровья.	Das ist eher eine Geschmacks- als eine Gesundheitsfrage.	скорее …, чем …
+P: Не стоит путать моду с полезной привычкой.	Man sollte Mode nicht mit einer gesunden Gewohnheit verwechseln.	путать что с чем = verwechseln.
+P: У каждой кухни свои особенности.	Jede Küche hat ihre Besonderheiten.	свои = eigene.
+P: Как ни странно, мне больше нравится домашняя еда.	Seltsamerweise mag ich Hausmannskost lieber.	как ни странно = seltsamerweise.
+P: Я не фанатка диет, но слежу за питанием.	Ich bin kein Diät-Fan, aber ich achte auf meine Ernährung.	следить за питанием = auf die Ernährung achten.
 Dialog: Gesunde Ernährung
 >> Света: Я полностью отказалась от хлеба и сахара. Это так полезно!	Ich habe ganz auf Brot und Zucker verzichtet. Das ist so gesund!
 >> Агнес: С одно́й стороны́, это правильно. С другой – по-моему, ты немного преувеличиваешь.	Einerseits ist das richtig. Andererseits übertreibst du, glaube ich, ein bisschen.
@@ -1973,6 +2217,12 @@ P: Мне положена компенсация?	Steht mir eine Entschädigung
 P: Где нужно написать заявление?	Wo muss man den Antrag schreiben?	заявление = Antrag, Meldung.
 P: Повторите, пожалуйста, я не расслышала объявление.	Wiederholen Sie bitte, ich habe die Durchsage nicht verstanden.	не расслышать = akustisch nicht verstehen.
 P: Сообщите мне, пожалуйста, когда найдёте багаж.	Bitte teilen Sie mir mit, wenn Sie das Gepäck finden.	сообщить = mitteilen.
+P: Мой поезд ушёл без меня.	Mein Zug ist ohne mich abgefahren.	Wörtlich und im übertragenen Sinn.
+P: Я опоздала на поезд на две минуты.	Ich habe den Zug um zwei Minuten verpasst.	опоздать на + Akkusativ.
+P: Можно вернуть деньги за билет?	Kann man das Geld für das Ticket zurückbekommen?	вернуть деньги за + Akkusativ.
+P: Пересадка всего сорок минут – я успею?	Der Umstieg ist nur vierzig Minuten – schaffe ich das?	успеть = rechtzeitig schaffen.
+P: Простите, это моё место.	Verzeihung, das ist mein Platz.	Im Zug oder Flugzeug.
+P: Кто-нибудь говорит по-английски?	Spricht hier jemand Englisch?	Notfall-Frage.
 Dialog: Gestrichener Flug
 >> Агнес: Здравствуйте! Мой рейс до Вены отменили. Что мне теперь делать?	Guten Tag! Mein Flug nach Wien wurde gestrichen. Was soll ich jetzt tun?
 >> Сотрудница: Мы можем пересадить вас на ближайший рейс – завтра в семь утра.	Wir können Sie auf den nächsten Flug umbuchen – morgen um sieben Uhr früh.
@@ -1987,6 +2237,13 @@ Dialog: Verlorener Koffer
 >> Сотрудник: Скорее всего, он остался в Вене. Обычно багаж доставляют за один-два дня.	Höchstwahrscheinlich ist er in Wien geblieben. Normalerweise wird das Gepäck in ein, zwei Tagen zugestellt.
 >> Агнес: Сообщите мне, пожалуйста, когда найдёте. Вот мой номер.	Bitte teilen Sie mir mit, wenn Sie ihn finden. Hier ist meine Nummer.
 >> Сотрудник: Обязательно. Вот ваш номер заявки.	Auf jeden Fall. Hier ist Ihre Vorgangsnummer.
+Dialog: Falscher Platz im Zug
+>> Агнес: Простите, кажется, это моё место. Двадцать третье.	Verzeihung, ich glaube, das ist mein Platz. Nummer dreiundzwanzig.
+>> Мужчина: Да? У меня тоже двадцать третье. Покажите билет.	Ja? Ich habe auch dreiundzwanzig. Zeigen Sie das Ticket.
+>> Агнес: Вот. Вагон семь.	Hier. Waggon sieben.
+>> Мужчина: А, это я ошибся – у меня шестой вагон. Извините!	Ah, ich habe mich geirrt – ich habe Waggon sechs. Entschuldigung!
+>> Агнес: Ничего страшного, бывает.	Nicht schlimm, kann passieren.
+>> Мужчина: Счастливого пути!	Gute Reise!
 ### Leicht
 - Мой рейс {отменили|отменил,отмена}.	Mein Flug wurde gestrichen.	unpersönlich: отменили.
 - Мой {чемодан|рейс,билет} не прилетел.	Mein Koffer ist nicht angekommen.	чемодан = Koffer.
@@ -2032,6 +2289,12 @@ P: Давай найдём компромисс.	Lass uns einen Kompromiss finde
 P: В итоге мы решили ехать поездом.	Am Ende haben wir beschlossen, mit dem Zug zu fahren.	в итоге = schließlich.
 P: Впрочем, решать тебе.	Allerdings – die Entscheidung liegt bei dir.	впрочем schränkt ein.
 P: Билеты лучше покупать заранее.	Tickets kauft man besser im Voraus.	Rat geben.
+P: Я предпочитаю путешествовать налегке.	Ich reise lieber mit leichtem Gepäck.	налегке = mit wenig Gepäck.
+P: Дело не в деньгах, а во времени.	Es geht nicht ums Geld, sondern um die Zeit.	Дело не в …, а в …
+P: Для меня важнее впечатления, чем комфорт.	Mir sind Eindrücke wichtiger als Komfort.	важнее, чем = wichtiger als.
+P: Если честно, я не любитель групповых туров.	Ehrlich gesagt bin ich kein Fan von Gruppenreisen.	не любитель = kein Liebhaber.
+P: Давай заложим в маршрут день на отдых.	Planen wir in die Route einen Ruhetag ein.	заложить = einplanen.
+P: Чем больше планируешь, тем меньше сюрпризов.	Je mehr man plant, desto weniger Überraschungen.	чем …, тем … = je …, desto.
 Dialog: Wohin im Sommer?
 >> Миша: Давай летом поедем на море, в Сочи. Путёвка недорогая.	Lass uns im Sommer ans Meer fahren, nach Sotschi. Die Pauschalreise ist billig.
 >> Агнес: Я не против, но меня смущает жара. Надо учитывать, что в августе там под сорок.	Ich habe nichts dagegen, aber die Hitze macht mir Bedenken. Man muss bedenken, dass es im August dort fast vierzig Grad hat.
@@ -2092,6 +2355,12 @@ P: Больше всего мне понравилось …	Am meisten hat mir 
 P: Да ты что! И что дальше?	Echt jetzt! Und dann?	Als Zuhörer reagieren.
 P: И чем всё закончилось?	Und wie ist es ausgegangen?	Nachfragen.
 P: Это была незабываемая поездка.	Das war eine unvergessliche Reise.	Fazit.
+P: Ты не поверишь, что со мной вчера случилось!	Du wirst nicht glauben, was mir gestern passiert ist!	Spannung aufbauen.
+P: Короче говоря, всё закончилось хорошо.	Kurz gesagt, alles ist gut ausgegangen.	короче говоря = kurz gesagt.
+P: Я до сих пор вспоминаю эту поездку.	Ich denke bis heute an diese Reise.	до сих пор = bis heute.
+P: Это было лучшее лето в моей жизни.	Das war der beste Sommer meines Lebens.	лучший = beste.
+P: А ты бывала в Сибири?	Warst du schon einmal in Sibirien?	бывать = (öfter, irgendwann) sein. Mann: бывал.
+P: Я там была только один раз, проездом.	Ich war nur einmal dort, auf der Durchreise.	проездом = auf der Durchreise.
 Dialog: Urlaubsgeschichte
 >> Агнес: Со мной в Италии случилась смешная история.	Mir ist in Italien eine lustige Geschichte passiert.
 >> Лена: Да? Рассказывай!	Ja? Erzähl!
@@ -2152,6 +2421,12 @@ P: Я бы сказала, что истина где-то посередине.
 P: Подводя́ итог, у обоих вариантов есть плюсы.	Zusammenfassend: Beide Varianten haben Vorteile.	Zusammenfassung.
 P: Не могу с этим согласиться.	Dem kann ich nicht zustimmen.	Formeller Widerspruch.
 P: Если честно, меня утомляет городская суета.	Ehrlich gesagt ermüdet mich die Hektik der Stadt.	если честно = ehrlich gesagt.
+P: Не могу не согласиться.	Da kann ich nur zustimmen.	Doppelte Verneinung = starke Zustimmung.
+P: Вопрос спорный, но я бы сказала так.	Die Frage ist umstritten, aber ich würde es so sagen.	Mann: сказал бы.
+P: Это палка о двух концах.	Das ist ein zweischneidiges Schwert.	Wörtlich: ein Stock mit zwei Enden.
+P: Давай не будем обобщать.	Lass uns nicht verallgemeinern.	обобщать = verallgemeinern.
+P: Тут всё не так однозначно.	Hier ist nicht alles so eindeutig.	однозначно = eindeutig.
+P: С этим трудно поспорить.	Dem ist schwer zu widersprechen.	спорить с чем = widersprechen.
 Dialog: Stadt oder Land?
 >> Антон: Я хочу переехать в деревню. Устал от городской суеты.	Ich will aufs Land ziehen. Ich bin die Hektik der Stadt leid.
 >> Агнес: Понимаю. Но с моей точки зрения, в городе больше возможностей: работа, театры, врачи.	Verstehe. Aber aus meiner Sicht gibt es in der Stadt mehr Möglichkeiten: Arbeit, Theater, Ärzte.
@@ -2166,6 +2441,13 @@ Dialog: Zusammenfassung
 >> Агнес: Возможности: работа, образование, медицина.	Die Möglichkeiten: Arbeit, Bildung, Medizin.
 >> Модератор: А за деревню?	Und für das Land?
 >> Агнес: Качество жизни: природа, тишина, свежий воздух. В целом выбор зависит от человека.	Lebensqualität: Natur, Ruhe, frische Luft. Insgesamt hängt die Wahl vom Menschen ab.
+Dialog: Homeoffice – ja oder nein?
+>> Вадим: По-моему, удалённая работа – это будущее. Никаких пробок!	Meiner Meinung nach ist Homeoffice die Zukunft. Keine Staus!
+>> Агнес: С этим трудно поспорить. Но тут всё не так однозначно.	Dem ist schwer zu widersprechen. Aber so eindeutig ist das nicht.
+>> Вадим: Что ты имеешь в виду?	Was meinst du?
+>> Агнес: Дома легко потерять границу между работой и жизнью. Это палка о двух концах.	Zu Hause verliert man leicht die Grenze zwischen Arbeit und Leben. Das ist ein zweischneidiges Schwert.
+>> Вадим: Допустим. Но время на дорогу – это два часа в день!	Angenommen. Aber die Fahrtzeit – das sind zwei Stunden am Tag!
+>> Агнес: Не могу не согласиться. Идеально, наверное, два-три дня дома, остальное – в офисе.	Da kann ich nur zustimmen. Ideal sind wohl zwei, drei Tage zu Hause und der Rest im Büro.
 ### Leicht
 - С моей точки {зрения|зрение,зрением}, это ошибка.	Aus meiner Sicht ist das ein Fehler.	точка зрения.
 - Всё {зависит|зависеть,зависимость} от человека.	Alles hängt vom Menschen ab.	зависеть от + Genitiv.
@@ -2211,6 +2493,14 @@ P: Подумаешь!	Na und?	Etwas kleinreden.
 P: Ну и облом!	So ein Reinfall!	Enttäuschung.
 P: Не переживай, это ерунда.	Mach dir keinen Kopf, das ist nichts.	Trösten unter Freunden.
 P: Я пошутила, это прикол.	Ich hab nur gescherzt.	Mann: пошутил.
+P: Это вообще огонь!	Das ist echt der Hammer!	огонь = sehr gut (umgangsspr., Jugend).
+P: Я в своей тарелке.	Ich fühle mich wohl.	Idiom: wörtlich „in meinem Teller“; meist verneint: не в своей тарелке.
+P: Ну ты и тормоз!	Du stehst ja voll auf der Leitung!	Umgangssprachlich, leicht frech – nur unter Freunden.
+P: Хватит ныть!	Hör auf zu jammern!	ныть = jammern (umgangssprachlich).
+P: Это не моё.	Das ist nicht mein Ding.	Sehr häufig und neutral-locker.
+P: Да ну тебя!	Ach, hör doch auf! (scherzhaft)	Spielerische Abwehr.
+P: Я на мели.	Ich bin pleite.	Idiom: wörtlich „ich sitze auf Grund“.
+P: Он вечно опаздывает, это его фишка.	Er kommt ewig zu spät, das ist seine Masche.	фишка = Eigenheit, Markenzeichen (umgangssprachlich).
 Dialog: Konzert abgesagt
 >> Катя: Ну и облом! Концерт отменили.	So ein Reinfall! Das Konzert wurde abgesagt.
 >> Агнес: Да ты что! Я так ждала его!	Echt jetzt! Ich hab mich so darauf gefreut!
@@ -2269,6 +2559,14 @@ P: Это звучит немного грубо.	Das klingt ein bisschen unhöf
 P: Молодёжь так говорит, а старшее поколение – уже нет.	Die Jungen sagen das so, die Älteren nicht mehr.	Sprache und Generation.
 P: Как это сказать нормальным языком?	Wie sagt man das in normaler Sprache?	Nachfragen.
 P: Вчера была классная тусовка.	Gestern war eine coole Party.	Locker. Neutral: Вчера был отличный вечер.
+P: Не грузи меня.	Belaste mich nicht damit.	грузить = mit Problemen zuschütten (umgangssprachlich).
+P: Он такой пафосный.	Er ist so aufgeblasen.	пафосный = angeberisch.
+P: Это полный отстой.	Das ist totaler Mist.	отстой = Mist (umgangssprachlich, etwas derb).
+P: Ты меня подставила!	Du hast mich reingelegt!	подставить = in die Pfanne hauen (umgangsspr.). Mann: подставил.
+P: Ой, всё!	Ach, vergiss es! (genervt)	Trotziges Gesprächsende, oft ironisch, Internet-Meme.
+P: «Жесть» значит что-то ужасное или очень сильное.	„Schest“ bedeutet etwas Schreckliches oder sehr Krasses.	жесть = krass (umgangsspr.); je nach Ton negativ oder bewundernd.
+P: Слово «чувак» сейчас звучит немного устаревше.	Das Wort „Tschuwak“ (Typ, Alter) klingt heute etwas veraltet.	Register: veraltet-umgangssprachlich.
+P: При родителях я так не выражаюсь.	Vor meinen Eltern drücke ich mich so nicht aus.	выражаться = sich ausdrücken; hier: fluchen.
 Dialog: Was heißt das?
 >> Ваня: Прикинь, вчера на тусовке Димон новую тачку показал!	Stell dir vor, gestern auf der Party hat Dimon eine neue Karre gezeigt!
 >> Агнес: Подожди, я торможу. «Тачка» – это машина?	Warte, ich steh auf der Leitung. „Tatschka“ – ist das ein Auto?
@@ -2327,6 +2625,12 @@ P: Я тобой горжусь!	Ich bin stolz auf dich!	гордиться + In
 P: Спасибо, что поддержала меня.	Danke, dass du mich unterstützt hast.	Zu einem Mann: поддержал.
 P: Если нужно поговорить – я рядом.	Wenn du reden willst – ich bin da.	Hilfe anbieten.
 P: Это не конец света.	Das ist nicht der Weltuntergang.	Relativieren.
+P: Я до сих пор не могу прийти в себя.	Ich kann mich bis heute nicht davon erholen.	прийти в себя = zu sich kommen.
+P: У меня камень с души упал.	Mir ist ein Stein vom Herzen gefallen.	Idiom; Russisch: von der Seele.
+P: Не принимай это близко к сердцу.	Nimm dir das nicht so zu Herzen.	Trösten.
+P: Я так за тебя рада!	Ich freue mich so für dich!	рада за + Akkusativ.
+P: У меня нет сил.	Ich habe keine Kraft mehr.	Erschöpfung ausdrücken.
+P: Держись!	Halt durch!	Kurze, sehr häufige Ermutigung.
 Dialog: Prüfung nicht bestanden
 >> Оля: Я не сдала экзамен. Я так расстроилась.	Ich habe die Prüfung nicht bestanden. Ich bin so niedergeschlagen.
 >> Агнес: Ой, я тебя прекрасно понимаю. Но это не конец света.	Oh, ich verstehe dich sehr gut. Aber das ist nicht der Weltuntergang.
@@ -2386,6 +2690,12 @@ P: Это просто недоразумение.	Das ist nur ein Missverständ
 P: Давай договоримся: в следующий раз ты меня предупредишь.	Lass uns abmachen: Nächstes Mal sagst du mir vorher Bescheid.	Lösung vorschlagen.
 P: Меня задели твои слова.	Deine Worte haben mich verletzt.	Gefühl benennen.
 P: Не будем ссориться из-за ерунды.	Streiten wir nicht wegen einer Kleinigkeit.	Versöhnung.
+P: Я бы предпочла обсудить это наедине.	Ich würde das lieber unter vier Augen besprechen.	наедине = unter vier Augen.
+P: Давай расставим все точки над «и».	Lass uns alles klarstellen.	Idiom: wörtlich „alle Punkte auf das i setzen“.
+P: Меня задело не что ты сказал, а как.	Mich hat nicht verletzt, was du gesagt hast, sondern wie.	Feiner Unterschied, Ich-Botschaft.
+P: Давай остынем и вернёмся к разговору завтра.	Lass uns abkühlen und morgen weiterreden.	остыть = abkühlen.
+P: Я ценю твою честность.	Ich schätze deine Ehrlichkeit.	ценить = schätzen.
+P: Мы оба погорячились.	Wir haben uns beide hinreißen lassen.	погорячиться = zu hitzig werden.
 Dialog: Ein Streit unter Mitbewohnern
 >> Агнес: Маша, можно поговорить? Я не хочу тебя упрекать, но мне было неприятно, когда ты вчера привела гостей без предупреждения.	Mascha, können wir reden? Ich will dir keine Vorwürfe machen, aber es war mir unangenehm, als du gestern ohne Vorwarnung Gäste mitgebracht hast.
 >> Маша: Ой, а что такого? Это же мои друзья.	Oh, was ist schon dabei? Das sind doch meine Freunde.
@@ -2444,6 +2754,12 @@ P: Мы не всегда понимаем друг друга.	Wir verstehen ei
 P: Наше поколение выросло с интернетом.	Unsere Generation ist mit dem Internet aufgewachsen.	вырасти с + Instrumental.
 P: Родители старались дать нам всё самое лучшее.	Die Eltern bemühten sich, uns das Allerbeste zu geben.	стараться = sich bemühen.
 P: Раньше было по-другому.	Früher war es anders.	по-другому = anders.
+P: Меня часто сравнивали со старшей сестрой.	Man hat mich oft mit meiner älteren Schwester verglichen.	сравнивать с + Instrumental.
+P: В детстве я мечтала стать ветеринаром.	Als Kind träumte ich davon, Tierärztin zu werden.	стать + Instrumental.
+P: Родители всегда поддерживали мои решения.	Meine Eltern haben meine Entscheidungen immer unterstützt.	поддерживать = unterstützen.
+P: Мы с братом постоянно дрались, а теперь лучшие друзья.	Mein Bruder und ich haben uns ständig geprügelt, jetzt sind wir beste Freunde.	драться = raufen.
+P: Бабушка научила меня печь пироги.	Oma hat mir beigebracht, Piroggen zu backen.	научить + Infinitiv.
+P: У нас была традиция – каждое лето на дачу.	Wir hatten eine Tradition – jeden Sommer auf die Datscha.	Kurzsatz ohne Verb, typisch beim Erzählen.
 Dialog: Kindheitserinnerungen
 >> Наташа: Где ты провела детство?	Wo hast du deine Kindheit verbracht?
 >> Агнес: В маленьком городе в Тироле. Когда я была маленькой, мы каждое лето ездили в го́ры к бабушке.	In einer kleinen Stadt in Tirol. Als ich klein war, fuhren wir jeden Sommer zu Oma in die Berge.
@@ -2503,6 +2819,12 @@ P: Каждая семья сама решает, как ей жить.	Jede Fam
 P: С одно́й стороны́, традиции важны́, с другой – времена меняются.	Einerseits sind Traditionen wichtig, andererseits ändern sich die Zeiten.	Abwägen.
 P: Я бы не стала обобщать.	Ich würde nicht verallgemeinern.	Mann: не стал бы.
 P: Главное, чтобы детям было хорошо.	Hauptsache, den Kindern geht es gut.	Fazit.
+P: Отношения между поколениями сильно изменились.	Das Verhältnis zwischen den Generationen hat sich stark verändert.	между + Instrumental.
+P: Не всем подходит традиционная модель семьи.	Nicht allen passt das traditionelle Familienmodell.	подходить + Dativ.
+P: Сейчас люди всё позже заводят детей.	Heute bekommen die Menschen immer später Kinder.	заводить детей = Kinder bekommen.
+P: Многое зависит от того, как распределены обязанности.	Vieles hängt davon ab, wie die Aufgaben verteilt sind.	распределены = verteilt.
+P: Я убеждена, что детям нужно больше свободы.	Ich bin überzeugt, dass Kinder mehr Freiheit brauchen.	убеждена = überzeugt (Frau).
+P: Это личный выбор каждого.	Das ist die persönliche Entscheidung jedes Einzelnen.	Toleranz.
 Dialog: Wer macht was?
 >> Тамара Ивановна: В наше время жена занималась домом, а муж зарабатывал. Это правильно.	Zu unserer Zeit kümmerte sich die Frau um den Haushalt und der Mann verdiente. So ist es richtig.
 >> Агнес: Я уважаю ваш взгляд, Тамара Ивановна. Но для меня важно, чтобы обязанности делились поровну.	Ich respektiere Ihre Ansicht, Tamara Iwanowna. Aber mir ist wichtig, dass die Aufgaben gleich verteilt werden.
@@ -2563,6 +2885,12 @@ P: По закону я имею право на возврат.	Laut Gesetz hab
 P: Позовите, пожалуйста, старшего менеджера.	Rufen Sie bitte den zuständigen Manager.	Eskalieren.
 P: Давайте решим этот вопрос спокойно.	Lassen Sie uns das ruhig klären.	Deeskalieren.
 P: Это явно заводско́й брак.	Das ist eindeutig ein Fabrikationsfehler.	явно = eindeutig.
+P: Товар оказался бракованным.	Die Ware hat sich als fehlerhaft herausgestellt.	оказаться + Instrumental.
+P: Курьер привёз не тот цвет.	Der Bote hat die falsche Farbe gebracht.	не тот = der falsche.
+P: Можно оформить возврат онлайн?	Kann man die Rückgabe online abwickeln?	оформить = formell erledigen.
+P: Через какое время вернутся деньги?	Nach welcher Zeit kommt das Geld zurück?	через какое время = nach wie viel Zeit.
+P: Я хочу поговорить с руководителем магазина.	Ich möchte mit der Filialleitung sprechen.	руководитель = Leiter.
+P: Я буду вынуждена написать жалобу.	Ich werde gezwungen sein, eine Beschwerde zu schreiben.	Mann: вынужден.
 Dialog: Der kaputte Wasserkocher
 >> Агнес: Здравствуйте! Я купила у вас этот чайник неделю назад, и он уже сломался.	Guten Tag! Ich habe diesen Wasserkocher vor einer Woche bei Ihnen gekauft, und er ist schon kaputt.
 >> Продавец: Что именно с ним?	Was genau ist damit?
@@ -2579,6 +2907,13 @@ Dialog: Hartnäckig bleiben
 >> Менеджер: Подождите, я уточню у руководства.	Warten Sie, ich frage bei der Leitung nach.
 >> Агнес: Хорошо. Давайте решим этот вопрос спокойно.	Gut. Lassen Sie uns das ruhig klären.
 >> Менеджер: Вы правы, напишите, пожалуйста, заявление на возврат.	Sie haben recht, schreiben Sie bitte einen Antrag auf Rückerstattung.
+Dialog: Falsche Lieferung
+>> Агнес: Здравствуйте! Курьер привёз не тот цвет – я заказывала синюю куртку, а пришла зелёная.	Guten Tag! Der Bote hat die falsche Farbe gebracht – ich habe eine blaue Jacke bestellt, aber eine grüne kam.
+>> Оператор: Приношу извинения. Номер заказа, пожалуйста.	Ich bitte um Entschuldigung. Die Bestellnummer, bitte.
+>> Агнес: Четыреста двадцать один. Можно обменять?	Vierhunderteinundzwanzig. Kann man sie umtauschen?
+>> Оператор: Синих, к сожалению, больше нет. Можем оформить возврат.	Blaue gibt es leider nicht mehr. Wir können eine Rückgabe abwickeln.
+>> Агнес: Хорошо. Через какое время вернутся деньги?	Gut. Nach welcher Zeit kommt das Geld zurück?
+>> Оператор: В течение десяти рабочих дней.	Innerhalb von zehn Werktagen.
 ### Leicht
 - Телефон ещё {на гарантии|в гарантии,гарантия}.	Das Handy hat noch Garantie.	на гарантии.
 - Ноутбук не {включается|включает,включение}.	Der Laptop lässt sich nicht einschalten.	включаться (reflexiv).
@@ -2624,6 +2959,12 @@ P: На распродажах трудно устоять перед собла
 P: По-моему, мы покупаем больше, чем нам нужно.	Ich glaube, wir kaufen mehr, als wir brauchen.	больше, чем …
 P: Заказ пришёл с опозданием, и коробка была помята.	Die Bestellung kam verspätet und der Karton war zerdrückt.	Problem schildern.
 P: Не сто́ит переплачивать за бренд.	Es lohnt sich nicht, für die Marke zu viel zu zahlen.	не сто́ит + Infinitiv = es lohnt sich nicht.
+P: Я стараюсь не поддаваться на рекламу.	Ich versuche, mich nicht von Werbung beeinflussen zu lassen.	поддаваться на = hereinfallen auf.
+P: Качество явно не соответствует цене.	Die Qualität entspricht eindeutig nicht dem Preis.	соответствовать + Dativ.
+P: Купить подешевле – не всегда значит сэкономить.	Billiger kaufen heißt nicht immer sparen.	подешевле = etwas billiger.
+P: Скупой платит дважды.	Wer billig kauft, kauft teuer.	Sprichwort: Der Geizige zahlt zweimal.
+P: Я предпочитаю вещи, которые прослужат долго.	Ich bevorzuge Dinge, die lange halten.	прослужить = lange halten.
+P: Можно ли договориться о скидке?	Kann man über einen Rabatt verhandeln?	договориться о + Präpositiv.
 Dialog: Online oder im Geschäft?
 >> Вика: Я теперь всё покупаю онла́йн. Доставка бесплатная, пункт выдачи рядом с домом.	Ich kaufe jetzt alles online. Die Lieferung ist gratis, die Abholstation ist neben dem Haus.
 >> Агнес: Удобно, не спо́рю. Но одежда часто не подходит по размеру.	Praktisch, keine Frage. Aber Kleidung passt oft nicht.
@@ -2682,6 +3023,12 @@ P: Какие могут быть побочные эффекты?	Welche Nebenw
 P: Нужно ли мне пройти обследование?	Muss ich mich untersuchen lassen?	пройти обследование.
 P: Можно это лекарство совмещать с алкоголем?	Darf man dieses Medikament mit Alkohol kombinieren?	совмещать = kombinieren.
 P: Мне становится лучше.	Mir geht es allmählich besser.	становиться = werden.
+P: У меня давление скачет.	Mein Blutdruck schwankt.	скакать = springen (umgangssprachlich).
+P: Боль то появляется, то исчезает.	Der Schmerz kommt und geht.	то …, то … = mal …, mal.
+P: Раньше у меня такого не было.	Früher hatte ich so etwas nie.	такого = so etwas (Genitiv).
+P: Я принимаю витамины, это не помешает?	Ich nehme Vitamine, stört das nicht?	помешать = stören.
+P: Мне назначили курс антибиотиков.	Man hat mir eine Antibiotika-Kur verschrieben.	назначить = verordnen.
+P: Можно ли заниматься спортом во время лечения?	Darf man während der Behandlung Sport machen?	во время + Genitiv.
 Dialog: Rückenschmerzen
 >> Врач: Что вас беспокоит?	Was fehlt Ihnen?
 >> Агнес: У меня острая боль в спине, вот здесь, справа. И иногда она отдаёт в ногу.	Ich habe einen stechenden Schmerz im Rücken, genau hier, rechts. Und manchmal strahlt er ins Bein aus.
@@ -2744,6 +3091,12 @@ P: Профилактика всегда дешевле лечения.	Vorsorge
 P: Я постоянно недосыпа́ю, и это сказывается на работе.	Ich schlafe ständig zu wenig, und das wirkt sich auf die Arbeit aus.	сказываться на = sich auswirken.
 P: Важно вовремя остановиться, чтобы не дойти до выгорания.	Es ist wichtig, rechtzeitig aufzuhören, um nicht ins Burnout zu kommen.	чтобы не + Infinitiv.
 P: Здоровье дороже любой карьеры.	Gesundheit ist wichtiger als jede Karriere.	дороже = wertvoller.
+P: Я склоняюсь к консервативному лечению.	Ich tendiere zu einer konservativen Behandlung.	склоняться к = tendieren zu.
+P: Хотелось бы понять, в чём причина.	Ich würde gern verstehen, was die Ursache ist.	хотелось бы = ich würde gern.
+P: Насколько это эффективно по сравнению с операцией?	Wie wirksam ist das im Vergleich zur Operation?	по сравнению с = im Vergleich zu.
+P: Психическое здоровье не менее важно, чем физическое.	Psychische Gesundheit ist nicht weniger wichtig als körperliche.	не менее … чем.
+P: Я решила взять больничный, чтобы не заразить коллег.	Ich habe beschlossen, Krankenstand zu nehmen, um die Kollegen nicht anzustecken.	заразить = anstecken.
+P: Профилактика – лучшее лечение.	Vorbeugung ist die beste Behandlung.	Kernsatz.
 Dialog: Eine schwierige Entscheidung
 >> Врач: По результатам МРТ я бы рекомендовал операцию на колене.	Nach dem MRT-Befund würde ich eine Knieoperation empfehlen.
 >> Агнес: Без операции никак не обойтись? Я, честно говоря, опасаюсь осложнений.	Kommt man um die Operation wirklich nicht herum? Ehrlich gesagt befürchte ich Komplikationen.
@@ -2803,6 +3156,12 @@ P: Напоминаю о нашей встрече в пятницу.	Ich erinne
 P: Буду благодарна за быстрый ответ.	Für eine schnelle Antwort wäre ich dankbar.	Mann: благодарен.
 P: Заранее спасибо!	Vielen Dank im Voraus!	Vor dem Gruß.
 P: С уважением, Агнес Ху́бер.	Mit freundlichen Grüßen, Agnes Huber.	Standard-Schluss.
+P: В ответ на ваше письмо сообщаю, что …	In Beantwortung Ihrer E-Mail teile ich mit, dass …	Formeller Einstieg.
+P: К сожалению, вынуждена перенести нашу встречу.	Leider muss ich unser Treffen verschieben.	вынуждена = gezwungen.
+P: Подтвердите, пожалуйста, получение.	Bitte bestätigen Sie den Erhalt.	получение = Erhalt.
+P: Прошу прощения за беспокойство в выходной день.	Entschuldigen Sie die Störung am Wochenende.	Höflich, wenn man außerhalb der Arbeitszeit schreibt.
+P: Буду рада ответить на ваши вопросы.	Ich beantworte gern Ihre Fragen.	Mann: рад.
+P: Хорошего дня и до связи!	Einen schönen Tag und bis bald!	Halbformeller Schluss.
 Dialog: E-Mail an die Professorin (zum Vorlesen)
 >> Агнес: Уважаемая Анна Сергеевна! Обращаюсь к вам с просьбой.	Sehr geehrte Anna Sergejewna! Ich wende mich mit einer Bitte an Sie.
 >> Агнес: К сожалению, я не смогу прийти на семинар в среду, так как буду у врача.	Leider kann ich am Mittwoch nicht zum Seminar kommen, da ich beim Arzt bin.
@@ -2861,6 +3220,12 @@ P: В переписке не слышно интонации.	Im Chat hört man
 P: Может, лучше созвонимся, чем переписываться?	Sollen wir lieber telefonieren statt zu schreiben?	Kanal wechseln.
 P: Ничто не заменит живое общение.	Nichts ersetzt den persönlichen Kontakt.	Meinung.
 P: С другой стороны́, онла́йн экономит массу времени.	Andererseits spart online massenhaft Zeit.	Gegenargument.
+P: Давайте не будем выяснять отношения в общем чате.	Lassen Sie uns das nicht im Gruppenchat klären.	выяснять отношения = sich aussprechen, streiten.
+P: Я бы предложила обсудить это голосом.	Ich würde vorschlagen, das mündlich zu besprechen.	голосом = per Stimme, am Telefon.
+P: Сорри, если прозвучало резко – я не хотела никого задеть.	Sorry, falls das schroff klang – ich wollte niemanden verletzen.	сорри ist umgangssprachlich.
+P: Отключите, пожалуйста, микрофоны, кто не говорит.	Wer nicht spricht, schaltet bitte das Mikrofon aus.	Moderation im Call.
+P: Не всё, что пишут в интернете, правда.	Nicht alles, was im Internet steht, ist wahr.	Medienkompetenz.
+P: Я сознательно ограничиваю время в соцсетях.	Ich begrenze bewusst meine Zeit in sozialen Netzwerken.	сознательно = bewusst.
 Dialog: Im Videocall
 >> Агнес: Всем добрый день! Сегодня в повестке два вопроса. И́горь, у вас вы́ключен микрофон.	Allen einen guten Tag! Heute stehen zwei Punkte auf der Tagesordnung. Igor, Ihr Mikrofon ist aus.
 >> И́горь: Ой, извините. Теперь слышно?	Oh, Entschuldigung. Hört man mich jetzt?
@@ -2876,6 +3241,13 @@ Dialog: Missverständnis im Chat
 >> Агнес: Вот именно. Может, лучше созвонимся, чем переписываться?	Genau. Sollen wir lieber telefonieren statt zu schreiben?
 >> Лена: Давай! Всё-таки ничто не заменит живое общение.	Gerne! Nichts ersetzt eben den persönlichen Kontakt.
 >> Агнес: Согласна. Хотя, с другой стороны́, онла́йн экономит массу времени.	Stimmt. Obwohl online andererseits massenhaft Zeit spart.
+Dialog: Gruppenchat-Streit
+>> Ира: Кто опять оставил грязную посуду?! Ну сколько можно!	Wer hat schon wieder schmutziges Geschirr stehen lassen?! Wie oft denn noch!
+>> Агнес: Ира, давайте не будем выяснять отношения в общем чате.	Ira, lasst uns das nicht im Gruppenchat klären.
+>> Ира: А где тогда? Это уже третий раз!	Und wo dann? Das ist schon das dritte Mal!
+>> Агнес: Понимаю. Я бы предложила обсудить это вечером на кухне, все вместе.	Verstehe. Ich würde vorschlagen, das am Abend in der Küche zu besprechen, alle zusammen.
+>> Ира: Ладно. Сорри, если прозвучало резко.	Okay. Sorry, falls das schroff klang.
+>> Агнес: Ничего. В переписке всё звучит резче, чем на самом деле.	Schon gut. Im Chat klingt alles schärfer, als es gemeint ist.
 ### Leicht
 - У вас вы́ключен {микрофон|микрофона,микрофоном}.	Ihr Mikrofon ist aus.	Nominativ.
 - У тебя {зависает|зависит,висит} картинка.	Dein Bild friert ein.	зависать = einfrieren.
@@ -2921,6 +3293,12 @@ P: Я хочу познакомить тебя с родителями.	Ich will
 P: Нам так хорошо вместе.	Wir sind so gern zusammen.	нам хорошо = uns geht es gut.
 P: Ты для меня очень много значишь.	Du bedeutest mir sehr viel.	значить = bedeuten.
 P: Давай не будем торопиться.	Lass uns nichts überstürzen.	Tempo herausnehmen.
+P: Я давно хотела тебе это сказать.	Das wollte ich dir schon lange sagen.	Mann: хотел.
+P: Ты мне очень дорог.	Du bist mir sehr wichtig.	дорог = teuer, lieb (Kurzform, zu einem Mann). Zu einer Frau: дорога.
+P: Я чувствую себя с тобой спокойно.	Bei dir fühle ich mich sicher und ruhig.	чувствовать себя = sich fühlen.
+P: Мне не хватает наших прогулок.	Mir fehlen unsere Spaziergänge.	не хватает + Genitiv.
+P: Давай как-нибудь съездим вдвоём на выходные.	Lass uns mal zu zweit übers Wochenende wegfahren.	вдвоём = zu zweit.
+P: Ты всегда знаешь, как меня рассмешить.	Du weißt immer, wie du mich zum Lachen bringst.	рассмешить = zum Lachen bringen.
 Dialog: Ein ernstes Gespräch
 >> Андре́й: Агнес, можно тебе ко́е-что сказать? Ты для меня очень много значишь.	Agnes, darf ich dir etwas sagen? Du bedeutest mir sehr viel.
 >> Агнес: Ты для меня тоже. Мне так хорошо с тобой.	Du mir auch. Ich bin so gern mit dir zusammen.
@@ -2980,6 +3358,12 @@ P: Так будет справедливо.	So ist es fair.	Zustimmung zur Lös
 P: Спасибо, что идёшь мне навстречу.	Danke, dass du mir entgegenkommst.	Anerkennung.
 P: Я не требую невозможного.	Ich verlange nichts Unmögliches.	Forderung relativieren.
 P: Главное – говорить друг с другом, а не молчать.	Hauptsache, wir reden miteinander und schweigen nicht.	Fazit.
+P: Мне важно, чтобы меня слышали.	Mir ist wichtig, dass man mir zuhört.	слышать = hören, wahrnehmen.
+P: Давай искать решение, а не виноватого.	Lass uns eine Lösung suchen, keinen Schuldigen.	Konstruktiver Ansatz.
+P: У нас разные представления о свободном времени.	Wir haben unterschiedliche Vorstellungen von Freizeit.	представление о = Vorstellung von.
+P: Я готова пойти на уступки, но не во всём.	Ich bin bereit, Zugeständnisse zu machen, aber nicht in allem.	пойти на уступки = Zugeständnisse machen.
+P: Отношения – это работа двоих.	Eine Beziehung ist die Arbeit von zweien.	двоих = zweier (Personen).
+P: Мне нужно время, чтобы всё обдумать.	Ich brauche Zeit, um alles zu überdenken.	обдумать = überdenken.
 Dialog: Wochenende bei den Eltern?
 >> Андре́й: Мы опять едем к моим родителям на выходные? Ты не против?	Fahren wir am Wochenende wieder zu meinen Eltern? Hast du nichts dagegen?
 >> Агнес: Я тебя не обвиняю, но мы ездим к ним каждые выходные. Мне иногда нужно ли́чное пространство.	Ich beschuldige dich nicht, aber wir fahren jedes Wochenende zu ihnen. Manchmal brauche ich Freiraum.
@@ -3040,6 +3424,12 @@ P: Подарки у нас приносит не Дед Мороз, а Хри́
 P: Это скорее суеверие, чем традиция.	Das ist eher Aberglaube als Tradition.	скорее …, чем …
 P: А откуда пошла эта традиция?	Und woher kommt diese Tradition?	пойти = herkommen.
 P: Мне очень нравится этот обычай.	Mir gefällt dieser Brauch sehr.	Wertschätzung.
+P: У нас этот праздник отмечают совсем по-другому.	Bei uns feiert man dieses Fest ganz anders.	по-другому = anders.
+P: В этот день принято дарить подарки.	An diesem Tag ist es üblich, Geschenke zu machen.	принято + Infinitiv.
+P: На Новый год обязательно загадывают желание.	Zu Neujahr wünscht man sich unbedingt etwas.	загадать желание = sich etwas wünschen.
+P: Говорят, как Новый год встретишь, так его и проведёшь.	Man sagt: Wie du Neujahr feierst, so verbringst du das Jahr.	Bekannte russische Redensart.
+P: Мне особенно нравится атмосфера перед праздником.	Mir gefällt besonders die Stimmung vor dem Fest.	перед + Instrumental.
+P: Раньше этот праздник отмечали шире.	Früher hat man dieses Fest größer gefeiert.	шире = breiter, größer.
 Dialog: Butterwoche
 >> Та́ня: Ты знаешь, что такое Масленица?	Weißt du, was die Butterwoche ist?
 >> Агнес: Немного. Это похоже на наш Фашинг, да? А что вы делаете?	Ein bisschen. Das ähnelt unserem Fasching, oder? Und was macht ihr?
@@ -3054,6 +3444,13 @@ Dialog: Weihnachten in Österreich
 >> Агнес: Двадцать четвёртого декабря вечером. У нас принято ставить ёлку только в этот день.	Am 24. Dezember am Abend. Bei uns ist es üblich, den Baum erst an diesem Tag aufzustellen.
 >> Макси́м: А у нас ёлку ставят на Новый год, а Рождество празднуют седьмого января.	Bei uns stellt man den Baum zu Neujahr auf, und Weihnachten feiert man am 7. Jänner.
 >> Агнес: Значит, вы празднуете два раза. Мне очень нравится этот обычай!	Dann feiert ihr also zweimal. Dieser Brauch gefällt mir sehr!
+Dialog: Silvester in Moskau
+>> Катя: Ты первый раз встречаешь Новый год в России?	Feierst du zum ersten Mal Neujahr in Russland?
+>> Агнес: Да! У нас этот праздник отмечают совсем по-другому – больше на улице, с фейерверками.	Ja! Bei uns feiert man dieses Fest ganz anders – mehr draußen, mit Feuerwerk.
+>> Катя: А у нас – дома, за большим столом. В полночь слушаем куранты и загадываем желание.	Bei uns – zu Hause, an einem großen Tisch. Um Mitternacht hören wir die Glocken des Kremls und wünschen uns etwas.
+>> Агнес: Как красиво! А что принято есть?	Wie schön! Und was isst man üblicherweise?
+>> Катя: Оливье, селёдку под шубой и мандарины. Говорят, как Новый год встретишь, так его и проведёшь.	Olivier-Salat, Hering im Pelzmantel und Mandarinen. Man sagt: Wie du Neujahr feierst, so verbringst du das Jahr.
+>> Агнес: Тогда надо встретить его весело!	Dann muss man es fröhlich feiern!
 ### Leicht
 - На Масленицу пекут {блины|блинов,блинами}.	In der Butterwoche bäckt man Bliny.	Akkusativ Mehrzahl.
 - Это похоже {на|с,к} наш карнавал.	Das ähnelt unserem Fasching.	похоже на + Akkusativ.
@@ -3099,6 +3496,12 @@ P: Предлагаю поднять бокалы за молодожёнов!	I
 P: Ваши слова меня очень тронули.	Eure Worte haben mich sehr gerührt.	Reaktion des Gefeierten.
 P: Лучше и не скажешь!	Besser kann man es nicht sagen!	Reaktion des Publikums.
 P: Пусть в вашем доме всегда будет любовь и смех.	Möge in eurem Haus immer Liebe und Lachen sein.	Klassischer Wunsch.
+P: Разрешите поднять этот бокал за тех, кто сегодня с нами.	Erlauben Sie mir, dieses Glas auf alle zu erheben, die heute bei uns sind.	Gehobener Toast.
+P: Не буду затягивать – все ждут горячее.	Ich will es nicht in die Länge ziehen – alle warten aufs Hauptgericht.	Humorvoller Schluss einer Rede.
+P: Слова тут излишни.	Da sind Worte überflüssig.	излишни = überflüssig.
+P: Я не мастер говорить речи, но попробую.	Ich bin keine große Rednerin, aber ich versuche es.	Bescheidener Einstieg.
+P: За то, чтобы мы всегда собирались вот так, вместе!	Darauf, dass wir immer so zusammenkommen!	Klassischer Toast mit за то, чтобы.
+P: Пусть этот год будет удачнее предыдущего.	Möge dieses Jahr erfolgreicher sein als das vorige.	Komparativ + Genitiv.
 Dialog: Rede auf einer Hochzeit
 >> Агнес: Дорогие Катя и Дима! Дорогие гости! Позвольте сказать пару слов.	Liebe Katja und Dima! Liebe Gäste! Erlaubt mir ein paar Worte.
 >> Гости: Просим, просим!	Bitte, bitte!
@@ -3158,6 +3561,12 @@ P: Где вы видите себя через пять лет?	Wo sehen Sie si
 P: Можно уточнить, какие будут мои обязанности?	Darf ich fragen, welche Aufgaben ich haben werde?	Eigene Frage.
 P: Какой у вас график работы?	Welche Arbeitszeiten haben Sie?	Nachfrage.
 P: Когда я могу ждать ответа?	Wann darf ich mit einer Antwort rechnen?	Am Ende.
+P: Я ищу работу с перспективой роста.	Ich suche eine Stelle mit Aufstiegsmöglichkeiten.	рост = Wachstum.
+P: Почему вы ушли с прошлой работы?	Warum haben Sie Ihre letzte Stelle verlassen?	Häufige Frage.
+P: Мне хотелось новых задач.	Ich wollte neue Aufgaben.	хотеться + Genitiv.
+P: Я быстро учусь и легко нахожу общий язык с людьми.	Ich lerne schnell und finde leicht einen Draht zu Menschen.	найти общий язык = sich verstehen.
+P: Когда я смогу приступить к работе?	Wann kann ich anfangen?	приступить к = beginnen mit.
+P: Мне перезвонили и пригласили на второе собеседование.	Man hat mich zurückgerufen und zum zweiten Gespräch eingeladen.	Erfolg erzählen.
 Dialog: Im Vorstellungsgespräch
 >> Рекрутер: Добрый день, Агнес! Расскажите немного о себе.	Guten Tag, Agnes! Erzählen Sie ein bisschen von sich.
 >> Агнес: Я закончила Венский университет, специальность – переводчик. У меня три года опыта работы в туризме.	Ich habe die Uni Wien abgeschlossen, Fach Übersetzen. Ich habe drei Jahre Berufserfahrung im Tourismus.
@@ -3220,6 +3629,12 @@ P: Как видно на графике, показатели выросли н
 P: Таким образом, проект окупится за год.	Somit amortisiert sich das Projekt in einem Jahr.	Schlussfolgerung.
 P: Это справедливое замечание, но позвольте возразить.	Das ist ein berechtigter Einwand, aber erlauben Sie mir zu widersprechen.	Auf Einwände reagieren.
 P: Есть ли вопросы или возражения?	Gibt es Fragen oder Einwände?	Abschluss einer Präsentation.
+P: Я готова взять на себя больше ответственности.	Ich bin bereit, mehr Verantwortung zu übernehmen.	взять на себя = übernehmen.
+P: Давайте зафиксируем договорённости письменно.	Halten wir die Vereinbarungen schriftlich fest.	зафиксировать = festhalten.
+P: Сроки, мягко говоря, нереальные.	Die Fristen sind, gelinde gesagt, unrealistisch.	мягко говоря = gelinde gesagt.
+P: Предлагаю разбить проект на этапы.	Ich schlage vor, das Projekt in Phasen aufzuteilen.	разбить на = aufteilen in.
+P: Это выходит за рамки моих обязанностей.	Das geht über meine Aufgaben hinaus.	выходить за рамки = den Rahmen sprengen.
+P: Я бы хотела получить обратную связь по проекту.	Ich hätte gern Feedback zum Projekt.	обратная связь = Feedback.
 Dialog: Gehaltsgespräch
 >> Агнес: Сергей Иванович, я хотела бы обсудить вопрос о повышении зарплаты.	Sergej Iwanowitsch, ich möchte über eine Gehaltserhöhung sprechen.
 >> Начальник: Слушаю вас. На чём основана ваша просьба?	Ich höre. Worauf stützt sich Ihr Anliegen?
@@ -3280,6 +3695,12 @@ P: Вы обязаны вернуть залог.	Sie sind verpflichtet, die Kau
 P: Прошу решить этот вопрос в течение недели.	Ich bitte, die Sache innerhalb einer Woche zu klären.	в течение + Genitiv.
 P: Иначе я буду вынуждена обратиться к юристу.	Sonst sehe ich mich gezwungen, mich an einen Anwalt zu wenden.	вынуждена = gezwungen (Frau).
 P: Всё, последняя коробка! Новоселье в пятницу!	So, der letzte Karton! Einweihungsfeier am Freitag!	новоселье = Wohnungseinweihung.
+P: Мы договорились, что залог вернут после осмотра квартиры.	Wir haben vereinbart, dass die Kaution nach der Wohnungsbesichtigung zurückgezahlt wird.	осмотр = Besichtigung.
+P: Я хочу расторгнуть договор аренды.	Ich möchte den Mietvertrag kündigen.	расторгнуть = auflösen.
+P: Сосед снизу говорит, что мы его залили.	Der Nachbar unten sagt, wir hätten ihn überschwemmt.	залить = überfluten (Wasserschaden).
+P: Надо срочно перекрыть воду.	Man muss sofort das Wasser abdrehen.	перекрыть = absperren.
+P: Мебель разберём заранее.	Die Möbel bauen wir vorher ab.	разобрать = zerlegen.
+P: Я до сих пор живу на коробках.	Ich lebe immer noch zwischen Umzugskartons.	Idiomatisch.
 Dialog: Die Heizung
 >> Агнес: Здравствуйте, Николай Петрович! У нас уже неделю не работает отопление.	Guten Tag, Nikolaj Petrowitsch! Bei uns funktioniert die Heizung schon seit einer Woche nicht.
 >> Хозяин: Да? Странно. Наверное, надо просто подождать.	Ja? Seltsam. Wahrscheinlich muss man einfach warten.
@@ -3338,6 +3759,12 @@ P: Может быть, можно шуметь не раньше десяти?	
 P: Давайте придём к договорённости.	Lassen Sie uns zu einer Vereinbarung kommen.	Lösung suchen.
 P: Не хотелось бы обращаться в управля́ющую компанию.	Ich würde mich ungern an die Hausverwaltung wenden.	Sanfter Druck.
 P: Спасибо, что пошли навстречу.	Danke für Ihr Entgegenkommen.	Abschluss.
+P: Для меня главное – район, а не метры.	Für mich zählt die Gegend, nicht die Quadratmeter.	метры = Quadratmeter (umgangssprachlich).
+P: Жить в центре удобно, но шумно и дорого.	Im Zentrum zu wohnen ist bequem, aber laut und teuer.	Abwägen.
+P: Я бы ни за что не стала жить с хозяйкой.	Ich würde auf keinen Fall mit der Vermieterin zusammenwohnen.	ни за что = auf keinen Fall.
+P: Давайте решим вопрос по-соседски.	Klären wir das nachbarschaftlich.	по-соседски = wie Nachbarn.
+P: Если это повторится, я буду вынуждена вызвать полицию.	Wenn das wieder passiert, muss ich die Polizei rufen.	Letzte Warnung, sachlich.
+P: Ремонт у соседей длится уже полгода – это испытание.	Die Renovierung bei den Nachbarn dauert schon ein halbes Jahr – das ist eine Prüfung.	испытание = Prüfung, Belastung.
 Dialog: Kaufen oder mieten?
 >> Рома: Мы решили взять ипотеку. Хватит платить чужому дяде!	Wir haben beschlossen, einen Kredit aufzunehmen. Schluss damit, einem Fremden Geld zu zahlen!
 >> Агнес: Понимаю логику. Но с ипотекой ты на двадцать лет привя́зан к одному́ месту.	Ich verstehe die Logik. Aber mit einem Kredit bist du zwanzig Jahre an einen Ort gebunden.
@@ -3353,6 +3780,13 @@ Dialog: Die Bohrmaschine
 >> Агнес: Может быть, можно начинать шумные работы не раньше десяти? Не хотелось бы обращаться в управля́ющую компанию.	Könnte man vielleicht mit lauten Arbeiten nicht vor zehn anfangen? Ich würde mich ungern an die Hausverwaltung wenden.
 >> Сосед: Ладно, договорились. С десяти.	Na gut, abgemacht. Ab zehn.
 >> Агнес: Спасибо, что пошли навстречу!	Danke für Ihr Entgegenkommen!
+Dialog: Laute Party nebenan
+>> Агнес: Добрый вечер! Извините, уже два часа ночи, а музыка очень громкая.	Guten Abend! Entschuldigung, es ist schon zwei Uhr nachts, und die Musik ist sehr laut.
+>> Сосед: Да ладно, у меня день рождения! Один раз в год.	Ach komm, ich habe Geburtstag! Einmal im Jahr.
+>> Агнес: Поздравляю! Но мне завтра в семь на работу. Давайте решим вопрос по-соседски – сделайте, пожалуйста, потише.	Gratuliere! Aber ich muss morgen um sieben in die Arbeit. Klären wir das nachbarschaftlich – machen Sie es bitte leiser.
+>> Сосед: Хорошо, хорошо. Через полчаса закончим.	Gut, gut. In einer halben Stunde hören wir auf.
+>> Агнес: Спасибо. Если в следующий раз предупредите заранее, я возьму беруши.	Danke. Wenn Sie nächstes Mal vorher Bescheid sagen, nehme ich Ohrstöpsel.
+>> Сосед: Договорились! Может, зайдёте на кусочек торта?	Abgemacht! Kommen Sie vielleicht auf ein Stück Torte rein?
 ### Leicht
 - Мы взяли {ипотеку|ипотека,ипотекой} на двадцать лет.	Wir haben einen Kredit auf zwanzig Jahre aufgenommen.	Akkusativ.
 - С утра работает {дрель|дрели,дрелью}.	Seit dem Morgen läuft die Bohrmaschine.	Nominativ.
@@ -3368,3 +3802,176 @@ Dialog: Die Bohrmaschine
 - D С ипотекой ты на двадцать лет привя́зан к одному́ месту.	Mit einem Kredit bist du zwanzig Jahre an einen Ort gebunden.|Mit einer Hypothek ist man zwanzig Jahre an einen Ort gebunden.	привя́зан = gebunden.
 - ~ Schlag einen Kompromiss vor: „Könnte man vielleicht nicht vor zehn Lärm machen?“	Может быть, можно шуметь не раньше десяти?|Может, можно шуметь не раньше десяти?|Можно, пожалуйста, шуметь не раньше десяти?	не раньше десяти.
 - ~ Beginne diplomatisch: „Entschuldigen Sie die Störung, darf ich Sie um etwas bitten?“	Извините за беспокойство, можно вас ко́е о чём попросить?|Извините за беспокойство, но можно вас ко́е о чём попросить?	Извините за беспокойство …
+
+= A2
+## A2 – Netzsprache im Chat @meme-A2
+Kat: Memes & Kult
+Kurz: Die häufigsten Wörter aus Chats und sozialen Netzwerken verstehen und locker darauf reagieren.
+Ziel: typische Chat- und Internetwörter verstehen
+Ziel: auf Memes und Videos locker reagieren
+Ziel: erkennen, wo diese Wörter nicht passen (Arbeit, ältere Menschen)
+W: мем	Meme	Subst., m · Pl. мемы	Скинь мне этот мем!	Schick mir dieses Meme!
+W: лайк	Like	Subst., m · Pl. лайки	Поставь лайк!	Gib ein Like!
+W: пост	Post, Beitrag	Subst., m · Pl. посты	Ты видела мой новый пост?	Hast du meinen neuen Post gesehen?
+W: подписчик	Follower	Subst., m · Pl. подписчики	У неё сто тысяч подписчиков.	Sie hat hunderttausend Follower.
+W: залипать	hängen bleiben (am Handy)	Verb, ipf., umgangsspr.	Я опять залипла в телефоне.	Ich bin schon wieder am Handy hängen geblieben.
+W: скинуть	schicken (Datei, Link)	Verb, pf., umgangsspr.	Скинь ссылку.	Schick den Link.
+W: норм	ganz okay	Adv., umgangsspr.	— Как фильм? — Норм.	— Wie war der Film? — Ganz okay.
+W: лол	LOL	Ausruf, Chat	Лол, это гениально.	LOL, das ist genial.
+W: вирусный	viral	Adj.	Это видео стало вирусным.	Dieses Video ist viral gegangen.
+W: сторис	Story (Instagram u. a.)	Subst., f · unveränderlich	Выложи сторис!	Poste eine Story!
+P: Скинь мне ссылку.	Schick mir den Link.	скинуть = schicken (umgangssprachlich).
+P: Я опять залипла в тиктоке.	Ich bin schon wieder in TikTok hängen geblieben.	Mann: залип. Umgangssprachlich.
+P: Поставь лайк, пожалуйста!	Gib bitte ein Like!	Bitte unter Freunden.
+P: Это видео стало вирусным за один день.	Das Video ist an einem Tag viral gegangen.	за один день = innerhalb eines Tages.
+P: Ну такое…	Na ja, geht so…	Umgangssprachlich für „nicht besonders“.	Так себе.
+P: Кто понял, тот понял.	Wer's versteht, versteht's.	Netzformel unter Insidern.
+P: Посмотри мою сторис!	Schau dir meine Story an!	сторис ist unveränderlich.
+P: Норм, но могло быть и лучше.	Ganz okay, aber es hätte besser sein können.	норм = нормально (umgangssprachlich).
+P: Я в шоке с этого мема.	Ich bin fassungslos über dieses Meme.	в шоке с = umgangssprachlich statt от.
+P: На работе так лучше не писать.	In der Arbeit schreibt man so besser nicht.	Registerhinweis.
+P: Лол, это про меня!	LOL, das bin ich!	Wenn ein Meme genau passt. Vgl. жиза.
+Dialog: Ein Meme im Chat
+>> Катя: Смотри, какой мем! Скидываю.	Schau, was für ein Meme! Ich schick's dir.
+>> Агнес: Лол, это про меня! Особенно про понедельник.	LOL, das bin ich! Vor allem mit dem Montag.
+>> Катя: Жиза. Я его уже в сторис выложила.	So wahr. Ich hab's schon in meine Story gestellt.
+>> Агнес: Скинь потом ссылку на оригинал.	Schick mir dann den Link zum Original.
+>> Катя: Ок. Кстати, видео с котом видела? Оно стало вирусным.	Okay. Übrigens, hast du das Video mit der Katze gesehen? Das ist viral gegangen.
+>> Агнес: Ну такое… Но поставлю лайк, чтобы ты не обижалась.	Naja, geht so… Aber ich gebe ein Like, damit du nicht beleidigt bist.
+Dialog: Zu viel am Handy
+>> Миша: Ты где была? Я тебе писал три раза.	Wo warst du? Ich hab dir dreimal geschrieben.
+>> Агнес: Сорян, я опять залипла в тиктоке.	Sorry, ich bin wieder in TikTok hängen geblieben.
+>> Миша: Сколько часов?	Wie viele Stunden?
+>> Агнес: Лучше не спрашивай. Два, наверное.	Frag lieber nicht. Zwei wahrscheinlich.
+>> Миша: Пойдём лучше погуляем, без телефонов.	Gehen wir lieber spazieren, ohne Handys.
+>> Агнес: Норм идея! Погнали.	Gute Idee! Los geht's.
+### Leicht
+- Скинь мне {ссылку|ссылка,ссылкой}.	Schick mir den Link.	скинуть что → Akkusativ.
+- Поставь {лайк|пост,мем}!	Gib ein Like!	лайк = Like.
+- T Ну такое…	Was meint die Person?	Es ist nicht besonders.|Es ist super.|Sie stimmt zu.	ну такое = geht so.
+- T Я залипла в телефоне.	Was ist passiert?	Sie ist am Handy hängen geblieben.|Ihr Handy klebt.|Ihr Handy ist kaputt.	залипать = hängen bleiben.
+### Mittel
+- Это видео стало {вирусным|вирусное,вирус}.	Das Video ist viral gegangen.	стать + Instrumental.
+- Посмотри мою {сторис|сторисы,сторисом}!	Schau dir meine Story an!	сторис ist unveränderlich.
+- T Лол, это про меня!	Was bedeutet das?	Das Meme passt genau zu mir.|Das Meme ist über einen Mann namens Lol.|Ich mag das nicht.	про меня = über mich.
+- > Кто понял, тот понял.	Wer's versteht, versteht's.	Insider-Formel.
+### Schwer
+- ! Уважаемый Олег Викторович, {скиньте ссылку>пришлите, пожалуйста, ссылку|скинь ссылку,кинь линк}.	Sehr geehrter Oleg Wiktorowitsch, schicken Sie bitte den Link.	Formell → пришлите, nicht скиньте.
+- D Норм, но могло быть и лучше.	Ganz okay, aber es hätte besser sein können.|Ganz ok, aber es hätte besser sein können.	норм = ganz okay.
+- ~ Schreib locker: „Schick mir dieses Meme!“	Скинь мне этот мем!|Скинь этот мем!|Кинь мне этот мем!	скинуть.
+- ~ Sag: „Ich bin schon wieder in TikTok hängen geblieben.“	Я опять залипла в тиктоке.|Я опять залип в тиктоке.|Я снова залипла в тиктоке.	залипнуть.
+
+= B1
+## B1 – Sowjetische Filmzitate im Alltag @meme-B1
+Kat: Memes & Kult
+Kurz: Kultzitate aus sowjetischen Filmen und Zeichentrick, die Russen im Alltag benutzen – mit Herkunft und Situation.
+Ziel: bekannte Filmzitate erkennen und ihre Herkunft kennen
+Ziel: wissen, in welcher Situation ein Zitat passt
+Ziel: ein Zitat selbst passend und ironisch einsetzen
+W: цитата	Zitat	Subst., f · Pl. цитаты	Это цитата из фильма.	Das ist ein Filmzitat.
+W: крылатая фраза	geflügeltes Wort	Ausdruck, f	Эта фраза стала крылатой.	Dieser Satz ist zum geflügelten Wort geworden.
+W: комедия	Komödie	Subst., f	Это старая советская комедия.	Das ist eine alte sowjetische Komödie.
+W: Гайдай	Gaidai (Regisseur)	Eigenname	Фильмы Гайдая знает вся страна.	Gaidais Filme kennt das ganze Land.
+W: мультфильм	Zeichentrickfilm	Subst., m · Pl. мультфильмы	Это из советского мультфильма.	Das ist aus einem sowjetischen Zeichentrickfilm.
+W: намёк	Anspielung	Subst., m	Я понял намёк.	Ich habe die Anspielung verstanden.
+W: ирония	Ironie	Subst., f	Это сказано с иронией.	Das ist ironisch gemeint.
+W: узнавать	erkennen	Verb, ipf.	Все сразу узнают эту фразу.	Alle erkennen diesen Satz sofort.
+W: к месту	passend	Ausdruck	Ты очень к месту это сказала.	Das hast du sehr passend gesagt.
+W: поколение	Generation	Subst., n	Молодое поколение эти фильмы уже не знает.	Die junge Generation kennt diese Filme nicht mehr.
+P: Красота-то какая! Лепота!	Was für eine Schönheit! Herrlich!	Aus „Iwan Wassiljewitsch wechselt den Beruf“ (1973). Bei einer schönen Aussicht.
+P: Птичку жалко!	Das Vögelchen tut mir leid!	Aus „Entführung auf Kaukasisch“ (1967). Ironisch, wenn jemand übertrieben mitleidet.
+P: Надо, Федя, надо.	Es muss sein, Fedja, es muss sein.	Aus „Operation Y“ (1965). Wenn man etwas Unangenehmes trotzdem tun muss.
+P: Огласите весь список, пожалуйста!	Lesen Sie bitte die ganze Liste vor!	Aus „Iwan Wassiljewitsch …“. Wenn jemand nur ein Beispiel nennt.
+P: Какая гадость эта ваша заливная рыба!	Was für ein Ekel, Ihr Fisch in Aspik!	Aus „Ironie des Schicksals“ (1975). Scherzhafte Kritik am Essen.
+P: Наши люди в булочную на такси не ездят.	Unsere Leute fahren nicht mit dem Taxi zum Bäcker.	Aus „Der Brillantenarm“ (1968). Wenn jemand verschwenderisch ist.
+P: Тамбовский волк тебе товарищ!	Der Wolf aus Tambow ist dein Genosse! (= Ich bin nicht dein Freund)	Grobe Abfuhr, heute nur noch scherzhaft.
+P: Восток – дело тонкое.	Der Osten ist eine heikle Sache.	Aus „Weiße Sonne der Wüste“ (1970). Wenn etwas kompliziert ist.
+P: Ёлки-палки, лес густой!	Donnerwetter! (wörtl. Tannen und Stöcke, dichter Wald)	Scherzhafter, harmloser Ausruf.
+P: Ну, заяц, погоди!	Na warte, Hase!	Erweiterte Form aus „Nu, pogodi!“ – scherzhafte Drohung.
+P: Это ж надо так!	Wie kann man nur!	Allgemeiner Ausruf, in vielen Filmen.
+Dialog: Auf dem Berg
+>> Дима: Ну что, дошли! Смотри, какой вид.	So, wir sind oben! Schau, was für eine Aussicht.
+>> Агнес: Красота-то какая! Лепота!	Was für eine Schönheit! Herrlich!
+>> Дима: Ого, ты знаешь Гайдая?	Wow, du kennst Gaidai?
+>> Агнес: Конечно! Мой парень заставил меня посмотреть все его фильмы.	Natürlich! Mein Freund hat mich gezwungen, alle seine Filme anzusehen.
+>> Дима: Заставил? А ты не хотела?	Gezwungen? Wolltest du nicht?
+>> Агнес: Сначала нет. Но надо, Федя, надо! А теперь цитирую их каждый день.	Erst nicht. Aber es muss sein, Fedja! Und jetzt zitiere ich sie jeden Tag.
+Dialog: Beim Familienessen
+>> Тётя Валя: Агнес, попробуй мою заливную рыбу!	Agnes, probier meinen Fisch in Aspik!
+>> Агнес: Спасибо! Надеюсь, это не «какая гадость эта ваша заливная рыба»?	Danke! Hoffentlich nicht „was für ein Ekel, Ihr Fisch in Aspik“?
+>> Тётя Валя: (смеётся) Ой, ты и «Иронию судьбы» знаешь!	(lacht) Oh, du kennst auch „Ironie des Schicksals“!
+>> Агнес: Её же каждый Новый год показывают. Очень вкусно, кстати!	Der läuft doch jedes Neujahr im Fernsehen. Übrigens sehr lecker!
+>> Андрей: Вот это интеграция! Скоро будешь говорить «наши люди в булочную на такси не ездят».	Das ist Integration! Bald sagst du „unsere Leute fahren nicht mit dem Taxi zum Bäcker“.
+### Leicht
+- {Красота|Красивый,Красиво}-то какая! Лепота!	Was für eine Schönheit! Herrlich!	Zitat aus „Iwan Wassiljewitsch …“.
+- Надо, Федя, {надо|нужно бы,можно}.	Es muss sein, Fedja.	Aus „Operation Y“.
+- T Птичку жалко!	Wie sagt man das heute meist?	ironisch, über übertriebenes Mitleid|ernst, beim Tierarzt|als Drohung	Kultzitat, ironisch.
+- T Восток – дело тонкое.	Wann passt das Zitat?	wenn etwas kompliziert ist|wenn man nach Osten fährt|wenn es dünn ist	тонкое = heikel.
+### Mittel
+- Огласите весь {список|списка,списком}, пожалуйста!	Lesen Sie bitte die ganze Liste vor!	Akkusativ.
+- Наши люди в булочную на {такси|такся,таксе} не ездят.	Unsere Leute fahren nicht mit dem Taxi zum Bäcker.	такси ist unveränderlich.
+- T Я поеду на такси в магазин за хлебом.	Welches Zitat passt ironisch?	Наши люди в булочную на такси не ездят.|Птичку жалко!|Восток – дело тонкое.	Verschwendung.
+- > Какая гадость эта ваша заливная рыба!	Was für ein Ekel, Ihr Fisch in Aspik!	Aus „Ironie des Schicksals“.
+### Schwer
+- ! Мне не хочется идти к зубному, но надо, {Петя>Федя|Ваня,Дима}, надо.	Ich will nicht zum Zahnarzt, aber es muss sein.	Das Zitat lautet: Надо, Федя, надо.
+- D Эта фраза стала крылатой – её узнаёт вся страна.	Dieser Satz ist zum geflügelten Wort geworden – das ganze Land erkennt ihn.|Der Satz wurde zum geflügelten Wort, ihn kennt das ganze Land.	крылатая фраза.
+- ~ Reagiere auf eine wunderschöne Aussicht mit dem Gaidai-Zitat.	Красота-то какая! Лепота!|Красота-то какая, лепота!|Лепота!	Aus „Iwan Wassiljewitsch …“.
+- ~ Jemand nennt nur ein Beispiel. Bitte ironisch um die ganze Liste.	Огласите весь список, пожалуйста!|Огласите весь список!	Kultzitat.
+
+= B2
+## B2 – Ironie und Internetkultur verstehen @meme-B2
+Kat: Memes & Kult
+Kurz: Ironische Netzformeln, Debatten-Memes und neue Wörter verstehen – und einschätzen, wie sie wirken.
+Ziel: ironische Formeln und ihren Unterton erkennen
+Ziel: Bedeutungswandel neuer Wörter verstehen (токсичный, душнила, отменить)
+Ziel: einschätzen, wann Memes verletzend oder unpassend wirken
+W: токсичный	toxisch	Adj.	Он токсичный человек.	Er ist ein toxischer Mensch.
+W: душнила	Besserwisser, Spaßbremse	Subst., m/f, umgangsspr.	Не будь душнилой!	Sei keine Spaßbremse!
+W: отменить	canceln (jemanden)	Verb, pf.	Его отменили в соцсетях.	Er wurde in den sozialen Netzwerken gecancelt.
+W: хейт	Hass im Netz	Subst., m	Под постом один хейт.	Unter dem Post gibt es nur Hass.
+W: тролль	Troll	Subst., m · Pl. тролли	Не корми тролля.	Füttere den Troll nicht.
+W: бумер	Boomer	Subst., m, umgangsspr.	Ок, бумер.	Okay, Boomer.
+W: зумер	Zoomer, Gen Z	Subst., m, umgangsspr.	Зумеры не звонят, а пишут.	Zoomer rufen nicht an, sie schreiben.
+W: подтекст	Unterton, Subtext	Subst., m	В этой фразе есть подтекст.	In diesem Satz steckt ein Subtext.
+W: обесценивать	abwerten	Verb, ipf.	Не обесценивай мои чувства.	Werte meine Gefühle nicht ab.
+W: сарказм	Sarkasmus	Subst., m	Это был сарказм.	Das war Sarkasmus.
+P: Это другое!	Das ist etwas anderes! (ironisch)	Meme: verspottet Doppelmoral – „bei mir ist es etwas anderes“.	Ты не понимаешь, это другое.
+P: А что, так можно было?	Ach, das ging auch so?	Meme: Staunen über eine dreist einfache Lösung.
+P: Я художник, я так вижу.	Ich bin Künstler, ich sehe das so.	Ironische Rechtfertigung für etwas Schräges.
+P: Ок, бумер.	Okay, Boomer.	Abfällig gegenüber Älteren – kann verletzen.
+P: Не корми тролля.	Füttere den Troll nicht.	Rat: auf Provokationen nicht reagieren.
+P: Слово «токсичный» сейчас употребляют слишком часто.	Das Wort „toxisch“ wird heute zu oft verwendet.	Reflexion über Sprache.
+P: Под постом начался настоящий срач.	Unter dem Post brach ein richtiger Shitstorm aus.	срач = derb-umgangssprachlich, nicht in höflicher Rede!
+P: Мне кажется, тут есть подтекст.	Mir scheint, da steckt ein Unterton drin.	Ironie erkennen.
+P: Это был сарказм, если что.	Das war Sarkasmus, nur damit du's weißt.	если что = falls nötig, nur so.
+P: Шутка устарела, её уже никто не поймёт.	Der Witz ist veraltet, den versteht keiner mehr.	устареть = veralten.
+P: Мемы живут недолго – неделя, и всё.	Memes leben nicht lange – eine Woche, und vorbei.	Beobachtung zur Netzkultur.
+Dialog: Doppelmoral
+>> Саша: Опять опоздала? Сколько можно!	Schon wieder zu spät? Wie oft denn noch!
+>> Агнес: А ты вчера на сорок минут опоздал!	Und du bist gestern vierzig Minuten zu spät gekommen!
+>> Саша: Ну, это другое!	Na, das ist etwas anderes!
+>> Агнес: (смеётся) Ну конечно, «ты не понимаешь, это другое». Классика.	(lacht) Na klar, „du verstehst nicht, das ist etwas anderes“. Ein Klassiker.
+>> Саша: Ладно, признаю. Мир?	Okay, ich gebe es zu. Frieden?
+>> Агнес: Мир. Но в следующий раз пишем, если опаздываем.	Frieden. Aber nächstes Mal schreiben wir, wenn wir zu spät kommen.
+Dialog: Hass unter dem Post
+>> Лиза: Под моим постом про веганство начался настоящий хейт.	Unter meinem Post über Veganismus ist richtiger Hass ausgebrochen.
+>> Агнес: Не корми тролля – просто не отвечай.	Füttere den Troll nicht – antworte einfach nicht.
+>> Лиза: Один написал «ок, бумер». Мне двадцать пять!	Einer hat „okay, Boomer“ geschrieben. Ich bin fünfundzwanzig!
+>> Агнес: (смеётся) Видимо, он не знает, что это значит. Это был сарказм, если что.	(lacht) Offenbar weiß er nicht, was das bedeutet. Das war Sarkasmus, nur damit du's weißt.
+>> Лиза: Всё равно неприятно. Это обесценивает то, что я написала.	Trotzdem unangenehm. Das wertet ab, was ich geschrieben habe.
+>> Агнес: Понимаю. Но мемы живут недолго – через неделю все забудут.	Verstehe. Aber Memes leben nicht lange – in einer Woche haben es alle vergessen.
+### Leicht
+- Не будь {душнилой|душнила,душный}!	Sei keine Spaßbremse!	быть + Instrumental.
+- Не корми {тролля|тролль,троллем}.	Füttere den Troll nicht.	Akkusativ belebt.
+- T Это другое!	Wie ist das im Netz meist gemeint?	ironisch, gegen Doppelmoral|ernst, als Erklärung|als Kompliment	Meme.
+- T А что, так можно было?	Was drückt das Meme aus?	Staunen über eine dreist einfache Lösung|Verbot|Langeweile	Ironie.
+### Mittel
+- Это был {сарказм|сарказмом,сарказма}, если что.	Das war Sarkasmus, nur damit du's weißt.	Nominativ nach был.
+- Не {обесценивай|обесценить,обесценивает} мои чувства.	Werte meine Gefühle nicht ab.	Imperativ.
+- T Ок, бумер.	Wie wirkt das auf ältere Menschen?	oft abwertend und verletzend|immer freundlich|wie ein Kompliment	Kann verletzen.
+- > Мне кажется, тут есть подтекст.	Mir scheint, da steckt ein Unterton drin.	подтекст.
+### Schwer
+- ! На совещании директор сказал: «Под постом начался {срач>скандал|хейт-срач,движ}».	In der Besprechung sagte der Direktor: „Unter dem Post brach ein Skandal aus.“	срач ist derb – formell: скандал.
+- D Слово «токсичный» сейчас употребляют слишком часто.	Das Wort „toxisch“ wird heute zu oft verwendet.|Man verwendet das Wort „toxisch“ heute zu häufig.	употреблять = verwenden.
+- ~ Rate einer Freundin, auf Provokationen nicht zu reagieren.	Не корми тролля.|Не корми троллей.|Просто не отвечай.	Не корми тролля.
+- ~ Sag: „Memes leben nicht lange.“	Мемы живут недолго.|Мемы живут недолго – неделя, и всё.	жить недолго.
