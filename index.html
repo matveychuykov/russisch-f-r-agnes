@@ -186,7 +186,9 @@ u.unk{text-decoration:underline dotted color-mix(in srgb,var(--acc) 70%,transpar
 .next button{border:0;background:var(--acc);color:#fff;font-weight:800;font-size:var(--fs-body);border-radius:var(--r-m);padding:14px 24px;min-height:52px}
 .units{display:grid;gap:14px}.units>:not(.card){grid-column:1/-1}
 /* wide screens: one content width for every tab, cards in two columns */
-@media (min-width:760px){.app{max-width:var(--maxw)}.units{grid-template-columns:repeat(2,minmax(0,1fr))}.units>.open{grid-column:1/-1}} /* closed cards share a row height; an opened one gets the full width */
+@media (min-width:760px){.app{max-width:var(--maxw)}.units{grid-template-columns:repeat(2,minmax(0,1fr))}.units>.open{grid-column:1/-1}
+ #units:not(:has(.open)){grid-auto-rows:1fr} /* all topic cards the same height */
+ #units>.unit:last-child:nth-child(odd):not(.open){grid-column:1/-1;justify-self:center;width:calc(50% - 7px)}} /* an odd last card sits centred under both columns, same width */
 .unit{padding:14px 16px}
 .uh{display:flex;gap:12px;align-items:center;padding:2px 4px 12px}
 .ic{width:42px;height:42px;border-radius:var(--r-m);background:var(--c);color:#fff;font-weight:800;font-size:var(--fs-body);display:grid;place-items:center;flex:none}
@@ -653,7 +655,8 @@ button:disabled{cursor:not-allowed}
 .recent .row div{flex:1;min-width:0}.recent .row b{display:block;font-size:var(--fs-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.recent .row small{color:var(--mut);font-size:var(--fs-fn)}
 .dash{display:grid;gap:var(--sp-3);margin-bottom:var(--sp-2)}.dash>.card{margin:0}
 .kwr{margin-top:var(--sp-3);padding-top:var(--sp-3);border-top:1px solid var(--sep)}.kwr>small{color:var(--mut);font-size:var(--fs-fn);font-weight:600}.kwr div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-@media (min-width:760px){.dash{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.dash .pod:not(.rev){grid-column:2;grid-row:1/span 3}.dash>.today,.dash>.next,.dash>.rev{grid-column:1}}
+.duo{display:grid;gap:var(--sp-2)}.duo>.card{margin:0}.duo>.next{align-content:center} /* „Weitermachen“ belongs to „Wörter des Tages“: one block */
+@media (min-width:760px){.duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3)}}
 /* lesson status: Neu / In Bearbeitung / Abgeschlossen */
 .stp{display:inline-block;font-size:var(--fs-cap);font-weight:700;line-height:1;padding:3px 7px;border-radius:var(--r-pill);margin-right:4px;vertical-align:1px}
 .stp.s0{background:color-mix(in srgb,var(--mut) 14%,transparent);color:var(--mut)}
@@ -765,9 +768,8 @@ dialog::backdrop{background:rgb(0 0 0/.28);-webkit-backdrop-filter:blur(8px) sat
   </header>
   <div class="dash">
   <article class="card today" id="today"></article>
-  <article class="card next" id="next"></article>
   <article class="card pod rev" id="rev" hidden></article>
-  <article class="card pod" id="pod"></article>
+  <div class="duo"><article class="card pod" id="pod"></article><article class="card next" id="next"></article></div>
   </div><div class="toast" id="toast" role="status"></div>
   <h2 class="sec">Alle Themen</h2>
   <div class="chips" id="lnlv"></div>
@@ -1102,7 +1104,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='2486eeaa';
+const PV='e25da387';
 const DV='1b1616fd';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
