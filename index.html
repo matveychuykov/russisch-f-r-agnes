@@ -1105,7 +1105,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='4e758ef3';
+const PV='3d609c8c';
 const DV='1b1616fd';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1924,7 +1924,7 @@ $('#msgd').addEventListener('click',async e=>{
   for(const {r} of await scMatch(m.body.match(/[А-Яа-яЁё-]+/g)||[]))if(r&&!S.saved.includes(D[r-1].k)&&!S.learn.includes(D[r-1].k)){putWord(D[r-1].k,'saved',true);n++}
   save();toast(n?`⭐ ${n} ${n===1?'Wort':'Wörter'} in „Allgemein“`:'Keine neuen Wörter in der Nachricht');return}
  if(d.msai){t.closest('button').disabled=true;const m=MS.find(x=>x.id===d.msai);
-  try{const j=await kiPost({mode:'translate',text:m.body},30000);if(!j.de)throw 'Die Übersetzung war nicht lesbar – bitte nochmal.';msTr[m.id]=j.de}
+  try{const j=await kiPost({mode:'translate',text:m.body},{ms:30000,ctx:false});if(!j.de)throw 'Die Übersetzung war nicht lesbar – bitte nochmal.';msTr[m.id]=j.de}
   catch(e){toast(typeof e==='string'?e:'Übersetzung hat nicht geklappt – bitte nochmal.')}
   return msBox()}
 });
@@ -2144,9 +2144,9 @@ let AIW={};try{AIW=JSON.parse(localStorage.getItem('poyekhali-aiw'))||{}}catch(e
 const aiwKeep=()=>{const ks=Object.keys(AIW);if(ks.length>60)delete AIW[ks[0]];try{localStorage.setItem('poyekhali-aiw',JSON.stringify(AIW))}catch(e){}};
 const mdl=t=>esc(t).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
 let aiwBusy=false,aiwErr='';
-let aiwDraft='';
+let aiwDraft='';const KIV=2,aiwK=w=>w.k+'|'+KIV+'|'+kiCtx().level; // the explanation is not personal: kept per word, level and prompt version (bump KIV to drop old ones)
 function aiwHtml(w){
- const a=AIW[w.k];
+ const a=AIW[aiwK(w)];
  if(!a)return `<button class="aiwhy" data-aiwgo ${aiwBusy?'disabled':''}>${ic('spark',18)}${aiwBusy?'Denkt nach …':'Erklär mir das Wort'}</button>${aiwErr?`<p class="wfb">${esc(aiwErr)}</p>`:''}`;
  return `<h3 class="wsec">${ic('spark')} Erklärt von der KI</h3><div class="aiwt">${mdl(a.t)}</div>${(a.qa||[]).map(([q,x])=>`<p class="aiq">❓ ${esc(q)}</p><div class="aiwt">${mdl(x)}</div>`).join('')}
   ${aiwErr?`<p class="wfb">${esc(aiwErr)}</p>`:''}<form class="wsend" data-aiwq style="position:static;padding:8px 0 0"><input id="aiwq" placeholder="Noch eine Frage zum Wort …" autocomplete="off"><button ${aiwBusy?'disabled':''}>${aiwBusy?'…':'Fragen'}</button></form><p class="hint">Von einer KI erklärt – kann Fehler enthalten.</p>`;
@@ -2156,14 +2156,17 @@ async function aiwAsk(r,question){
  if(!AU){aiwErr='Für KI-Erklärungen bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.';box.innerHTML=aiwHtml(w);return}
  const info=[...wvc.children].filter(x=>!x.contains(box)&&x!==box).map(x=>x.innerText).join('\n').replace(/\n{2,}/g,'\n').slice(0,1500); // dictionary data on the page, so the AI does not invent forms
  aiwBusy=true;aiwErr='';aiwDraft=question||'';box.innerHTML=aiwHtml(w);
- try{const a=AIW[w.k],j=await kiPost({mode:'word',word:w.bare,de:w.de,pos:POSL[w.p]||'',info,question:question||'',prev:question&&a?a.t:''});
+ const K=aiwK(w);
+ try{const a=AIW[K],j=await kiPost({mode:'word',word:w.bare,de:w.de,pos:POSL[w.p]||'',level:kiCtx().level,info,question:question||'',prev:question&&a?a.t:''},{key:'word',ctx:false,
+   onDelta:raw=>{const b=$('#aiwd');if(b&&+b.dataset.r===r){const t=kiField(raw,'text');if(t)b.innerHTML=(a?aiwHtml(w).split('<form')[0]+(question?`<p class="aiq">❓ ${esc(question)}</p>`:''):`<h3 class="wsec">${ic('spark')} Erklärt von der KI</h3>`)+`<div class="aiwt">${mdl(t)}</div><p class="hint">✍️ schreibt …</p>`}}});
   if(!j.text)throw 'Die Antwort der KI war nicht lesbar – bitte nochmal.';
-  if(question)(AIW[w.k].qa||=[]).push([question,j.text]);else AIW[w.k]={t:j.text,qa:[]};aiwDraft='';aiwKeep()}
- catch(e){aiwErr=typeof e==='string'?e:'Keine Verbindung zur KI.'}
+  if(question)(AIW[K].qa||=[]).push([question,j.text]);else AIW[K]={t:j.text,qa:[]};aiwDraft='';aiwKeep()}
+ catch(e){if(e===KI_ABORT)return;aiwErr=typeof e==='string'?e:'Keine Verbindung zur KI.'}
  aiwBusy=false;const b=$('#aiwd');if(b&&+b.dataset.r===r){b.innerHTML=aiwHtml(w);const q=$('#aiwq');if(q&&aiwDraft)q.value=aiwDraft}
 }
 async function showWord(r){
  const w=D[r-1];if(!w)return;
+ if(aiwBusy){KIA.word?.abort();aiwBusy=false;aiwErr=''} // another word: the old explanation is not needed any more
  wv.hidden=false;document.body.style.overflow='hidden';wv.scrollTop=0;
  const head=`<div class="wh"><div><h2 class="wbig">${esc(w.acc)}</h2></div><div class="wha">${svb(w.k,'saved','star')}${pkb(w.k,'star')}<button class="spk pls" data-wplus="${r}" aria-label="Mehr: kopieren" aria-haspopup="menu">${ic('plus',22)}</button><button class="spk lg" data-s="${esc(w.bare)}" aria-label="Anhören">${I.spk}</button></div></div><div class="wmeta"><span class="lv lv-${w.lv}">${w.lv}</span><span>${POSL[w.p]}</span>${w.lv==='Slang'?'':`<span class="wf">${bars(w.r)} Platz ${w.r.toLocaleString('de-AT')} von ${D.length.toLocaleString('de-AT')}</span>`}</div>`;
  wvc.innerHTML=head+'<p class="empty">Lade …</p>';
@@ -3020,7 +3023,7 @@ function wChat(){
  if(!v.msgs)v.msgs=[{w:'npc',t:p.scene[0][0],de:p.scene[0][1]}];
  wEl.innerHTML=`<div class="wchv"><div class="wtop"><button data-wback="place">${ic('back')}${esc(pRu(p))}</button><span class="hint" style="margin:0 0 0 auto">💬 ${p.who}</span></div>
   <div class="wmsgs" id="wmsgs"><p class="hint" style="text-align:center">${R('Нажми́ на сообще́ние – уви́дишь перево́д.','Tipp auf eine Nachricht für die Übersetzung.')}</p>${v.msgs.map((m,k)=>m.w==='npc'?`<div class="mrow">${ava(p.id,k===v.msgs.length-1?v.ex||'n':'n')}<div class="bub npc" data-wsay="${esc(m.t)}">${esc(m.t)}${m.de?`<div class="tr">${esc(m.de)}</div>`:''}</div></div>`:`<div class="bub me">${esc(m.t)}${m.fix?`<span class="fix">✏️ Лу́чше: ${esc(m.fix)}${m.note?`<small>${esc(m.note)}</small>`:''}</span>`:''}${m.help?`<span class="fix help">💡 ${esc(m.help)}</span>`:''}</div>`).join('')}
-  ${v.busy?`<div class="mrow">${ava(p.id,'n')}<div class="bub npc">…</div></div>`:''}${v.err?`<p class="wfb">${esc(v.err)}</p>`:''}</div>
+  ${v.busy?`<div class="mrow">${ava(p.id,'n')}<div class="bub npc" id="wpend">…</div></div>`:''}${v.err?`<p class="wfb">${esc(v.err)}</p>`:''}</div>
   ${AU?`<div class="wsend"><input id="wmsg" placeholder="Пиши́ по-ру́сски …" autocomplete="off" lang="ru" enterkeyhint="send"><button data-wsend ${v.busy?'disabled':''} lang="ru">Отпра́вить</button></div>`:`<p class="hint">${R('Что́бы поболта́ть, снача́ла войди́ в аккау́нт – кно́пка вверху́ на страни́це «Lernen».','Zum Plaudern bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.')}</p>`}</div>`;
  document.body.style.overflow='hidden';document.body.classList.add('inchat'); // the page stands still, only the messages scroll; no tab bar while chatting
  const avs=wEl.querySelectorAll('.wava'),sv=avs[avs.length-1];if(v.talk){talk(sv,v.talk);v.talk=''}
@@ -3040,7 +3043,8 @@ if(window.visualViewport){visualViewport.addEventListener('resize',wFit);visualV
 async function wSend(){
  const p=wP(wView.id),v=wView,t=(v.draft||'').trim();if(!t||v.busy)return;
  v.msgs.push({w:'me',t});v.draft='';v.busy=true;v.err='';v.ex='n';wChat();
- try{const j=await kiPost({mode:'chat',who:p.who.replace(/\u0301/g,''),role:p.role,persona:p.persona,level:p.lvl,history:v.msgs.slice(-14).map(m=>({role:m.w==='me'?'user':'npc',text:m.t}))});
+ try{const j=await kiPost({mode:'chat',who:p.who.replace(/\u0301/g,''),role:p.role,persona:p.persona,level:p.lvl,history:v.msgs.slice(-10).map(m=>({role:m.w==='me'?'user':'npc',text:m.t}))},
+   {onDelta:raw=>{const t=kiField(raw,'reply'),el=document.getElementById('wpend');if(t&&el&&wView===v)el.textContent=t}});
   if(!j.reply)throw 'Die Antwort der KI war nicht lesbar – bitte nochmal.';
   const me=v.msgs[v.msgs.length-1];if(j.fix&&nk(j.fix)!==nk(me.t)){me.fix=j.fix;me.note=j.note||''}if(j.help)me.help=j.help;v.msgs.push({w:'npc',t:j.reply,de:j.de});say(j.reply,.85);v.talk=j.reply;v.ex=j.fix?'n':'h';
   v.n=(v.n||0)+1;S.cnt.msg=cnt('msg')+1;if(v.n<=10)wCoins(2);else save()}
@@ -3111,16 +3115,42 @@ wEl.onclick=e=>{if(wView?.k==='tv'&&tvClick(e))return;
 let rvShelf=false,TX=null,rvText=null,aiLvl='A2',aiBusy=false,aiErr='';const rv=$('#rv'),rvc=$('#rvc');
 const KI='https://russisch-ki.matveychuykov27102005.workers.dev/'; // Cloudflare Worker (ki/worker.js) that asks Gemini for a text; empty = feature hidden
 // one way to call the AI worker: login, timeout, readable German errors; resolves with the JSON or throws a message (never a fake success)
-async function kiPost(body,ms=80000){
+const KIA={},KIS=(()=>{try{return JSON.parse(localStorage.getItem('poyekhali-kistat'))||[]}catch(e){return []}})(),KI_ABORT='abort';
+// opt: ms (timeout), key (a newer request with the same key cancels this one), ctx (send learner data, default on), onDelta(rawSoFar) → streamed answer
+async function kiPost(body,o={}){
+ if(typeof o==='number')o={ms:o};
  if(!navigator.onLine)throw 'Du bist offline – bitte die Internetverbindung prüfen.';
  let tk;try{tk=await token()}catch(e){throw 'Anmeldung konnte nicht erneuert werden – bitte gleich nochmal.'}
  if(!tk)throw 'Bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.';
- let r;try{r=await fetch(KI,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify({...kiCtx(),...body}),signal:AbortSignal.timeout(ms)})}
- catch(e){throw e?.name==='TimeoutError'?'Die KI antwortet gerade nicht – bitte gleich nochmal.':'Keine Verbindung zur KI – bitte Internet prüfen und nochmal versuchen.'}
- const raw=await r.text();let j={};try{j=JSON.parse(raw)}catch(e){}
- if(!r.ok)throw j.error||(r.status===401?'Bitte neu anmelden.':r.status===429?'Gerade zu viele Anfragen – bitte kurz warten.':`Die KI hat einen Fehler gemeldet (${r.status}) – bitte nochmal.`);
- return j;
+ if(o.key)KIA[o.key]?.abort();const ac=new AbortController();if(o.key)KIA[o.key]=ac;
+ const tm=setTimeout(()=>ac.abort('timeout'),o.ms||80000),t0=performance.now(),st={m:body.mode||'text',at:Date.now()};
+ const kept=()=>{st.t=Math.round(performance.now()-t0);KIS.push(st);if(KIS.length>200)KIS.shift();try{localStorage.setItem('poyekhali-kistat',JSON.stringify(KIS))}catch(e){}};
+ try{
+  let r;try{r=await fetch(KI,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify({...(o.ctx===false?{}:kiCtx()),...body,...(o.onDelta?{stream:true}:{})}),signal:ac.signal})}
+  catch(e){if(ac.signal.reason!=='timeout'&&ac.signal.aborted)throw KI_ABORT;throw ac.signal.aborted?'Die KI antwortet gerade nicht – bitte gleich nochmal.':'Keine Verbindung zur KI – bitte Internet prüfen und nochmal versuchen.'}
+  st.s=r.status;
+  if(r.ok&&o.onDelta&&(r.headers.get('Content-Type')||'').includes('ndjson')){ // streamed: show the text while it is written
+   const rd=r.body.getReader(),dec=new TextDecoder();let buf='',raw='';
+   try{for(;;){const {value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let k;
+    while((k=buf.indexOf('\n'))>=0){const e=JSON.parse(buf.slice(0,k));buf=buf.slice(k+1);
+     if(e.d){if(!raw)st.f=Math.round(performance.now()-t0);raw+=e.d;o.onDelta(raw)}
+     else if(e.done){st.ok=1;st.model=e.done.model;return e.done}
+     else if(e.error)throw e.error}}}
+   catch(e){if(typeof e==='string')throw e;if(ac.signal.aborted&&ac.signal.reason!=='timeout')throw KI_ABORT;throw 'Die Verbindung zur KI ist abgebrochen – bitte nochmal.'}
+   throw 'Die Antwort der KI kam nicht vollständig an – bitte nochmal.';
+  }
+  const raw=await r.text();let j={};try{j=JSON.parse(raw)}catch(e){}
+  if(!r.ok)throw j.error||(r.status===401?'Bitte neu anmelden.':r.status===429?'Gerade zu viele Anfragen – bitte kurz warten.':`Die KI hat einen Fehler gemeldet (${r.status}) – bitte nochmal.`);
+  st.ok=1;st.model=j.model;return j;
+ }catch(e){st.err=e===KI_ABORT?'abgebrochen':String(e).slice(0,60);throw e}
+ finally{clearTimeout(tm);if(o.key&&KIA[o.key]===ac)delete KIA[o.key];kept()}
 }
+// measured on this device: average time to the first visible text and to the full answer per AI function (browser console: kiStats())
+window.kiStats=()=>{const g={};for(const x of KIS){if(x.err==='abgebrochen')continue; // cancelled on purpose, not a failure
+ const a=g[x.m]||={n:0,ok:0,t:0,f:0,nf:0};a.n++;if(x.ok){a.ok++;a.t+=x.t;if(x.f!=null){a.f+=x.f;a.nf++}}}
+ console.table(Object.fromEntries(Object.entries(g).map(([m,a])=>[m,{Anfragen:a.n,Fehlerquote:Math.round((1-a.ok/a.n)*100)+' %','Ø erste Anzeige ms':a.nf?Math.round(a.f/a.nf):'–','Ø fertig ms':a.ok?Math.round(a.t/a.ok):'–'}])));return KIS};
+// reads a string field from JSON that is still being written (streaming); unfinished escapes are shown as they are
+const kiField=(raw,k)=>{const m=raw.match(new RegExp('"'+k+'"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)'));if(!m)return '';try{return JSON.parse('"'+m[1].replace(/\\+$/,'')+'"')}catch(e){return m[1].replace(/\\n/g,'\n')}};
 // what the AI may know about the learner – only stored data: first name, level of the current lesson (or the chosen Lernen level), rules of recent mistakes
 function kiCtx(){
  const t=lesson?.ltop?lnById(lesson.ltop):lesson?.topic?topicById(lesson.topic):null;
@@ -3154,7 +3184,7 @@ async function scan(file){
  try{
   const im=await createImageBitmap(file),f=Math.min(1,2400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*f;c.height=im.height*f;
   const g=c.getContext('2d');g.drawImage(im,0,0,c.width,c.height);scBoost(g,c.width,c.height);const image=c.toDataURL('image/jpeg',.9).split(',')[1];
-  const j=await kiPost({mode:'scan',image});if(!Array.isArray(j.words))throw 'Das Bild konnte nicht gelesen werden – bitte nochmal.';
+  const j=await kiPost({mode:'scan',image},{ctx:false});if(!Array.isArray(j.words))throw 'Das Bild konnte nicht gelesen werden – bitte nochmal.';
   if(!D||!D.length)loadDict();while(!D||!D.length)await new Promise(ok=>setTimeout(ok,200));
   scLines=Array.isArray(j.lines)?j.lines:[];scWords=await scMatch(j.words);scShow();
  }catch(e){scRender(`<h2>Blatt scannen</h2><p class="note">${esc(typeof e==='string'?e:'Das Bild konnte nicht gelesen werden.')}</p><div class="btns"><button data-sc="close">Schließen</button></div>`)}
@@ -3177,21 +3207,25 @@ scd.onclick=e=>{
   return scRender(`<h2>Fertig</h2><p class="note">${rs.length} ${rs.length===1?'Wort ist':'Wörter sind'} jetzt in „Kann ich schon“ (und in „Allgemein“).</p><div class="btns"><button data-sc="close">OK</button></div>`)}
  if(a==='close')scd.close();
 };
+const WHY=new Map();
 async function aiWhy(btn){
  const box=$('#aiw');if(!box||!lastWrong)return;
  if(!AU){box.textContent='Für die KI-Erklärung bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.';return}
  btn.disabled=true;btn.innerHTML=ic('spark',18)+'Denkt nach …';const lw=lastWrong;
- try{const j=await kiPost({mode:'explain',...lw});
+ const K=JSON.stringify([AU?.id,lw.task,lw.given,lw.correct,kiCtx().level]);
+ try{const j=WHY.get(K)||await kiPost({mode:'explain',...lw},{key:'why',onDelta:raw=>{if(lastWrong===lw&&box.isConnected)box.innerHTML=aiwExplain(Object.fromEntries(['verdict','was','warum','richtig','regel','merken'].map(k=>[k,kiField(raw,k)])),1)}});
+  WHY.set(K,j); // the same mistake asked again (e.g. when the question comes back) costs no new request
   if(lastWrong!==lw||!box.isConnected)return; // the learner moved on meanwhile
   box.innerHTML=aiwExplain(j);btn.remove()}
- catch(e){box.textContent=typeof e==='string'?e:'Keine Verbindung zur KI.';btn.disabled=false;btn.innerHTML=ic('spark',18)+'Nochmal versuchen'}
+ catch(e){if(e===KI_ABORT)return;box.textContent=typeof e==='string'?e:'Keine Verbindung zur KI.';btn.disabled=false;btn.innerHTML=ic('spark',18)+'Nochmal versuchen'}
 }
 // AI check of a wrong-marked answer: verdict + what / why / right answer / rule / memory tip (older workers send only text)
-function aiwExplain(j){
+function aiwExplain(j,live){
+ if(live&&!j.verdict)return '<p class="hint">✍️ Die KI prüft deine Antwort …</p>';
  if(!j.verdict)return j.text?esc(j.text).replace(/\n+/g,'<br>'):'<p class="wfb">Die Antwort der KI war nicht lesbar – bitte nochmal.</p>';
  const V={richtig:['ok','✓ Deine Antwort stimmt auch'],tippfehler:['ok','✓ Richtig – nur ein kleiner Tippfehler'],teilweise:['part','◐ Teilweise richtig'],falsch:['bad','✗ Leider falsch']}[j.verdict]||['bad','✗ Leider falsch'];
  const row=(k,l)=>j[k]?`<p><b>${l}</b> ${esc(j[k])}</p>`:'';
- return `<div class="aiv ${V[0]}"><b>${V[1]}</b></div>${row('was','Was ist falsch?')}${row('warum','Warum?')}${row('richtig','Richtig:')}${row('regel','Regel:')}${row('merken','Merktipp:')}${V[0]==='ok'&&state==='next'?'<button class="aiwhy" data-mine>✓ Als richtig zählen</button>':''}<p class="hint">Von einer KI geprüft – kann sich irren.</p>`;
+ return `<div class="aiv ${V[0]}"><b>${V[1]}</b></div>${row('was','Was ist falsch?')}${row('warum','Warum?')}${row('richtig','Richtig:')}${row('regel','Regel:')}${row('merken','Merktipp:')}${!live&&V[0]==='ok'&&state==='next'?'<button class="aiwhy" data-mine>✓ Als richtig zählen</button>':''}<p class="hint">${live?'✍️ schreibt …':'Von einer KI geprüft – kann sich irren.'}</p>`;
 }
 async function aiText(){
  if(!AU){aiErr='Für KI-Texte bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.';return renderTexts()}

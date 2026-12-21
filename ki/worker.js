@@ -46,37 +46,101 @@ const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
 const str = (x, n) => String(x ?? '').replace(/<[^>]+>/g, '').slice(0, n);
 
+// models that rejected thinkingConfig (older ones) – asked again without it, remembered per worker instance
+const NOTHINK = new Set();
+// one Gemini request; opt.think = 'low' for simple tasks (much faster first token), opt.max = output token cap (thinking counts too)
+async function ask(env, model, parts, temperature, opt, stream, ms) {
+  const gc = { responseMimeType: 'application/json', temperature, maxOutputTokens: opt.max || 4096 };
+  if (opt.think && !NOTHINK.has(model)) gc.thinkingConfig = { thinkingLevel: opt.think };
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:${stream ? 'streamGenerateContent?alt=sse' : 'generateContent'}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_KEY },
+    body: JSON.stringify({ contents: [{ parts }], generationConfig: gc }),
+    signal: AbortSignal.timeout(ms),
+  });
+  if (r.status === 400 && gc.thinkingConfig) { NOTHINK.add(model); return ask(env, model, parts, temperature, opt, stream, ms); }
+  return r;
+}
+// status handling shared by both: returns 'next' (try the next model), a Response with an error, or null (fine)
+async function bad(r, model, models) {
+  if (r.status === 404 || r.status >= 500) return 'next';
+  if (r.status === 429) return model !== models[models.length - 1] ? 'next' : json({ error: 'Gerade zu viele Anfragen – bitte in einer Minute nochmal.' }, 429);
+  if (!r.ok) {
+    const msg = (await r.json().catch(() => ({})))?.error?.message || '';
+    return json({ error: `Gemini-Fehler ${r.status}${msg ? ': ' + msg.slice(0, 160) : ''}` }, 502);
+  }
+  return null;
+}
+const partsOf = prompt => typeof prompt === 'string' ? [{ text: prompt }] : prompt;
+const textOf = g => (g?.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('');
+
 // asks Gemini for JSON; returns the parsed object or a Response with an error.
 // Every attempt gets at most 25 s and the whole call about 70 s, so the site never runs into Cloudflare's timeout (524).
-async function gemini(env, prompt, temperature, models = MODELS) {
-  const parts = typeof prompt === 'string' ? [{ text: prompt }] : prompt;
+async function gemini(env, prompt, temperature, models = MODELS, opt = {}) {
+  const parts = partsOf(prompt);
   let last = '';
   const end = Date.now() + 70000;
   for (const model of models) {
     if (Date.now() > end - 5000) break;
     let r;
-    try {
-      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_KEY },
-        body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: 'application/json', temperature } }),
-        signal: AbortSignal.timeout(Math.min(25000, end - Date.now())),
-      });
-    } catch { last = `${model}: zu langsam`; continue; }
-    {
-      if (r.status === 404) { last = `${model}: 404`; continue; }
-      if (r.status >= 500) { last = `${model}: ${r.status}`; continue; }
-      if (r.status === 429) { if (model !== models[models.length - 1]) { last = `${model}: 429`; continue; } return json({ error: 'Gerade zu viele Anfragen – bitte in einer Minute nochmal.' }, 429); }
-      if (!r.ok) {
-        const msg = (await r.json().catch(() => ({})))?.error?.message || '';
-        return json({ error: `Gemini-Fehler ${r.status}${msg ? ': ' + msg.slice(0, 160) : ''}` }, 502);
-      }
-      const g = await r.json();
-      try { return { ...JSON.parse(g.candidates[0].content.parts.map(p => p.text || '').join('')), model }; }
-      catch { last = `${model}: Antwort nicht lesbar`; continue; }
-    }
+    try { r = await ask(env, model, parts, temperature, opt, false, Math.min(25000, end - Date.now())); }
+    catch { last = `${model}: zu langsam`; continue; }
+    const b = await bad(r, model, models);
+    if (b === 'next') { last = `${model}: ${r.status}`; continue; }
+    if (b) return b;
+    try { return { ...JSON.parse(textOf(await r.json())), model }; }
+    catch { last = `${model}: Antwort nicht lesbar`; continue; }
   }
   return json({ error: `Gemini gerade nicht erreichbar – bitte gleich nochmal (${last}).` }, 503);
+}
+
+// streaming: the site sees the text while it is written. Answer = NDJSON lines {"d": "next piece of raw JSON"} …,
+// then {"done": {checked result}} or {"error": "…"}. Model fallback only before the first byte; a cut stream ends with an error line.
+async function geminiStream(env, prompt, temperature, models, opt, fin) {
+  const parts = partsOf(prompt);
+  let last = '';
+  for (const model of models) {
+    let r;
+    try { r = await ask(env, model, parts, temperature, opt, true, 60000); }
+    catch { last = `${model}: zu langsam`; continue; }
+    const b = await bad(r, model, models);
+    if (b === 'next') { last = `${model}: ${r.status}`; continue; }
+    if (b) return b;
+    const { readable, writable } = new TransformStream(), w = writable.getWriter(), enc = new TextEncoder();
+    const send = o => w.write(enc.encode(JSON.stringify(o) + '\n'));
+    (async () => {
+      let buf = '', all = '';
+      try {
+        const rd = r.body.getReader(), dec = new TextDecoder();
+        for (;;) {
+          const { value, done } = await rd.read();
+          if (done) break;
+          buf += dec.decode(value, { stream: true });
+          let i;
+          while ((i = buf.indexOf('\n')) >= 0) {
+            const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+            if (!line.startsWith('data:')) continue;
+            const d = textOf(JSON.parse(line.slice(5)));
+            if (d) { all += d; await send({ d }); }
+          }
+        }
+        let o;
+        try { o = fin({ ...JSON.parse(all), model }); } catch { o = { error: 'Antwort nicht lesbar – bitte nochmal.' }; }
+        await send(o.error ? { error: o.error } : { done: { ...o, model } });
+      } catch { await send({ error: 'Die Verbindung zur KI ist abgebrochen – bitte nochmal.' }).catch(() => {}); }
+      await w.close().catch(() => {});
+    })();
+    return new Response(readable, { headers: { ...cors, 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-store' } });
+  }
+  return json({ error: `Gemini gerade nicht erreichbar – bitte gleich nochmal (${last}).` }, 503);
+}
+// word, chat, explain: same checks (fin) with or without streaming
+async function run(env, stream, prompt, temperature, models, opt, fin) {
+  if (stream) return geminiStream(env, prompt, temperature, models, opt, fin);
+  const t = await gemini(env, prompt, temperature, models, opt);
+  if (t instanceof Response) return t;
+  const o = fin(t);
+  return o.error ? json({ error: o.error }, 502) : json({ ...o, model: t.model });
 }
 
 export default {
@@ -85,19 +149,22 @@ export default {
     if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
     if (!env.GEMINI_KEY) return json({ error: 'GEMINI_KEY fehlt im Worker' }, 500);
 
-    // only logged-in users of the site
-    const u = await fetch(SB + '/auth/v1/user', { headers: { apikey: SBK, Authorization: req.headers.get('Authorization') || '' } });
+    // only logged-in users of the site, and the daily limit per account (tools/ki-limit.sql; without that SQL the call fails and the worker just goes on).
+    // Both at once: the limit call needs a valid login too, so it only counts real users.
+    const auth = req.headers.get('Authorization') || '';
+    const [u, hit] = await Promise.all([
+      fetch(SB + '/auth/v1/user', { headers: { apikey: SBK, Authorization: auth } }),
+      fetch(SB + '/rest/v1/rpc/ki_hit', { method: 'POST', headers: { apikey: SBK, Authorization: auth, 'Content-Type': 'application/json' }, body: '{}' }).then(r => r.ok ? r.json() : 0).catch(() => 0),
+    ]);
     if (!u.ok) return json({ error: 'Bitte anmelden' }, 401);
-
-    // daily limit per account (tools/ki-limit.sql); without that SQL the call fails and the worker just goes on
-    const hit = await fetch(SB + '/rest/v1/rpc/ki_hit', { method: 'POST', headers: { apikey: SBK, Authorization: req.headers.get('Authorization') || '', 'Content-Type': 'application/json' }, body: '{}' }).then(r => r.ok ? r.json() : 0).catch(() => 0);
     if (hit > LIMIT) return json({ error: `Für heute sind die ${LIMIT} KI-Anfragen aufgebraucht – morgen geht es weiter.` }, 429);
 
     let body;
     try { body = await req.json(); } catch { return json({ error: 'kein JSON' }, 400); }
+    const stream = body.stream === true;
 
     if (body.mode === 'word') {
-      const word = str(body.word, 60), de = str(body.de, 200), pos = str(body.pos, 40), q = str(body.question, 300), prev = str(body.prev, 2500), info = str(body.info, 1500), L = learner(body);
+      const word = str(body.word, 60), de = str(body.de, 200), pos = str(body.pos, 40), q = str(body.question, 300), prev = str(body.prev, 2500), info = str(body.info, 1500), L = { ...learner(body), name: 'die lernende Person', weak: [] }; // not personal, so the site may keep it per word and level
       if (!word) return json({ error: 'kein Wort' }, 400);
       const prompt = q ? `${TEACHER(L)}
 Ihr habt über das russische Wort „${word}“ (${de}) gesprochen.
@@ -117,10 +184,8 @@ Schreib auf Deutsch, mit diesen kurzen Abschnitten (Überschrift jeweils als **�
 **Typische Fehler** – was Deutschsprachige mit diesem Wort oft falsch machen (Fall, Aspekt, Präposition, falsche Freunde).
 Insgesamt höchstens 220 Wörter.
 Antworte nur mit JSON: {"text": "..."}`;
-      const t = await gemini(env, prompt, 0.4, ['gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3.5-flash', 'gemini-2.5-flash']);
-      if (t instanceof Response) return t;
-      if (!t.text) return json({ error: 'Antwort nicht lesbar – bitte nochmal.' }, 502);
-      return json({ text: String(t.text).slice(0, 3000), model: t.model });
+      return run(env, stream, prompt, 0.4, ['gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3.5-flash', 'gemini-2.5-flash'], { think: 'LOW', max: 3000 },
+        t => t.text ? { text: String(t.text).slice(0, 3000) } : { error: 'Antwort nicht lesbar – bitte nochmal.' });
     }
 
     if (body.mode === 'translate') {
@@ -128,7 +193,7 @@ Antworte nur mit JSON: {"text": "..."}`;
       if (!text) return json({ error: 'kein Text' }, 400);
       const t = await gemini(env, `Übersetze diese kurze russische Nachricht ins Deutsche (österreichisch, natürlich, gleicher Ton, Emojis behalten). Nur die Übersetzung.
 Nachricht: ${text}
-Antworte nur mit JSON: {"de": "..."}`, 0.2, ['gemini-flash-lite-latest', 'gemini-flash-latest', 'gemini-2.5-flash']);
+Antworte nur mit JSON: {"de": "..."}`, 0.2, ['gemini-flash-lite-latest', 'gemini-flash-latest', 'gemini-2.5-flash'], { think: 'LOW', max: 1024 });
       if (t instanceof Response) return t;
       if (!t.de) return json({ error: 'Antwort nicht lesbar – bitte nochmal.' }, 502);
       return json({ de: String(t.de).slice(0, 1500), model: t.model });
@@ -158,7 +223,7 @@ Antworte nur mit JSON: {"items": [{"ru": "Я живу в _.", "ok": "Вене", 
 
     if (body.mode === 'chat') {
       const L = learner(body), level = L.level;
-      const hist = (Array.isArray(body.history) ? body.history : []).slice(-14)
+      const hist = (Array.isArray(body.history) ? body.history : []).slice(-10)
         .map(m => `${m.role === 'user' ? L.name : str(body.who, 40)}: ${str(m.text, 300)}`).join('\n');
       if (!hist) return json({ error: 'keine Nachricht' }, 400);
       const prompt = `Du spielst eine Figur in einem Sprachlernspiel: ${str(body.who, 40)} (${str(body.role, 80)}). ${str(body.persona, 400)}
@@ -173,10 +238,9 @@ Regeln:
 Bisheriges Gespräch:
 ${hist}
 Antworte nur mit JSON: {"reply": "...", "de": "...", "fix": "", "note": "", "help": ""}`;
-      const t = await gemini(env, prompt, 0.8, ['gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3.5-flash', 'gemini-2.5-flash']);
-      if (t instanceof Response) return t;
-      if (!t.reply) return json({ error: 'Antwort nicht lesbar – bitte nochmal.' }, 502);
-      return json({ reply: String(t.reply).slice(0, 600), de: String(t.de || '').slice(0, 600), fix: String(t.fix || '').slice(0, 300), note: t.fix ? String(t.note || '').slice(0, 300) : '', help: String(t.help || '').slice(0, 800), model: t.model });
+      return run(env, stream, prompt, 0.8, ['gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3.5-flash', 'gemini-2.5-flash'], { think: 'LOW', max: 1500 },
+        t => t.reply ? { reply: String(t.reply).slice(0, 600), de: String(t.de || '').slice(0, 600), fix: String(t.fix || '').slice(0, 300), note: t.fix ? String(t.note || '').slice(0, 300) : '', help: String(t.help || '').slice(0, 800) }
+          : { error: 'Antwort nicht lesbar – bitte nochmal.' });
     }
 
     if (body.mode === 'scan') {
@@ -222,15 +286,16 @@ ${body.full ? 'Ganzer Satz: ' + str(body.full, 300) : ''}
 ${body.de ? 'Deutsch: ' + str(body.de, 300) : ''}
 ${body.rule ? 'Regel aus der App: ' + str(body.rule, 300) : ''}
 Antworte nur mit JSON: {"verdict": "falsch", "was": "", "warum": "", "richtig": "", "regel": "", "merken": ""}`;
-      const t = await gemini(env, prompt, 0.2, ['gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3.5-flash', 'gemini-2.5-flash']);
-      if (t instanceof Response) return t;
-      const verdict = ['richtig', 'tippfehler', 'teilweise', 'falsch'].includes(t.verdict) ? t.verdict : 'falsch';
-      const v = given ? verdict : 'falsch'; // an empty answer is never right
-      const f = k => str(t[k], 500).trim();
-      const parts = { was: f('was'), warum: f('warum'), richtig: f('richtig'), regel: f('regel'), merken: f('merken') };
-      if (!parts.warum && !parts.was) return json({ error: 'Antwort nicht lesbar – bitte nochmal.' }, 502);
-      const text = [parts.was, parts.warum, parts.richtig && 'Richtig: ' + parts.richtig, parts.regel, parts.merken && 'Merktipp: ' + parts.merken].filter(Boolean).join('\n'); // for older versions of the site
-      return json({ verdict: v, ...parts, text, model: t.model });
+      // judging an answer needs care: the model's normal thinking stays on here
+      return run(env, stream, prompt, 0.2, ['gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3.5-flash', 'gemini-2.5-flash'], { max: 4096 }, t => {
+        const verdict = ['richtig', 'tippfehler', 'teilweise', 'falsch'].includes(t.verdict) ? t.verdict : 'falsch';
+        const v = given ? verdict : 'falsch'; // an empty answer is never right
+        const f = k => str(t[k], 500).trim();
+        const parts = { was: f('was'), warum: f('warum'), richtig: f('richtig'), regel: f('regel'), merken: f('merken') };
+        if (!parts.warum && !parts.was) return { error: 'Antwort nicht lesbar – bitte nochmal.' };
+        const text = [parts.was, parts.warum, parts.richtig && 'Richtig: ' + parts.richtig, parts.regel, parts.merken && 'Merktipp: ' + parts.merken].filter(Boolean).join('\n'); // for older versions of the site
+        return { verdict: v, ...parts, text };
+      });
     }
 
     const words = (Array.isArray(body.words) ? body.words : []).map(String).map(w => w.trim()).filter(w => /^[а-яё -]{1,30}$/i.test(w)).slice(0, 10);
@@ -244,7 +309,7 @@ Grammatik und Wortschatz müssen zum Niveau passen (${LEVEL_HINT[level]}); ander
 Markiere jedes verwendete Wort aus der Liste mit doppelten Sternchen, z. B. **кошку**.
 Gib zu jedem Satz eine natürliche deutsche Übersetzung (österreichisches Deutsch ist gut).
 Antworte nur mit JSON: {"title": "kurzer deutscher Titel", "sentences": [{"ru": "...", "de": "..."}]}`;
-    const t = await gemini(env, prompt, 0.9);
+    const t = await gemini(env, prompt, 0.9, MODELS, { think: 'LOW', max: 3000 });
     if (t instanceof Response) return t;
     const s = (t.sentences || []).filter(x => x && x.ru && x.de).slice(0, 10).map(x => [String(x.ru), String(x.de)]);
     if (s.length < 3) return json({ error: 'Antwort nicht lesbar – bitte nochmal.' }, 502);
