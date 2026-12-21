@@ -37,6 +37,8 @@
 @font-face{font-family:'Golos Text';font-weight:400 900;font-display:swap;src:url(fonts/golos-text-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Golos Text';font-weight:400 900;font-display:swap;src:url(fonts/golos-text-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Golos Text';font-weight:400 900;font-display:swap;src:url(fonts/golos-text-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* AI answer check */
+.aiv{padding:8px 12px;border-radius:12px;margin:6px 0 8px}.aiv.ok{background:color-mix(in srgb,#2f9e68 14%,transparent)}.aiv.part{background:color-mix(in srgb,#e0a100 16%,transparent)}.aiv.bad{background:color-mix(in srgb,#e03131 12%,transparent)}.aiw p{margin:4px 0}.bub .fix small{display:block;opacity:.8;margin-top:2px}.bub .fix.help{display:block}
 /* Lernen: sort dialog lines, match words */
 .ans.ord,.bank.ord{flex-direction:column;align-items:stretch}.ans.ord .tile,.bank.ord .tile{text-align:left;white-space:normal;width:100%}.mtl{margin:6px 0 10px;padding-left:22px;font-size:var(--fs-body);line-height:1.6}
 /* header: message pill and account pill are equal circles, icons centred on one line */
@@ -1103,7 +1105,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='52cf5cc0';
+const PV='4e758ef3';
 const DV='1b1616fd';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1922,8 +1924,8 @@ $('#msgd').addEventListener('click',async e=>{
   for(const {r} of await scMatch(m.body.match(/[А-Яа-яЁё-]+/g)||[]))if(r&&!S.saved.includes(D[r-1].k)&&!S.learn.includes(D[r-1].k)){putWord(D[r-1].k,'saved',true);n++}
   save();toast(n?`⭐ ${n} ${n===1?'Wort':'Wörter'} in „Allgemein“`:'Keine neuen Wörter in der Nachricht');return}
  if(d.msai){t.closest('button').disabled=true;const m=MS.find(x=>x.id===d.msai);
-  try{const tk=await token();const r=await fetch(KI,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify({mode:'translate',text:m.body})});const j=await r.json();if(!r.ok||!j.de)throw 0;msTr[m.id]=j.de}
-  catch(e){msTr[m.id]='Übersetzung hat nicht geklappt.'}
+  try{const j=await kiPost({mode:'translate',text:m.body},30000);if(!j.de)throw 'Die Übersetzung war nicht lesbar – bitte nochmal.';msTr[m.id]=j.de}
+  catch(e){toast(typeof e==='string'?e:'Übersetzung hat nicht geklappt – bitte nochmal.')}
   return msBox()}
 });
 function renderAch(){
@@ -2142,6 +2144,7 @@ let AIW={};try{AIW=JSON.parse(localStorage.getItem('poyekhali-aiw'))||{}}catch(e
 const aiwKeep=()=>{const ks=Object.keys(AIW);if(ks.length>60)delete AIW[ks[0]];try{localStorage.setItem('poyekhali-aiw',JSON.stringify(AIW))}catch(e){}};
 const mdl=t=>esc(t).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
 let aiwBusy=false,aiwErr='';
+let aiwDraft='';
 function aiwHtml(w){
  const a=AIW[w.k];
  if(!a)return `<button class="aiwhy" data-aiwgo ${aiwBusy?'disabled':''}>${ic('spark',18)}${aiwBusy?'Denkt nach …':'Erklär mir das Wort'}</button>${aiwErr?`<p class="wfb">${esc(aiwErr)}</p>`:''}`;
@@ -2151,13 +2154,13 @@ function aiwHtml(w){
 async function aiwAsk(r,question){
  const w=D[r-1],box=$('#aiwd');if(!w||!box||aiwBusy)return;
  if(!AU){aiwErr='Für KI-Erklärungen bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.';box.innerHTML=aiwHtml(w);return}
- aiwBusy=true;aiwErr='';box.innerHTML=aiwHtml(w);
- try{const t=await token(),a=AIW[w.k];const res=await fetch(KI,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},
-   body:JSON.stringify({mode:'word',word:w.bare,de:w.de,pos:POSL[w.p]||'',question:question||'',prev:question&&a?a.t:''})});
-  const raw=await res.text(),j=(()=>{try{return JSON.parse(raw)}catch(e){return {}}})();if(!res.ok||!j.text)throw j.error||('Fehler '+res.status);
-  if(question)(AIW[w.k].qa||=[]).push([question,j.text]);else AIW[w.k]={t:j.text,qa:[]};aiwKeep()}
+ const info=[...wvc.children].filter(x=>!x.contains(box)&&x!==box).map(x=>x.innerText).join('\n').replace(/\n{2,}/g,'\n').slice(0,1500); // dictionary data on the page, so the AI does not invent forms
+ aiwBusy=true;aiwErr='';aiwDraft=question||'';box.innerHTML=aiwHtml(w);
+ try{const a=AIW[w.k],j=await kiPost({mode:'word',word:w.bare,de:w.de,pos:POSL[w.p]||'',info,question:question||'',prev:question&&a?a.t:''});
+  if(!j.text)throw 'Die Antwort der KI war nicht lesbar – bitte nochmal.';
+  if(question)(AIW[w.k].qa||=[]).push([question,j.text]);else AIW[w.k]={t:j.text,qa:[]};aiwDraft='';aiwKeep()}
  catch(e){aiwErr=typeof e==='string'?e:'Keine Verbindung zur KI.'}
- aiwBusy=false;const b=$('#aiwd');if(b&&+b.dataset.r===r)b.innerHTML=aiwHtml(w);
+ aiwBusy=false;const b=$('#aiwd');if(b&&+b.dataset.r===r){b.innerHTML=aiwHtml(w);const q=$('#aiwq');if(q&&aiwDraft)q.value=aiwDraft}
 }
 async function showWord(r){
  const w=D[r-1];if(!w)return;
@@ -3016,7 +3019,7 @@ function wChat(){
  const p=wP(wView.id),v=wView;
  if(!v.msgs)v.msgs=[{w:'npc',t:p.scene[0][0],de:p.scene[0][1]}];
  wEl.innerHTML=`<div class="wchv"><div class="wtop"><button data-wback="place">${ic('back')}${esc(pRu(p))}</button><span class="hint" style="margin:0 0 0 auto">💬 ${p.who}</span></div>
-  <div class="wmsgs" id="wmsgs"><p class="hint" style="text-align:center">${R('Нажми́ на сообще́ние – уви́дишь перево́д.','Tipp auf eine Nachricht für die Übersetzung.')}</p>${v.msgs.map((m,k)=>m.w==='npc'?`<div class="mrow">${ava(p.id,k===v.msgs.length-1?v.ex||'n':'n')}<div class="bub npc" data-wsay="${esc(m.t)}">${esc(m.t)}${m.de?`<div class="tr">${esc(m.de)}</div>`:''}</div></div>`:`<div class="bub me">${esc(m.t)}${m.fix?`<span class="fix">✏️ Лу́чше: ${esc(m.fix)}</span>`:''}</div>`).join('')}
+  <div class="wmsgs" id="wmsgs"><p class="hint" style="text-align:center">${R('Нажми́ на сообще́ние – уви́дишь перево́д.','Tipp auf eine Nachricht für die Übersetzung.')}</p>${v.msgs.map((m,k)=>m.w==='npc'?`<div class="mrow">${ava(p.id,k===v.msgs.length-1?v.ex||'n':'n')}<div class="bub npc" data-wsay="${esc(m.t)}">${esc(m.t)}${m.de?`<div class="tr">${esc(m.de)}</div>`:''}</div></div>`:`<div class="bub me">${esc(m.t)}${m.fix?`<span class="fix">✏️ Лу́чше: ${esc(m.fix)}${m.note?`<small>${esc(m.note)}</small>`:''}</span>`:''}${m.help?`<span class="fix help">💡 ${esc(m.help)}</span>`:''}</div>`).join('')}
   ${v.busy?`<div class="mrow">${ava(p.id,'n')}<div class="bub npc">…</div></div>`:''}${v.err?`<p class="wfb">${esc(v.err)}</p>`:''}</div>
   ${AU?`<div class="wsend"><input id="wmsg" placeholder="Пиши́ по-ру́сски …" autocomplete="off" lang="ru" enterkeyhint="send"><button data-wsend ${v.busy?'disabled':''} lang="ru">Отпра́вить</button></div>`:`<p class="hint">${R('Что́бы поболта́ть, снача́ла войди́ в аккау́нт – кно́пка вверху́ на страни́це «Lernen».','Zum Plaudern bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.')}</p>`}</div>`;
  document.body.style.overflow='hidden';document.body.classList.add('inchat'); // the page stands still, only the messages scroll; no tab bar while chatting
@@ -3037,12 +3040,11 @@ if(window.visualViewport){visualViewport.addEventListener('resize',wFit);visualV
 async function wSend(){
  const p=wP(wView.id),v=wView,t=(v.draft||'').trim();if(!t||v.busy)return;
  v.msgs.push({w:'me',t});v.draft='';v.busy=true;v.err='';v.ex='n';wChat();
- try{const tk=await token();const r=await fetch(KI,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},
-   body:JSON.stringify({mode:'chat',who:p.who.replace(/\u0301/g,''),role:p.role,persona:p.persona,level:p.lvl,history:v.msgs.slice(-14).map(m=>({role:m.w==='me'?'user':'npc',text:m.t}))})});
-  const raw=await r.text(),j=(()=>{try{return JSON.parse(raw)}catch(e){return {}}})();if(!r.ok||!j.reply)throw j.error||('Fehler '+r.status);
-  if(j.fix)v.msgs[v.msgs.length-1].fix=j.fix;v.msgs.push({w:'npc',t:j.reply,de:j.de});say(j.reply,.85);v.talk=j.reply;v.ex=j.fix?'n':'h';
+ try{const j=await kiPost({mode:'chat',who:p.who.replace(/\u0301/g,''),role:p.role,persona:p.persona,level:p.lvl,history:v.msgs.slice(-14).map(m=>({role:m.w==='me'?'user':'npc',text:m.t}))});
+  if(!j.reply)throw 'Die Antwort der KI war nicht lesbar – bitte nochmal.';
+  const me=v.msgs[v.msgs.length-1];if(j.fix&&nk(j.fix)!==nk(me.t)){me.fix=j.fix;me.note=j.note||''}if(j.help)me.help=j.help;v.msgs.push({w:'npc',t:j.reply,de:j.de});say(j.reply,.85);v.talk=j.reply;v.ex=j.fix?'n':'h';
   v.n=(v.n||0)+1;S.cnt.msg=cnt('msg')+1;if(v.n<=10)wCoins(2);else save()}
- catch(e){v.err=typeof e==='string'?e:'Нет свя́зи с ИИ.'}
+ catch(e){v.err=typeof e==='string'?e:'Нет свя́зи с ИИ.';const last=v.msgs[v.msgs.length-1];if(last?.w==='me'&&last.t===t&&!v.draft){v.msgs.pop();v.draft=t}} // nothing gets lost: the message goes back into the input
  v.busy=false;if(wView===v)wChat();
 }
 wEl.addEventListener('keydown',e=>{if(e.target.id==='when'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.click()}});
@@ -3108,6 +3110,23 @@ wEl.onclick=e=>{if(wView?.k==='tv'&&tvClick(e))return;
 // ---- reading texts (texts.json, built from tools/texts.txt): texts with the most words from „Allgemein“ first ----
 let rvShelf=false,TX=null,rvText=null,aiLvl='A2',aiBusy=false,aiErr='';const rv=$('#rv'),rvc=$('#rvc');
 const KI='https://russisch-ki.matveychuykov27102005.workers.dev/'; // Cloudflare Worker (ki/worker.js) that asks Gemini for a text; empty = feature hidden
+// one way to call the AI worker: login, timeout, readable German errors; resolves with the JSON or throws a message (never a fake success)
+async function kiPost(body,ms=80000){
+ if(!navigator.onLine)throw 'Du bist offline – bitte die Internetverbindung prüfen.';
+ let tk;try{tk=await token()}catch(e){throw 'Anmeldung konnte nicht erneuert werden – bitte gleich nochmal.'}
+ if(!tk)throw 'Bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.';
+ let r;try{r=await fetch(KI,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk},body:JSON.stringify({...kiCtx(),...body}),signal:AbortSignal.timeout(ms)})}
+ catch(e){throw e?.name==='TimeoutError'?'Die KI antwortet gerade nicht – bitte gleich nochmal.':'Keine Verbindung zur KI – bitte Internet prüfen und nochmal versuchen.'}
+ const raw=await r.text();let j={};try{j=JSON.parse(raw)}catch(e){}
+ if(!r.ok)throw j.error||(r.status===401?'Bitte neu anmelden.':r.status===429?'Gerade zu viele Anfragen – bitte kurz warten.':`Die KI hat einen Fehler gemeldet (${r.status}) – bitte nochmal.`);
+ return j;
+}
+// what the AI may know about the learner – only stored data: first name, level of the current lesson (or the chosen Lernen level), rules of recent mistakes
+function kiCtx(){
+ const t=lesson?.ltop?lnById(lesson.ltop):lesson?.topic?topicById(lesson.topic):null;
+ const weak=[...new Set(Object.values(S.err||{}).sort((a,b)=>b.at-a.at).flatMap(e=>e.qs||[]).map(q=>String(q.g?.[4]||q.p?.[3]||'').replace(/<[^>]+>/g,'').trim()).filter(x=>x&&x.length<120))].slice(0,5);
+ return {name:uName(),level:['A1','A2','B1','B2','C1'].includes(t?.lvl)?t.lvl:(S.lnLv||'A2'),weak};
+}
 $('#scb').hidden=!KI;
 // ---- scan a sheet: Gemini reads the Russian words from a photo, the user confirms, words go to „Kann ich schon“ ----
 let scWords=[];const scd=$('#scd'),scbx=$('#scbx'),nrm=w=>w.replace(/́/g,'').toLowerCase().replace(/ё/g,'е');
@@ -3135,8 +3154,7 @@ async function scan(file){
  try{
   const im=await createImageBitmap(file),f=Math.min(1,2400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*f;c.height=im.height*f;
   const g=c.getContext('2d');g.drawImage(im,0,0,c.width,c.height);scBoost(g,c.width,c.height);const image=c.toDataURL('image/jpeg',.9).split(',')[1];
-  const t=await token();const r=await fetch(KI,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({mode:'scan',image})});
-  const raw=await r.text(),j=(()=>{try{return JSON.parse(raw)}catch(e){return {}}})();if(!r.ok||!Array.isArray(j.words))throw j.error||('Fehler '+r.status);
+  const j=await kiPost({mode:'scan',image});if(!Array.isArray(j.words))throw 'Das Bild konnte nicht gelesen werden – bitte nochmal.';
   if(!D||!D.length)loadDict();while(!D||!D.length)await new Promise(ok=>setTimeout(ok,200));
   scLines=Array.isArray(j.lines)?j.lines:[];scWords=await scMatch(j.words);scShow();
  }catch(e){scRender(`<h2>Blatt scannen</h2><p class="note">${esc(typeof e==='string'?e:'Das Bild konnte nicht gelesen werden.')}</p><div class="btns"><button data-sc="close">Schließen</button></div>`)}
@@ -3162,18 +3180,24 @@ scd.onclick=e=>{
 async function aiWhy(btn){
  const box=$('#aiw');if(!box||!lastWrong)return;
  if(!AU){box.textContent='Für die KI-Erklärung bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.';return}
- btn.disabled=true;btn.innerHTML=ic('spark',18)+'Denkt nach …';
- try{const t=await token();const r=await fetch(KI,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({mode:'explain',...lastWrong})});
-  const raw=await r.text(),j=(()=>{try{return JSON.parse(raw)}catch(e){return {}}})();if(!r.ok||!j.text)throw j.error||('Fehler '+r.status);
-  box.innerHTML=esc(j.text).replace(/\n+/g,'<br>');btn.remove()}
+ btn.disabled=true;btn.innerHTML=ic('spark',18)+'Denkt nach …';const lw=lastWrong;
+ try{const j=await kiPost({mode:'explain',...lw});
+  if(lastWrong!==lw||!box.isConnected)return; // the learner moved on meanwhile
+  box.innerHTML=aiwExplain(j);btn.remove()}
  catch(e){box.textContent=typeof e==='string'?e:'Keine Verbindung zur KI.';btn.disabled=false;btn.innerHTML=ic('spark',18)+'Nochmal versuchen'}
+}
+// AI check of a wrong-marked answer: verdict + what / why / right answer / rule / memory tip (older workers send only text)
+function aiwExplain(j){
+ if(!j.verdict)return j.text?esc(j.text).replace(/\n+/g,'<br>'):'<p class="wfb">Die Antwort der KI war nicht lesbar – bitte nochmal.</p>';
+ const V={richtig:['ok','✓ Deine Antwort stimmt auch'],tippfehler:['ok','✓ Richtig – nur ein kleiner Tippfehler'],teilweise:['part','◐ Teilweise richtig'],falsch:['bad','✗ Leider falsch']}[j.verdict]||['bad','✗ Leider falsch'];
+ const row=(k,l)=>j[k]?`<p><b>${l}</b> ${esc(j[k])}</p>`:'';
+ return `<div class="aiv ${V[0]}"><b>${V[1]}</b></div>${row('was','Was ist falsch?')}${row('warum','Warum?')}${row('richtig','Richtig:')}${row('regel','Regel:')}${row('merken','Merktipp:')}${V[0]==='ok'&&state==='next'?'<button class="aiwhy" data-mine>✓ Als richtig zählen</button>':''}<p class="hint">Von einer KI geprüft – kann sich irren.</p>`;
 }
 async function aiText(){
  if(!AU){aiErr='Für KI-Texte bitte zuerst anmelden – Konto-Knopf oben auf der Seite „Lernen“.';return renderTexts()}
  const ks=shuf([...S.saved]).slice(0,8),words=ks.map(k=>{const w=DK&&D[DK.get(k)-1];return w?w.bare:k});
  aiBusy=true;aiErr='';renderTexts();
- try{const t=await token();const r=await fetch(KI,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({words,level:aiLvl})});
-  const raw=await r.text(),j=(()=>{try{return JSON.parse(raw)}catch(e){return {}}})();if(!r.ok)throw j.error||('Fehler '+r.status+(raw?' – '+raw.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,120):''));if(!Array.isArray(j.s))throw 'Unerwartete Antwort vom Worker – ist der neue Code eingefügt?';
+ try{const j=await kiPost({words,level:aiLvl});if(!Array.isArray(j.s))throw 'Die Antwort der KI war nicht lesbar – bitte nochmal.';
   rvText={id:'ai',ai:1,lvl:j.lvl,title:j.title,s:j.s,w:{}}}
  catch(e){aiErr=typeof e==='string'?e:'Keine Verbindung zur KI.'}
  aiBusy=false;renderTexts();
@@ -3634,8 +3658,7 @@ async function aiPractice(){
  if(!qs.length){aiPrErr='Dafür braucht die KI Fehler aus Übungen mit Sätzen oder Lücken.';return renderSaved()}
  const errors=qs.map(q=>({task:q.g?'Lücke füllen: '+q.g[0]:'Übersetze: '+q.p[2],correct:q.g?q.g[1]:q.p[0],rule:q.g?.[4]||q.p[3]||''}));
  aiPrBusy=true;aiPrErr='';renderSaved();
- try{const t=await token();const r=await fetch(KI,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({mode:'practice',errors})});
-  const raw=await r.text(),j=(()=>{try{return JSON.parse(raw)}catch(e){return {}}})();if(!r.ok||!Array.isArray(j.items))throw j.error||('Fehler '+r.status);
+ try{const j=await kiPost({mode:'practice',errors});if(!Array.isArray(j.items)||!j.items.length)throw 'Die Antwort der KI war nicht lesbar – bitte nochmal.';
   const ex=j.items.map(x=>gramEx({ru:x.ru,ok:x.ok,wr:x.wr,full:x.ru.replace('_',x.ok),de:x.de,rule:x.rule}));
   aiPrBusy=false;renderSaved();
   start(-1,{id:'ai-err',src:'err-*',title:'KI-Übung zu deinen Fehlern',u:{name:'KI-Übung',c:'#7b2ff7',p:[]},items:[],extra:ex})}
@@ -3723,7 +3746,7 @@ go.onclick=()=>{
 $('#x').onclick=close;
 ex.addEventListener('click',e=>{const t=e.target.closest('[data-tnext]');if(t&&state==='end')practiceTop(t.dataset.tnext)});
 fb.addEventListener('click',e=>{const b=e.target.closest('[data-aiwhy]');if(b)aiWhy(b);
- const m=e.target.closest('[data-mine]');if(m&&state==='next'){const q=Q[qi];Q.pop();hp++;good++;S.cnt.ok=cnt('ok')+1;hpEl.textContent=hp;clearErr({...q,src:q.src||lesson.src||lesson.id});ft.className='ok';m.outerHTML='<p class="note">Gezählt als richtig. Russisch erlaubt oft mehrere Lösungen.</p>';go.textContent='Weiter'}}); // a free translation can be right in another way
+ const m=e.target.closest('[data-mine]');if(m&&state==='next'){const q=Q[qi];Q.pop();hp++;good++;S.cnt.ok=cnt('ok')+1;hpEl.textContent=hp;clearErr({...q,src:q.src||lesson.src||lesson.id});ft.className='ok';document.querySelectorAll('[data-mine]').forEach(x=>x!==m&&x.remove());m.outerHTML='<p class="note">Gezählt als richtig. Russisch erlaubt oft mehrere Lösungen.</p>';go.textContent='Weiter'}}); // a free translation can be right in another way
 // ---- help during an exercise: dictionary and grammar tables ----
 const hlp=$('#hlp');let hM='d';
 function hRender(){
