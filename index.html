@@ -42,24 +42,33 @@
 /* Lernen: sort dialog lines, match words */
 .ans.ord,.bank.ord{flex-direction:column;align-items:stretch}.ans.ord .tile,.bank.ord .tile{text-align:left;white-space:normal;width:100%}.mtl{margin:6px 0 10px;padding-left:22px;font-size:var(--fs-body);line-height:1.6}
 /* „Welt“ → café: you stand at the counter. All pictures sit on one 400 × 440 stage (.cfst) that scales as a whole, so nothing is ever cut off; only wall and counter run to the screen edges */
-.cf{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;background:#a87346;user-select:none;-webkit-user-select:none}
+.cf{--w1:#4b8d83;--w2:#2f6b64;--a:#f0d2ab;--b:#dfb585;--c:#a87346;position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;background:var(--c);user-select:none;-webkit-user-select:none}
 .cf small.de{margin:2px 0 0}
-.cfw{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;position:relative;background:linear-gradient(#4b8d83,#2f6b64);padding-top:env(safe-area-inset-top,0px)}
+.cfw{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;position:relative;background:linear-gradient(var(--w1),var(--w2));padding-top:env(safe-area-inset-top,0px)}
 .cfh{position:relative;z-index:2;display:flex;align-items:center;gap:10px;width:100%;max-width:640px;margin:0 auto;padding:10px 14px 0}.cfh button{height:44px;min-width:44px;border:0;border-radius:var(--r-pill);background:#fff;color:#1d1b19;font-weight:700;font-size:var(--fs-sub);display:flex;align-items:center;justify-content:center;gap:4px;padding:0 14px 0 10px;box-shadow:0 2px 8px rgb(0 0 0/.14)}.cfh button[data-cf=de]{padding:0;font-size:var(--fs-t3)}.cfh button[aria-pressed=true]{box-shadow:0 0 0 3px #ffd43b}
 .cfd{flex:1;display:flex;justify-content:center;gap:7px}.cfd i{width:22px;height:6px;border-radius:3px;background:rgb(255 255 255/.32)}.cfd i.on{background:#ffd43b}
 .cfb{align-self:center;position:relative;z-index:3;min-height:48px;margin:12px 16px 12px;max-width:min(360px,calc(100% - 32px));border:0;background:#fff;color:#1d1b19;border-radius:18px;padding:10px 18px;font-size:18px;font-weight:600;line-height:1.3;text-align:center;box-shadow:0 4px 16px rgb(0 0 0/.16)}.cfb::after{content:'';position:absolute;left:50%;bottom:-9px;margin-left:-10px;border:10px solid transparent;border-bottom:0;border-top-color:#fff}.cfb small.de{font-size:var(--fs-fn);color:#625c55}
 .cfs{flex:1;min-height:0;container-type:size;display:flex;justify-content:center;align-items:flex-end}
 .cfst{position:relative;flex:none;width:min(100cqw,90.9cqh,600px);aspect-ratio:400/440;container-type:inline-size}
 .cfst>*{position:absolute}
-.cfc{left:-100vw;right:-100vw;top:50%;bottom:-100vh;background:linear-gradient(#f0d2ab,#dfb585 53cqw,#a87346 53.2cqw);box-shadow:0 -3px 10px rgb(0 0 0/.18)}
+.cfc{left:-100vw;right:-100vw;top:50%;bottom:-100vh;background:linear-gradient(var(--a),var(--b) 53cqw,var(--c) 53.2cqw);box-shadow:0 -3px 10px rgb(0 0 0/.18)}
 .cfl{left:-100vw;right:-100vw;top:-100vh;bottom:50%;background:linear-gradient(0deg,rgb(0 0 0/.07) 12cqw,rgb(0 0 0/.16) 12cqw 12.8cqw,transparent 12.8cqw)}
 .cfwin{left:4%;top:5%;width:23%;height:26%;border:1.6cqw solid #f7ead9;border-radius:3cqw;overflow:hidden;background:linear-gradient(#8fc9ee,#dff1fb);box-shadow:0 1.2cqw 2.4cqw rgb(0 0 0/.2)}.cfwin.evening{background:linear-gradient(#6a6fb5,#ffb38a)}.cfwin.morning{background:linear-gradient(#9fd0ef,#ffe0b8)}.cfwin.night{background:linear-gradient(#1b2450,#3d4a86)}.cfwin::after{content:'';position:absolute;left:0;right:0;top:50%;height:1.2cqw;margin-top:-.6cqw;background:#f7ead9}
 .cfwin i{position:absolute;width:1cqw;height:1cqw;border-radius:50%;background:#fff;animation:cfsn 6s linear infinite}.cfwin.rain i{width:.4cqw;height:2.4cqw;border-radius:1cqw;background:#dbeeff;animation-duration:1.4s}@keyframes cfsn{from{top:-10%}to{top:105%}}
+.cfwin.sky{left:0;top:0;width:100%;height:50%;border:0;border-radius:0;background:none;box-shadow:none}.cfwin.sky::after{display:none}.cffog{left:-100vw;right:-100vw;top:0;height:50%;background:linear-gradient(rgb(240 244 247/.2),rgb(240 244 247/.95))}
 .cfsill{left:2.5%;top:30.5%;width:26%;height:2%;border-radius:1cqw;background:#f7ead9;box-shadow:0 .8cqw 1.4cqw rgb(0 0 0/.18)}
 .cfm{right:3%;top:5%;width:26%;height:24%;border-radius:2cqw;background:#20302d;border:1.4cqw solid #c9935c;color:#fff;padding:1.6cqw 1.5cqw;font-size:2.9cqw;line-height:1.25;font-weight:600;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1.2cqw 2.4cqw rgb(0 0 0/.2)}.cfm b{font-size:3.6cqw;text-align:center;color:#ffd43b}.cfm span{display:flex;justify-content:space-between}.cfm em{font-style:normal;color:#cfe3df}
 .cfo{left:49%;top:1%;height:54%;transform:translateX(-50%)}.cfo img{height:100%;display:block;transform-origin:50% 100%;animation:breathe 3.6s ease-in-out infinite}.cfo.talk img{animation:wtalk .32s ease-in-out infinite alternate}.cfo.shk img{animation:shake .35s}
 .cfi{transform:translate(-50%,-100%);border:0;background:none;padding:0;display:flex;align-items:flex-end;justify-content:center;touch-action:none;-webkit-tap-highlight-color:transparent}.cfi img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;pointer-events:none;filter:drop-shadow(0 .8cqw .7cqw rgb(80 45 15/.3))}.cfi.pop img{animation:cfpop .3s}@keyframes cfpop{from{transform:scale(.5)}}.cfi.grab{z-index:9}
 .cft{transform:translate(-50%,0);background:#fff;color:#1d1b19;border-radius:2.4cqw;padding:.5cqw 2.1cqw;font-size:3.5cqw;line-height:1.35;font-weight:700;white-space:nowrap;pointer-events:none}.cft.new{background:#4f46e5;color:#fff}.cft.sel{box-shadow:0 0 0 .7cqw #ffd43b}
+.cfo.f{top:12%;height:38%}.cfsl{transform:translateX(-50%);display:flex;align-items:flex-end;justify-content:center}.cfsl img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.cfaw{left:-100vw;right:-100vw;top:-2%;height:6%;background:repeating-linear-gradient(90deg,#e2574c 0 7.1cqw,#fff 7.1cqw 14.2cqw) 50% 0;border-radius:0 0 2cqw 2cqw;box-shadow:0 1cqw 2cqw rgb(0 0 0/.18)}
+.cfgl{left:2%;top:0;width:96%;height:6%;display:flex;justify-content:space-between}.cfgl i{width:5.4cqw;height:5.6cqw;clip-path:polygon(0 0,100% 0,50% 100%)}
+.cfck{left:5%;top:5%;width:21%;aspect-ratio:1;border-radius:50%;background:#fff;border:1.6cqw solid #6b4028;box-shadow:0 1.2cqw 2.4cqw rgb(0 0 0/.2)}.cfck i{position:absolute;left:50%;bottom:50%;width:1cqw;height:27%;margin-left:-.5cqw;border-radius:1cqw;background:#1d1b19;transform-origin:50% 100%}.cfck i+i{height:38%}
+.cftl{width:100%;height:100%;border-radius:2.4cqw;background:#fff;color:#1d1b19;box-shadow:0 1cqw 1.8cqw rgb(80 45 15/.25);display:flex;align-items:center;justify-content:center;font-size:4.4cqw;font-weight:700;font-style:normal;pointer-events:none}.cftl.s{font-size:3.8cqw}.cfi.day .cftl{align-items:flex-start;padding-top:1.2cqw}.cfi.sel .cftl{box-shadow:0 0 0 .9cqw #ffd43b}
+.cfi.hot{filter:drop-shadow(0 0 1.4cqw #ffd43b)}.cfi.no{animation:cfno .35s}@keyframes cfno{25%{margin-left:-2cqw}75%{margin-left:2cqw}}
+.cfbed{transform:translate(-50%,-100%);border-radius:3cqw;background:#8a5a38;box-shadow:inset 0 1.2cqw 0 #6f4528}.cfbed.hot{box-shadow:0 0 0 1cqw #ffd43b}.cfbed.net{border-radius:2cqw 2cqw 0 0;border:1.4cqw solid #fff;border-bottom:0;background:repeating-linear-gradient(45deg,rgb(255 255 255/.55) 0 .5cqw,transparent .5cqw 3cqw),repeating-linear-gradient(-45deg,rgb(255 255 255/.55) 0 .5cqw,transparent .5cqw 3cqw);box-shadow:none}
+.cfsvg{transform:translate(-50%,-100%)}.cfsvg svg{display:block;width:100%;height:100%;border-radius:4cqw}.cfcar{transition:transform .6s ease-in-out}
 .cfz{transform:translate(-50%,-100%);border-radius:50%;background:rgb(255 255 255/.28);box-shadow:inset 0 0 0 .6cqw rgb(255 255 255/.75)}.cfz.hot{background:rgb(255 212 59/.6)}.cfz.tray{border-radius:2.6cqw}
 .cfpl{transform:translate(-50%,-100%);border-radius:50%;background:radial-gradient(closest-side,#fff 72%,#eadff0 74%,#fdf9ff);box-shadow:0 1cqw 1.8cqw rgb(80 45 15/.3)}.cfpl.hot{box-shadow:0 0 0 1cqw #ffd43b}
 .cfcard{width:100%;height:78%;border-radius:2cqw;background:linear-gradient(135deg,#6d64f2,#4338ca);box-shadow:0 1.2cqw 1.8cqw rgb(80 45 15/.3);position:relative;pointer-events:none}.cfcard::after{content:'';position:absolute;left:12%;top:30%;width:20%;height:26%;border-radius:.7cqw;background:#ffd43b}
@@ -70,8 +79,10 @@
 .cfq{font-size:var(--fs-t2);font-weight:700;line-height:1.35}.cfq span{white-space:nowrap}.cfq mark{background:#ffd43b;color:#1d1b19;border-radius:5px;padding:0 3px}.cfq i{display:inline-block;width:46px;height:1.1em;vertical-align:-.15em;border-radius:6px;background:color-mix(in srgb,#ffd43b 30%,transparent);box-shadow:inset 0 0 0 2px #d9a900}
 .cfy{font-size:var(--fs-sub);line-height:1.35;border-radius:var(--r-m);padding:10px 14px;background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
 .cfe{list-style:none;margin:0;padding:0;font-size:var(--fs-sub);font-weight:600}.cfe li{display:flex;gap:8px;padding:5px 0}.cfe li::before{content:'✓';color:var(--ok)}.cfe li.again::before{content:'↻';color:var(--warn)}
+.cfr.nav{flex-wrap:wrap}.cfr.nav .b{flex:1 1 72px}
 @media (min-width:680px) and (min-height:521px){.cfp{min-height:236px;border-radius:26px;margin-bottom:20px;padding-bottom:20px}}
 @media (max-height:740px){.cfh button{padding:0}.cfh span,.cfd{display:none}.cfh{justify-content:space-between}.cfb{max-width:calc(100% - 136px);margin-top:-44px!important}.cfp{min-height:212px;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));gap:9px}.cfq{font-size:19px}.cfb{margin:8px 16px 10px;padding:8px 14px;font-size:16px;min-height:40px}.cfy{padding:8px 12px;font-size:14px}.cfe li{padding:2px 0}}
+@media (max-height:620px) and (orientation:portrait){.cfp{max-height:56%;overflow-y:auto}.cfp .b{min-height:44px;font-size:15px;padding:4px 6px}.cfr.nav img{display:none}.cfr.nav{flex-wrap:nowrap;gap:6px}.cfr.nav .b{flex:1 1 0;font-size:13px}}
 @media (max-height:520px) and (orientation:landscape){.cf{flex-direction:row}.cfp{width:44%;margin:0;border-radius:26px 0 0 26px;justify-content:center}.cfr.end{margin-top:0}}
 /* header: message pill and account pill are equal circles, icons centred on one line */
 .pills{align-items:center}#msgb,#acc,#acc.haspic{width:38px;height:38px;padding:0;justify-content:center;align-items:center;flex:none}#msgb svg.lic{margin:0;vertical-align:middle;transform:none;width:20px;height:20px;color:var(--ink)}#acc .uav{width:26px;height:26px;font-size:20px;line-height:1;text-align:center}#acc.haspic .uav{width:38px;height:38px}
@@ -1137,8 +1148,8 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='5a9ba34d';
-const DV='1b1616fd';
+const PV='3b9bb002';
+const DV='c36bcc87';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -2652,7 +2663,7 @@ function learnCard(w){
 // ---- people, places and map of the „Welt“: pictures drawn with Gemini (cut by tools/cut.py into img/) ----
 const stage=(id,ex,small)=>`<div class="wst${small?' sm':''}" style="background-image:url(img/bg/${id}.webp)" aria-hidden="true"><img class="who" src="img/ch/${id}.webp" alt=""></div>`;
 const COIN='<img class="coin" src="img/ui/coin.webp" alt="10 Rubel">';
-const ava=id=>`<span class="wava"><img src="img/ch/${id}.webp" alt=""></span>`; // small face next to chat messages
+const oWho=p=>p.st?.pic||'ch/'+p.id,ava=id=>`<span class="wava"><img src="img/${oWho(wP(id))}.webp" alt=""></span>`; // small face next to chat messages
 // mouth moves while the line is spoken
 let talkT=0;function talk(el,text){if(!el)return;el.classList.add('talk');clearTimeout(talkT);talkT=setTimeout(()=>el.classList.remove('talk'),Math.min(7000,400+text.length*75))}
 // ---- „Welt“: a small map of places (welt.json). Each place: a scripted scene, a falling-words mini game, a chat with a local (AI) ----
@@ -2664,7 +2675,7 @@ const wCoins=n=>{WS().c+=n;save();$('#wcoins').innerHTML=COIN+' '+WS().c};
 async function renderWelt(){
  if(!henT)henT=setInterval(henLife,7000);
  $('#wcoins').innerHTML=COIN+' '+WS().c;
- if(!WP){wEl.innerHTML='<p class="empty" lang="ru">Загру́жается …</p>';try{const j=await (await fetch('welt.json?v='+DV)).json();WP=j.places||j;WQ=j.quests||[];for(const p of WP){p.icon=`<img class="ico" src="img/pin/${p.id}.webp" alt="">`;for(const i of p.shop?.items||[])i.icon=`<img src="img/ya/${i.id}.webp" alt="">`}}catch(e){wEl.innerHTML='<p class="empty"><span lang="ru">Не получи́лось загрузи́ть.</span><br><small>Die Welt konnte nicht geladen werden. Mit Internet nochmal öffnen.</small></p>';return}}
+ if(!WP){wEl.innerHTML='<p class="empty" lang="ru">Загру́жается …</p>';try{const j=await (await fetch('welt.json?v='+DV)).json();WP=j.places||j;WQ=j.quests||[];for(const p of WP){p.icon=`<img class="ico" src="img/${p.pin||'pin/'+p.id}.webp" alt="">`;for(const i of p.shop?.items||[])i.icon=`<img src="img/ya/${i.id}.webp" alt="">`}}catch(e){wEl.innerHTML='<p class="empty"><span lang="ru">Не получи́лось загрузи́ть.</span><br><small>Die Welt konnte nicht geladen werden. Mit Internet nochmal öffnen.</small></p>';return}}
  if(WS().open.includes('pc')&&!WS().pcRef){WS().pcRef=1;WS().open=WS().open.filter(x=>x!=='pc');if(WS().at==='pc')WS().at='cafe';wCoins(wP('pc').cost);toast(`💻 Компью́тер тепе́рь в ко́мнате – ${wP('pc').cost} моне́т обра́тно`)} // the computer moved from the map into the room
  if(!wView)return wRoom();
  ({map:()=>wMap(),tv:wTv,place:wPlace,scene:wScene,game:wGameView,chat:wChat,shop:wShop,roulette:wRoulette,hshop:wHshop,shelf:wShelf})[wView.k]();
@@ -2726,8 +2737,7 @@ const HSD=['balalayka','bliny','lozhka','pryanik','sacher','schnitzel','glocke',
 for(const h of HS){const k=HSD.indexOf(h[0]);h[1]=k<0?`<img src="img/hs/${h[0]}.webp" alt="">`:`<span class="hsp" style="background-position:${k%4/3*100}% ${(k/4|0)/2*100}%"></span>`}
 const hsI=id=>HS.find(h=>h[0]===id),hsW=()=>WS().wear||={};
 const HROWS=['','ushanka','shlyapa','kokoshnik','korona','alpenhut','kepka']; // rows of img/hen.webp, same order as hats in tools/cut.py
-function hen(){ // one picture per outfit, all in img/hen.webp (rows: hats, columns: glasses × neck × boots – tools/cut.py)
- const w=hsW();
+function hen(w=hsW()){ // one picture per outfit, all in img/hen.webp (rows: hats, columns: glasses × neck × boots – tools/cut.py)
  const row=HROWS.indexOf(w.head||''),col=(w.eyes?6:0)+({sharf:2,dirndl:4}[w.neck]||0)+(w.feet?1:0);
  return `<span class="hen" role="img" aria-label="Henne"><i class="hsvg" style="background-position:${col/11*100}% ${Math.max(0,row)/(HROWS.length-1)*100}%"></i></span>`;
 }
@@ -2783,7 +2793,7 @@ function roomTap(id){
   if(o.go==='shelf'){wView={k:'shelf'};return wShelf()}
   if(o.go==='hshop'){wView={k:'hshop'};hsMsg='';return wHshop()}
   if(o.go==='map'){wView={k:'map'};return wMap()}
-  if(o.go==='pc'){wView={k:'shop',id:'pc',i:0,log:[]};return wShop()}
+  if(o.go==='pc'){wView={k:'place',id:'pc'};return wPlace()}
   if(o.go==='tv'){wView={k:'tv'};return wTv()}
   if(o.go==='phone'){if(!AU)return toast('📱 Melde dich oben an, dann kannst du mit Freunden schreiben.');$('#msgd').classList.add('phone');$('#msgb').onclick()}},700);
 }
@@ -2928,17 +2938,7 @@ function wQuests(){
   return `<div class="row ${dn?'done':''}"><div><b lang="ru">${esc(q.title)}</b>${DE(q.de)}<small>${sub}</small></div>${btn}</div>`}).join('')}</div></div>`;
 }
 function wPlace(){
- if(wView.id==='cafe')return wCafe();
- const p=wP(wView.id),done=WS().sc[p.id],best=WS().best[p.id]||0;
- wEl.innerHTML=`<div class="wtop"><button data-wback="map" lang="ru">${ic('back')}Ка́рта</button></div>
-  <div class="wbig2"><span class="em">${p.icon}</span><div><h2 lang="ru">${esc(pRu(p))}</h2>${DE(p.name)}<p><span class="lv lv-${p.lvl}">${p.lvl}</span> ${p.who}</p>${DE(p.role)}</div></div>
-  <div class="wact">
-   ${wQnow()?.[0]===p.id?`<button data-wq class="wqbtn"><span class="em"><img src="img/ui/quest.webp" alt=""></span><div><b>${R('Поруче́ние: '+esc(wQ(WS().qa.id).title),'Auftrag: '+wQ(WS().qa.id).de)}</b><small>${R(`Шаг ${WS().qa.i+1} из ${wQ(WS().qa.id).steps.length}`,`Schritt ${WS().qa.i+1} von ${wQ(WS().qa.id).steps.length}`)}</small></div></button>`:''}
-   ${p.kind==='shop'?`<button data-wdo="shop"><span class="em">${p.icon}</span><div><b>${R('Зада́ние: заказа́ть онла́йн','Aufgabe: online bestellen')} ${done?'✓':''}</b><small>${R(`Интерне́т-магази́н то́лько на ру́сском. Закажи́ то́чно то, что ска́зано в зада́нии. +25 ${COIN}`,'Ein Online-Shop ganz auf Russisch – bestell genau, was in der Aufgabe steht. +25 Münzen')}</small></div></button>`
-   :`<button data-wdo="scene"><span class="em"><img src="img/ui/scene.webp" alt=""></span><div><b>${R('Сце́на','Szene')} ${done?'✓':''}</b><small>${R(`Коро́ткий разгово́р – вы́бери подходя́щий отве́т. ${done?'+5':'+20'} ${COIN}`,`Ein kurzes Gespräch – such die passende Antwort. ${done?'+5':'+20'} Münzen`)}</small></div></button>`}
-   <button data-wdo="game"><span class="em"><img src="img/ui/game.webp" alt=""></span><div><b>${R('Ми́ни-игра́: дождь из слов','Minispiel: Wortregen')}</b><small>${R(`Пойма́й пра́вильное сло́во, пока́ оно́ не упа́ло. 1 ${COIN} за попада́ние, от 10 попада́ний +5.${best?` Реко́рд: ${best}`:''}`,`Fang das richtige Wort, bevor es landet. 1 Münze pro Treffer, ab 10 Treffern +5 Bonus.${best?` Rekord: ${best}`:''}`)}</small></div></button>
-   <button data-wdo="chat" ${KI?'':'disabled'}><span class="em"><img src="img/ui/chat.webp" alt=""></span><div><b>${R(`Чат: ${p.who}`,`Plaudern mit ${p.who.replace(/\u0301/g,'')}`)}</b><small>${R(`Пиши́ свобо́дно по-ру́сски – ИИ отвеча́ет и исправля́ет оши́бки. 2 ${COIN} за сообще́ние`,'Frei schreiben auf Russisch – die KI antwortet und verbessert dich. 2 Münzen pro Nachricht')}</small></div></button>
-  </div>`;
+ wView.id==='cafe'?wCafe():wOrt();
 }
 // ---- café: no menu and no answer list – you stand at the counter, do something with the things on it, and then pick the ending that says what you did ----
 // wView.c = {p:phase, seen, sel, dr:drink, mit, n:cakes, ort, pay, bad:[wrong picks], ord, ok, said:[[sentence, had a mistake]]}
@@ -2969,7 +2969,8 @@ function cfAsk(c){
   :{a:'',st:'Нали́чн',z:', пожа́луйста.',de:'Bar, bitte.',nx:'end',o:[['ыми','Нали́чными'],['ые','Нали́чные','Womit? Das Mittel steht im Instrumental: нали́чными.'],['ых','Нали́чных','Нали́чных ist der Genitiv. Womit? Instrumental: нали́чными.']]};
 }
 // one thing on the counter: x = middle, y = bottom edge, h = height (all % of the stage), do = action, lab = word under it
-const cfI=(img,x,y,h,act='',lab='',cls='',lcls='')=>`<${act?`button data-cf="${act}" aria-label="${esc(lab||act)}"`:'span'} class="cfi ${cls}" style="left:${x}%;top:${y}%;height:${h}%;width:${h*1.15}%">${img==='karte'?'<i class="cfcard"></i>':`<img src="img/${img}.webp" alt="" draggable="false">`}</${act?'button':'span'}>${lab?`<span class="cft ${lcls}" style="left:${x}%;top:${y+1.2}%" lang="ru" aria-hidden="true">${lab}</span>`:''}`;
+const cfPic=i=>i==='karte'?'<i class="cfcard"></i>':i[0]==='#'?`<i class="cftl${i.length>7?' s':''}" lang="ru">${i.slice(1)}</i>`:`<img src="img/${i}.webp" alt="" draggable="false">`; // #text = a white card with a word
+const cfI=(img,x,y,h,act='',lab='',cls='',lcls='',z='')=>`<${act?`button data-cf="${act}" ${z?`data-cfz="${z}"`:''} aria-label="${esc(lab||(img[0]==='#'?img.slice(1):act))}"`:'span'} class="cfi ${cls}" style="left:${x}%;top:${y}%;height:${h}%;width:${h*1.15}%">${cfPic(img)}</${act?'button':'span'}>${lab?`<span class="cft ${lcls}" style="left:${x}%;top:${y+1.2}%" lang="ru" aria-hidden="true">${lab}</span>`:''}`;
 function cfThings(c){
  const p=c.p,tee=c.dr==='tee',cup=CFW[c.dr]?.[2],ex=CFW[tee?'zitrone':'milch'],hn=`<span class="cfhen" style="left:14%;top:93%">${hen()}</span>`;
  const plate=(x,y,z)=>`<span class="cfpl"${z?' data-cfz="plus"':''} style="left:${x}%;top:${y}%;width:50%;height:15%"></span>`+Array.from({length:c.n},(_,i)=>cfI('odd/g3-6',x+(i-(c.n-1)/2)*8.6,y-5,13.5,'','',i===c.n-1?'pop':'')).join('');
@@ -2984,9 +2985,11 @@ function cfThings(c){
  if(p==='paySay')return hn+cfI(c.pay==='karte'?'karte':'ui/coins',56,92,25);
  return hn+cfI(cup,c.n?14:c.mit?46:56,c.n?66:92,c.n?13:22)+(c.mit?cfI(ex[2],c.n?30:72,c.n?66:92,c.n?10:16):'')+(c.ort==='hier'?'':cfI('odd/g10-4',86,66,14.5))+(c.n?plate(58,95):''); // everything you ordered
 }
+// quest, old conversation, chat and word game stay one tap away
+const cfNav=(id,x='')=>{const q=wQnow()?.[0]===id;return `<div class="cfr end">${q?`<button class="b s" data-wq><img src="img/ui/quest.webp" alt="">${R('Поруче́ние','Auftrag')}</button>`:''}${x}<button class="b s" data-wdo="chat" ${KI?'':'disabled'}><img src="img/ui/chat.webp" alt="">${R('Чат','Plaudern')}</button><button class="b s" data-wdo="game"><img src="img/ui/game.webp" alt="">${R('Игра́','Spiel')}</button></div>`};
 function cfPanel(c){
  const p=c.p,b=(a,ru,de,cls='',off='')=>`<button class="b ${cls}" data-cf="${a}" ${off?'disabled':''}>${R(ru,de)}</button>`,h=(ru,de)=>`<h2>${R(ru,de)}</h2>`,t=(ru,de)=>`<p class="hint">${R(ru,de)}</p>`;
- if(p==='look'){const w=CFW[c.sel],q=wQnow()?.[0]==='cafe',n=`<div class="cfr end">${q?`<button class="b s" data-wq><img src="img/ui/quest.webp" alt="">${R('Поруче́ние','Auftrag')}</button>`:''}<button class="b s" data-wdo="chat" ${KI?'':'disabled'}><img src="img/ui/chat.webp" alt="">${R('Чат','Plaudern')}</button><button class="b s" data-wdo="game"><img src="img/ui/game.webp" alt="">${R('Игра́','Spiel')}</button></div>`;
+ if(p==='look'){const w=CFW[c.sel],n=cfNav('cafe');
   return w?`<div class="cfr"><div class="cfg">${h(w[0][0].toUpperCase()+w[0].slice(1),w[1])}${c.sel==='kaffee'||c.sel==='tee'?'':t('Закажи́ капучи́но и́ли чай.','Bestell einen Cappuccino oder Tee.')}</div><button class="b s i" data-s="${esc(w[0])}" aria-label="Anhören">🔊</button></div>${c.sel==='kaffee'||c.sel==='tee'?`<div class="cfr">${b('order','Заказа́ть','Bestellen')}</div>`:''}${n}`
    :h('Осмотри́сь в кафе́','Schau dich im Café um')+t('Нажима́й на ве́щи и слу́шай слова́. Пото́м закажи́ капучи́но и́ли чай.','Tipp auf die Dinge und hör die Wörter. Bestell dann einen Cappuccino oder Tee.')+n}
  if(p==='extra'){const w=c.dr==='tee'?['лимо́н','die Zitrone']:['молоко́','die Milch'];return h(`Доба́вить ${w[0]}?`,`${w[1][0].toUpperCase()+w[1].slice(1)} dazu?`)+t(`Перетащи́ ${w[0]} к ча́шке и́ли на подно́с.`,`Zieh ${w[1]} zur Tasse oder aufs Tablett.`)+`<div class="cfr end">${b('mit','Доба́вить','Dazugeben')}${b('ohne','Убра́ть','Weglassen','s')}</div>`}
@@ -2994,30 +2997,40 @@ function cfPanel(c){
  if(p==='ort')return h('Остаёшься и́ли ухо́дишь?','Bleibst du oder gehst du?')+t('Вы́бери стул и́ли рюкза́к.','Wähl den Stuhl oder den Rucksack.')+`<div class="cfr end">${b('hier','Остаю́сь','Ich bleibe')}${b('mitn','Ухожу́','Ich gehe','s')}</div>`;
  if(p==='pay')return h('Как ты пла́тишь?','Wie zahlst du?')+t('Вы́бери ка́рту и́ли де́ньги.','Wähl die Karte oder das Geld.')+`<div class="cfr end">${b('karte','Ка́рта','Karte')}${b('bar','Де́ньги','Geld','s')}</div>`;
  if(p==='end')return h(`Зака́з гото́в! +${c.win} ${COIN}`,'Bestellung fertig!')+`<ul class="cfe" lang="ru">${c.said.map(([x,e])=>`<li class="${e?'again':''}">${x}</li>`).join('')}</ul>${c.said.some(x=>x[1])?'<p class="hint">↻ kommt zu „Gemerkt → Fehler“ zum Üben.</p>':''}<div class="cfr end">${b('neu','Ещё раз','Nochmal','s')}<button class="b" data-wback="map">${R('На ка́рту','Zur Karte')}</button></div>`;
- const q=cfAsk(c);
- if(c.ok)return h('Отли́чно!','Super!')+`<p class="cfq" lang="ru">${q.a}${q.st}${q.o[0][0]==='–'?'':`<mark>${q.o[0][0]}</mark>`}${q.z}</p>${DE(q.de)}<div class="cfr end">${b('next','Да́льше','Weiter')}</div>`;
- const last=c.bad[c.bad.length-1];
- return t(q.st?'Како́е оконча́ние?':'Како́е сло́во?',q.st?'Welche Endung passt?':'Welches Wort passt?')+`<p class="cfq" lang="ru">${q.a}<span>${q.st}<i role="img" aria-label="Lücke"></i>${q.z.split(' ')[0]}</span>${q.z.includes(' ')?' '+q.z.split(' ').slice(1).join(' '):''}</p>${DE(q.de)}${last===undefined?'':`<p class="cfy" role="alert">${q.o[last][2]}</p>`}<div class="cfr end" lang="ru">${c.ord.map(i=>`<button class="b s ${c.bad.includes(i)?'bad':''}" data-cf="t:${i}" ${c.bad.includes(i)?'disabled':''} ${q.o[i][0]==='–'?'aria-label="ohne Endung"':''}>${q.o[i][0]}</button>`).join('')}</div>`;
+ return cfGap(c,cfAsk(c));
+}
+// the sentence with a gap, then the finished sentence
+function cfGap(c,q){
+ const t=(ru,de)=>`<p class="hint">${R(ru,de)}</p>`;
+ if(c.ok)return `<h2>${R('Отли́чно!','Super!')}</h2><p class="cfq" lang="ru">${q.a}${q.st}${q.o[0][0]==='–'?'':`<mark>${q.o[0][0]}</mark>`}${q.z}</p>${DE(q.de)}<div class="cfr end"><button class="b" data-cf="next">${R('Да́льше','Weiter')}</button></div>`;
+ const pre=!q.st&&/^[а-яё]/.test(q.z),last=c.bad[c.bad.length-1];
+ return t(...(q.st?['Како́е оконча́ние?','Welche Endung passt?']:pre?['Кака́я приста́вка?','Welche Vorsilbe passt?']:['Како́е сло́во?','Welches Wort passt?']))+`<p class="cfq" lang="ru">${q.a}<span>${q.st}<i role="img" aria-label="Lücke"></i>${q.z.split(' ')[0]}</span>${q.z.includes(' ')?' '+q.z.split(' ').slice(1).join(' '):''}</p>${DE(q.de)}${last===undefined?'':`<p class="cfy" role="alert">${q.o[last][2]}</p>`}<div class="cfr end" lang="ru">${c.ord.map(i=>`<button class="b s ${c.bad.includes(i)?'bad':''}" data-cf="t:${i}" ${c.bad.includes(i)?'disabled':''} ${q.o[i][0]==='–'?'aria-label="ohne Endung"':''}>${q.o[i][0]}</button>`).join('')}</div>`;
 }
 function wCafe(){
- const c=wView.c||={p:'look',seen:[],sel:'',dr:'',mit:null,n:0,ort:'',pay:'',bad:[],ord:[0,1,2],ok:0,said:[]},l=cfLine(c),x=wWx(),step=['order','extra','cake','ort','pay'].indexOf(c.p.replace('Say',''));
- wEl.innerHTML=`<div class="cf"><div class="cfw"><div class="cfh"><button data-wback="map" lang="ru">${ic('back')}<span>Ка́рта</span></button><div class="cfd" role="img" aria-label="${step<0?'':`Schritt ${step+1} von 5`}">${step<0?'':[0,1,2,3,4].map(i=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div><button data-cf="de" aria-pressed="${wDe}" aria-label="Deutsche Übersetzung">🇦🇹</button></div>
-  <button class="cfb" data-cf="again">${R(l[0],l[1])}</button>
-  <div class="cfs"><div class="cfst"><span class="cfl"></span><span class="cfwin ${x.tod} ${x.k}">${x.k==='snow'||x.k==='rain'?Array.from({length:9},(_,i)=>`<i style="left:${(i*37+6)%94}%;animation-delay:-${i*.7}s"></i>`).join(''):''}</span><span class="cfsill"></span>
-   <span class="cfm" lang="ru" aria-hidden="true"><b>Меню́</b><span>Капучи́но<em>250</em></span><span>Чай<em>150</em></span><span>Торт<em>300</em></span></span>
-   <span class="cfo"><img src="img/ch/cafe.webp" alt="О́льга"></span><span class="cfc"></span>${cfThings(c)}</div></div></div><section class="cfp">${cfPanel(c)}</section></div>`;
+ const c=wView.c||={p:'look',seen:[],sel:'',dr:'',mit:null,n:0,ort:'',pay:'',bad:[],ord:[0,1,2],ok:0,said:[]},l=cfLine(c),step=['order','extra','cake','ort','pay'].indexOf(c.p.replace('Say',''));
+ cfShow({steps:5,step,line:l,things:cfThings(c),panel:cfPanel(c),who:'ch/cafe',name:'О́льга',deco:`<span class="cfl"></span>${cfWin()}
+   <span class="cfm" lang="ru" aria-hidden="true"><b>Меню́</b><span>Капучи́но<em>250</em></span><span>Чай<em>150</em></span><span>Торт<em>300</em></span></span>`});
+}
+const cfWin=(x=wWx())=>`<span class="cfwin ${x.tod} ${x.k}">${x.k==='snow'||x.k==='rain'?Array.from({length:9},(_,i)=>`<i style="left:${(i*37+6)%94}%;animation-delay:-${i*.7}s"></i>`).join(''):''}</span><span class="cfsill"></span>`;
+function cfShow(o){ // frame of every place: o = {steps, step, line, things, panel, who, name, deco, style, small, back}
+ wEl.innerHTML=`<div class="cf" style="${o.style||''}"><div class="cfw"><div class="cfh"><button data-wback="${o.back||'map'}" lang="ru">${ic('back')}<span>${o.back?'Ко́мната':'Ка́рта'}</span></button><div class="cfd" role="img" aria-label="${o.step<0?'':`Schritt ${o.step+1} von ${o.steps}`}">${o.step<0?'':Array.from({length:o.steps},(_,i)=>`<i class="${i<=o.step?'on':''}"></i>`).join('')}</div><button data-cf="de" aria-pressed="${wDe}" aria-label="Deutsche Übersetzung">🇦🇹</button></div>
+  <button class="cfb" data-cf="again">${R(o.line[0],o.line[1])}</button>
+  <div class="cfs"><div class="cfst">${o.deco}
+   <span class="cfo${o.small?' f':''}"><img src="img/${o.who}.webp" alt="${esc(o.name)}"></span><span class="cfc"></span>${o.things}</div></div></div><section class="cfp">${o.panel}</section></div>`;
  document.body.style.overflow='hidden';document.body.classList.add('inchat'); // full screen like the chat; wStop() undoes it
 }
 function cfGo(c,p,talkIt){c.p=p;c.bad=[];c.ok=0;c.ord=shuf([0,1,2]);if(p==='end'){const w=WS();c.win=w.sc.cafe?5:20;w.sc.cafe=1;wCoins(c.win)}wCafe();if(talkIt)cfSay(c)}
 const cfSay=c=>{const t=cfLine(c)[0];say(t,.85);talk(wEl.querySelector('.cfo'),t)};
+const cfErr=(q,i,id,title)=>recordErr({t:'gap',g:[q.a+'_'+q.z,q.o[0][1],q.o.slice(1).map(x=>x[1]),q.de,q.o[i][2]],p:[q.a+q.o[0][1]+q.z,'',q.de,q.o[i][2]]},'w-'+id,{title,name:'Welt',c:'#b97a45'});
 function cfAct(a){
  const c=wView.c;if(!c)return;
- if(a==='de'){$('#wdeb').click();return wCafe()}
+ if(a==='de'){$('#wdeb').click();return wPlace()}
+ if(wView.id!=='cafe')return oAct(a,c);
  if(a==='again')return cfSay(c);
  if(a.startsWith('w:')){c.sel=a.slice(2);if(!c.seen.includes(c.sel))c.seen.push(c.sel);wCafe();return say(CFW[c.sel][0],.85)}
  if(a.startsWith('t:')){const i=+a.slice(2),q=cfAsk(c);
   if(!i){const s=q.a+q.o[0][1]+q.z;c.ok=1;c.said.push([s,c.bad.length>0]);wCafe();wEl.querySelector('.cfhen').classList.add('hop');return say(s,.85)}
-  if(!c.bad.length)recordErr({t:'gap',g:[q.a+'_'+q.z,q.o[0][1],q.o.slice(1).map(x=>x[1]),q.de,q.o[i][2]],p:[q.a+q.o[0][1]+q.z,'',q.de,q.o[i][2]]},'w-cafe',{title:'Im Café bestellen',name:'Welt',c:'#b97a45'});
+  if(!c.bad.length)cfErr(q,i,'cafe','Im Café bestellen');
   c.bad.push(i);wCafe();wEl.querySelector('.cfo').classList.add('shk');return say('Прости́те, как?',.85)}
  if(a==='next')return cfGo(c,cfAsk(c).nx,1);
  if(a==='neu'){const seen=c.seen;wView.c=null;wCafe();wView.c.seen=seen;wCafe();return cfSay(wView.c)}
@@ -3030,10 +3043,109 @@ function cfAct(a){
 // dragging milk, lemon or cake; a tap and the buttons below do the same
 let cfD=null,cfSkip=false;
 const cfHit=e=>[...wEl.querySelectorAll('[data-cfz]')].find(z=>{const r=z.getBoundingClientRect(),m=r.height*.6;return e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top-m&&e.clientY<r.bottom+m/2});
-wEl.addEventListener('pointerdown',e=>{const o=e.target.closest('button.cfi');if(!o||!wEl.querySelector('[data-cfz]'))return;cfD={o,x:e.clientX,y:e.clientY,m:0};o.setPointerCapture(e.pointerId)});
+wEl.addEventListener('pointerdown',e=>{const o=e.target.closest('button.cfi');if(!o||o.dataset.cfz||!wEl.querySelector('[data-cfz]'))return;cfD={o,x:e.clientX,y:e.clientY,m:0};o.setPointerCapture(e.pointerId)});
 wEl.addEventListener('pointermove',e=>{if(!cfD)return;const x=e.clientX-cfD.x,y=e.clientY-cfD.y;if(!cfD.m&&Math.hypot(x,y)<7)return;cfD.m=1;cfD.o.classList.add('grab');cfD.o.style.transform=`translate(calc(-50% + ${x}px),calc(-100% + ${y}px))`;const h=cfHit(e);wEl.querySelectorAll('[data-cfz]').forEach(z=>z.classList.toggle('hot',z===h))});
-wEl.addEventListener('pointerup',e=>{const d=cfD;cfD=null;if(!d?.m)return;cfSkip=true;setTimeout(()=>cfSkip=false);const h=cfHit(e);h?cfAct(h.dataset.cfz):wCafe()});
-wEl.addEventListener('pointercancel',()=>{if(cfD){cfD=null;wCafe()}});
+wEl.addEventListener('pointerup',e=>{const d=cfD;cfD=null;if(!d?.m)return;cfSkip=true;setTimeout(()=>cfSkip=false);const h=cfHit(e);h?cfAct(h.dataset.cfz):wPlace()});
+wEl.addEventListener('pointercancel',()=>{if(cfD){cfD=null;wPlace()}});
+// ---- every other place: the same counter, filled from welt.json → places[].st (written in tools/buehnen.py) ----
+const OG={wood:['#f0d2ab','#dfb585','#a87346'],stone:['#e9e4dc','#cfc7bb','#9b9184'],grass:['#bfe08a','#9ccb68','#6f9e49'],white:['#e3edf3','#c9d9e3','#8fa6b7'],road:['#8b90a6','#737891','#4b4f66']};
+let oV=Math.random()*3|0; // which variant of the tasks; moves on with every visit
+function oFlags(){const x=wWx(),w=WS(),f={[x.k]:1,[x.season]:1,korb:w.korb,grown:w.beet&&w.beet<dayN(),night:x.tod==='night'||x.tod==='evening',cold:x.season==='w'||x.k==='snow'};return n=>n[0]==='!'?!f[n.slice(1)]:!!f[n]}
+function oNew(p){const on=oFlags(),v=oV++;return {i:-1,m:'look',sel:-1,seen:[],n:0,key:'',no:'',bad:[],ord:[0,1,2],ok:0,said:[],day:{},shots:[],steps:p.st.steps.map(s=>Array.isArray(s)?s[v%s.length]:s).filter(s=>!s.on||on(s.on))}}
+// the sentence of this step in the form cfGap() wants
+function oQ(c){const s=c.steps[c.i],q=s.map?oTaxi(c):Array.isArray(s.q)?s.q:s.q[c.key];return {a:q[0],st:q[1],z:q[2],de:q[3],o:q[4]}}
+function oLine(c,p){
+ const s=c.steps[c.i];
+ if(c.m==='look')return p.st.line;if(c.m==='end')return p.st.end;
+ if(c.bad.length&&!c.ok)return ['Прости́те, как?','Wie bitte?'];
+ if(c.no)return s.bad||['Нет, посмотри́ ещё раз.','Nein, schau noch einmal.'];
+ if(s.map)return c.m==='say'?['Прие́хали! А где э́то?','Wir sind da! Und wo ist es?']:c.off?['Ой, не туда́! Е́дем в объе́зд.','Oje, falsch! Wir fahren einen Umweg.']:c.car.k?['Хорошо́! А тепе́рь куда́?','Gut! Und wohin jetzt?']:s.l;
+ return s.hid&&c.m==='do'?['🔊 Послу́шай!','Hör zu!']:s.l;
+}
+// taxi: 3 × 3 crossings, d = direction (0 up, 1 right, 2 down, 3 left); the destination stands left or right of its crossing
+const OD=[[0,-1],[1,0],[0,1],[-1,0]],OT=[[2,0,1,'Вокза́л','вокза́л','Bahnhof','g18-5'],[0,0,3,'Музе́й','музе́й','Museum','g18-7'],[2,1,1,'Больни́ца','больни́ца','Krankenhaus','g18-2']];
+const oDist=k=>Math.abs(k.x-k.t[0])+Math.abs(k.y-k.t[1]),oTurn=(k,a)=>{const d=(k.d+{l:3,s:0,r:1}[a])%4,x=k.x+OD[d][0],y=k.y+OD[d][1];return x>=0&&x<3&&y>=0&&y<3?{...k,x,y,d,k:k.k+1,a:k.a+{l:-90,s:0,r:90}[a]}:null};
+const oCarT=k=>`transform:translate(${60+k.x*80}px,${30+k.y*60}px) rotate(${k.a}deg)`;
+function oTaxi(c){
+ const k=c.car,r=(k.t[2]-k.d+4)%4,W='Wo? → ',s=[['впереди́','вперёд','сза́ди'],['спра́ва','напра́во','сле́ва'],['сза́ди','наза́д','впереди́'],['сле́ва','нале́во','спра́ва']][r],de=['vorne','rechts','hinten','links'][r];
+ return [k.t[3]+' ','','.',`${k.t[5]==='Krankenhaus'||k.t[5]==='Museum'?'Das':'Der'} ${k.t[5]} ist ${de}.`,[[s[0],s[0],''],[s[1],s[1],`${s[1]} sagt man für die Richtung (wohin?). ${W}${s[0]}.`],[s[2],s[2],`Schau aus der Sicht des Autos: Es ist ${de}, also ${s[0]}.`]]];
+}
+function oMap(c){
+ const k=c.car,[tx,ty,ts]=k.t,bx=ts===1?248:4;
+ return `<span class="cfsvg" style="left:62%;top:96%;width:70%;height:41%"><svg viewBox="0 0 280 180" role="img" aria-label="Straßenkarte"><rect width="280" height="180" fill="#dfe8d6"/><g fill="#c5d9b4">${[78,158].map(x=>[46,106].map(y=>`<rect x="${x}" y="${y}" width="44" height="28" rx="7"/>`).join('')).join('')}</g><g stroke="#fff" stroke-width="26" stroke-linecap="round"><path d="M60 30V150M140 30V150M220 30V150M60 30H220M60 90H220M60 150H220"/></g><circle cx="${60+tx*80}" cy="${30+ty*60}" r="11" fill="#ffd43b"/><image href="img/odd/${k.t[6]}.webp" x="${ts===1?234:2}" y="${30+ty*60-24}" width="44" height="44"/><g class="cfcar" style="${oCarT(k)}"><rect x="-8" y="-13" width="16" height="26" rx="5" fill="#f2b600" stroke="#7a5b00" stroke-width="1.5"/><rect x="-5.5" y="-7" width="11" height="6" rx="2" fill="#3b4a6b"/><path d="M-6 -12h4M2 -12h4" stroke="#fff" stroke-width="2.5"/></g></svg></span>`;
+}
+const oBridge=open=>`<svg viewBox="0 0 280 74"><rect y="46" width="280" height="28" rx="10" fill="#7fb6dc"/><g fill="#8a7466"><path d="M30 46h16v22H30zM234 46h16v22h-16z"/></g><g fill="none" stroke="#5d4c42" stroke-width="9" stroke-linecap="round">${open?'<path d="M10 42H92L122 12M270 42H188L158 12"/>':'<path d="M10 42Q140 4 270 42"/><path d="M62 34v26M140 24v36M218 34v26" stroke-width="5"/>'}</g></svg>`;
+function oThings(c,p){
+ const s=c.steps[c.i],st=p.st,X=CFX,hn=`<span class="cfhen" style="left:14%;top:93%">${hen({...hsW(),...c.wear})}</span>`;
+ if(c.m==='look')return hn+st.items.map((t,i)=>cfI(t[0],i<4?X[i]:X[i-3],i<4?66:90,14,'w:'+i,t[1],'',(c.seen.includes(i)?'':'new')+(c.sel===i?' sel':''))).join('');
+ if(c.m==='end')return hn+(c.shots.length?c.shots.slice(-4).map((t,i)=>cfI(t[0],X[i],66,14,'',t[1])).join(''):'')+cfI('ui/coins',62,93,22);
+ if(s.map)return hn+oMap(c);
+ if(s.put){const pot=s.to==='pot',T={bed:'cfbed',goal:'cfbed net'}[s.to]||'cfpl',gap=s.to==='goal'?10.5:11.5,it=Array.from({length:c.n},(_,i)=>cfI(s.put[0],58+(i-(c.n-1)/2)*gap,pot?77:91,pot?11:12,'','',i===c.n-1&&c.m==='do'?'pop':'')).join('');
+  return hn+(pot?it+`<span class="cfz" data-cfz="plus" style="left:58%;top:97%;width:44%;height:14%"></span>`+cfI('odd/g9-5',58,95,23):`<span class="${T}" data-cfz="plus" style="left:58%;top:95%;width:${s.to?66:62}%;height:${s.to==='goal'?22:s.to==='bed'?11:15}%"></span>`+it)+(c.m==='do'&&c.n<5?cfI(s.put[0],86,66,14,'plus',s.put[1]):'')}
+ const day=s.its?.[0]?.[0]==='#Пн',ex=s.sc==='bridge'||s.sc==='open'?`<${s.sc==='bridge'&&c.m==='do'?'button data-cf="p:b" aria-label="мост"':'span'} class="cfsvg cfi" style="left:62%;top:95%;width:70%;height:17%">${oBridge(s.sc==='open')}</${s.sc==='bridge'&&c.m==='do'?'button':'span'}>`:s.sc==='soup'?cfI('odd/g3-2',60,93,24):'';
+ if(day){return hn+s.its.map((t,i)=>{const x=[38,62,86][i%3],y=i<3?70:93,d=c.day[t[2]];return cfI(t[0],x,y,19,c.m==='do'?'p:'+t[2]:'','','day'+(c.m==='say'&&c.key===t[2]?' sel':''),'',c.m==='do'?'p:'+t[2]:'')+(d?cfI(d,x,y-2,10.5):'')}).join('')+(c.m==='do'?cfI(s.it[0],14,66,13,'it',s.it[1]):'')}
+ if(c.m==='say'){const t=s.its?.find(t=>t[2]===c.key);
+  return hn+(s.sc==='open'?(t?cfI(t[0],62,66,14,'',t[1]):''):'')+ex+(!t||ex?'':s.it?cfI(t[0],50,90,24,'',t[1])+cfI(s.it[0],78,90,17):cfI(t[0],62,90,25,'',t[1],'pop'))}
+ const n=s.its.length,two=n===4&&!s.it&&!ex,big=!s.it&&!ex&&n<4,pos=n===2?[44,76]:n===3?[36,61,86]:X;
+ if(two)return hn+s.its.map((t,i)=>cfI(t[0],[44,77][i%2],i<2?66.5:91,15.5,'p:'+t[2],t[1],c.no&&c.key===t[2]?'no':'')).join('');
+ return hn+ex+s.its.map((t,i)=>{const row=i<4?0:1,x=row?X[i-3]:n>3?X[i]:pos[i],a='p:'+t[2];return cfI(t[0],x,big?88:row?90:66,big?20:14,a,t[1],c.no&&c.key===t[2]?'no':'','',s.it?a:'')}).join('')+(s.it?cfI(s.it[0],62,93,19,'it',s.it[1]):'');
+}
+function oPanel(c,p){
+ const s=c.steps[c.i],st=p.st,h=(ru,de)=>`<h2>${R(ru,de)}</h2>`,t=(ru,de)=>`<p class="hint">${R(ru,de)}</p>`,b=(a,ru,de,cls='')=>`<button class="b ${cls}" data-cf="${a}">${R(ru,de)}</button>`;
+ if(c.m==='look'){const w=st.items[c.sel],miss=st.need&&!oFlags()(st.need),x=p.kind==='shop'?`<button class="b s" data-wdo="shop">${p.icon}${R('Магази́н','Shop')}</button>`:st.hsh?`<button class="b s" data-whs><img src="img/ui/hshop.webp" alt="">${R('Для ку́рицы','Hühner-Shop')}</button>`:p.scene.length?`<button class="b s" data-wdo="scene"><img src="img/ui/scene.webp" alt="">${R('Сце́на','Szene')}</button>`:'';
+  return (w?`<div class="cfr"><div class="cfg">${h(w[1][0].toUpperCase()+w[1].slice(1),w[2])}</div><button class="b s i" data-s="${esc(w[1])}" aria-label="Anhören">🔊</button></div>`:h(...st.look)+(miss?t('Снача́ла купи́ лук и карто́шку на ры́нке.','Kauf zuerst Zwiebeln und Erdäpfel am Markt.'):t(...st.task)))
+   +`<div class="cfr end">${miss?b('markt','На ры́нок','Zum Markt'):b('next','Нача́ть','Los geht’s')}</div>`+cfNav(p.id,x).replace('cfr end','cfr nav')}
+ if(c.m==='end')return h(`Гото́во! +${c.win} ${COIN}`,'Geschafft!')+(st.tip?t(...st.tip):'')+`<ul class="cfe" lang="ru">${c.said.map(([x,e])=>`<li class="${e?'again':''}">${x}</li>`).join('')}</ul>${c.said.some(x=>x[1])?'<p class="hint">↻ kommt zu „Gemerkt → Fehler“ zum Üben.</p>':''}<div class="cfr end">${b('neu','Ещё раз','Nochmal','s')}<button class="b" data-wback="${p.id==='pc'?'room':'map'}">${p.id==='pc'?R('В ко́мнату','Zum Zimmer'):R('На ка́рту','Zur Karte')}</button></div>`;
+ if(c.m==='say')return cfGap(c,oQ(c));
+ const no=c.no?`<p class="cfy" role="alert">${c.no}</p>`:'';
+ if(s.map){const A={l:['нале́во','links'],s:['пря́мо','geradeaus'],r:['напра́во','rechts']};
+  return h(`Е́дем: ${c.car.t[4]}`,`Ziel: ${c.car.t[5]}`)+t('Скажи́ Ге́не, куда́ е́хать. Смотри́ из маши́ны!','Sag Gena, wohin. Schau aus der Sicht des Autos!')+`<div class="cfr end" lang="ru">${c.ord.map(i=>'lsr'[i]).map(a=>`<button class="b s" data-cf="d:${a}" ${oTurn(c.car,a)?'':'disabled'}>${R(...A[a])}</button>`).join('')}</div>`}
+ if(s.put)return h(...s.t)+no+`<div class="cfr"><button class="b s i" data-cf="minus" aria-label="eines weniger" ${c.n?'':'disabled'}>−</button><b class="cfg cfq" style="text-align:center" aria-live="polite">${c.n}</b><button class="b s i" data-cf="plus" aria-label="eines mehr" ${c.n<5?'':'disabled'}>+</button></div><div class="cfr end"><button class="b" data-cf="put" ${c.n?'':'disabled'}>${R('Гото́во','Fertig')}</button></div>`;
+ return h(...s.t)+no+(s.it?t('Перетащи́ и́ли про́сто нажми́.','Zieh es hin oder tipp einfach auf das Ziel.'):t('Нажми́ на карти́нку.','Tipp auf ein Bild.'))+(s.hid?`<div class="cfr end">${b('again','🔊 Ещё раз','Nochmal anhören','s')}</div>`:'');
+}
+// outdoors: today’s weather in the sky
+const oSky=(k=wWx().k)=>`${k==='fog'?'<span class="cffog"></span>':''}<span class="cfsl" style="left:16%;top:5%;width:25%;height:24%"><img src="img/odd/${k==='clear'?'g16-0':'g16-4'}.webp" alt=""></span>${k==='snow'||k==='rain'?`<span class="cfwin sky ${k}">${Array.from({length:22},(_,i)=>`<i style="left:${(i*37+6)%98}%;animation-delay:-${i*.7}s"></i>`).join('')}</span>`:''}`;
+function wOrt(){
+ const p=wP(wView.id),st=p.st,c=wView.c||=oNew(p),s=c.steps[c.i],g=OG[st.g],B=s?.R||st.R;
+ const sl=(d,x)=>`<span class="cfsl" style="left:${x}%;top:7%;width:24%;height:24%"><img src="img/${d}.webp" alt=""></span>`,now=new Date();
+ const L=st.L==='win'?cfWin():st.L==='clock'?`<span class="cfck"><i style="transform:rotate(${now.getHours()%12*30+now.getMinutes()/2}deg)"></i><i style="transform:rotate(${now.getMinutes()*6}deg)"></i></span>`:st.L==='sky'?oSky():sl(st.L,15.5);
+ cfShow({style:`--w1:${st.w[0]};--w2:${st.w[1]};--a:${g[0]};--b:${g[1]};--c:${g[2]}`,steps:c.steps.length,step:c.m==='look'||c.m==='end'?-1:c.i,line:oLine(c,p),things:oThings(c,p),panel:oPanel(c,p),who:oWho(p),name:p.who,small:st.f,back:p.id==='pc'?'room':'',
+  deco:(st.g==='grass'||st.aw?'':'<span class="cfl"></span>')+(st.aw?'<span class="cfaw"></span>':'')+(st.fl?`<span class="cfgl">${Array.from({length:11},(_,i)=>`<i style="background:${['#ffd43b','#ff8a7a','#7fd1c2','#fff'][i%4]}"></i>`).join('')}</span>`:'')+L+(Array.isArray(B)?`<span class="cfm" lang="ru"><b>${B[0]}</b>${B.slice(1).map(r=>`<span>${r[0]}<em>${r[1]}</em></span>`).join('')}</span>`:sl(B,84))});
+}
+const oSay=(c,p)=>{const s=c.steps[c.i],t=s?.hid&&c.m==='do'&&!c.no?s.l[0]:oLine(c,p)[0];say(t,.85);talk(wEl.querySelector('.cfo'),t)};
+function oGo(c,p){ // next step, or the end
+ const st=p.st,w=WS();c.i++;Object.assign(c,{n:0,key:'',no:'',bad:[],ok:0,ord:shuf([0,1,2])});
+ const s=c.steps[c.i];
+ if(!s){c.m='end';c.win=w.sc[p.id]?5:20;w.sc[p.id]=1;if(st.set)st.set[0]==='!'?delete w[st.set.slice(1)]:w[st.set]=dayN();wCoins(c.win)}
+ else{c.m=s.its||s.put||s.map?'do':'say';if(s.map)c.car={x:1,y:2,d:0,a:0,k:0,t:OT[oV%3]}}
+ wOrt();oSay(c,p);
+}
+function oAct(a,c){
+ const p=wP(wView.id),s=c.steps[c.i],hop=()=>wEl.querySelector('.cfhen').classList.add('hop'),shk=()=>wEl.querySelector('.cfo').classList.add('shk');
+ if(c.busy)return;
+ if(a==='again')return oSay(c,p);
+ if(a==='next')return oGo(c,p);
+ if(a==='neu'){wView.c=oNew(p);wView.c.seen=c.seen;wOrt();return oSay(wView.c,p)}
+ if(a==='markt'){wStop();return wGo('markt')}
+ if(a.startsWith('w:')){c.sel=+a.slice(2);if(!c.seen.includes(c.sel))c.seen.push(c.sel);wOrt();return say(p.st.items[c.sel][1],.85)}
+ if(a==='it')return say(s.it[1],.85);
+ if(a==='plus'&&c.n<5){c.n++;c.no='';if(s.max&&c.n>s.max){c.n=0;c.no=s.no;wOrt();shk();return oSay(c,p)}wOrt();return say(({1:{1:'одна́',2:'две'},2:{1:'одно́'}}[s.f]||{})[c.n]||CFN[c.n],.85)}
+ if(a==='minus'&&c.n){c.n--;c.no='';return wOrt()}
+ if(a==='put'){if(c.n===s.n){c.no='';c.m='say';wOrt();return hop()}c.no=s.no||`Gebraucht werden ${s.n}, du hast ${c.n}.`;wOrt();return shk()}
+ if(a.startsWith('p:')){c.key=a.slice(2);const t=s.its.find(t=>t[2]===c.key);
+  if(s.ok&&!s.ok.split(' ').includes(c.key)){c.no=s.no;wOrt();shk();return say(t[1]||t[0].slice(1),.85)}
+  c.no='';c.m='say';if(t?.[0][0]==='#'&&s.it){for(const k in c.day)if(c.day[k]===s.it[0])delete c.day[k];c.day[c.key]=s.it[0]}
+  if(s.foto)c.shots.push(t);if(hsI(c.key))c.wear={[hsI(c.key)[5]]:c.key};
+  wOrt();hop();return t&&say(t[1]||t[0].slice(1),.85)}
+ if(a.startsWith('d:')){const k=oTurn(c.car,a[2]);if(!k)return;
+  c.off=oDist(k)>oDist(c.car);c.car=k;c.busy=1;wEl.querySelector('.cfcar').style.cssText=oCarT(k);say({l:'Поверни́те нале́во!',s:'Пря́мо!',r:'Поверни́те напра́во!'}[a[2]],.85);
+  wEl.querySelectorAll('.cfp .b').forEach(b=>b.disabled=true);
+  setTimeout(()=>{c.busy=0;c.ord=shuf([0,1,2]);if(!oDist(k)){c.m='say';c.off=0}if(wView?.c===c&&wView.k==='place'){wOrt();if(c.off||c.m==='say')oSay(c,p)}},700);return}
+ if(a.startsWith('t:')){const i=+a.slice(2),q=oQ(c);
+  if(!i){const x=q.a+q.o[0][1]+q.z;c.ok=1;c.said.push([x,c.bad.length>0]);wOrt();hop();return say(x,.85)}
+  if(!c.bad.length)cfErr(q,i,p.id,p.st.err);
+  c.bad.push(i);wOrt();shk();return say('Прости́те, как?',.85)}
+}
 // scripted scene, visual-novel style: stage with the person, dialogue box, answer choices
 function wScene(){
  const p=wP(wView.id),v=wView,sc=wSc(v),st=sc[v.i],top=`<div class="wtop"><button data-wback="${v.q?'map':'place'}">${ic('back')}${v.q?'Ка́рта':esc(pRu(p))}</button>${st?`<span class="hint" style="margin:0 0 0 auto">${v.q?'📜 Поруче́ние':`${v.i+1} / ${sc.length}`}</span>`:''}</div>`;
@@ -3147,7 +3259,7 @@ function wHit(ok,el){
 // chat with the local (AI, worker mode „chat“)
 function wChat(){
  const p=wP(wView.id),v=wView;
- if(!v.msgs)v.msgs=[{w:'npc',t:p.scene[0][0],de:p.scene[0][1]}];
+ if(!v.msgs){const l=p.scene[0]||p.st.line;v.msgs=[{w:'npc',t:l[0],de:l[1]}]};
  wEl.innerHTML=`<div class="wchv"><div class="wtop"><button data-wback="place">${ic('back')}${esc(pRu(p))}</button><span class="hint" style="margin:0 0 0 auto">💬 ${p.who}</span></div>
   <div class="wmsgs" id="wmsgs"><p class="hint" style="text-align:center">${R('Нажми́ на сообще́ние – уви́дишь перево́д.','Tipp auf eine Nachricht für die Übersetzung.')}</p>${v.msgs.map((m,k)=>m.w==='npc'?`<div class="mrow">${ava(p.id,k===v.msgs.length-1?v.ex||'n':'n')}<div class="bub npc" data-wsay="${esc(m.t)}">${esc(m.t)}${m.de?`<div class="tr">${esc(m.de)}</div>`:''}</div></div>`:`<div class="bub me">${esc(m.t)}${m.fix?`<span class="fix">✏️ Лу́чше: ${esc(m.fix)}${m.note?`<small>${esc(m.note)}</small>`:''}</span>`:''}${m.help?`<span class="fix help">💡 ${esc(m.help)}</span>`:''}</div>`).join('')}
   ${v.busy?`<div class="mrow">${ava(p.id,'n')}<div class="bub npc" id="wpend">…</div></div>`:''}${v.err?`<p class="wfb">${esc(v.err)}</p>`:''}</div>

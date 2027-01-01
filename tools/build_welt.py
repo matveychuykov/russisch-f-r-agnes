@@ -3,7 +3,7 @@ Stress marks are added like everywhere else. Usage: python3 tools/build_welt.py 
 Choice: [russian, ok, feedback_de] – several choices may be right; feedback explains a wrong one."""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-import stress
+import stress, buehnen
 
 P = [
  dict(id='cafe', ru='Кафе́ «Ёлка»', name='Café „Ёлка“', icon='☕', cost=0, lvl='A1', x=50, y=28,
@@ -339,9 +339,14 @@ Q = [
 ]
 
 site = sys.argv[1]
+P += buehnen.NEU
+buehnen.check(buehnen.ST, f'{site}/img')
+try: old = {p['id']: p for p in json.load(open(f'{site}/welt.json', encoding='utf-8'))['places']}
+except FileNotFoundError: old = {}
 stress.load(sys.argv[2])
 for p in P:
-    assert (len(p['scene']) == 5 or p.get('kind') == 'shop') and len(p['words']) >= 20 and len({w[0] for w in p['words']}) == len(p['words']), p['id']
+    if p['id'] in buehnen.ST: p['st'] = buehnen.ST[p['id']]
+    assert (len(p['scene']) == 5 or p.get('kind') == 'shop' or p in buehnen.NEU) and len(p['words']) >= 20 and len({w[0] for w in p['words']}) == len(p['words']), p['id']
     for st in p['scene']:
         st[0] = stress.text(st[0])
         assert p.get('kind') == 'shop' or any(c[1] for c in st[2]) and all(c[1] or c[2] for c in st[2]), st
@@ -351,6 +356,8 @@ for p in P:
     if p.get('shop'):
         sh = p['shop']
         for it in sh['items']:
+            for o in old.get(p['id'], {}).get('shop', {}).get('items', []):
+                if o['id'] == it['id'] and 'imgs' in o: it['imgs'] = o['imgs']  # colour photos are added to welt.json by hand
             it['n'] = stress.text(it['n']); it['colors'] = [stress.text(c) for c in it['colors']]
         for m in sh['missions']:
             m['color'] = stress.text(m['color'])
