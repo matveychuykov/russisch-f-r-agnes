@@ -66,7 +66,7 @@
 .cfhen{transform:translate(-50%,-100%);font-size:12.4cqw;line-height:0;filter:drop-shadow(0 .8cqw .7cqw rgb(80 45 15/.3))}.cfhen.hop{animation:cfhop .5s}@keyframes cfhop{50%{transform:translate(-50%,-112%)}}
 .cfp{flex:none;width:100%;max-width:640px;margin:0 auto;min-height:296px;background:var(--bg);color:var(--ink);border-radius:26px 26px 0 0;padding:20px 20px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}.cfp h2{font-size:var(--fs-t3);line-height:1.25;font-weight:800}.cfp .hint{margin:0;font-size:var(--fs-sub);color:var(--mut)}
 .cfr{display:flex;gap:10px;align-items:center}.cfr.end{margin-top:auto}.cfg{flex:1}
-.cfp .b{flex:1;border:0;border-radius:var(--r-m);min-height:52px;padding:6px 10px;background:var(--acc);color:#fff;font-weight:700;font-size:var(--fs-body);line-height:1.2}.cfp .b small.de{color:inherit;opacity:.8}.cfp .b.s{background:var(--fill);color:var(--ink)}.cfp .b.i{flex:0 0 52px;font-size:24px;padding:0}.cfp .b:disabled{opacity:.45;cursor:default}.cfp .b.bad{opacity:1;background:color-mix(in srgb,var(--bad) 14%,var(--bg));color:var(--bad);text-decoration:line-through}.cfp .b img{width:28px;height:28px;object-fit:contain;vertical-align:middle;margin-right:6px}
+.cfp .b{flex:1;border:0;border-radius:var(--r-m);min-height:52px;padding:6px 10px;background:var(--acc);color:#fff;font-weight:700;font-size:var(--fs-body);line-height:1.2}.cfp .b small.de{color:inherit;opacity:.8}.cfp .b.s{background:var(--fill);color:var(--ink)}.cfp .b.i{flex:0 0 52px;font-size:24px;padding:0}.cfp .b:disabled{opacity:.45;cursor:default}.cfp .b.bad{opacity:1;background:color-mix(in srgb,var(--bad) 14%,var(--bg));color:var(--bad);text-decoration:line-through}.cfp .b img{width:28px;height:28px;object-fit:contain;display:block;margin:0 auto 2px}.cfp .b:has(img){font-size:var(--fs-sub);padding:6px 4px}
 .cfq{font-size:var(--fs-t2);font-weight:700;line-height:1.35}.cfq span{white-space:nowrap}.cfq mark{background:#ffd43b;color:#1d1b19;border-radius:5px;padding:0 3px}.cfq i{display:inline-block;width:46px;height:1.1em;vertical-align:-.15em;border-radius:6px;background:color-mix(in srgb,#ffd43b 30%,transparent);box-shadow:inset 0 0 0 2px #d9a900}
 .cfy{font-size:var(--fs-sub);line-height:1.35;border-radius:var(--r-m);padding:10px 14px;background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
 .cfe{list-style:none;margin:0;padding:0;font-size:var(--fs-sub);font-weight:600}.cfe li{display:flex;gap:8px;padding:5px 0}.cfe li::before{content:'✓';color:var(--ok)}.cfe li.again::before{content:'↻';color:var(--warn)}
@@ -1137,7 +1137,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='af3f1a2d';
+const PV='5a9ba34d';
 const DV='1b1616fd';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
