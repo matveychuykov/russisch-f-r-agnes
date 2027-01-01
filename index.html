@@ -41,6 +41,38 @@
 .aiv{padding:8px 12px;border-radius:12px;margin:6px 0 8px}.aiv.ok{background:color-mix(in srgb,#2f9e68 14%,transparent)}.aiv.part{background:color-mix(in srgb,#e0a100 16%,transparent)}.aiv.bad{background:color-mix(in srgb,#e03131 12%,transparent)}.aiw p{margin:4px 0}.bub .fix small{display:block;opacity:.8;margin-top:2px}.bub .fix.help{display:block}
 /* Lernen: sort dialog lines, match words */
 .ans.ord,.bank.ord{flex-direction:column;align-items:stretch}.ans.ord .tile,.bank.ord .tile{text-align:left;white-space:normal;width:100%}.mtl{margin:6px 0 10px;padding-left:22px;font-size:var(--fs-body);line-height:1.6}
+/* „Welt“ → café: you stand at the counter. All pictures sit on one 400 × 440 stage (.cfst) that scales as a whole, so nothing is ever cut off; only wall and counter run to the screen edges */
+.cf{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;background:#a87346;user-select:none;-webkit-user-select:none}
+.cf small.de{margin:2px 0 0}
+.cfw{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;position:relative;background:linear-gradient(#4b8d83,#2f6b64);padding-top:env(safe-area-inset-top,0px)}
+.cfh{position:relative;z-index:2;display:flex;align-items:center;gap:10px;width:100%;max-width:640px;margin:0 auto;padding:10px 14px 0}.cfh button{height:44px;min-width:44px;border:0;border-radius:var(--r-pill);background:#fff;color:#1d1b19;font-weight:700;font-size:var(--fs-sub);display:flex;align-items:center;justify-content:center;gap:4px;padding:0 14px 0 10px;box-shadow:0 2px 8px rgb(0 0 0/.14)}.cfh button[data-cf=de]{padding:0;font-size:var(--fs-t3)}.cfh button[aria-pressed=true]{box-shadow:0 0 0 3px #ffd43b}
+.cfd{flex:1;display:flex;justify-content:center;gap:7px}.cfd i{width:22px;height:6px;border-radius:3px;background:rgb(255 255 255/.32)}.cfd i.on{background:#ffd43b}
+.cfb{align-self:center;position:relative;z-index:3;min-height:48px;margin:12px 16px 12px;max-width:min(360px,calc(100% - 32px));border:0;background:#fff;color:#1d1b19;border-radius:18px;padding:10px 18px;font-size:18px;font-weight:600;line-height:1.3;text-align:center;box-shadow:0 4px 16px rgb(0 0 0/.16)}.cfb::after{content:'';position:absolute;left:50%;bottom:-9px;margin-left:-10px;border:10px solid transparent;border-bottom:0;border-top-color:#fff}.cfb small.de{font-size:var(--fs-fn);color:#625c55}
+.cfs{flex:1;min-height:0;container-type:size;display:flex;justify-content:center;align-items:flex-end}
+.cfst{position:relative;flex:none;width:min(100cqw,90.9cqh,600px);aspect-ratio:400/440;container-type:inline-size}
+.cfst>*{position:absolute}
+.cfc{left:-100vw;right:-100vw;top:50%;bottom:-100vh;background:linear-gradient(#f0d2ab,#dfb585 53cqw,#a87346 53.2cqw);box-shadow:0 -3px 10px rgb(0 0 0/.18)}
+.cfl{left:-100vw;right:-100vw;top:-100vh;bottom:50%;background:linear-gradient(0deg,rgb(0 0 0/.07) 12cqw,rgb(0 0 0/.16) 12cqw 12.8cqw,transparent 12.8cqw)}
+.cfwin{left:4%;top:5%;width:23%;height:26%;border:1.6cqw solid #f7ead9;border-radius:3cqw;overflow:hidden;background:linear-gradient(#8fc9ee,#dff1fb);box-shadow:0 1.2cqw 2.4cqw rgb(0 0 0/.2)}.cfwin.evening{background:linear-gradient(#6a6fb5,#ffb38a)}.cfwin.morning{background:linear-gradient(#9fd0ef,#ffe0b8)}.cfwin.night{background:linear-gradient(#1b2450,#3d4a86)}.cfwin::after{content:'';position:absolute;left:0;right:0;top:50%;height:1.2cqw;margin-top:-.6cqw;background:#f7ead9}
+.cfwin i{position:absolute;width:1cqw;height:1cqw;border-radius:50%;background:#fff;animation:cfsn 6s linear infinite}.cfwin.rain i{width:.4cqw;height:2.4cqw;border-radius:1cqw;background:#dbeeff;animation-duration:1.4s}@keyframes cfsn{from{top:-10%}to{top:105%}}
+.cfsill{left:2.5%;top:30.5%;width:26%;height:2%;border-radius:1cqw;background:#f7ead9;box-shadow:0 .8cqw 1.4cqw rgb(0 0 0/.18)}
+.cfm{right:3%;top:5%;width:26%;height:24%;border-radius:2cqw;background:#20302d;border:1.4cqw solid #c9935c;color:#fff;padding:1.6cqw 1.5cqw;font-size:2.9cqw;line-height:1.25;font-weight:600;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1.2cqw 2.4cqw rgb(0 0 0/.2)}.cfm b{font-size:3.6cqw;text-align:center;color:#ffd43b}.cfm span{display:flex;justify-content:space-between}.cfm em{font-style:normal;color:#cfe3df}
+.cfo{left:49%;top:1%;height:54%;transform:translateX(-50%)}.cfo img{height:100%;display:block;transform-origin:50% 100%;animation:breathe 3.6s ease-in-out infinite}.cfo.talk img{animation:wtalk .32s ease-in-out infinite alternate}.cfo.shk img{animation:shake .35s}
+.cfi{transform:translate(-50%,-100%);border:0;background:none;padding:0;display:flex;align-items:flex-end;justify-content:center;touch-action:none;-webkit-tap-highlight-color:transparent}.cfi img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;pointer-events:none;filter:drop-shadow(0 .8cqw .7cqw rgb(80 45 15/.3))}.cfi.pop img{animation:cfpop .3s}@keyframes cfpop{from{transform:scale(.5)}}.cfi.grab{z-index:9}
+.cft{transform:translate(-50%,0);background:#fff;color:#1d1b19;border-radius:2.4cqw;padding:.5cqw 2.1cqw;font-size:3.5cqw;line-height:1.35;font-weight:700;white-space:nowrap;pointer-events:none}.cft.new{background:#4f46e5;color:#fff}.cft.sel{box-shadow:0 0 0 .7cqw #ffd43b}
+.cfz{transform:translate(-50%,-100%);border-radius:50%;background:rgb(255 255 255/.28);box-shadow:inset 0 0 0 .6cqw rgb(255 255 255/.75)}.cfz.hot{background:rgb(255 212 59/.6)}.cfz.tray{border-radius:2.6cqw}
+.cfpl{transform:translate(-50%,-100%);border-radius:50%;background:radial-gradient(closest-side,#fff 72%,#eadff0 74%,#fdf9ff);box-shadow:0 1cqw 1.8cqw rgb(80 45 15/.3)}.cfpl.hot{box-shadow:0 0 0 1cqw #ffd43b}
+.cfcard{width:100%;height:78%;border-radius:2cqw;background:linear-gradient(135deg,#6d64f2,#4338ca);box-shadow:0 1.2cqw 1.8cqw rgb(80 45 15/.3);position:relative;pointer-events:none}.cfcard::after{content:'';position:absolute;left:12%;top:30%;width:20%;height:26%;border-radius:.7cqw;background:#ffd43b}
+.cfhen{transform:translate(-50%,-100%);font-size:12.4cqw;line-height:0;filter:drop-shadow(0 .8cqw .7cqw rgb(80 45 15/.3))}.cfhen.hop{animation:cfhop .5s}@keyframes cfhop{50%{transform:translate(-50%,-112%)}}
+.cfp{flex:none;width:100%;max-width:640px;margin:0 auto;min-height:296px;background:var(--bg);color:var(--ink);border-radius:26px 26px 0 0;padding:20px 20px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}.cfp h2{font-size:var(--fs-t3);line-height:1.25;font-weight:800}.cfp .hint{margin:0;font-size:var(--fs-sub);color:var(--mut)}
+.cfr{display:flex;gap:10px;align-items:center}.cfr.end{margin-top:auto}.cfg{flex:1}
+.cfp .b{flex:1;border:0;border-radius:var(--r-m);min-height:52px;padding:6px 10px;background:var(--acc);color:#fff;font-weight:700;font-size:var(--fs-body);line-height:1.2}.cfp .b small.de{color:inherit;opacity:.8}.cfp .b.s{background:var(--fill);color:var(--ink)}.cfp .b.i{flex:0 0 52px;font-size:24px;padding:0}.cfp .b:disabled{opacity:.45;cursor:default}.cfp .b.bad{opacity:1;background:color-mix(in srgb,var(--bad) 14%,var(--bg));color:var(--bad);text-decoration:line-through}.cfp .b img{width:28px;height:28px;object-fit:contain;vertical-align:middle;margin-right:6px}
+.cfq{font-size:var(--fs-t2);font-weight:700;line-height:1.35}.cfq span{white-space:nowrap}.cfq mark{background:#ffd43b;color:#1d1b19;border-radius:5px;padding:0 3px}.cfq i{display:inline-block;width:46px;height:1.1em;vertical-align:-.15em;border-radius:6px;background:color-mix(in srgb,#ffd43b 30%,transparent);box-shadow:inset 0 0 0 2px #d9a900}
+.cfy{font-size:var(--fs-sub);line-height:1.35;border-radius:var(--r-m);padding:10px 14px;background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+.cfe{list-style:none;margin:0;padding:0;font-size:var(--fs-sub);font-weight:600}.cfe li{display:flex;gap:8px;padding:5px 0}.cfe li::before{content:'✓';color:var(--ok)}.cfe li.again::before{content:'↻';color:var(--warn)}
+@media (min-width:680px) and (min-height:521px){.cfp{min-height:236px;border-radius:26px;margin-bottom:20px;padding-bottom:20px}}
+@media (max-height:740px){.cfh button{padding:0}.cfh span,.cfd{display:none}.cfh{justify-content:space-between}.cfb{max-width:calc(100% - 136px);margin-top:-44px!important}.cfp{min-height:212px;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));gap:9px}.cfq{font-size:19px}.cfb{margin:8px 16px 10px;padding:8px 14px;font-size:16px;min-height:40px}.cfy{padding:8px 12px;font-size:14px}.cfe li{padding:2px 0}}
+@media (max-height:520px) and (orientation:landscape){.cf{flex-direction:row}.cfp{width:44%;margin:0;border-radius:26px 0 0 26px;justify-content:center}.cfr.end{margin-top:0}}
 /* header: message pill and account pill are equal circles, icons centred on one line */
 .pills{align-items:center}#msgb,#acc,#acc.haspic{width:38px;height:38px;padding:0;justify-content:center;align-items:center;flex:none}#msgb svg.lic{margin:0;vertical-align:middle;transform:none;width:20px;height:20px;color:var(--ink)}#acc .uav{width:26px;height:26px;font-size:20px;line-height:1;text-align:center}#acc.haspic .uav{width:38px;height:38px}
 </style>
@@ -1105,7 +1137,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='3d609c8c';
+const PV='af3f1a2d';
 const DV='1b1616fd';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -2896,6 +2928,7 @@ function wQuests(){
   return `<div class="row ${dn?'done':''}"><div><b lang="ru">${esc(q.title)}</b>${DE(q.de)}<small>${sub}</small></div>${btn}</div>`}).join('')}</div></div>`;
 }
 function wPlace(){
+ if(wView.id==='cafe')return wCafe();
  const p=wP(wView.id),done=WS().sc[p.id],best=WS().best[p.id]||0;
  wEl.innerHTML=`<div class="wtop"><button data-wback="map" lang="ru">${ic('back')}Ка́рта</button></div>
   <div class="wbig2"><span class="em">${p.icon}</span><div><h2 lang="ru">${esc(pRu(p))}</h2>${DE(p.name)}<p><span class="lv lv-${p.lvl}">${p.lvl}</span> ${p.who}</p>${DE(p.role)}</div></div>
@@ -2907,6 +2940,100 @@ function wPlace(){
    <button data-wdo="chat" ${KI?'':'disabled'}><span class="em"><img src="img/ui/chat.webp" alt=""></span><div><b>${R(`Чат: ${p.who}`,`Plaudern mit ${p.who.replace(/\u0301/g,'')}`)}</b><small>${R(`Пиши́ свобо́дно по-ру́сски – ИИ отвеча́ет и исправля́ет оши́бки. 2 ${COIN} за сообще́ние`,'Frei schreiben auf Russisch – die KI antwortet und verbessert dich. 2 Münzen pro Nachricht')}</small></div></button>
   </div>`;
 }
+// ---- café: no menu and no answer list – you stand at the counter, do something with the things on it, and then pick the ending that says what you did ----
+// wView.c = {p:phase, seen, sel, dr:drink, mit, n:cakes, ort, pay, bad:[wrong picks], ord, ok, said:[[sentence, had a mistake]]}
+const CFW={ // word, German, picture, column and row on the counter, height in % of the stage
+ kaffee:['капучи́но','Cappuccino','odd/g2-2',0,0,14],tee:['чай','Tee','odd/g2-1',1,0,15.5],torte:['торт','Torte','odd/g3-6',2,0,16.5],saft:['сок','Saft','odd/g2-3',3,0,15.5],
+ milch:['молоко́','Milch','odd/g2-4',1,1,15.5],zitrone:['лимо́н','Zitrone','odd/g0-4',2,1,11.5],loeffel:['ло́жка','Löffel','odd/g9-1',3,1,13]};
+const CFX=[14,38,62,86],CFY=[66,90]; // four even columns, two rows (bottom edge of the things)
+const CFN=['','оди́н','два','три','четы́ре','пять'];
+const cfSum=c=>(c.dr==='tee'?150:250)+300*c.n;
+function cfLine(c){ // what Olga says
+ if(c.bad.length&&!c.ok)return ['Прости́те, как?','Wie bitte?'];
+ return {look:['Здра́вствуйте! Что вы бу́дете?','Guten Tag! Was nehmen Sie?'],extra:c.dr==='tee'?['С лимо́ном и́ли без?','Mit Zitrone oder ohne?']:['С молоко́м и́ли без?','Mit Milch oder ohne?'],
+  cake:['Что́-нибудь ещё? У нас вку́сный торт!','Noch etwas? Wir haben leckere Torte!'],ort:['Здесь и́ли с собо́й?','Hier oder zum Mitnehmen?'],pay:[`С вас ${cfSum(c)} рубле́й. Ка́ртой и́ли нали́чными?`,`Das macht ${cfSum(c)} Rubel. Mit Karte oder bar?`],
+  end:c.ort==='hier'?['Прия́тного аппети́та!','Guten Appetit!']:['Спаси́бо! Хоро́шего дня!','Danke! Schönen Tag noch!']}[c.p.replace('order','look').replace('Say','')];
+}
+// the sentence to finish: text before, stem, text after, German, next phase, options [ending, whole word, why it is wrong] – the first one is right
+function cfAsk(c){
+ const tee=c.dr==='tee',dr=tee?'Чай':'Капучи́но',mit=w=>`Nach с (mit) steht der Instrumental: с ${w}.`,ohne=w=>`Nach без (ohne) steht der Genitiv: без ${w}.`;
+ if(c.p==='order')return {a:'',st:'',z:` ${dr.toLowerCase()}, пожа́луйста.`,de:`Für mich bitte ${tee?'einen Tee':'einen Cappuccino'}.`,nx:'extra',o:[['Мне','Мне'],['Я','Я',`„Я ${dr.toLowerCase()}“ heißt „Ich bin ein ${tee?'Tee':'Cappuccino'}“. Für mich = Dativ: мне.`],['Меня́','Меня́','Меня́ ist Genitiv oder Akkusativ. Für mich = Dativ: мне.']]};
+ if(c.p==='extraSay'){const [st,i,g,n,gi,gg,gn]=tee?['лимо́н','ом','а','–','лимо́ном','лимо́на','лимо́н']:['молок','о́м','а́','о́','молоко́м','молока́','молоко́'],de=`${tee?'Tee':'Cappuccino'} ${c.mit?'mit':'ohne'} ${tee?'Zitrone':'Milch'}, bitte.`;
+  return c.mit?{a:dr+' с ',st,z:', пожа́луйста.',de,nx:'cake',o:[[i,gi],[g,gg,mit(gi)+` Die Form ${gg} gehört zu без (ohne).`],[n,gn,mit(gi)+` ${gn} ist die Grundform.`]]}
+   :{a:dr+' без ',st,z:', пожа́луйста.',de,nx:'cake',o:[[g,gg],[i,gi,ohne(gg)+` Die Form ${gi} gehört zu с (mit).`],[n,gn,ohne(gg)+` ${gn} ist die Grundform.`]]}}
+ if(c.p==='cakeSay'){const k=c.n===1?0:c.n<5?1:2,o=[['–','торт'],['а','то́рта'],['ов','то́ртов']],why=['Nach оди́н bleibt die Grundform: оди́н торт.',`Nach ${CFN[c.n]} steht der Genitiv Singular: ${CFN[c.n]} то́рта.`,'Ab пять steht der Genitiv Plural: пять то́ртов.'][k];
+  return {a:`Да́йте, пожа́луйста, ${CFN[c.n]} `,st:k?'то́рт':'торт',z:'.',de:`Geben Sie mir bitte ${c.n===1?'eine Torte':c.n+' Torten'}.`,nx:'ort',o:[o[k],...o.filter((x,i)=>i!==k).map(x=>[...x,why])]}}
+ if(c.p==='ortSay')return c.ort==='hier'?{a:'',st:'',z:', пожа́луйста.',de:'Hier, bitte.',nx:'pay',o:[['Здесь','Здесь'],['Сюда́','Сюда́','Сюда́ heißt „hierher“ (wohin?). Du bleibst hier (wo?): здесь.'],['Отсю́да','Отсю́да','Отсю́да heißt „von hier“ (woher?). Du bleibst hier (wo?): здесь.']]}
+  :{a:'С ',st:'соб',z:', пожа́луйста.',de:'Zum Mitnehmen, bitte.',nx:'pay',o:[['о́й','собо́й'],['е́','собе́',mit('собо́й')+' Den Dativ себе́ gibt es auch, aber nicht nach с.'],['я́','собя́',mit('собо́й')+' Wörtlich: „mit sich“.']]};
+ return c.pay==='karte'?{a:'',st:'Ка́рт',z:', пожа́луйста.',de:'Mit Karte, bitte.',nx:'end',o:[['ой','Ка́ртой'],['а','Ка́рта','Womit? Das Mittel steht im Instrumental: ка́ртой.'],['у','Ка́рту','Ка́рту ist der Akkusativ. Womit? Instrumental: ка́ртой.']]}
+  :{a:'',st:'Нали́чн',z:', пожа́луйста.',de:'Bar, bitte.',nx:'end',o:[['ыми','Нали́чными'],['ые','Нали́чные','Womit? Das Mittel steht im Instrumental: нали́чными.'],['ых','Нали́чных','Нали́чных ist der Genitiv. Womit? Instrumental: нали́чными.']]};
+}
+// one thing on the counter: x = middle, y = bottom edge, h = height (all % of the stage), do = action, lab = word under it
+const cfI=(img,x,y,h,act='',lab='',cls='',lcls='')=>`<${act?`button data-cf="${act}" aria-label="${esc(lab||act)}"`:'span'} class="cfi ${cls}" style="left:${x}%;top:${y}%;height:${h}%;width:${h*1.15}%">${img==='karte'?'<i class="cfcard"></i>':`<img src="img/${img}.webp" alt="" draggable="false">`}</${act?'button':'span'}>${lab?`<span class="cft ${lcls}" style="left:${x}%;top:${y+1.2}%" lang="ru" aria-hidden="true">${lab}</span>`:''}`;
+function cfThings(c){
+ const p=c.p,tee=c.dr==='tee',cup=CFW[c.dr]?.[2],ex=CFW[tee?'zitrone':'milch'],hn=`<span class="cfhen" style="left:14%;top:93%">${hen()}</span>`;
+ const plate=(x,y,z)=>`<span class="cfpl"${z?' data-cfz="plus"':''} style="left:${x}%;top:${y}%;width:50%;height:15%"></span>`+Array.from({length:c.n},(_,i)=>cfI('odd/g3-6',x+(i-(c.n-1)/2)*8.6,y-5,13.5,'','',i===c.n-1?'pop':'')).join('');
+ if(p==='look'||p==='order')return hn+Object.entries(CFW).map(([k,w])=>cfI(w[2],CFX[w[3]],CFY[w[4]],w[5],p==='look'?'w:'+k:'',w[0],'',(c.seen.includes(k)?'':'new')+(c.sel===k?' sel':''))).join('');
+ if(p==='extra')return hn+`<span class="cfz" data-cfz="mit" style="left:46%;top:96%;width:38%;height:16%"></span>`+cfI(cup,46,92,26)+`<span class="cfz tray" data-cfz="ohne" style="left:84%;top:95.5%;width:22%;height:14%"></span>`+cfI(ex[2],84,69,15.5,'mit',ex[0]);
+ if(p==='extraSay')return hn+cfI(cup,c.mit?44:54,92,26)+(c.mit?cfI(ex[2],74,92,19,'','','pop'):'');
+ if(p==='cake')return hn+cfI(cup,14,66,13)+plate(58,95,1)+(c.n<5?cfI('odd/g3-6',86,66,14.5,'plus','торт'):'');
+ if(p==='cakeSay')return hn+plate(58,94);
+ if(p==='ort')return hn+cfI('odd/g8-0',44,88,27,'hier','здесь')+cfI('odd/g10-4',76,88,25,'mitn','с собо́й');
+ if(p==='ortSay')return hn+cfI(c.ort==='hier'?'odd/g8-0':'odd/g10-4',56,93,29);
+ if(p==='pay')return hn+cfI('karte',44,87,19,'karte','ка́рта')+cfI('ui/coins',76,87,21,'bar','нали́чные');
+ if(p==='paySay')return hn+cfI(c.pay==='karte'?'karte':'ui/coins',56,92,25);
+ return hn+cfI(cup,c.n?14:c.mit?46:56,c.n?66:92,c.n?13:22)+(c.mit?cfI(ex[2],c.n?30:72,c.n?66:92,c.n?10:16):'')+(c.ort==='hier'?'':cfI('odd/g10-4',86,66,14.5))+(c.n?plate(58,95):''); // everything you ordered
+}
+function cfPanel(c){
+ const p=c.p,b=(a,ru,de,cls='',off='')=>`<button class="b ${cls}" data-cf="${a}" ${off?'disabled':''}>${R(ru,de)}</button>`,h=(ru,de)=>`<h2>${R(ru,de)}</h2>`,t=(ru,de)=>`<p class="hint">${R(ru,de)}</p>`;
+ if(p==='look'){const w=CFW[c.sel],q=wQnow()?.[0]==='cafe',n=`<div class="cfr end">${q?`<button class="b s" data-wq><img src="img/ui/quest.webp" alt="">${R('Поруче́ние','Auftrag')}</button>`:''}<button class="b s" data-wdo="chat" ${KI?'':'disabled'}><img src="img/ui/chat.webp" alt="">${R('Чат','Plaudern')}</button><button class="b s" data-wdo="game"><img src="img/ui/game.webp" alt="">${R('Игра́','Spiel')}</button></div>`;
+  return w?`<div class="cfr"><div class="cfg">${h(w[0][0].toUpperCase()+w[0].slice(1),w[1])}${c.sel==='kaffee'||c.sel==='tee'?'':t('Закажи́ капучи́но и́ли чай.','Bestell einen Cappuccino oder Tee.')}</div><button class="b s i" data-s="${esc(w[0])}" aria-label="Anhören">🔊</button></div>${c.sel==='kaffee'||c.sel==='tee'?`<div class="cfr">${b('order','Заказа́ть','Bestellen')}</div>`:''}${n}`
+   :h('Осмотри́сь в кафе́','Schau dich im Café um')+t('Нажима́й на ве́щи и слу́шай слова́. Пото́м закажи́ капучи́но и́ли чай.','Tipp auf die Dinge und hör die Wörter. Bestell dann einen Cappuccino oder Tee.')+n}
+ if(p==='extra'){const w=c.dr==='tee'?['лимо́н','die Zitrone']:['молоко́','die Milch'];return h(`Доба́вить ${w[0]}?`,`${w[1][0].toUpperCase()+w[1].slice(1)} dazu?`)+t(`Перетащи́ ${w[0]} к ча́шке и́ли на подно́с.`,`Zieh ${w[1]} zur Tasse oder aufs Tablett.`)+`<div class="cfr end">${b('mit','Доба́вить','Dazugeben')}${b('ohne','Убра́ть','Weglassen','s')}</div>`}
+ if(p==='cake')return h('Хо́чешь торт?','Möchtest du Torte?')+`<div class="cfr"><button class="b s i" data-cf="minus" aria-label="eine weniger" ${c.n?'':'disabled'}>−</button><b class="cfg cfq" style="text-align:center" aria-live="polite">${c.n}</b><button class="b s i" data-cf="plus" aria-label="eine mehr" ${c.n<5?'':'disabled'}>+</button></div><div class="cfr end">${c.n?b('cakeSay','Заказа́ть','Bestellen'):b('nocake','Нет, спаси́бо, э́то всё.','Nein danke, das ist alles.')}</div>`;
+ if(p==='ort')return h('Остаёшься и́ли ухо́дишь?','Bleibst du oder gehst du?')+t('Вы́бери стул и́ли рюкза́к.','Wähl den Stuhl oder den Rucksack.')+`<div class="cfr end">${b('hier','Остаю́сь','Ich bleibe')}${b('mitn','Ухожу́','Ich gehe','s')}</div>`;
+ if(p==='pay')return h('Как ты пла́тишь?','Wie zahlst du?')+t('Вы́бери ка́рту и́ли де́ньги.','Wähl die Karte oder das Geld.')+`<div class="cfr end">${b('karte','Ка́рта','Karte')}${b('bar','Де́ньги','Geld','s')}</div>`;
+ if(p==='end')return h(`Зака́з гото́в! +${c.win} ${COIN}`,'Bestellung fertig!')+`<ul class="cfe" lang="ru">${c.said.map(([x,e])=>`<li class="${e?'again':''}">${x}</li>`).join('')}</ul>${c.said.some(x=>x[1])?'<p class="hint">↻ kommt zu „Gemerkt → Fehler“ zum Üben.</p>':''}<div class="cfr end">${b('neu','Ещё раз','Nochmal','s')}<button class="b" data-wback="map">${R('На ка́рту','Zur Karte')}</button></div>`;
+ const q=cfAsk(c);
+ if(c.ok)return h('Отли́чно!','Super!')+`<p class="cfq" lang="ru">${q.a}${q.st}${q.o[0][0]==='–'?'':`<mark>${q.o[0][0]}</mark>`}${q.z}</p>${DE(q.de)}<div class="cfr end">${b('next','Да́льше','Weiter')}</div>`;
+ const last=c.bad[c.bad.length-1];
+ return t(q.st?'Како́е оконча́ние?':'Како́е сло́во?',q.st?'Welche Endung passt?':'Welches Wort passt?')+`<p class="cfq" lang="ru">${q.a}<span>${q.st}<i role="img" aria-label="Lücke"></i>${q.z.split(' ')[0]}</span>${q.z.includes(' ')?' '+q.z.split(' ').slice(1).join(' '):''}</p>${DE(q.de)}${last===undefined?'':`<p class="cfy" role="alert">${q.o[last][2]}</p>`}<div class="cfr end" lang="ru">${c.ord.map(i=>`<button class="b s ${c.bad.includes(i)?'bad':''}" data-cf="t:${i}" ${c.bad.includes(i)?'disabled':''} ${q.o[i][0]==='–'?'aria-label="ohne Endung"':''}>${q.o[i][0]}</button>`).join('')}</div>`;
+}
+function wCafe(){
+ const c=wView.c||={p:'look',seen:[],sel:'',dr:'',mit:null,n:0,ort:'',pay:'',bad:[],ord:[0,1,2],ok:0,said:[]},l=cfLine(c),x=wWx(),step=['order','extra','cake','ort','pay'].indexOf(c.p.replace('Say',''));
+ wEl.innerHTML=`<div class="cf"><div class="cfw"><div class="cfh"><button data-wback="map" lang="ru">${ic('back')}<span>Ка́рта</span></button><div class="cfd" role="img" aria-label="${step<0?'':`Schritt ${step+1} von 5`}">${step<0?'':[0,1,2,3,4].map(i=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div><button data-cf="de" aria-pressed="${wDe}" aria-label="Deutsche Übersetzung">🇦🇹</button></div>
+  <button class="cfb" data-cf="again">${R(l[0],l[1])}</button>
+  <div class="cfs"><div class="cfst"><span class="cfl"></span><span class="cfwin ${x.tod} ${x.k}">${x.k==='snow'||x.k==='rain'?Array.from({length:9},(_,i)=>`<i style="left:${(i*37+6)%94}%;animation-delay:-${i*.7}s"></i>`).join(''):''}</span><span class="cfsill"></span>
+   <span class="cfm" lang="ru" aria-hidden="true"><b>Меню́</b><span>Капучи́но<em>250</em></span><span>Чай<em>150</em></span><span>Торт<em>300</em></span></span>
+   <span class="cfo"><img src="img/ch/cafe.webp" alt="О́льга"></span><span class="cfc"></span>${cfThings(c)}</div></div></div><section class="cfp">${cfPanel(c)}</section></div>`;
+ document.body.style.overflow='hidden';document.body.classList.add('inchat'); // full screen like the chat; wStop() undoes it
+}
+function cfGo(c,p,talkIt){c.p=p;c.bad=[];c.ok=0;c.ord=shuf([0,1,2]);if(p==='end'){const w=WS();c.win=w.sc.cafe?5:20;w.sc.cafe=1;wCoins(c.win)}wCafe();if(talkIt)cfSay(c)}
+const cfSay=c=>{const t=cfLine(c)[0];say(t,.85);talk(wEl.querySelector('.cfo'),t)};
+function cfAct(a){
+ const c=wView.c;if(!c)return;
+ if(a==='de'){$('#wdeb').click();return wCafe()}
+ if(a==='again')return cfSay(c);
+ if(a.startsWith('w:')){c.sel=a.slice(2);if(!c.seen.includes(c.sel))c.seen.push(c.sel);wCafe();return say(CFW[c.sel][0],.85)}
+ if(a.startsWith('t:')){const i=+a.slice(2),q=cfAsk(c);
+  if(!i){const s=q.a+q.o[0][1]+q.z;c.ok=1;c.said.push([s,c.bad.length>0]);wCafe();wEl.querySelector('.cfhen').classList.add('hop');return say(s,.85)}
+  if(!c.bad.length)recordErr({t:'gap',g:[q.a+'_'+q.z,q.o[0][1],q.o.slice(1).map(x=>x[1]),q.de,q.o[i][2]],p:[q.a+q.o[0][1]+q.z,'',q.de,q.o[i][2]]},'w-cafe',{title:'Im Café bestellen',name:'Welt',c:'#b97a45'});
+  c.bad.push(i);wCafe();wEl.querySelector('.cfo').classList.add('shk');return say('Прости́те, как?',.85)}
+ if(a==='next')return cfGo(c,cfAsk(c).nx,1);
+ if(a==='neu'){const seen=c.seen;wView.c=null;wCafe();wView.c.seen=seen;wCafe();return cfSay(wView.c)}
+ if(a==='plus'&&c.n<5){c.n++;wCafe();return say(CFN[c.n],.85)}
+ if(a==='minus'&&c.n){c.n--;return wCafe()}
+ if(a==='nocake'){c.said.push(['Нет, спаси́бо, э́то всё.',false]);say('Нет, спаси́бо, э́то всё.',.85);return cfGo(c,'ort')}
+ if(a==='order')c.dr=c.sel;if(a==='mit'||a==='ohne')c.mit=a==='mit';if(a==='hier'||a==='mitn')c.ort=a;if(a==='karte'||a==='bar')c.pay=a;
+ const to={order:'order',mit:'extraSay',ohne:'extraSay',cakeSay:'cakeSay',hier:'ortSay',mitn:'ortSay',karte:'paySay',bar:'paySay'}[a];if(to)cfGo(c,to);
+}
+// dragging milk, lemon or cake; a tap and the buttons below do the same
+let cfD=null,cfSkip=false;
+const cfHit=e=>[...wEl.querySelectorAll('[data-cfz]')].find(z=>{const r=z.getBoundingClientRect(),m=r.height*.6;return e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top-m&&e.clientY<r.bottom+m/2});
+wEl.addEventListener('pointerdown',e=>{const o=e.target.closest('button.cfi');if(!o||!wEl.querySelector('[data-cfz]'))return;cfD={o,x:e.clientX,y:e.clientY,m:0};o.setPointerCapture(e.pointerId)});
+wEl.addEventListener('pointermove',e=>{if(!cfD)return;const x=e.clientX-cfD.x,y=e.clientY-cfD.y;if(!cfD.m&&Math.hypot(x,y)<7)return;cfD.m=1;cfD.o.classList.add('grab');cfD.o.style.transform=`translate(calc(-50% + ${x}px),calc(-100% + ${y}px))`;const h=cfHit(e);wEl.querySelectorAll('[data-cfz]').forEach(z=>z.classList.toggle('hot',z===h))});
+wEl.addEventListener('pointerup',e=>{const d=cfD;cfD=null;if(!d?.m)return;cfSkip=true;setTimeout(()=>cfSkip=false);const h=cfHit(e);h?cfAct(h.dataset.cfz):wCafe()});
+wEl.addEventListener('pointercancel',()=>{if(cfD){cfD=null;wCafe()}});
 // scripted scene, visual-novel style: stage with the person, dialogue box, answer choices
 function wScene(){
  const p=wP(wView.id),v=wView,sc=wSc(v),st=sc[v.i],top=`<div class="wtop"><button data-wback="${v.q?'map':'place'}">${ic('back')}${v.q?'Ка́рта':esc(pRu(p))}</button>${st?`<span class="hint" style="margin:0 0 0 auto">${v.q?'📜 Поруче́ние':`${v.i+1} / ${sc.length}`}</span>`:''}</div>`;
@@ -3055,6 +3182,7 @@ wEl.addEventListener('keydown',e=>{if(e.target.id==='when'&&(e.key==='Enter'||e.
 wEl.onclick=e=>{if(wView?.k==='tv'&&tvClick(e))return;
  const t=e.target;
  const sp=t.closest('[data-s]');if(sp)return say(sp.dataset.s,.85);
+ const cf=t.closest('[data-cf]');if(cf)return cfSkip?undefined:cfAct(cf.dataset.cf);
  const wx=t.closest('[data-wwx]');if(wx){wx.classList.toggle('open');return}
  if(t.matches('[data-wclose]'))return wMap(); // tap outside the buy card or on ✕
  if(t.closest('[data-wbonus]'))return wBonusTake();
@@ -3668,9 +3796,9 @@ const errWord=q=>{if(q.t==='odd')return '';if(q.g&&/^[А-ЯЁ]/.test(q.g[1]||'')
  const n=nk(q.g?q.g[1]||'':q.p[0].trim().includes(' ')?'':q.p[0]).replace(/[^а-я-]/g,'');return n.length>1?n:''};
 const qkey=q=>q.t+'|'+q.p[0];
 async function fxRanks(n){await fxLoad(n.codePointAt(0));return FXC[n.codePointAt(0)]?.get(n)||[]}
-function recordErr(q,id){
+function recordErr(q,id,m=lesson&&{title:title(lesson).replace(/^Fehler · /,''),name:lesson.u.name,c:lesson.u.c}){
  if(!id||id==='err-*')return;
- const e=S.err[id]||={title:title(lesson).replace(/^Fehler · /,''),name:lesson.u.name,c:lesson.u.c,qs:[]};
+ const e=S.err[id]||={...m,qs:[]};
  if(!e.qs.some(x=>qkey(x)===qkey(q)))e.qs.push({t:q.t,parts:q.parts,ord:q.ord,mt:q.mt,p:q.p,g:q.g,end:q.end,pic:q.pic,alt:q.alt,tr:q.tr,hear:q.hear,bad:q.bad,idx:q.idx,nw:q.nw,fr:q.fr,rd:q.rd,form:q.form});
  e.qs=e.qs.slice(-30);e.at=Date.now();
  const w=errWord(q);if(w){const x=S.errw[w]||={n:0,r:[]};x.n++;if(!x.r.length)fxRanks(w).then(r=>{x.r=r;save()})}
