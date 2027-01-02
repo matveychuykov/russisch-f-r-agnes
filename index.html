@@ -1165,7 +1165,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='a96c92ee';
+const PV='98b282f3';
 const DV='a883bd49';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -2692,7 +2692,7 @@ const wCoins=n=>{WS().c+=n;save();document.querySelectorAll('.zcn b').forEach(b=
 // ---- the 3D world (welt/, in a frame): same progress, coins, voice and account through window.WELT. Without WebGL, or when it cannot be loaded, the drawn world below takes over ----
 let w3=null,w3off=(()=>{try{return !document.createElement('canvas').getContext('webgl2')}catch(e){return true}})();
 const w3Show=()=>{const t=$('#t-welt');t.classList.add('w3');
- if(!w3){w3=document.createElement('iframe');w3.id='w3';w3.title='Welt in 3D';w3.src='welt/index.html?v='+DV+'#zimmer';t.append(w3)}else w3.contentWindow.W3?.wake();
+ if(!w3){w3=document.createElement('iframe');w3.id='w3';w3.title='Welt in 3D';w3.src='welt/?v='+DV+'#zimmer';t.append(w3)}else w3.contentWindow.W3?.wake();
  if(curTab==='welt')document.body.style.overflow='hidden'};
 window.WELT={S,save:()=>save(),say:(t,r)=>say(t,r),user:()=>AU,ki:(b,o)=>kiPost(b,o),kiField:(r,k)=>kiField(r,k),book:async id=>{await wBook(id);w3?.contentWindow.W3?.ui()},phone:()=>wPhone(),
  err:(id,title,q,i)=>cfErr({a:q[0],z:q[2],de:q[3],o:q[4]},i,id,title),
