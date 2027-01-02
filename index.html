@@ -93,6 +93,8 @@
 .cfq{font-size:var(--fs-t2);font-weight:700;line-height:1.35}.cfq span{white-space:nowrap}.cfq mark{background:#ffd43b;color:#1d1b19;border-radius:5px;padding:0 3px}.cfq i{display:inline-block;width:46px;height:1.1em;vertical-align:-.15em;border-radius:6px;background:color-mix(in srgb,#ffd43b 30%,transparent);box-shadow:inset 0 0 0 2px #d9a900}
 .cfy{font-size:var(--fs-sub);line-height:1.35;border-radius:var(--r-m);padding:10px 14px;background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
 .cfe{list-style:none;margin:0;padding:0;font-size:var(--fs-sub);font-weight:600}.cfe li{display:flex;gap:8px;padding:5px 0}.cfe li::before{content:'✓';color:var(--ok)}.cfe li.again::before{content:'↻';color:var(--warn)}
+#t-welt{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}#t-welt.w3{animation:none}#t-welt.w3>:not(#w3){display:none}#w3{position:fixed;top:0;left:env(safe-area-inset-left,0px);width:calc(100% - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));height:100%;border:0;background:#fdf3e3}
+@media (max-height:520px) and (min-width:640px){body:has(#t-welt.w3:not([hidden])) .tabbar{right:312px}}
 /* „Welt“ → room and map: the same frame as the places (.cf), the picture always fits as a whole */
 .zst{flex:1;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center}.zrm{position:relative;flex:none;container-type:inline-size}.zrm>*{position:absolute}.zrm.room{margin:0;max-width:none;width:min(96cqw,92cqh);aspect-ratio:854/885}.zrm.zmap{width:min(100cqw,95cqh);aspect-ratio:720/752;background:var(--w1)}.zmap>.wmapi{mix-blend-mode:multiply;filter:brightness(1.16)}.zmap svg{inset:0;width:100%;height:100%;pointer-events:none}
 .zcn{height:44px;border-radius:var(--r-pill);background:#fff;color:#1d1b19;font-weight:700;font-size:var(--fs-sub);display:flex;align-items:center;gap:6px;padding:0 14px;margin-left:auto;box-shadow:0 2px 8px rgb(0 0 0/.14)}
@@ -1163,8 +1165,8 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='7de1b47d';
-const DV='1399ec86';
+const PV='a96c92ee';
+const DV='a883bd49';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1291,7 +1293,7 @@ async function push(){if(!AU||!syncReady)return;try{
  S._c=S._t;try{localStorage.setItem('poyekhali',JSON.stringify(S))}catch(e){} // _c = the cloud version this device knows; shortcut: two pushes in the same second can still race, fine for one learner
  await api('progress',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:AU.uid,data:S,updated_at:new Date().toISOString()})});dirty=false;lastSync=Date.now();accMsg=''}catch(e){accMsg='Synchronisieren gerade nicht möglich'+syncErr(e)+' – die Daten bleiben hier gespeichert.'}renderAcc()}
 function adopt(d){for(const k of Object.keys(S))delete S[k];Object.assign(S,{done:{},xp:0,streak:0,last:'',saved:[]},d);fixS();try{localStorage.setItem('poyekhali',JSON.stringify(S))}catch(e){}
- renderHome();renderGram();renderSaved();renderDict()}
+ renderHome();renderGram();renderSaved();renderDict();if(w3&&curTab==='welt')w3Show()}
 // on login both sides are combined, so progress made on this device before logging in is not lost
 function mergeS(a,b){ // b = newer side
  const n=JSON.parse(JSON.stringify(b)),o=a,gone=new Set([...(o.foldDel||[]),...(b.foldDel||[])]);n.foldDel=[...gone];
@@ -1714,7 +1716,7 @@ const ACH=[ // [id, icon, name, how, reached?, coins, milestone → gets its own
  ['w1','🎭','Bühne frei','Spiel deine erste Szene in der Welt',()=>Object.keys(wc().sc).length>=1,10],
  ['w5','🎬','Schauspielerin','Spiel Szenen an 5 Orten',()=>Object.keys(wc().sc).length>=5,30],
  ['o4','🗺️','Entdeckerin','Schalte 4 Orte frei',()=>wc().open.length>=4,20],
- ['oA','🏙️','Ganz Russland','Schalte alle Orte frei',()=>WP&&wc().open.length>=WP.length,100],
+ ['oA','🏙️','Ganz Russland','Schalte alle Orte frei',()=>wc().open.length>=17,100],
  ['m10','🌧️','Wortregen','Fang 10 Wörter in einem Minispiel',()=>Object.values(wc().best).some(b=>b>=10),15],
  ['m20','⛈️','Wolkenbruch','Fang 20 Wörter in einem Minispiel',()=>Object.values(wc().best).some(b=>b>=20),30],
  ['ch','💬','Plaudertasche','Schreib 20 Nachrichten in Gesprächen',()=>cnt('msg')>=20,20],
@@ -1730,7 +1732,7 @@ window.achCheck=()=>{
  for(const a of neu){S.ach.push(a[0]);S.world.c+=a[5]}
  save();const ms=neu.find(a=>a[6]),rest=neu.filter(a=>a!==ms);if(ms)celebrate(ms);
  if(rest.length)toast(rest.length===1?`🏆 Erfolg: ${rest[0][1]} ${rest[0][2]} · +${rest[0][5]} Münzen`:`🏆 ${rest.length} Erfolge freigeschaltet · +${rest.reduce((s,a)=>s+a[5],0)} Münzen`);
- renderAch();if($('#wcoins'))$('#wcoins').innerHTML=COIN+' '+S.world.c;
+ renderAch();if($('#wcoins'))$('#wcoins').innerHTML=COIN+' '+S.world.c;w3?.contentWindow.W3?.ui();
 };
 // spinner that turns into a check (lesson end, milestones)
 const CHK='<svg class="chk" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M15 27l7 7 15-16"/></svg>';
@@ -2687,7 +2689,20 @@ const wEl=$('#welt');
 const wP=id=>WP.find(p=>p.id===id),WS=()=>S.world;
 const wStop=()=>{clearTimeout(wTimer);wGame&&(wGame.over=true);document.body.style.overflow='';document.body.classList.remove('inchat')};
 const wCoins=n=>{WS().c+=n;save();document.querySelectorAll('.zcn b').forEach(b=>b.textContent=WS().c);$('#wcoins').innerHTML=COIN+' '+WS().c};
+// ---- the 3D world (welt/, in a frame): same progress, coins, voice and account through window.WELT. Without WebGL, or when it cannot be loaded, the drawn world below takes over ----
+let w3=null,w3off=(()=>{try{return !document.createElement('canvas').getContext('webgl2')}catch(e){return true}})();
+const w3Show=()=>{const t=$('#t-welt');t.classList.add('w3');
+ if(!w3){w3=document.createElement('iframe');w3.id='w3';w3.title='Welt in 3D';w3.src='welt/index.html?v='+DV+'#zimmer';t.append(w3)}else w3.contentWindow.W3?.wake();
+ if(curTab==='welt')document.body.style.overflow='hidden'};
+window.WELT={S,save:()=>save(),say:(t,r)=>say(t,r),user:()=>AU,ki:(b,o)=>kiPost(b,o),kiField:(r,k)=>kiField(r,k),book:async id=>{await wBook(id);w3?.contentWindow.W3?.ui()},phone:()=>wPhone(),
+ err:(id,title,q,i)=>cfErr({a:q[0],z:q[2],de:q[3],o:q[4]},i,id,title),
+ tabs:on=>curTab==='welt'&&document.body.classList.toggle('inchat',!on),
+ safe:()=>{const c=getComputedStyle($('#t-welt'));return ['--sat','--sab'].map(k=>c.getPropertyValue(k).trim())},
+ off(){if(w3off)return;w3off=true;w3?.remove();w3=null;$('#t-welt').classList.remove('w3');if(curTab==='welt'){wStop();renderWelt()}}};
+if(window.visualViewport)for(const ev of ['resize','scroll'])visualViewport.addEventListener(ev,()=>{if(!w3||curTab!=='welt')return;const v=visualViewport,kb=v.height<innerHeight*.8&&v.scale<1.01;w3.style.top=kb?v.offsetTop+'px':'';w3.style.height=kb?v.height+'px':''}); // iOS keyboard: the frame stays above it
+const wPhone=()=>{if(!AU)return toast('📱 Melde dich oben an, dann kannst du mit Freunden schreiben.');$('#msgd').classList.add('phone');return $('#msgb').onclick()};
 async function renderWelt(){
+ if(!w3off)return w3Show();
  if(!henT)henT=setInterval(henLife,7000);
  $('#wcoins').innerHTML=COIN+' '+WS().c;
  if(!WP){wEl.innerHTML='<p class="empty" lang="ru">Загру́жается …</p>';try{const j=await (await fetch('welt.json?v='+DV)).json();WP=j.places||j;WQ=j.quests||[];for(const p of WP){p.icon=`<img class="ico" src="img/${p.pin||'pin/'+p.id}.webp" alt="">`;for(const i of p.shop?.items||[])i.icon=`<img src="img/ya/${i.id}.webp" alt="">`}}catch(e){wEl.innerHTML='<p class="empty"><span lang="ru">Не получи́лось загрузи́ть.</span><br><small>Die Welt konnte nicht geladen werden. Mit Internet nochmal öffnen.</small></p>';return}}
@@ -2875,7 +2890,7 @@ function roomTap(id){
  if(!o.go)return roomSay(o); // plain things: hear and see the Russian word
  clearTimeout(wTimer);wTimer=setTimeout(()=>{h?.classList.remove('walk');
   if(o.go==='hshop')hsMsg='';
-  if(o.go==='phone'){if(!AU)return toast('📱 Melde dich oben an, dann kannst du mit Freunden schreiben.');$('#msgd').classList.add('phone');return $('#msgb').onclick()}
+  if(o.go==='phone')return wPhone();
   wOpen(o.go==='pc'?{k:'place',id:'pc'}:{k:o.go})},700);
 }
 function roomSay(o){
@@ -3763,11 +3778,12 @@ function showTab(tab,keepHash){
 }
 document.querySelector('.tabbar').onclick=e=>{const b=e.target.closest('[data-tab]');if(tmLong){tmLong=false;return}if(b){showTab(b.dataset.tab);scrollTo(0,0)}};
 // long press on a tab (like iPhone): menu with what is in that tab; right click does the same on a computer
-const TM={learn:'#today,.next,.pod,#units h2',welt:'.cfp .b',gram:'.seg button,h2',saved:'.seg button,.chips button',dict:'#q,#chips .chip'};
+const TM={learn:'#today,.next,.pod,#units h2',welt:'.cfp .b,#in>#story,#scenes button,#mini button',gram:'.seg button,h2',saved:'.seg button,.chips button',dict:'#q,#chips .chip'};
 let tmEls=[],tmT=0,tmLong=false,tmAt=0,tmXY=null,tmTab='';
+const tmRoot=t=>t==='welt'&&w3?.contentDocument||$('#t-'+t);
 const TMR={gram:()=>renderGram(),saved:()=>renderSaved(),welt:()=>renderWelt()};
 function tmItems(t){ // read another tab's content without showing it: laid out off screen for a moment
- const sec=$('#t-'+t),pre=t!==curTab,q=()=>[...sec.querySelectorAll(TM[t])].filter(e=>e.offsetParent);
+ const sec=$('#t-'+t),pre=t!==curTab,q=()=>[...tmRoot(t).querySelectorAll(TM[t])].filter(e=>e.offsetParent);
  if(pre){sec.classList.add('tmpre');sec.hidden=false}
  let els=q();if(!els.length&&pre&&TMR[t]){TMR[t]();els=q()}
  if(pre){sec.hidden=true;sec.classList.remove('tmpre');if(t==='welt')wStop()}
@@ -3791,7 +3807,7 @@ function popMenu(a,items,above){ // items: {label,run,grp}; above: open upwards 
 }
 function tmGo(t,i){ // jump to entry i of tab t (only now switch tabs)
  if(t!==curTab){showTab(t);scrollTo(0,0)}
- const el=[...$('#t-'+t).querySelectorAll(TM[t])].filter(e=>e.offsetParent)[i];if(!el)return;
+ const el=[...tmRoot(t).querySelectorAll(TM[t])].filter(e=>e.offsetParent)[i];if(!el)return;
  if(el.id==='q')el.focus();else if(el.matches('button'))el.click();else el.scrollIntoView({behavior:'smooth',block:'start'})}
 function tabMenu(b,n=0){
  const t=b.dataset.tab;tmTab=t;if(!n)navigator.vibrate?.(10);

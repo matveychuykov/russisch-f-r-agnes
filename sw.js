@@ -1,5 +1,5 @@
 // Offline cache and updates. DV is set by tools/stamp.py, so every data build makes a new service worker.
-const DV = '1399ec86';
+const DV = 'a883bd49';
 const C = 'russisch-ok-' + DV;
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'favicon.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'img/ui/win.webp', 'img/ui/lose.webp', 'fonts/golos-text-cyrillic-wght-normal.woff2', 'fonts/golos-text-latin-wght-normal.woff2',
   ...['dict.tsv', 'grammar.json', 'pronouns.json', 'sentences.json', 'welt.json'].map(f => f + '?v=' + DV)];
@@ -25,7 +25,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(r.url);
   if (u.searchParams.has('pv')) return;
   if (u.hostname.endsWith('.supabase.co')) return;  // account sync must never come from the cache  // the page's own update check goes straight to the network
-  if (r.mode === 'navigate') {
+  if (r.mode === 'navigate' && r.destination === 'document') {  // not the frame of the 3D world
     // the page: network first, past the HTTP cache (GitHub Pages allows 10 min), so a new version shows at once;
     // the cached copy when offline or the network hangs
     e.respondWith(within(fetch(r.url, { cache: 'no-cache' }), 4000).then(res => put('index.html', res)).catch(() => caches.match('index.html').then(m => m || fetch(r))));
