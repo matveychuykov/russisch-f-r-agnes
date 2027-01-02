@@ -346,6 +346,7 @@ except FileNotFoundError: old = {}
 stress.load(sys.argv[2])
 for p in P:
     if p['id'] in buehnen.ST: p['st'] = buehnen.ST[p['id']]
+    p['deco'] = buehnen.DECO[p['id']]
     assert (len(p['scene']) == 5 or p.get('kind') == 'shop' or p in buehnen.NEU) and len(p['words']) >= 20 and len({w[0] for w in p['words']}) == len(p['words']), p['id']
     for st in p['scene']:
         st[0] = stress.text(st[0])

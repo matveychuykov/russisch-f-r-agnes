@@ -307,6 +307,9 @@ def check(o, img='img'):  # stress marks, pictures, right answers
             for x in s['q'].values(): sent(x)
         elif 'q' in s: sent(s['q'])
         else: assert s.get('map'), s
+    for id, d in DECO.items():
+        for i in sum(d.get('sh', []), []) + [x[0] for x in d.get('std', []) + d.get('wing', [])] + d.get('prop', []):
+            assert '/' not in i or os.path.exists(f'{img}/{i}.webp'), (id, i)
     for id, x in o.items():
         for k in ('look', 'task', 'line', 'end', 'tip'):
             if k in x: t(x[k][0])
@@ -315,3 +318,37 @@ def check(o, img='img'):  # stress marks, pictures, right answers
             if isinstance(d, str) and '/' in d: assert os.path.exists(f'{img}/{d}.webp'), d
         for s in x['steps']:
             for v in (s if isinstance(s, list) else [s]): step(v)
+
+# ---- scenery behind and beside the person, drawn by oDeco() in index.html (the café has one too) ----
+# sh = shelves [left top, left low, right top, right low], 'rail' first = clothes rail; std = standing things 'img|x|height|bottom' (bottom < 50 = far away); wing = the same outside the stage on wide screens;
+# prop = two small things on the table; words without '/' or 'g…' are drawn (TK in index.html); wall = stripe/dots/tile/brick, out = outdoors, city = [houses, lit windows]
+def _i(x): return 'odd/' + x if re.match(r'g\d', x) else x
+def _sh(*rows): return [[_i(x) for x in r.split()] for r in rows]
+def _std(*x):
+    r = []
+    for s in x:
+        i, *n = s.split('|'); r.append([_i(i), *map(float, n)])
+    return r
+def D(sh=(), std=(), wing=(), prop='', **k):
+    return dict(k, **({'sh': _sh(*sh)} if sh else {}), **({'std': _std(*std)} if std else {}), **({'wing': _std(*wing)} if wing else {}), **({'prop': [_i(x) for x in prop.split()]} if prop else {}))
+IN = ('room/plant|-43|30', 'room/shelf|-60|36', 'room/plant|141|30', 'room/lamp|155|36')
+OUT = ('g17-0|-14|26', 'g17-5|-34|20', 'g17-0|-54|24', 'g17-5|116|20', 'g17-0|136|27', 'g17-5|156|18')
+DECO = {
+ 'cafe': D(('jars g9-4 plates', 'g3-0 g3-6 g2-4', 'books g17-1 g9-4', 'g3-1 jars g0-6'), wing=IN, wall='stripe', lamp=1),
+ 'markt': D(('g0-5 g0-3 g0-7', 'g1-5 g1-6 g1-2', 'g0-6 jars g0-4', 'g1-8 g1-4 g1-0'), (), OUT, 'g1-7 g0-5', out=1, hill=1, stall=1),
+ 'bahnhof': D(('books g10-4 g2-1', '', 'g11-5 books g17-1', ''), ('g12-2|14|13', 'g12-6|86|12'), ('room/plant|-43|30', 'bench|-62|13', 'room/plant|141|30', 'bench|160|13'), 'g10-4 g2-1', wall='brick', lamp=1),
+ 'datscha': D((), ('pin/datscha|83|26', 'g17-5|12|16|46', 'g17-0|24|25', 'g17-0|67|17|47', 'g17-1|4|10', 'g17-1|68|8', 'g17-1|96|8', 'g5-4|7|8|50.6'), OUT, 'g17-1 g9-4', out=1, hill=1, fence=1),
+ 'apotheke': D(('boxes bottles', 'bottles jars', 'bottles boxes', 'boxes jars'), wing=IN, prop='g17-1 g2-0', wall='tile', lamp=1),
+ 'arzt': D(('books g17-1 g10-2', 'bottles boxes', 'boxes g15-7 books', 'jars bottles'), wing=IN, prop='g10-0 g10-2', wall='tile', lamp=1),
+ 'taxi': D((), ('g18-4|13|19', 'g18-6|25|17', 'g18-3|73|17', 'g18-0|87|18', 'g12-5|16|10', 'g12-1|86|10'), ('g18-7|-14|20', 'g18-5|-36|19', 'lantern|-25|22', 'g12-0|-44|10', 'g18-3|114|20', 'g18-4|136|20', 'lantern|125|22', 'g12-4|148|10'), 'g11-0 g2-1', out=1, moon=1, city=['#3b3766', '#ffd97a']),
+ 'spb': D((), ('g18-7|14|19', 'pin/spb|28|21', 'g18-8|73|22', 'g18-4|88|18', 'g17-1|4|7', 'g17-1|96|7'), ('g18-4|-16|20', 'g17-0|-34|24', 'g12-8|-54|14', 'g18-7|116|20', 'g17-0|135|24', 'bench|153|12'), 'g11-3 g10-4', out=1, city=['#d98fa8', '#ffe9c2']),
+ 'party': D(('ui/gift g3-6 ui/gift', 'g2-3 g0-6 g3-7', 'g25-3 ui/gift g25-0', 'g0-5 g2-3 g3-6'), (), ('balloons|-52|34', 'room/plant|-75|28', 'balloons|152|34', 'room/lamp|176|34'), 'ui/gift g2-3', wall='dots'),
+ 'uni': D(('books books', 'g10-2 books g10-3', 'books g11-5', 'books g17-1 books'), wing=IN, prop='g10-0 g9-4', wall='stripe', lamp=1),
+ 'pc': D(('books g11-4 g17-1', 'parcels g9-4 parcels', 'g11-3 books', 'parcels g11-5 parcels'), wing=IN, prop='g9-4 g11-0', wall='dots', lamp=1),
+ 'zoo': D((), ('g17-5|11|18|46', 'g17-0|26|25', 'g17-0|76|22', 'g17-5|87|19|47', 'g4-2|40|7|45', 'g17-1|4|8', 'g17-7|16|7', 'g17-7|84|7', 'g17-1|96|8', 'lantern|66|18'), OUT, 'g10-5 g17-1', out=1, hill=1, fence=1),
+ 'stadion': D((), ('hs/flagge|10|17', 'g24-6|22|9', 'g25-3|32|9', 'g25-4|68|9', 'g24-1|79|10', 'hs/flagge|92|17'), ('hs/flagge|-12|18', 'bench|-32|12', 'g17-0|-54|22', 'hs/flagge|112|18', 'bench|134|12', 'g17-0|155|22'), 'g2-0 g24-1', out=1, trib=1),
+ 'kueche': D(('plates jars', 'g3-0 g3-8 g1-0', 'jars g9-4 g9-0', 'g1-7 g9-6 g1-2'), ('g9-5|35|9', 'g17-1|65|10'), IN, 'g9-3 g1-7', wall='tile', lamp=1),
+ 'kleidung': D(('rail g7-0 g7-1 g7-2 g7-6', 'hs/valenki g7-4 hs/valenki', 'rail g7-2 g7-5 g7-1 g7-0', 'g7-3 hs/shlyapa g7-7'), ('room/plant|34|17', 'room/lamp|66|24'), IN, 'g7-7 g7-4', wall='stripe', lamp=1),
+ 'park': D((), ('tree|15|24', 'tree|28|15|46', 'tree|85|24', 'tree|71|14|46', 'bench|33|8', 'lantern|67|18', 'g5-6|76|6', 'g4-4|22|7'), ('tree|-14|26', 'bench|-34|11', 'tree|-54|24', 'tree|114|24', 'lantern|130|22', 'tree|150|26'), 'g12-4 g4-1', out=1, hill=1),
+ 'fund': D(('g11-5 g7-5 g10-3', 'g11-3 g7-3 g24-0', 'books g10-4 g9-4', 'g11-4 g7-7 g10-4'), ('g12-4|34|13', 'g25-0|66|17'), IN, 'g10-0 g11-0', wall='stripe', lamp=1),
+}
