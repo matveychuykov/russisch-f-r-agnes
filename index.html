@@ -79,6 +79,19 @@
 .cfq{font-size:var(--fs-t2);font-weight:700;line-height:1.35}.cfq span{white-space:nowrap}.cfq mark{background:#ffd43b;color:#1d1b19;border-radius:5px;padding:0 3px}.cfq i{display:inline-block;width:46px;height:1.1em;vertical-align:-.15em;border-radius:6px;background:color-mix(in srgb,#ffd43b 30%,transparent);box-shadow:inset 0 0 0 2px #d9a900}
 .cfy{font-size:var(--fs-sub);line-height:1.35;border-radius:var(--r-m);padding:10px 14px;background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
 .cfe{list-style:none;margin:0;padding:0;font-size:var(--fs-sub);font-weight:600}.cfe li{display:flex;gap:8px;padding:5px 0}.cfe li::before{content:'✓';color:var(--ok)}.cfe li.again::before{content:'↻';color:var(--warn)}
+/* „Welt“ → room and map: the same frame as the places (.cf), the picture always fits as a whole */
+.zst{flex:1;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center}.zrm{position:relative;flex:none;container-type:inline-size}.zrm>*{position:absolute}.zrm.room{margin:0;max-width:none;width:min(96cqw,92cqh);aspect-ratio:854/885}.zrm.zmap{width:min(100cqw,95cqh);aspect-ratio:720/752;background:var(--w1)}.zmap>.wmapi{mix-blend-mode:multiply;filter:brightness(1.16)}.zmap svg{inset:0;width:100%;height:100%;pointer-events:none}
+.zcn{height:44px;border-radius:var(--r-pill);background:#fff;color:#1d1b19;font-weight:700;font-size:var(--fs-sub);display:flex;align-items:center;gap:6px;padding:0 14px;margin-left:auto;box-shadow:0 2px 8px rgb(0 0 0/.14)}
+.zlb{transform:translate(-50%,0);background:#fff;color:#1d1b19;border-radius:2cqw;padding:.5cqw 2cqw;font-size:max(3.1cqw,11px);line-height:1.35;font-weight:700;white-space:nowrap;box-shadow:0 1px 4px rgb(0 0 0/.18);z-index:110;pointer-events:none}.zlb.q{background:#4f46e5;color:#fff;transform:translate(-50%,-50%);border-radius:99px}.zlb{text-align:center}.zlb small.de{margin:0;color:#625c55;font-size:.82em;line-height:1.15;font-weight:600}
+.zbb{transform:translate(-50%,-100%);background:#fff;color:#1d1b19;border:0;border-radius:3.6cqw;padding:1.2cqw 3cqw;font-weight:700;font-size:max(3.6cqw,11.5px);line-height:1.25;white-space:nowrap;box-shadow:0 3px 12px rgb(0 0 0/.2);z-index:112;animation:hsayIn .3s ease both}.zbb::after{content:'';position:absolute;left:var(--t,50%);bottom:-2.6cqw;margin-left:-1.5cqw;border:1.5cqw solid transparent;border-top-color:#fff}.zbb.up{transform:translate(-50%,0)}.zbb.up::after{bottom:auto;top:-2.6cqw;border-top-color:transparent;border-bottom-color:#fff}.zbb small.de{color:#625c55;font-weight:500}
+.zrm .when{font-size:11cqw;line-height:0;transform:translate(-50%,-100%);z-index:95}.zmap .when{font-size:9.4cqw}.zrm.room .when{pointer-events:auto;cursor:pointer}.zrm .when:focus-visible{outline:3px solid #1d1b19;outline-offset:2px;border-radius:2cqw}.zrm .cfi{z-index:90}.ri.hot img,.ri.aim img{filter:drop-shadow(0 0 1.6cqw #ffb800) drop-shadow(0 0 .6cqw #ffb800)}.zrm .rsuv:focus-visible,.zpn:focus-visible{outline:3px solid #1d1b19;outline-offset:2px}
+.zpn{width:9.6cqw;height:9.6cqw;border:0;padding:0;border-radius:50%;transform:translate(-50%,-50%);display:grid;place-items:center;background:conic-gradient(#1b9e55 var(--p,0%),#fff 0);box-shadow:0 1px 5px rgb(0 0 0/.25);z-index:2}.zpn::before{content:'';position:absolute;inset:-1.4cqw;border-radius:50%}.zpn i{width:7.6cqw;height:7.6cqw;border-radius:50%;background:#fff;display:grid;place-items:center}.zpn img{width:5.8cqw;height:5.8cqw;object-fit:contain}.zpn.lk i{background:#e9e7ee}.zpn.lk img{filter:grayscale(1);opacity:.5}.zpn.lk::after{content:'🔒';position:absolute;right:-1.2cqw;bottom:-1.2cqw;font-size:3.6cqw;line-height:1}.zpn b{position:absolute;right:-2cqw;top:-2cqw}.zpn b img{width:5cqw;height:5cqw;display:block}.zpn.on{box-shadow:0 0 0 1.1cqw #ffd43b,0 2px 8px rgb(0 0 0/.3)}
+.zmap .wdec{font-size:5cqw;z-index:1}.zmap .wdec img,.zmap .wdec svg{position:static;width:5.6cqw;height:5.6cqw}.zpl{display:flex;gap:14px;align-items:center}.zpl img{width:58px;height:58px;object-fit:contain;flex:none}.zbr{height:8px;border-radius:9px;background:var(--fill);overflow:hidden;margin-top:8px}.zbr i{display:block;height:100%;background:#1b9e55;border-radius:9px}
+.zr .cfp{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));min-height:300px}.cf.zk .cfh{max-width:none}
+@media (min-width:1000px){.cf.zk{flex-direction:row}.zk .cfp{width:380px;flex:none;margin:0;border-radius:28px 0 0 28px;justify-content:center;gap:16px;padding:24px}.zk .cfr.end{margin-top:12px}.zr .zst{padding-bottom:84px}body:has(#t-welt:not([hidden]) .zr) .tabbar{right:392px}.cf.zk .cfh{padding:18px 22px 0}}
+@media (max-width:999px) and (max-height:740px){.zr .cfp{min-height:0;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}.zk .cfp .b:has(img){min-height:44px}.zk .cfp .b img{display:none}.zk .zpl>img{width:44px;height:44px}}
+@media (max-height:620px) and (orientation:portrait){.zr .cfp{max-height:none;padding:10px 14px 78px;gap:6px}.zr .cfp .b{min-height:40px}.zr .cfp h2{font-size:17px}}
+@media (max-height:520px) and (orientation:landscape) and (max-width:999px){.zr .zst{padding-bottom:0}.zr .cfp{padding-bottom:84px}}
 .cfr.nav{flex-wrap:wrap}.cfr.nav .b{flex:1 1 72px}
 @media (min-width:680px) and (min-height:521px){.cfp{min-height:236px;border-radius:26px;margin-bottom:20px;padding-bottom:20px}}
 @media (max-height:740px){.cfh button{padding:0}.cfh span,.cfd{display:none}.cfh{justify-content:space-between}.cfb{max-width:calc(100% - 136px);margin-top:-44px!important}.cfp{min-height:212px;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));gap:9px}.cfq{font-size:19px}.cfb{margin:8px 16px 10px;padding:8px 14px;font-size:16px;min-height:40px}.cfy{padding:8px 12px;font-size:14px}.cfe li{padding:2px 0}}
@@ -118,7 +131,7 @@ h1{font-size:clamp(26px,7vw,40px);font-weight:800;letter-spacing:-.02em;line-hei
 .pill.acc.on i{display:block}
 .pill.acc .uav{display:none;width:22px;height:22px;place-items:center;font-size:var(--fs-t3);line-height:1;border-radius:50%;overflow:hidden}.pill.acc .uav img,#accd .upic img{width:100%;height:100%;object-fit:cover;display:block}.pill.acc.hasav svg{display:none}.pill.acc.hasav .uav{display:grid}
 .abadge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:var(--r-s);background:var(--bad);color:#fff;font-size:var(--fs-cap);font-weight:800;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--bg)}
-small.de{display:block;font-size:var(--fs-cap);color:var(--mut);font-weight:500}.wpin small.de{font-size:var(--fs-cap);line-height:1.15;background:rgb(255 255 255/.75);border-radius:var(--r-xs);padding:0 4px;color:#555}
+small.de{display:block;font-size:var(--fs-cap);color:var(--mut);font-weight:500}
 .pill.debtn{border:0;font:inherit;font-size:var(--fs-body);cursor:pointer;color:inherit;padding:6px 10px;opacity:.6}.pill.debtn.on{opacity:1;box-shadow:inset 0 0 0 2px var(--acc)}
 .wsec small.de{display:inline;font-size:var(--fs-sub)}small.de[hidden]{display:none!important}
 .foldtools{display:flex;gap:6px;margin:-6px 0 12px}.foldtools button{border:0;background:none;color:var(--mut);font:inherit;font-size:var(--fs-sub);cursor:pointer;padding:4px 6px}
@@ -132,7 +145,7 @@ u.unk{text-decoration:underline dotted color-mix(in srgb,var(--acc) 70%,transpar
 .msav{position:relative}.msav[data-on]::after{content:'';position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#34c759;border:2px solid var(--bg);opacity:0;transition:opacity .3s}.msav[data-on].on::after{opacity:1}
 .msnm{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}.msnm small{font-size:var(--fs-cap);color:var(--mut,#888)}
 .e2f{padding:4px 16px 12px}.e2f .hint{margin:0 0 8px}.e2c{margin:0;padding:8px 16px;font-size:var(--fs-sub)}.e2c b{letter-spacing:.04em}
-#accd button.danger{color:var(--bad)}.aiwhy small{opacity:.7;font-weight:400}.rph{font-size:clamp(18px,5vw,30px);display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+#accd button.danger{color:var(--bad)}.aiwhy small{opacity:.7;font-weight:400}
 #msgd.phone{border:10px solid #1c1c1e;border-radius:38px;box-shadow:var(--sh-3)}#msgd.phone.chat{width:min(94vw,400px);height:min(88dvh,760px);margin:auto;top:0;position:fixed;inset:0}.frb{flex:none;border:1px solid var(--sep);background:var(--card);color:var(--ink);font:inherit;font-size:var(--fs-sub);padding:6px 10px;border-radius:var(--r-pill);cursor:pointer}.frb.on{background:var(--ink);color:var(--bg)}
 .msav{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 18%,var(--bg));font-weight:700}
 .msrt{flex:1;min-width:0;display:grid}.msrt small{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -148,8 +161,6 @@ u.unk{text-decoration:underline dotted color-mix(in srgb,var(--acc) 70%,transpar
 .msgf{padding:12px 14px 16px}
 .room{position:relative;aspect-ratio:854/885;margin:0 auto 10px;max-width:560px;user-select:none;-webkit-user-select:none}.rbg{position:absolute;inset:0;width:100%;height:100%}
 .ri{position:absolute;transform:translate(-50%,-100%);border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.ri img{width:100%;display:block;filter:drop-shadow(0 3px 3px rgb(0 0 0/.18));transition:transform .15s}.ri:active img{transform:scale(.94)}
-.ri.go img{animation:rglow 3s ease-in-out infinite}@keyframes rglow{50%{filter:drop-shadow(0 3px 3px rgb(0 0 0/.18)) drop-shadow(0 0 6px rgb(255 214 120/.9))}}
-.room .when{font-size:clamp(28px,8vw,46px);transform:translate(-50%,-100%)}
 .rwin{position:absolute;inset:0;pointer-events:none;overflow:hidden}.rwin.night{background:rgb(16 24 72/.55)}.rwin.evening{background:rgb(255 120 60/.18)}.rwin.morning{background:rgb(255 190 110/.12)}.rwin.fog{backdrop-filter:blur(2px);background-color:rgb(255 255 255/.35)}
 .rwin i{position:absolute;top:-5%;font-style:normal;color:#fff;font-size:11px;animation:rfall 6s linear infinite;left:0}.rwin.rain i{font-size:9px}@keyframes rfall{to{transform:translateY(560px)}}
 .hlph{display:flex;align-items:center;gap:8px;margin-bottom:10px}.hlph .seg{flex:1;margin:0}.hlph .wbx{position:static}#hlp{width:min(94vw,460px);height:min(82svh,680px)}#hb{border:0;background:none;font-size:var(--fs-t3);cursor:pointer;padding:4px 6px;margin-right:2px}.de.trd{font-size:var(--fs-t3);line-height:1.3}.twl li{position:relative}.twl .twd .r{color:var(--mut)}.twok{color:var(--ok);font-weight:800;margin-left:auto;padding-left:8px}.twend{font-size:var(--fs-body);font-weight:700;margin:6px 0 2px}.myg{margin-bottom:8px}.ilist{margin-bottom:14px}.pk{position:relative;font-size:var(--fs-body);filter:grayscale(1);opacity:.6}.pk.on{filter:none;opacity:1}.pk i{position:absolute;right:4px;top:4px;font:700 10px/14px system-ui;font-style:normal;background:var(--acc);color:#fff;border-radius:var(--r-xs);min-width:14px;padding:0 2px}.svs{grid-template-columns:auto auto!important}.pkl{display:flex;flex-direction:column;gap:6px}.pkr{display:flex;align-items:center;gap:10px;border:0;border-radius:var(--r-m);background:var(--card);color:inherit;font:inherit;font-size:var(--fs-call);padding:12px 14px;text-align:left;cursor:pointer}.pkr span{width:18px;color:var(--ok);font-weight:800}.pkr small{margin-left:auto;color:var(--mut)}.pkr.on{box-shadow:inset 0 0 0 2px var(--ok)}.pkn{display:flex;gap:6px;margin-top:10px}.pkn input,#bkt,#bkf{flex:1;font:inherit;font-size:var(--fs-call);padding:10px 12px;border-radius:var(--r-m);border:1px solid var(--sep);background:var(--card);color:inherit}.pkn button{border:0;border-radius:var(--r-m);background:var(--acc);color:#fff;font-size:var(--fs-t3);padding:0 16px;cursor:pointer}#bkt{width:100%;min-height:140px;box-sizing:border-box}#bkf{width:100%;margin:8px 0}.aspg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}@media(max-width:560px){.aspg{grid-template-columns:1fr}}.aspc{background:var(--card);border-radius:var(--r-m);padding:14px}.aspc h3{display:flex;align-items:center;gap:6px;margin:8px 0 2px;font-size:var(--fs-t2)}.aspd{margin:0;color:var(--mut)}.asph{margin:4px 0 0;font-weight:700}.asps{margin:12px 0 2px;font-size:var(--fs-fn);color:var(--mut);text-transform:uppercase;letter-spacing:.04em}.aspc p{line-height:1.5}.aspx{display:grid;grid-template-columns:auto 1fr;gap:0 6px;margin:6px 0}.aspx small{grid-column:2;color:var(--mut)}.aspb{border:0;background:none;color:var(--acc-ink);font:inherit;padding:6px 0;cursor:pointer}.wah{width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}.wah .chev{transition:transform .15s;margin-left:-9px;flex:none}.unit.open .wah .chev{transform:rotate(90deg)}.fml{color:var(--acc-ink)!important;font-size:var(--fs-fn)}.fml:empty{display:none}.dikb{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0 16px}.slow{border:0;background:var(--card);border-radius:50%;width:52px;height:52px;font-size:var(--fs-t2);cursor:pointer}.tvs{border:0;cursor:pointer;font:inherit}.tvs>*{transform:skewY(-18deg) translateX(4%)}.tvs span{font-size:var(--fs-cap);opacity:.8}.tvc{margin-top:8px}.tvh{font-size:var(--fs-t3);font-weight:700;line-height:1.3;margin:0 0 4px}.tvh .spk{vertical-align:middle}.tvbtn{display:flex;gap:8px;margin-top:12px}.tvbtn button{flex:1;border:0;border-radius:var(--r-m);background:var(--bg);color:inherit;font:inherit;font-weight:700;padding:12px;cursor:pointer}.tvbtn .main{flex:3;background:var(--acc);color:#fff}.tvq{margin-top:12px;padding-top:12px;border-top:1px solid var(--sep)}.tvq p{margin:0}.wgs{border:0;background:none;font-size:var(--fs-t1);cursor:pointer;line-height:1}.wgq small.de{display:block}#ex>.rx{max-height:none}.hsask{display:block;width:72px;height:72px;margin:0 auto 6px}.hsask img{width:100%;height:100%;object-fit:contain}.hsi i .hsp{width:46px}.wdec .hsp{width:32px}.hsp{display:block;width:100%;aspect-ratio:1;background:url(img/hs/dinge.webp?v=1) no-repeat;background-size:400% 300%}.sup{text-align:center;margin:18px 0 8px}.cnote{margin:6px 2px 2px;line-height:1.5}.rsay{transform:translate(-50%,-100%)!important;z-index:200}.room .hsay{z-index:200}
@@ -371,12 +382,8 @@ u.unk{text-decoration:underline dotted color-mix(in srgb,var(--acc) 70%,transpar
 .pill.coin{font-weight:800;display:inline-flex;align-items:center;gap:4px}svg.coin{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
 .wmap{position:relative;aspect-ratio:720/752;border-radius:var(--r-xl);overflow:hidden;background:#ece8df;margin-bottom:14px;box-shadow:inset 0 0 0 1px #0000000f}
 .wmap svg{position:absolute;inset:0;width:100%;height:100%}
-.wpin{position:absolute;transform:translate(-50%,-50%);border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;color:#1c1c1e;font-weight:700;font-size:var(--fs-cap);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
-.wpin i{font-style:normal;font-size:var(--fs-t1);width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:light-dark(#fff,#2a2a31);box-shadow:var(--sh-2)}
-.wpin.lock i{filter:grayscale(1) brightness(1.08);background:#f4f4f4}.wpin.lock small{font-size:var(--fs-cap);color:var(--mut)}.wpin.here i{outline:3px solid var(--acc)}
 .when{position:absolute;font-size:40px;transform:translate(10%,-125%);transition:left .9s ease-in-out,top .9s ease-in-out;pointer-events:none;z-index:2;filter:drop-shadow(0 2px 2px rgb(0 0 0/.25))}
-.when.walk{animation:hop .3s ease-in-out infinite alternate}
-.room .when{pointer-events:auto;cursor:pointer}.room .when:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:var(--r-s)}@keyframes hop{to{margin-top:-6px}}
+.when.walk{animation:hop .3s ease-in-out infinite alternate}@keyframes hop{to{margin-top:-6px}}
 .ach,.wk,.msgc{padding:0;overflow:hidden}.msgi{margin:12px 12px 0;background:color-mix(in srgb,#f5b301 12%,var(--bg));border-radius:var(--r-l);padding:14px 16px}.msgi.rd{background:var(--bg)}.msgc>.msgi:last-child{margin-bottom:12px}.msgh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.msgh small{color:var(--mut)}
 .msgt{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;font-size:var(--fs-t3);line-height:1.5;padding:8px 0;color:inherit;cursor:pointer}.msgde{margin:0 0 8px;color:var(--mut)}.msgb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.msgb button:not(.spk){border:0;border-radius:var(--r-m);padding:8px 12px;font:inherit;font-weight:600;font-size:var(--fs-sub);background:var(--card,#fff);color:inherit;cursor:pointer}.msgb button.main{background:var(--acc);color:#fff;margin-left:auto}
 .msgf{display:grid;gap:6px;padding:0 16px 16px}.msgf label{font-size:var(--fs-fn);font-weight:600;color:var(--mut);margin-top:4px}.msgf input,.msgf textarea{font:inherit;font-size:var(--fs-body);border:1.5px solid color-mix(in srgb,var(--mut) 35%,transparent);border-radius:var(--r-m);padding:10px 12px;background:var(--bg);color:inherit;width:100%;box-sizing:border-box}.mscs{margin:2px 0 4px;flex-wrap:wrap}.msx{margin-left:8px;opacity:.5;font-size:var(--fs-cap);padding:2px}.msga{display:block;border:0;background:none;font:inherit;color:var(--mut);padding:0 16px 14px;cursor:pointer}
@@ -386,7 +393,6 @@ u.unk{text-decoration:underline dotted color-mix(in srgb,var(--acc) 70%,transpar
 .unit.dim{opacity:.55}.lnseg{margin:16px 0 10px}.lnseg small{opacity:.6;font-weight:500}.gex.lnw,.gex.lnp{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:start}.lnw>.spk,.lnp>.spk{grid-row:span 3}.lni{color:var(--mut);font-size:var(--fs-fn);grid-column:2}.lnb{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;column-gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--sep)}.lnb small{grid-column:2;color:var(--mut)}.spk.sm{width:30px;height:30px}.lnd{background:var(--card);border-radius:var(--r-m);padding:12px;margin:10px 0}.lndt{font-weight:700;margin:0 0 8px}.lndl{display:flex;gap:8px;align-items:flex-start;margin:6px 0;padding:8px 10px;border-radius:var(--r-m);background:var(--bg);max-width:92%}.lndl.b{margin-left:auto;background:color-mix(in srgb,var(--c) 12%,var(--bg))}.lndl div{display:flex;flex-direction:column}.lndl b{font-size:var(--fs-cap);color:var(--mut)}.lndl small{color:var(--mut)}.lnplay{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.lnplay .gstart{margin:0;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:12px 14px;text-align:left}.lnctx{margin:0 0 10px;padding:8px}.waru{font-weight:500;color:var(--mut);font-size:.68em;white-space:nowrap}.wapr{padding:8px 14px 10px;line-height:1.5}.wapr .gmeta{margin:0 0 6px}.wavf{margin:18px 2px 6px}
 .achg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;padding:0 16px 16px}.achi{background:var(--bg);border-radius:var(--r-m);padding:12px;display:flex;flex-direction:column;gap:2px;opacity:.5;filter:grayscale(1)}.achi.on{opacity:1;filter:none;background:color-mix(in srgb,#f5b301 14%,var(--bg))}.achi i{font-style:normal;font-size:var(--fs-t1)}.achi b{font-size:var(--fs-sub)}.achi small{font-size:var(--fs-cap);color:var(--mut);line-height:1.3}.achi em{font-style:normal;font-size:var(--fs-cap);font-weight:700;display:flex;align-items:center;gap:4px;margin-top:auto}.achi .coin{width:14px;height:14px}
 .toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);background:var(--ink);color:var(--bg);box-shadow:var(--sh-3);padding:12px 16px;border-radius:var(--r-m);font-weight:600;font-size:var(--fs-sub);z-index:99;transition:transform .35s,opacity .35s,visibility .35s;max-width:90vw;text-align:center;pointer-events:none;opacity:0;visibility:hidden}.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
-.wbon{margin-top:14px;align-items:center}.wbon .wchest{font-size:var(--fs-lt);line-height:1;flex:none}.wchest.open{animation:chest .7s ease}.wbon.got .wchest{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes chest{0%{transform:scale(1)}30%{transform:scale(1.25) rotate(-12deg)}60%{transform:scale(1.25) rotate(12deg)}100%{transform:scale(0) rotate(0)}}
 .hen{position:relative;display:inline-block;line-height:1;width:1em;height:1.56em;vertical-align:middle}.hsvg{width:100%;height:100%;display:block;background:url(img/hen.webp?v=4) 0 0/1200% 700% no-repeat}
 .wdec svg{width:30px;height:30px;display:block}.wdec{position:absolute;font-size:var(--fs-t1);transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 2px 2px rgb(0 0 0/.25));z-index:3}
@@ -394,24 +400,17 @@ u.unk{text-decoration:underline dotted color-mix(in srgb,var(--acc) 70%,transpar
 .hsg{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:8px}.hsi{border:2px solid transparent;background:var(--bg);border-radius:var(--r-m);padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;color:inherit;cursor:pointer}
 .hsi i{font-style:normal;font-size:var(--fs-lt);height:40px;width:44px;display:flex;align-items:center;justify-content:center}.hsi i svg{width:44px;height:auto}.hsi b{font-size:var(--fs-sub)}.hsi small{font-size:var(--fs-cap);color:var(--mut)}.hsi em{font-style:normal;font-size:var(--fs-cap);font-weight:700;display:flex;align-items:center;gap:2px;margin-top:4px}.hsi em .coin{width:14px;height:14px}
 .hsi.has em{color:var(--mut)}.hsi.on{border-color:var(--acc-ink)}.hsi.on em{color:var(--acc-ink)}
-.qb{position:absolute;top:-8px;right:-8px;font-size:var(--fs-call);z-index:1;animation:hop .5s ease-in-out infinite alternate}.wqa{border:0;background:var(--acc);color:#fff;font:inherit;font-weight:700;font-size:var(--fs-sub);padding:8px 14px;border-radius:var(--r-m);flex:none;cursor:pointer}.wqa.on{background:none;color:var(--acc-ink);padding:0 4px}.wqs .row{cursor:default}.wqbtn{outline:2px solid #c9a46a}
 .wfx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}.wfx i{position:absolute;top:-20px;color:#fff;font-style:normal;text-shadow:0 0 2px #7aa;animation:wsnow linear infinite}.wfx b{position:absolute;top:-30px;width:1.5px;height:18px;background:linear-gradient(transparent,#5b8fc7);animation:wrain linear infinite}
 .wfx.fog{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.25) 50%,rgba(255,255,255,.5));animation:wfog 8s ease-in-out infinite alternate}
 @keyframes wsnow{to{transform:translate(18px,110vh) rotate(200deg)}}@keyframes wrain{to{transform:translate(-30px,110vh)}}@keyframes wfog{to{opacity:.6}}
 @media (prefers-reduced-motion:reduce){.wfx i,.wfx b{display:none}.wfx.fog{animation:none}}
-.wwx{display:block;width:100%;text-align:left;border:0;background:var(--bg);border-radius:var(--r-m);padding:10px 14px;margin:-4px 0 12px;font:inherit;font-size:var(--fs-sub);color:inherit;cursor:pointer}.wwx .tr{display:none;color:var(--mut);font-size:var(--fs-fn);margin-top:2px}.wwx.open .tr{display:block}
-.wbuyo{position:fixed;inset:0;z-index:60;background:rgb(0 0 0/.4);display:grid;place-items:center;padding:24px;animation:fadeIn .2s}@keyframes fadeIn{from{opacity:0}}.wbuyc{position:relative;width:100%;max-width:340px;margin:0;background:var(--bg);box-shadow:var(--sh-3);display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:24px 20px 20px;animation:hsayIn .25s ease both}.wbuyc b{font-size:var(--fs-t3)}.wbuyc small{color:var(--mut);font-size:var(--fs-sub);line-height:1.5}.wbuyc .dkgo{width:100%;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:6px}.wbuyc .dkgo[disabled]{opacity:.45}.wbuyi img{width:84px;height:84px;object-fit:contain}.wbx{position:absolute;top:10px;right:12px;border:0;background:none;font-size:var(--fs-body);color:var(--mut);cursor:pointer;padding:6px}
-.wmap{background:#f2f2f4}.wmapw{overflow-x:auto;overflow-y:hidden;border-radius:var(--r-xl);margin-bottom:14px;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;box-shadow:inset 0 0 0 1px #0000000f}.wmapw::-webkit-scrollbar{display:none}.wmapw.drag{cursor:grabbing}.wmapw .wmap{margin:0;border-radius:0;box-shadow:none}@media (max-width:640px){.wmapw .wmap{width:170%}}.wmapi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-img.coin{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;object-fit:contain}.ico{width:1.35em;height:1.35em;object-fit:contain;vertical-align:-.32em}
-.wpin i{width:42px;height:42px}.wpin i img{width:84%;height:84%;object-fit:contain}.wpin span{font-size:var(--fs-cap)}.wbon>div{flex:1;min-width:0}.em img{width:44px;height:44px;object-fit:contain;display:block}.wbig2 .em img{width:64px;height:64px}.wrew .em img{width:72px;height:72px;margin:0 auto}
-.wchest img{width:48px;height:48px;object-fit:contain;display:block}.qb img{width:22px;height:22px;display:block}.yimg img{width:78%;height:78%;object-fit:contain}.hsi i img{width:46px;height:46px;object-fit:contain}.wdec img{width:32px;height:32px;object-fit:contain;display:block}
+.wbuyo{position:fixed;inset:0;z-index:60;background:rgb(0 0 0/.4);display:grid;place-items:center;padding:24px;animation:fadeIn .2s}@keyframes fadeIn{from{opacity:0}}.wbuyc{position:relative;width:100%;max-width:340px;margin:0;background:var(--bg);box-shadow:var(--sh-3);display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:24px 20px 20px;animation:hsayIn .25s ease both}.wbuyc b{font-size:var(--fs-t3)}.wbuyc small{color:var(--mut);font-size:var(--fs-sub);line-height:1.5}.wbx{position:absolute;top:10px;right:12px;border:0;background:none;font-size:var(--fs-body);color:var(--mut);cursor:pointer;padding:6px}
+.wmap{background:#f2f2f4}@media (max-width:640px){}.wmapi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+img.coin{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;object-fit:contain}.ico{width:1.35em;height:1.35em;object-fit:contain;vertical-align:-.32em}.wbon>div{flex:1;min-width:0}.em img{width:44px;height:44px;object-fit:contain;display:block}.wbig2 .em img{width:64px;height:64px}.wrew .em img{width:72px;height:72px;margin:0 auto}.yimg img{width:78%;height:78%;object-fit:contain}.hsi i img{width:46px;height:46px;object-fit:contain}.wdec img{width:32px;height:32px;object-fit:contain;display:block}
 .wst{position:relative;overflow:hidden;background:#f6f2ec center/cover no-repeat}.wst .who{position:absolute;left:0;right:0;bottom:0;margin:0 auto;height:84%;width:auto;transform-origin:50% 100%;animation:breathe 3.6s ease-in-out infinite}.wst.sm .who{height:90%}
 .wst.talk .who{animation:wtalk .32s ease-in-out infinite alternate}@keyframes wtalk{to{transform:translateY(-3px) scale(1.012)}}
 .wava{display:block;overflow:hidden}.wava img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;display:block}.wava.talk{animation:hop .3s ease-in-out infinite alternate}
-.when.hop2{animation:hen2 .7s ease}@keyframes hen2{25%{margin-top:-10px;rotate:-8deg}50%{margin-top:0;rotate:6deg}75%{margin-top:-5px;rotate:-3deg}}
-.hsay{position:absolute;z-index:5;transform:translate(-50%,calc(-100% - 62px));background:#fff;color:#222;border:0;border-radius:var(--r-m);padding:6px 10px;font:inherit;font-weight:700;font-size:var(--fs-fn);white-space:nowrap;box-shadow:var(--sh-2);animation:hsayIn .3s ease both;cursor:pointer}@keyframes hsayIn{from{opacity:0;scale:.6}}
-.hsay::after{content:'';position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fff}.hsay.sr{transform:translate(52px,calc(-100% - 38px))}.hsay.sl{transform:translate(calc(-100% + 2px),calc(-100% - 38px))}.hsay.sr::after,.hsay.sl::after{display:none}
-.hsay small{display:none;font-weight:500;color:#666}.hsay.open small{display:block}
+.when.hop2{animation:hen2 .7s ease}@keyframes hen2{25%{margin-top:-10px;rotate:-8deg}50%{margin-top:0;rotate:6deg}75%{margin-top:-5px;rotate:-3deg}}@keyframes hsayIn{from{opacity:0;scale:.6}}
 .wact{display:grid;gap:10px}.wact button{display:flex;align-items:center;gap:14px;text-align:left;border:0;background:var(--card);border-radius:var(--r-l);padding:16px;color:var(--ink);min-height:72px}
 .wact button b{display:block;font-size:var(--fs-body)}.wact button small{color:var(--mut);font-size:var(--fs-sub)}.wact button .em{font-size:var(--fs-t1);width:48px;flex:none;text-align:center}.wact button[disabled]{opacity:.5}
 .wtop{display:flex;align-items:center;gap:10px;margin:0 0 10px}.wtop button{border:0;background:none;color:var(--acc-ink);font-weight:600;font-size:var(--fs-body);min-height:44px;padding:0}
@@ -624,8 +623,7 @@ p,small,h1,h2,h3{text-wrap:pretty}#gcount{text-wrap:balance}
 #tabm .tm button{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;font-size:var(--fs-call);color:inherit;padding:10px 14px;border-radius:var(--r-m);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #tabm .tm button+button{box-shadow:0 -.5px 0 var(--sep)}
 #tabm .tm .grp{margin-top:8px;position:relative;overflow:visible}#tabm .tm .grp::before{content:'';position:absolute;left:-6px;right:-6px;top:-8px;height:7px;background:light-dark(rgb(0 0 0/.06),rgb(0 0 0/.35))}
-#tabm .tm button:hover,#tabm .tm button:focus-visible{background:color-mix(in srgb,var(--acc) 12%,transparent);outline:0}#tabm .tm button:focus-visible{box-shadow:inset 0 0 0 2px var(--acc)}
-.wk,.ach,.pod,.next,#t-learn h2,#t-gram h2,.wbon,.wact button{scroll-margin-top:12px}
+#tabm .tm button:hover,#tabm .tm button:focus-visible{background:color-mix(in srgb,var(--acc) 12%,transparent);outline:0}#tabm .tm button:focus-visible{box-shadow:inset 0 0 0 2px var(--acc)}.wk,.ach,.pod,.next,#t-learn h2,#t-gram h2,.wact button{scroll-margin-top:12px}
 .tab.tmpre{position:absolute;left:-200vw;top:0;width:min(100vw,600px);visibility:hidden;pointer-events:none;animation:none}
 @keyframes tmpop{from{opacity:0;transform:scale(.6)}}@keyframes tmfade{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){#tabm,#tabm .tm{animation:none}}
@@ -1148,7 +1146,7 @@ const U=[
 ];
 
 // data version, set by tools/stamp.py: a new build changes it, so browsers never mix old cached files with new ones
-const PV='3b9bb002';
+const PV='db89fea1';
 const DV='c36bcc87';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -2671,7 +2669,7 @@ let WP=null,WQ=[],wView=null,wTimer=0;const MH=104.4,my=y=>y/MH*100; // map pict
 const wEl=$('#welt');
 const wP=id=>WP.find(p=>p.id===id),WS=()=>S.world;
 const wStop=()=>{clearTimeout(wTimer);wGame&&(wGame.over=true);document.body.style.overflow='';document.body.classList.remove('inchat')};
-const wCoins=n=>{WS().c+=n;save();$('#wcoins').innerHTML=COIN+' '+WS().c};
+const wCoins=n=>{WS().c+=n;save();document.querySelectorAll('.zcn b').forEach(b=>b.textContent=WS().c);$('#wcoins').innerHTML=COIN+' '+WS().c};
 async function renderWelt(){
  if(!henT)henT=setInterval(henLife,7000);
  $('#wcoins').innerHTML=COIN+' '+WS().c;
@@ -2681,17 +2679,9 @@ async function renderWelt(){
  ({map:()=>wMap(),tv:wTv,place:wPlace,scene:wScene,game:wGameView,chat:wChat,shop:wShop,roulette:wRoulette,hshop:wHshop,shelf:wShelf})[wView.k]();
 }
 // daily bonus: 5 coins, 25 on every 7th day in a row
-let wBonusMsg='';
-function wBonus(){
- const w=WS(),t=dayN();
- if(w.bday===t)return wBonusMsg?`<div class="card prac wbon got"><span class="wchest"><img src="img/ui/coins.webp" alt=""></span><div><b>${R(...wBonusMsg)}</b><small>${R('Сле́дующий бо́нус – за́втра.','Morgen gibt’s den nächsten Bonus.')}</small></div></div>`:'';
- const n=w.bday===t-1?(w.bn||0)+1:1;
- return `<div class="card prac wbon"><span class="wchest"><img src="img/ui/gift.webp" alt=""></span><div><b>${R('Ежедне́вный бо́нус','Tagesbonus')}</b><small>${R(`${n}-й день подря́д${n%7===0?' – сего́дня 25 моне́т!':' · на 7-й день – 25 моне́т'}`,`Tag ${n} in Folge${n%7===0?' – heute 25 Münzen!':' · am 7. Tag gibt’s 25 Münzen'}`)}</small></div><button data-wbonus lang="ru">Откры́ть</button></div>`;
-}
 function wBonusTake(){
  const w=WS(),t=dayN();if(w.bday===t)return;
- w.bn=w.bday===t-1?(w.bn||0)+1:1;w.bday=t;const g=w.bn%7===0?25:5;wBonusMsg=[`+${g} моне́т – ${w.bn}-й день подря́д!`,`+${g} Münzen – Tag ${w.bn} in Folge!`];wCoins(g);
- const c=wEl.querySelector('.wbon');if(c){c.querySelector('.wchest').classList.add('open');setTimeout(()=>renderWelt(),700)}
+ w.bn=w.bday===t-1?(w.bn||0)+1:1;w.bday=t;const g=w.bn%7===0?25:5;wCoins(g);toast(`🎁 +${g} моне́т – ${w.bn}-й день подря́д!`);wRoom();
 }
 // ---- Hühner-Shop: clothes for the chicken (worn on the map and in the mini game) and decorations for the map ----
 // the world speaks Russian: German only after tapping 🇦🇹
@@ -2755,52 +2745,121 @@ async function wBook(id){
  if(!(WS().books||=[]).includes(id)){WS().books.push(id);wCoins(10);toast('📚 +10 моне́т за но́вую кни́гу!')}
  await openTexts();rvText=TX.find(t=>t.id===id);rvShelf=true;renderTexts();
 }
-// ---- the room: start screen of the „Welt“ (img/room: Gemini sheets zimmer + zimmer-dinge). Every object is tappable; the hen walks there first ----
-// x/y = bottom centre of the object in % of the room picture, w = width in %; go = what it opens, ru/de = its name (tap on a plain object says it)
-const ROOM=[
- {id:'lamp',x:50,y:53,w:8,ru:'торше́р',de:'Stehlampe'},
- {id:'shelf',x:60,y:57.5,w:15,go:'shelf',ru:'кни́жная по́лка',de:'Bücherregal'},
- {id:'map',x:81,y:43,w:13,go:'map',ru:'ка́рта',de:'Karte'},
- {id:'desk',x:26,y:66,w:25,go:'pc',ru:'компью́тер',de:'Computer'},
- {id:'tv',x:83,y:69,w:15,go:'tv',ru:'телеви́зор',de:'Fernseher'},
- {id:'phone',x:35,y:67,w:4,go:'phone',html:'<span class="rph">📱</span>',ru:'телефо́н',de:'Handy'},
- {id:'samovar',x:73,y:81,w:14,ru:'самова́р',de:'Samowar'},
- {id:'basket',x:38,y:86,w:16,go:'hshop',ru:'корзи́нка для ку́рицы',de:'Körbchen für die Henne'},
- {id:'chair',x:20,y:88,w:22,ru:'кре́сло',de:'Fauteuil'},
- {id:'plant',x:84,y:91,w:11,ru:'цвето́к',de:'Blume'},
+// ---- room and map share one frame: picture on top, one next step below ----
+const zOn=()=>!wView||wView.k==='map',zShow=()=>wView?wMap():wRoom();
+const wOpen=v=>{wStop();zT=null;rSel='';wView=v;scrollTo(0,0);renderWelt()};
+// words caught in the word game: wKnown = all places together, wNeed = how many open a place for free
+const wCnt=id=>WS().w?.[id]?.length||0,wKnown=()=>WP.reduce((n,p)=>n+wCnt(p.id),0),wNeed=p=>Math.round(p.cost*2/3);
+const wNext=()=>WP.filter(p=>WS().open.includes(p.id)&&p.id!=='pc').sort((a,b)=>wCnt(a.id)-wCnt(b.id))[0]; // where the most words are still new
+function zFrame(o){ // {room, bg:[top, bottom], stage, fx, panel}
+ wEl.innerHTML=`<div class="cf zk${o.room?' zr':''}" style="--w1:${o.bg[0]};--w2:${o.bg[1]};--c:${o.bg[1]}"><div class="cfw"><div class="cfh">${o.room?'':`<button data-wback="room" lang="ru">${ic('back')}<span>Ко́мната</span></button>`}<div class="zcn" aria-label="Münzen">${COIN}<b>${WS().c}</b></div><button data-cf="de" aria-pressed="${wDe}" aria-label="Deutsche Übersetzung">🇦🇹</button></div><div class="zst">${o.stage}</div>${o.fx||''}</div><section class="cfp">${o.panel}</section></div>`;
+ if(curTab==='welt'){document.body.style.overflow='hidden';document.body.classList.toggle('inchat',!o.room)} // the room keeps the tab bar
+}
+const zBtn=(attr,ru,de,cls='',img='')=>`<button class="b ${cls}" ${attr}>${img?`<img src="img/${img}.webp" alt="">`:''}${R(ru,de)}</button>`;
+function zBub([ru,de],x,y){ // what the hen says, above her and inside the picture
+ document.querySelectorAll('.zbb.hs').forEach(b=>b.remove());const b=document.createElement('button');b.className='zbb hs';b.style.left=Math.min(74,Math.max(26,x))+'%';b.style.top=y+'%';
+ b.innerHTML=`${esc(ru)}${DE(de)}`;b.onclick=()=>say(ru,.8);$('#wmap').appendChild(b);return b;
+}
+// one small task with gap sentences: zT = {qs, i, ok, bad, ord, miss, id, title, end}; cfGap() draws it
+let zT=null,rSel=''; // rSel = what is picked up in the room: 'tidy' or a souvenir
+const zNew=(qs,id,title,end)=>({qs,i:0,ok:0,bad:[],ord:shuf([0,1,2]),miss:0,id,title,end}),zQ=()=>{const [a,st,z,de,o]=zT.qs[zT.i];return {a,st,z,de,o}};
+function zAct(a){
+ if(a==='de'){$('#wdeb').click();return zShow()}
+ if(a==='tidy'){if(rSel==='tidy')return say(rTidy().say[0],.85);rSel='tidy';wRoom();return say(rTidy().say[0],.85)}
+ if(a==='drop'){const t=rTidy();if(!t||zT)return;rSel='tidy';zT=zNew(t.qs,'zimmer','Zimmer aufräumen',()=>{WS().tidy=dayN();rSel='';wCoins(5);toast('🧹 Тепе́рь всё на ме́сте! +5 моне́т');wRoom()});return wRoom()}
+ if(a.startsWith('s:')){const id=a.slice(2);if(!rDue(id))return roomSay({x:50,y:72,ru:SUV[id][1],de:SUV[id][2]});
+  rSel=id;zT=zNew([zFrom(id)],'zimmer','Andenken',miss=>{const v=(WS().sv||={}),l=miss?0:Math.min(SRI.length-1,(v[id]?.[1]??-1)+1);v[id]=[dayN()+SRI[l],l];rSel='';wCoins(5);wRoom()});wRoom();return say(`Отку́да ${SUV[id][1]}?`,.85)}
+ if(!zT)return;
+ if(a.startsWith('t:')){const i=+a.slice(2),q=zQ();
+  if(!i){zT.ok=1;zShow();return say(q.a+q.o[0][1]+q.z,.85)}
+  if(!zT.bad.length)cfErr(q,i,zT.id,zT.title);zT.miss=1;zT.bad.push(i);return zShow()}
+ if(a==='next'&&zT.ok){if(++zT.i<zT.qs.length){Object.assign(zT,{ok:0,bad:[],ord:shuf([0,1,2])});return zShow()}const t=zT;zT=null;t.end(t.miss)}
+}
+// how you come from and go to each place: [from, stem, ending, rest, to, German from, German to]
+const WAY={cafe:['из','кафе́','','','в кафе́','vom Café','ins Café'],markt:['с','ры́нк','а','','на ры́нок','vom Markt','zum Markt'],bahnhof:['с','вокза́л','а','','на вокза́л','vom Bahnhof','zum Bahnhof'],
+ datscha:['с','да́ч','и','','на да́чу','von der Datscha','zur Datscha'],apotheke:['из','апте́к','и','','в апте́ку','aus der Apotheke','in die Apotheke'],taxi:['из','такси́','','','к такси́','aus dem Taxi','zum Taxi'],
+ arzt:['от','врач','а́','','к врачу́','vom Arzt','zum Arzt'],spb:['из','Петербу́рг','а','','в Петербу́рг','aus Petersburg','nach Petersburg'],party:['с','дн','я',' рожде́ния','на день рожде́ния','vom Geburtstag','zum Geburtstag'],
+ uni:['из','университе́т','а','','в университе́т','von der Uni','zur Uni'],zoo:['из','зоопа́рк','а','','в зоопа́рк','aus dem Zoo','in den Zoo'],stadion:['со','стадио́н','а','','на стадио́н','vom Stadion','ins Stadion'],
+ kueche:['с','ку́хн','и','','на ку́хню','aus der Küche','in die Küche'],kleidung:['из','магази́н','а','','в магази́н','aus dem Geschäft','ins Geschäft'],park:['из','па́рк','а','','в парк','aus dem Park','in den Park'],fund:['из','бюро́','',' нахо́док','в бюро́ нахо́док','aus dem Fundbüro','ins Fundbüro']};
+const zPre=p=>({'из':['с','в'],'с':['из','на'],'со':['из','на'],'от':['из','с']})[p];
+function zFrom(id,a='Э́то сувени́р ',z='.',de){ // gap = the little word: из, с or от
+ const [p,st,e,rest,to,dF]=WAY[id],full=`${p} ${st}${e}${rest}`,inn=p==='из';
+ const why=w=>p==='от'?`Bei Personen sagt man от + Genitiv: ${full}.`:w==='в'||w==='на'?`${w} sagt, wo oder wohin. Woher? ${full}.`:inn?`с gehört zu Orten mit на. Hier sagt man ${id==='taxi'?'в такси́':to}, also ${full}.`:`из gehört zu Orten mit в. Hier sagt man ${to}, also ${full}.`;
+ return [a,'',` ${st}${e}${rest}${z}`,de||`Das ist ein Andenken ${dF}.`,[[p,p,''],...zPre(p).map(w=>[w,w,why(w)])]];
+}
+function zWay(f,t){ // the way from place f to place t as a sentence
+ const [p,st,e,rest,,dF]=WAY[f],[,,,,to,,dT]=WAY[t],ride=[f,t].some(x=>x==='spb'||x==='datscha'),go=ride?'Я е́ду ':'Я иду́ ',de=`Ich ${ride?'fahre':'gehe'} `;
+ if(f==='taxi'){const k=to.split(' ')[0];return [go,'',to.slice(k.length)+'.',`${de}${dT}.`,[[k,k,''],...['в','на','к'].filter(w=>w!==k).map(w=>[w,w,`${w} passt hier nicht. Man sagt ${to}.`])]]}
+ if(!e)return zFrom(f,go,` ${to}.`,`${de}${dF} ${dT}.`);
+ const fem=e==='и',ends={'а':['у','е'],'а́':['у́','е́'],'я':['ю','е'],'и':[f==='kueche'?'ю':'у','е']}[e];
+ return [`${go}${p} `,st,`${rest} ${to}.`,`${de}${dF} ${dT}.`,[[e,st+e,''],...ends.map((w,i)=>[w,st+w,`Woher? ${p} + Genitiv: ${p} ${st}${e}${rest}. ${st}${w} ist ${fem?(i?'Dativ oder Präpositiv':'Akkusativ'):(i?'Präpositiv':'Dativ')}.`])]];
+}
+// every place you have finished sends something home; it asks again after 1, 3, 7 … days
+const SUV={cafe:['pin/cafe','ча́шка','Häferl'],markt:['odd/g0-0','я́блоко','Apfel'],bahnhof:['odd/g12-2','по́езд','Zug'],datscha:['odd/g17-1','цвето́к','Blume'],apotheke:['odd/g0-4','лимо́н','Zitrone'],taxi:['odd/g12-7','маши́нка','Spielzeugauto'],arzt:['odd/g15-7','зуб','Zahn'],spb:['odd/g12-8','кора́блик','Schifferl'],
+ party:['odd/g25-3','бараба́н','Trommel'],uni:['odd/g10-2','тетра́дь','Heft'],zoo:['odd/g6-7','лев','Löwe'],stadion:['odd/g24-0','мяч','Ball'],kueche:['odd/g9-1','ло́жка','Löffel'],kleidung:['odd/g7-4','носки́','Socken'],park:['odd/g5-6','у́точка','Entchen'],fund:['odd/g10-4','рюкза́к','Rucksack']};
+const rDue=id=>(WS().sv?.[id]?.[0]||0)<=dayN(),rSuv=()=>Object.keys(SUV).filter(id=>WS().sc[id]).sort((a,b)=>(WS().sv?.[a]?.[0]||0)-(WS().sv?.[b]?.[0]||0)).slice(0,3); // three stand in the room, the due ones first
+// one thing a day lies on the floor: first where you put it (Akkusativ), then where it is (Präpositiv)
+const K4='Wohin? на/в + Akkusativ',K6='Wo? на/в + Präpositiv';
+const TIDY=[
+ {img:'odd/g10-3',at:[59,34.5,7],to:'shelf',ru:'кни́га',lab:['по́лка','Regal'],say:['Кни́га на полу́!','Das Buch liegt am Boden!'],t:['Поста́вь её на по́лку.','Stell es ins Regal.'],qs:[['Я поста́вила кни́гу на ','по́лк','.','Ich habe das Buch ins Regal gestellt.',[['у','по́лку',''],['е','по́лке',`${K4}: на по́лку. по́лке sagt, wo etwas steht.`],['а','по́лка',`${K4}: на по́лку. по́лка ist die Grundform.`]]],['Тепе́рь кни́га стои́т на ','по́лк','.','Jetzt steht das Buch im Regal.',[['е','по́лке',''],['у','по́лку',`${K6}: на по́лке. по́лку sagt, wohin.`],['и','по́лки',`${K6}: на по́лке. по́лки ist Genitiv.`]]]]},
+ {img:'odd/g7-3',at:[50,85,7],to:'basket',ru:'ша́пка',lab:['корзи́нка','Körbchen'],say:['Ша́пка на полу́!','Die Haube liegt am Boden!'],t:['Положи́ её в корзи́нку.','Leg sie ins Körbchen.'],qs:[['Я положи́ла ша́пку в ','корзи́нк','.','Ich habe die Haube ins Körbchen gelegt.',[['у','корзи́нку',''],['е','корзи́нке',`${K4}: в корзи́нку. корзи́нке sagt, wo etwas liegt.`],['а','корзи́нка',`${K4}: в корзи́нку. корзи́нка ist die Grundform.`]]],['Тепе́рь ша́пка лежи́т в ','корзи́нк','.','Jetzt liegt die Haube im Körbchen.',[['е','корзи́нке',''],['у','корзи́нку',`${K6}: в корзи́нке. корзи́нку sagt, wohin.`],['и','корзи́нки',`${K6}: в корзи́нке. корзи́нки ist Genitiv.`]]]]},
+ {img:'odd/g7-5',at:[29,76,7],to:'chair',ru:'шарф',lab:['кре́сло','Fauteuil'],say:['Шарф на полу́!','Der Schal liegt am Boden!'],t:['Положи́ его́ на кре́сло.','Leg ihn auf den Fauteuil.'],qs:[['Я положи́ла шарф на ','кре́сл','.','Ich habe den Schal auf den Fauteuil gelegt.',[['о','кре́сло',''],['е','кре́сле',`${K4}: на кре́сло. кре́сле sagt, wo etwas liegt.`],['у','кре́слу',`${K4}: на кре́сло. кре́слу ist Dativ.`]]],['Тепе́рь шарф лежи́т на ','кре́сл','.','Jetzt liegt der Schal auf dem Fauteuil.',[['е','кре́сле',''],['о','кре́сло',`${K6}: на кре́сле. кре́сло sagt, wohin.`],['а','кре́сла',`${K6}: на кре́сле. кре́сла ist Genitiv.`]]]]},
+ {img:'odd/g10-0',at:[18,53,5],to:'desk',ru:'ру́чка',lab:['стол','Tisch'],say:['Ру́чка на полу́!','Der Kugelschreiber liegt am Boden!'],t:['Положи́ её на стол.','Leg ihn auf den Tisch.'],qs:[['Я положи́ла ру́чку на ','стол','.','Ich habe den Kugelschreiber auf den Tisch gelegt.',[['–','стол',''],['е́','столе́',`${K4}: на стол. столе́ sagt, wo etwas liegt.`],['у́','столу́',`${K4}: на стол. столу́ ist Dativ.`]]],['Тепе́рь ру́чка лежи́т на ','стол','.','Jetzt liegt der Kugelschreiber auf dem Tisch.',[['е́','столе́',''],['–','стол',`${K6}: на столе́. на стол sagt, wohin.`],['у́','столу́',`${K6}: на столе́. столу́ ist Dativ.`]]]]},
 ];
-const RDEC={yolka:[10,74,11],snegovik:[93,83,9],matryoshka:[58,88,6],chaynik:[44,62,5],edelweiss:[34,60,5],flagge:[38,32,7],kasnudeln:[57,63,6],lindwurm:[90,96,12],
- balalayka:[12,46,7],bliny:[22,47,5],lozhka:[67,31,4],pryanik:[60,36,4],sacher:[33,48,5],schnitzel:[62,64,6],glocke:[73,36,5],ski:[88,52,7],girlyanda:[34,19,14],gitara:[48,84,8],proigryvatel:[65,70,7],myach:[66,84,5]}; // shop decorations in the room
+const rTidy=()=>WS().tidy===dayN()?null:TIDY[dayN()%TIDY.length];
+// ---- the room: start screen of the „Welt“ (img/room: Gemini sheets zimmer + zimmer-dinge). Every object is tappable; the hen walks there first ----
+// x/y = bottom centre of the object in % of the room picture, w = width in %; go = what it opens, lb = its sign [x, y, Russian, German]; ru/de = its name (tap on a plain object says it)
+const ROOM=[
+ {id:'lamp',x:41,y:56.5,w:8,ru:'торше́р',de:'Stehlampe'},
+ {id:'shelf',x:59,y:58,w:15,go:'shelf',lb:[59,31,'кни́ги','Bücher'],ru:'кни́жная по́лка',de:'Bücherregal'},
+ {id:'map',x:80,y:43,w:13,go:'map',lb:[80,43.5,'ка́рта','Karte'],ru:'ка́рта',de:'Karte'},
+ {id:'desk',x:25,y:65,w:24,go:'pc',lb:[24,41.5,'магази́н','Shop'],ru:'компью́тер',de:'Computer'},
+ {id:'phone',x:31.5,y:51,w:2.8,z:66,go:'phone',html:'<img src="img/odd/g11-0.webp" alt="">',ru:'телефо́н',de:'Handy'},
+ {id:'tv',x:82,y:70,w:14.5,go:'tv',lb:[82,70.5,'но́вости','Nachrichten'],ru:'телеви́зор',de:'Fernseher'},
+ {id:'plant',x:10.5,y:74,w:9.5,ru:'цвето́к',de:'Blume'},
+ {id:'samovar',x:69,y:83,w:12.5,ru:'самова́р',de:'Samowar'},
+ {id:'chair',x:29,y:85,w:19,ru:'кре́сло',de:'Fauteuil'},
+ {id:'basket',x:50,y:90,w:15,go:'hshop',lb:[50,89,'оде́жда','Kleidung'],ru:'корзи́нка для ку́рицы',de:'Körbchen für die Henne'},
+];
+const RDEC={yolka:[72,62,9],snegovik:[89,76,8],matryoshka:[58,88,6],chaynik:[44,62,5],edelweiss:[34,60,5],flagge:[38,32,7],kasnudeln:[64,90,6],lindwurm:[37,91,10],
+ balalayka:[12,46,7],bliny:[22,47,5],lozhka:[67,31,4],pryanik:[60,36,4],sacher:[33,48,5],schnitzel:[71,88,6],glocke:[73,36,5],ski:[88,52,7],girlyanda:[34,19,14],gitara:[47,56,7],proigryvatel:[20,73,7],myach:[79,80,5]}; // shop decorations in the room
 const RWIN='polygon(35.7% 18.0%,35.9% 24.9%,35.8% 32.1%,35.2% 34.1%,34.5% 35.4%,33.3% 36.6%,30.7% 38.3%,15.3% 46.1%,14.5% 46.1%,14.5% 34.0%,14.7% 29.6%,15.3% 28.0%,16.6% 26.9%,18.9% 26.2%,34.8% 18.1%)'; // the window glass (weather and night show there)
-let rHen=[52,72];
+const RHEN=[55,77],RSUV=[[33,69.5],[45,66.5],[64.5,65.5]];let rHen=RHEN;
 function wRoom(){
- const x=wWx(),dec=(WS().own||[]).filter(id=>RDEC[id]&&!(WS().hide||[]).includes(id));
- const items=[...ROOM.map(o=>({...o,img:`img/room/${o.id}.webp`})),...dec.map(id=>({id,x:RDEC[id][0],y:RDEC[id][1],w:RDEC[id][2],html:hsI(id)[1],ru:hsI(id)[2],de:hsI(id)[3],dec:1}))].sort((a,b)=>a.y-b.y);
- const sky={snow:'❄',rain:'💧'}[x.k]||'';
- wEl.innerHTML=`<div class="room" id="wmap"><img class="rbg" src="img/room/zimmer.webp" alt="">
+ const w=WS(),x=wWx(),t=rTidy(),suv=rSuv(),busy=!!(zT||rSel),due=suv.find(rDue),dec=(w.own||[]).filter(id=>RDEC[id]&&!(w.hide||[]).includes(id));
+ if(busy)rHen=RHEN;
+ const items=[...ROOM.map(o=>({...o,img:`img/room/${o.id}.webp`})),...dec.map(id=>({id,x:RDEC[id][0],y:RDEC[id][1],w:RDEC[id][2],html:hsI(id)[1],ru:hsI(id)[2],de:hsI(id)[3]}))];
+ const sky={snow:'❄',rain:'💧'}[x.k]||'',tidy=rSel==='tidy',lb=(x,y,ru,de)=>`<span class="zlb" style="left:${x}%;top:${y}%">${R(ru,de)}</span>`,tg=t&&ROOM.find(o=>o.id===t.to);
+ const bub=tidy&&!zT?t.say:rSel&&!tidy?[`Отку́да ${SUV[rSel][1]}?`]:null;
+ const stage=`<div class="room zrm" id="wmap"><img class="rbg" src="img/room/zimmer.webp" alt="">
   <div class="rwin ${x.tod} ${x.k}" style="clip-path:${RWIN}">${sky?Array.from({length:14},(_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:-${(i*.7)%6}s">${sky}</i>`).join(''):''}</div>
-  ${items.map(o=>`<button class="ri${o.go?' go':''}" data-ro="${o.id}" style="left:${o.x}%;top:${o.y}%;width:${o.w}%;z-index:${Math.round(o.y)}" aria-label="${esc(o.ru)} – ${esc(o.de)}">${o.html||`<img src="${o.img}" alt="">`}</button>`).join('')}
-  <span class="when" id="when" role="button" tabindex="0" aria-label="Henne – antippen, dann spricht sie" style="left:${rHen[0]}%;top:${rHen[1]}%;z-index:${Math.round(rHen[1])+1}">${hen()}</span></div>
-  ${wSky().line}<p class="hint">${R('Нажми́ на ве́щи в ко́мнате: по́лка с кни́гами, компью́тер, телеви́зор, ка́рта на стене́, корзи́нка ку́рицы.','Tipp auf die Sachen im Zimmer: Bücherregal, Computer, Fernseher, Karte an der Wand, Körbchen der Henne.')}</p>`
-  +wBonus()+`<div class="wact" style="margin-top:14px"><button data-wrl><span class="em"><img src="img/ui/roulette.webp" alt=""></span><div><b>${R('Руле́тка','Roulette')}</b><small>${R('Ставь моне́ты на кра́сное и́ли чёрное.','Setz Münzen auf Rot oder Schwarz.')}</small></div></button></div>`;
+  ${items.map(o=>`<button class="ri${tidy&&!zT&&o.id===t.to?' aim':''}" data-ro="${o.id}" ${t&&!zT&&o.id===t.to?'data-cfz="drop"':''} style="left:${o.x}%;top:${o.y}%;width:${o.w}%;z-index:${Math.round(o.z||o.y)}" aria-label="${esc(o.ru)} – ${esc(o.de)}">${o.html||`<img src="${o.img}" alt="">`}</button>`).join('')}
+  ${!t?'':tidy&&zT?cfI(t.img,...t.at):cfI(t.img,42,79.5,8.5,'tidy','')}${suv.map((id,i)=>rSel&&rSel!==id?'':cfI(SUV[id][0],...RSUV[i],8,'s:'+id,'','rsuv')+(rDue(id)&&!rSel?`<span class="zlb q" style="left:${RSUV[i][0]+(i<2?-4:5.5)}%;top:${RSUV[i][1]-(i<2?10:5)}%" aria-hidden="true">?</span>`:'')).join('')}
+  ${busy?tidy&&!zT?lb(tg.x,tg.lb?tg.lb[1]:tg.y+.5,...t.lab):'':ROOM.filter(o=>o.lb).map(o=>lb(...o.lb)).join('')}
+  <span class="when" id="when" role="button" tabindex="0" aria-label="Henne – antippen, dann spricht sie" style="left:${rHen[0]}%;top:${rHen[1]}%;z-index:${Math.round(rHen[1])+1}">${hen()}</span>${bub?`<button class="zbb" data-s="${esc(bub[0])}" style="left:55%;top:58%" lang="ru">${bub[0]}</button>`:''}</div>`;
+ const h=(ru,de)=>`<h2>${R(ru,de)}</h2>`,p=(ru,de)=>`<p class="hint">${R(ru,de)}</p>`,q=wQcall(),go=(...b)=>`<div class="cfr end">${zBtn(...b)}</div>`,[gr,wt]=wSky().line;
+ const step=t?p(`${t.say[0]} Помо́жешь?`,`${t.say[1]} Hilfst du?`)+go('data-cf="tidy"','Убра́ть','Aufräumen')
+  :due?p(`Отку́да ${SUV[due][1]}? По́мнишь?`,`${SUV[due][2]} – woher? Weißt du es noch?`)+go(`data-cf="s:${due}"`,'Вспо́мнить','Erinnern')
+  :q||w.qa?p(...(q?[`На ка́рте тебя́ зову́т: «${q.title}».`,`Auf der Karte ruft dich jemand: „${q.de}“.`]:['Поруче́ние ещё не вы́полнено.','Dein Auftrag ist noch offen.']))+go('data-wtomap','Пойдём!','Gehen wir!')
+  :p('Куда́ пойдём сего́дня?','Wohin gehen wir heute?')+go('data-wtomap','На ка́рту','Zur Karte');
+ const panel=zT?cfGap(zT,zQ()):tidy?h(...t.say)+p(...t.t)+go('data-cf="drop"','Гото́во','Erledigt')
+  :h(`${gr[0]}! ${wt[0]}.`,`${gr[1]}! ${wt[1]}.`)+step+`<div class="cfr nav">${w.bday===dayN()?'':zBtn('data-wbonus','Пода́рок','Geschenk','s','ui/gift')}${zBtn('data-wlearn','Слова́','Wörter','s','ui/game')}${zBtn('data-wrl','Руле́тка','Roulette','s','ui/roulette')}</div>`;
+ zFrame({room:1,bg:{night:['#5a6088','#8b86a0'],evening:['#ecd9cf','#f3e4d2'],morning:['#e8ecdf','#f6ecd9'],day:['#dfe9e4','#f3ece0']}[x.tod],stage,panel});
 }
 function roomTap(id){
- const o=ROOM.find(r=>r.id===id)||(RDEC[id]&&{id,x:RDEC[id][0],y:RDEC[id][1],ru:hsI(id)[2],de:hsI(id)[3]});if(!o)return;
+ const o=ROOM.find(r=>r.id===id)||(RDEC[id]&&{id,x:RDEC[id][0],y:RDEC[id][1],ru:hsI(id)[2],de:hsI(id)[3]});if(!o||zT)return;
+ if(rSel==='tidy')return id===rTidy().to?zAct('drop'):roomSay(o);
  const h=$('#when');rHen=[o.x+(o.x<50?6:-6),Math.min(95,Math.max(58,o.y+3))];
  if(h){h.classList.add('walk');h.style.left=rHen[0]+'%';h.style.top=rHen[1]+'%';h.style.zIndex=Math.round(rHen[1])+1}
- if(!o.go){say(o.ru,.8);roomSay(o);return} // plain things: hear and see the Russian word
- wTimer=setTimeout(()=>{h?.classList.remove('walk');
-  if(o.go==='shelf'){wView={k:'shelf'};return wShelf()}
-  if(o.go==='hshop'){wView={k:'hshop'};hsMsg='';return wHshop()}
-  if(o.go==='map'){wView={k:'map'};return wMap()}
-  if(o.go==='pc'){wView={k:'place',id:'pc'};return wPlace()}
-  if(o.go==='tv'){wView={k:'tv'};return wTv()}
-  if(o.go==='phone'){if(!AU)return toast('📱 Melde dich oben an, dann kannst du mit Freunden schreiben.');$('#msgd').classList.add('phone');$('#msgb').onclick()}},700);
+ if(!o.go)return roomSay(o); // plain things: hear and see the Russian word
+ clearTimeout(wTimer);wTimer=setTimeout(()=>{h?.classList.remove('walk');
+  if(o.go==='hshop')hsMsg='';
+  if(o.go==='phone'){if(!AU)return toast('📱 Melde dich oben an, dann kannst du mit Freunden schreiben.');$('#msgd').classList.add('phone');return $('#msgb').onclick()}
+  wOpen(o.go==='pc'?{k:'place',id:'pc'}:{k:o.go})},700);
 }
 function roomSay(o){
- const r=$('#wmap');r.querySelector('.hsay')?.remove();const b=document.createElement('button');b.className='hsay open rsay';
- b.style.left=o.x+'%';b.style.top=(o.y-12)+'%';b.innerHTML=`${esc(o.ru)}${DE(o.de)}`;b.onclick=()=>say(o.ru,.8);r.appendChild(b);
- setTimeout(()=>{b.isConnected&&b.remove();$('#when')?.classList.remove('walk')},2600);
+ say(o.ru,.8);const b=zBub([o.ru,o.de],o.x,Math.max(20,o.y-15));
+ setTimeout(()=>{b.remove();$('#when')?.classList.remove('walk')},2600);
 }
 // TV: news for learners on NewsLingo (newslingo.online/russian, articles by level) – opens in the browser, the site has no feed to show here
 const NEWSU='https://newslingo.online/russian';let newsAsk=false;
@@ -2843,15 +2902,13 @@ function wWx(){
 }
 function wSky(){
  const x=wWx(),night=x.tod==='night';
- const col={morning:'rgba(255,190,110,.13)',day:'',evening:'rgba(255,120,60,.11)',night:'rgba(16,24,72,.3)'}[x.tod];
- const tint=(col?`<rect width="100" height="105" fill="${col}"/>`:'')+(x.k==='snow'?'<rect width="100" height="105" fill="rgba(255,255,255,.22)"/>':'')
-  +(night?`<g fill="#ffd96a">${[[86,14],[86,24],[72,24],[76,30],[66,34],[24,18],[30,22],[62,58],[63,70],[78,62],[30,52],[44,73]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r=".7"><animate attributeName="opacity" values="1;.4;1" dur="${2+a%3}s" repeatCount="indefinite"/></circle>`).join('')}</g><text x="8" y="7" font-size="6" text-anchor="middle">🌙</text>`:'');
+ const tint=(night?`<g fill="#ffd96a">${[[86,14],[86,24],[72,24],[76,30],[66,34],[24,18],[30,22],[62,58],[63,70],[78,62],[30,52],[44,73]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r=".7"><animate attributeName="opacity" values="1;.4;1" dur="${2+a%3}s" repeatCount="indefinite"/></circle>`).join('')}</g>`:'');
  const fl=x.k==='snow'?Array.from({length:36},(_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:-${(i*.73)%9}s;animation-duration:${7+(i%5)}s;font-size:${8+(i%3)*3}px">❄</i>`).join('')
   :x.k==='rain'?Array.from({length:40},(_,i)=>`<b style="left:${(i*29)%100}%;animation-delay:-${(i*.37)%2}s;animation-duration:${.8+(i%4)*.15}s"></b>`).join(''):'';
  const fx=`<div class="wfx ${x.k}" aria-hidden="true">${fl}</div>`;
  const ru={snow:['❄️','Сего́дня снег','Heute schneit es'],rain:['🌧️','Сего́дня дождь','Heute regnet es'],fog:['🌫️','Сего́дня тума́н','Heute ist es neblig'],clear:[night?'🌙':'☀️',night?'Я́сная ночь':'Сего́дня со́лнечно',night?'Klare Nacht':'Heute ist es sonnig']}[x.k];
  const tod={morning:['До́брое у́тро','Guten Morgen'],day:['До́брый день','Guten Tag'],evening:['До́брый ве́чер','Guten Abend'],night:['До́брой но́чи','Gute Nacht']}[x.tod];
- const line=`<button class="wwx" data-wwx>${ru[0]} <b>${tod[0]}! ${ru[1]}.</b><span class="tr">${tod[1]}! ${ru[2]}.</span></button>`;
+ const line=[tod,ru.slice(1)]; // greeting and weather, each Russian and German
  return {tint,fx,line};
 }
 // the hen on the map comes alive: hops now and then and sometimes says something (tap the bubble for German)
@@ -2859,34 +2916,42 @@ const HSAY=[['Пойдём гуля́ть!','Gehen wir spazieren!'],['Я хоч�
 const HSAYW={snow:[['Брр, хо́лодно!','Brr, ist das kalt!'],['Сего́дня снег!','Heute schneit es!']],rain:[['Где мой зо́нтик?','Wo ist mein Regenschirm?']],night:[['Я хочу́ спать…','Ich will schlafen …'],['Споко́йной но́чи!','Gute Nacht!']]};
 let henT=0;
 function henLife(){
- const h=$('#when');if(!h||(wView&&wView.k!=='map')||curTab!=='welt'||document.hidden||h.classList.contains('walk'))return;
+ const h=$('#when');if(!h||zT||rSel||(wView&&wView.k!=='map')||curTab!=='welt'||document.hidden||h.classList.contains('walk'))return;
  if(Math.random()<.55){h.classList.remove('hop2');void h.offsetWidth;h.classList.add('hop2');return}
- henSay();
+ if(!wView)henSay();
 }
 function henSay(loud){
  const h=$('#when');if(!h)return;
  const x=wWx(),pool=[...HSAY,...(HSAYW[x.k]||[]),...(x.tod==='night'?HSAYW.night:[])],[ru,de]=pool[Math.floor(Math.random()*pool.length)];
- $('#wmap').querySelector('.hsay')?.remove();
- const b=document.createElement('button');b.className='hsay';b.style.left=h.style.left;b.classList.add(parseFloat(h.style.left)<55?'sr':'sl');b.style.top=h.style.top;b.innerHTML=`${esc(ru)}${DE(de)}`;
- b.onclick=()=>{b.classList.toggle('open');say(ru,.8)};$('#wmap').appendChild(b);setTimeout(()=>b.isConnected&&!b.classList.contains('open')&&b.remove(),5000);
- if(loud){b.classList.add('open');say(ru,.8)}
+ const b=zBub([ru,de],parseFloat(h.style.left),parseFloat(h.style.top)-19);if(loud)say(ru,.8);setTimeout(()=>b.remove(),5000);
+}
+function zPlace(el,c,r,avoid,box){ // moves the bubble on the map to the first spot around its pin that covers nothing
+ const e=el.getBoundingClientRect(),W=box.width,w=e.width,h=e.height,g=W*.004,cx=box.left+c[0]/100*W,cy=box.top+c[1]/100*box.height,t=W*.022;let best;
+ for(const d of [0,-.15,.15,-.3,.3,-.44,.44])for(const s of [-1,1]){const x=Math.min(box.right-w/2,Math.max(box.left+w/2,cx+d*w)),R=s<0?c[2]:r,y=s<0?cy-R-g-t-h:cy+R+g+t;
+  const o=[...avoid].reduce((n,b)=>n+Math.max(0,Math.min(x+w/2,b.right)-Math.max(x-w/2,b.left))*Math.max(0,Math.min(y+h,b.bottom)-Math.max(y,b.top)),0)+(y<box.top||y+h>box.bottom?1e6:0);
+  if(!best||o<best.o-1)best={o,x,y,s}}
+ el.style.left=(best.x-box.left)/W*100+'%';el.style.top=(best.y+(best.s<0?h:0)-box.top)/box.height*100+'%';el.classList.toggle('up',best.s>0);el.style.setProperty('--t',(cx-best.x+w/2)/w*100+'%');
 }
 function wMap(sel){
- const here=wP(WS().at)||WP[0];
- const pw=$('#wmapw'),keep=pw&&[pw.scrollLeft,pw.scrollTop];
- wEl.innerHTML=`<div class="wtop"><button data-wback="room" lang="ru">${ic('back')}Ко́мната</button></div><div class="wmapw" id="wmapw"><div class="wmap" id="wmap"><img class="wmapi" src="img/karte.webp" alt=""><svg viewBox="0 0 100 104.4" preserveAspectRatio="none" aria-hidden="true">${wSky().tint}</svg>
-  ${WP.filter(p=>p.id!=='pc').map(p=>{const open=WS().open.includes(p.id);return `<button class="wpin${open?'':' lock'}${p.id===here.id?' here':''}" style="left:${p.x}%;top:${my(p.y)}%" data-wp="${p.id}" aria-label="${esc(pRu(p))} – ${esc(p.name)}${open?'':' (gesperrt)'}">${wQnow()?.[0]===p.id&&open?'<b class="qb"><img src="img/ui/quest.webp" alt=""></b>':''}<i>${p.icon}</i><span lang="ru">${esc(pRu(p))}</span>${DE(p.name)}${open?'':`<small>🔒 ${p.cost}</small>`}</button>`}).join('')}
-  <span class="when" id="when" style="left:${here.x}%;top:${my(here.y)}%">${hen()}</span>${wDecor()}${wSky().fx}</div></div>${wSky().line}
-  <p class="hint">${R(`Нажми́ на ме́сто – ку́рица пойдёт туда́. За сце́ны, ми́ни-и́гры и разгово́ры ты получа́ешь моне́ты ${COIN} и открыва́ешь на них но́вые места́. Ка́рту мо́жно дви́гать па́льцем.`,'Tipp auf einen Ort – die Henne läuft hin. Für Szenen, Minispiele und Gespräche gibt es Münzen, damit schaltest du neue Orte frei. Die Karte kannst du mit dem Finger verschieben.')}</p>${sel?(()=>{const p=wP(sel);return `<div class="wbuyo" data-wclose><div class="card wbuyc" role="dialog" aria-label="${esc(p.name)} freischalten"><button class="wbx" data-wclose aria-label="Schließen">✕</button><div class="wbuyi">${p.icon}</div><b lang="ru">${esc(pRu(p))}</b>${DE(p.name)}<small>${WS().c>=p.cost?R(`Откры́ть ме́сто сто́ит ${p.cost} ${COIN} – у тебя́ ${WS().c}.`,`Freischalten kostet ${p.cost} Münzen – du hast ${WS().c}.`):R(`Ну́жно ${p.cost} ${COIN}, а у тебя́ то́лько ${WS().c}. Игра́й в сце́ны и ми́ни-и́гры!`,`Du brauchst ${p.cost} Münzen, hast aber erst ${WS().c}. Spiel Szenen und Minispiele!`)}</small><button class="dkgo" data-wbuy="${p.id}" ${WS().c>=p.cost?'':'disabled'} lang="ru">Купи́ть · ${p.cost} ${COIN}</button></div></div>`})():''}`+wQuests()+`<div class="wact" style="margin-top:14px"><button data-whs><span class="em"><img src="img/ui/hshop.webp" alt=""></span><div><b>${R('Магази́н для ку́рицы','Hühner-Shop')}</b><small>${R('Оде́жда для ку́рицы и украше́ния для ка́рты.','Kleidung für deine Henne und Deko für die Karte.')}</small></div></button><button data-wrl><span class="em"><img src="img/ui/roulette.webp" alt=""></span><div><b>${R('Руле́тка','Roulette')}</b><small>${R('Ставь моне́ты на кра́сное и́ли чёрное. Угада́л – ста́вка удва́ивается.','Setz deine Münzen auf Rot oder Schwarz – richtig geraten verdoppelt den Einsatz.')}</small></div></button></div>`;
- const w=$('#wmapw');if(keep){[w.scrollLeft,w.scrollTop]=keep}else{w.scrollLeft=here.x/100*w.scrollWidth-w.clientWidth/2;w.scrollTop=my(here.y)/100*w.scrollHeight-w.clientHeight/2} // start with the hen in view
- wDrag(w);
-}
-function wDrag(w){ // mouse: drag the map like on a phone; a drag is not a tap on a place
- let x0=0,y0=0,l0=0,t0=0,down=false,moved=false;
- w.onpointerdown=e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;x0=e.clientX;y0=e.clientY;l0=w.scrollLeft;t0=w.scrollTop};
- w.onpointermove=e=>{if(!down)return;const dx=e.clientX-x0,dy=e.clientY-y0;if(Math.abs(dx)+Math.abs(dy)>5){moved=true;w.classList.add('drag')}w.scrollLeft=l0-dx;w.scrollTop=t0-dy};
- w.onpointerup=w.onpointerleave=()=>{down=false;w.classList.remove('drag')};
- w.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+ const w=WS(),x=wWx(),here=wP(w.at)||WP[0],now=wQnow(),call=wQcall(),from=now?now[0]:call?.steps[0][0],id=sel||wView.id||(now?now[0]:here.id),p=wP(id),open=w.open.includes(id),n=wCnt(id);
+ wView.id=id;const way=now&&now[0]===id&&id!==here.id; // the errand goes on over there: say the way, then walk
+ if(way&&!zT)zT=zNew([zWay(here.id,id)],'weg','Unterwegs',()=>wGo(id,{k:'scene',id,q:w.qa.id,qi:w.qa.i,i:0,log:[]}));
+ const pin=p=>{const o=w.open.includes(p.id);return `<button class="zpn${o?'':' lk'}${p.id===id?' on':''}" style="left:${p.x}%;top:${my(p.y)}%;--p:${wCnt(p.id)/p.words.length*100}%" data-wp="${p.id}" aria-label="${esc(pRu(p))} – ${esc(p.name)}${o?`, ${wCnt(p.id)} von ${p.words.length} Wörtern`:' (gesperrt)'}"><i>${p.icon}</i>${now?.[0]===p.id?'<b><img src="img/ui/quest.webp" alt=""></b>':''}</button>`};
+ const c=from&&wP(from),bub=call&&QCALL[call.id];
+ const stage=`<div class="zrm zmap" id="wmap"><img class="wmapi" src="img/karte.webp" alt="" style="inset:0"><svg viewBox="0 0 100 104.4" aria-hidden="true">${wSky().tint}${way?`<path d="M${here.x} ${here.y}Q${(here.x+p.x)/2+(p.y-here.y)*.2} ${(here.y+p.y)/2-(p.x-here.x)*.2} ${p.x} ${p.y}" fill="none" stroke="#4f46e5" stroke-width="1.7" stroke-dasharray=".1 3" stroke-linecap="round"/>`:''}</svg>
+  ${wDecor()}${WP.filter(p=>p.id!=='pc').map(pin).join('')}<span class="when" id="when" style="left:${here.x}%;top:${my(here.y)+2}%;pointer-events:none">${hen()}</span>
+  ${bub?`<button class="zbb" data-wp="${from}" style="left:50%" lang="ru">${bub}</button>`:''}</div>`;
+ const head=(sub,k)=>`<div class="zpl">${p.icon}<div class="cfg"><h2>${R(esc(pRu(p)),p.name)}</h2><p class="hint">${sub}</p><div class="zbr"><i style="width:${Math.min(100,k*100)}%"></i></div></div></div>`;
+ const known=wKnown(),need=wNeed(p),q=now?wQ(w.qa.id):call,row=`<div class="cfr nav">${zBtn('data-wdo="game"','Игра́','Spiel','s','ui/game')}${zBtn(`data-wdo="chat" ${KI?'':'disabled'}`,'Чат','Plaudern','s','ui/chat')}</div>`;
+ const panel=zT?cfGap(zT,zQ())
+  :!open?(known>=need?head(R('Мо́жно откры́ть!','Du kannst den Ort öffnen!'),1)+`<div class="cfr end">${zBtn(`data-wbuy="${id}"`,'Откры́ть','Öffnen')}</div>`
+   :head(R(`Вы́учи ещё ${need-known} ${ruPl(need-known,'сло́во','сло́ва','слов')}: ${known} из ${need}`,`Lern noch ${need-known} Wörter: ${known} von ${need}`),known/need)+`<div class="cfr end">${zBtn('data-wlearn','Учи́ть слова́','Wörter lernen')}</div><div class="cfr">${zBtn(`data-wbuy="${id}" ${w.c>=p.cost?'':'disabled'}`,`Откры́ть за ${p.cost} ${ruPl(p.cost,'моне́ту','моне́ты','моне́т')}`,`Für ${p.cost} Münzen öffnen`,'s')}</div>`)
+  :from===id?`<div class="zpl">${p.icon}<div class="cfg"><h2>${R(esc(q.title),q.de)}</h2><p class="hint">${now?R(`${p.who} ждёт тебя́.`,`${p.who.replace(/\u0301/g,'')} wartet auf dich.`):R(`Шаго́в: ${q.steps.length} · +${q.reward} ${COIN}`,`${q.steps.length} Schritte · +${q.reward} Münzen`)}</p></div></div><div class="cfr end">${now?zBtn('data-wq','Да́льше','Weiter'):zBtn(`data-wqa="${q.id}"`,'Приня́ть','Annehmen')}${zBtn(`data-wenter="${id}"`,'Зайти́','Hineingehen','s')}</div>`
+  :head(R(`Слова́: ${n} из ${p.words.length}`,`Wörter: ${n} von ${p.words.length}`),n/p.words.length)+`<div class="cfr end">${zBtn(`data-wenter="${id}"`,'Зайти́','Hineingehen')}</div>`+row;
+ zFrame({bg:{night:['#a3a8cf','#a3a8cf'],evening:['#f2d3c2','#f2d3c2'],morning:['#f4e8d6','#f4e8d6'],day:['#e3ecf3','#e3ecf3']}[x.tod],stage,fx:wSky().fx,panel});
+ const box=$('#wmap').getBoundingClientRect(),B=e=>e.getBoundingClientRect(),hb=B($('#when')),av=[...wEl.querySelectorAll('.zpn')].map(B).concat(hb),top=q=>q.id===here.id?my(q.y)/100*box.height+box.top-hb.top:box.width*.05; // the hen stands on her pin
+ const sb=wEl.querySelector('.zbb');
+ if(sb)zPlace(sb,[c.x,my(c.y),top(c)],box.width*.05,av,box);
 }
 // roulette for coins: red or black, a hit doubles the bet, 0 (green) loses
 const RLO=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26],RLR=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
@@ -2915,10 +2980,9 @@ function rlSpin(){
   if(wView?.k==='roulette'&&curTab==='welt')wRoulette()},3300);
 }
 const wMapKeep=()=>{const sec=document.querySelector('.rl');if(sec){const b=sec.querySelector('[data-rlspin]');b.disabled=true;b.innerHTML=R('Кру́тится …','dreht sich');sec.querySelector('.rlm')?.remove()}};
-function wGo(id){
- const p=wP(id),ch=$('#when');if(WS().at===id||!ch){WS().at=id;save();wView={k:'place',id};return renderWelt()}
- WS().at=id;save();ch.classList.add('walk');ch.style.left=p.x+'%';ch.style.top=my(p.y)+'%';
- wTimer=setTimeout(()=>{wView={k:'place',id};renderWelt()},950);
+function wGo(id,v={k:'place',id}){ // the hen walks there, then v opens
+ const p=wP(id),ch=$('#when'),go=()=>{wStop();wView=v;renderWelt()};zT=null;if(WS().at===id||!ch){WS().at=id;save();return go()}
+ WS().at=id;save();ch.classList.add('walk');ch.style.left=p.x+'%';ch.style.top=my(p.y)+2+'%';clearTimeout(wTimer);wTimer=setTimeout(go,950);
 }
 // ---- „Aufträge“: errands over several places (welt.json → quests); WS().qa = active {id,i}, WS().qd = done ids ----
 const wQ=id=>WQ.find(q=>q.id===id),wQnow=()=>{const a=WS().qa,q=a&&wQ(a.id);return q?q.steps[a.i]:null};
@@ -2929,14 +2993,9 @@ function wQend(v,p,top){
  const nx=!v.done&&wP(q.steps[w.qa.i][0]);
  wEl.innerHTML=`${top}${stage(p.id,'h')}<div class="vn"><span class="tag">${p.who}</span><div class="t">Спаси́бо! 🎉</div></div><div class="card wrew"><h2>${v.done?R('Поруче́ние вы́полнено!','Auftrag erledigt!'):R('Продолжа́ем!','Weiter geht’s')}</h2><p>${v.done?`${R(esc(q.title),q.de)} +${q.reward} ${COIN}`:R(`Да́льше: ${nx.icon} ${esc(pRu(nx))}.`,`Nächster Schritt: ${nx.name}.`)}</p><div class="btns"><button class="main" data-wback="map" lang="ru">На ка́рту</button></div></div>`;
 }
-function wQuests(){
- if(!WQ.length)return '';const w=WS(),qd=w.qd||[],a=w.qa;
- return `<h3 class="wsec"><img class="ico" src="img/ui/quest.webp" alt=""> Поруче́ния ${DE('Aufträge')}</h3><div class="card unit wqs" style="--c:#c9a46a"><div class="rows">${WQ.map(q=>{
-  const miss=[...new Set(q.steps.map(s=>s[0]))].filter(id=>!w.open.includes(id)).map(id=>pRu(wP(id))),act=a?.id===q.id,dn=qd.includes(q.id);
-  const nx=act&&wP(q.steps[a.i][0]),sub=dn?R('✓ вы́полнено','✓ erledigt'):act?R(`Шаг ${a.i+1}/${q.steps.length} · да́льше: ${nx.icon} ${esc(pRu(nx))}`,`Schritt ${a.i+1}/${q.steps.length} · geh zu ${nx.name}`):miss.length?R(`🔒 Снача́ла откро́й: ${esc(miss.join(', '))}`,'Zuerst diese Orte freischalten'):R(`Шаго́в: ${q.steps.length} · +${q.reward} ${COIN}`,`${q.steps.length} Schritte · +${q.reward} Münzen`);
-  const btn=!dn&&!act&&!miss.length&&!a?`<button class="wqa" data-wqa="${q.id}" lang="ru">Приня́ть</button>`:act?'<span class="wqa on" lang="ru">акти́вно</span>':'';
-  return `<div class="row ${dn?'done':''}"><div><b lang="ru">${esc(q.title)}</b>${DE(q.de)}<small>${sub}</small></div>${btn}</div>`}).join('')}</div></div>`;
-}
+// who calls on the map: the first errand whose places are all open
+const wQcall=()=>{const w=WS();return w.qa?null:WQ.find(q=>!(w.qd||[]).includes(q.id)&&q.steps.every(s=>w.open.includes(s[0])))};
+const QCALL={med:'Где мёд?',lek:'Кхе!',kosh:'Ой-ой!',konsp:'Конспе́кт!'}; // short, the German title stands in the panel
 function wPlace(){
  wView.id==='cafe'?wCafe():wOrt();
 }
@@ -3023,6 +3082,7 @@ function cfGo(c,p,talkIt){c.p=p;c.bad=[];c.ok=0;c.ord=shuf([0,1,2]);if(p==='end'
 const cfSay=c=>{const t=cfLine(c)[0];say(t,.85);talk(wEl.querySelector('.cfo'),t)};
 const cfErr=(q,i,id,title)=>recordErr({t:'gap',g:[q.a+'_'+q.z,q.o[0][1],q.o.slice(1).map(x=>x[1]),q.de,q.o[i][2]],p:[q.a+q.o[0][1]+q.z,'',q.de,q.o[i][2]]},'w-'+id,{title,name:'Welt',c:'#b97a45'});
 function cfAct(a){
+ if(zOn())return zAct(a);
  const c=wView.c;if(!c)return;
  if(a==='de'){$('#wdeb').click();return wPlace()}
  if(wView.id!=='cafe')return oAct(a,c);
@@ -3045,8 +3105,8 @@ let cfD=null,cfSkip=false;
 const cfHit=e=>[...wEl.querySelectorAll('[data-cfz]')].find(z=>{const r=z.getBoundingClientRect(),m=r.height*.6;return e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top-m&&e.clientY<r.bottom+m/2});
 wEl.addEventListener('pointerdown',e=>{const o=e.target.closest('button.cfi');if(!o||o.dataset.cfz||!wEl.querySelector('[data-cfz]'))return;cfD={o,x:e.clientX,y:e.clientY,m:0};o.setPointerCapture(e.pointerId)});
 wEl.addEventListener('pointermove',e=>{if(!cfD)return;const x=e.clientX-cfD.x,y=e.clientY-cfD.y;if(!cfD.m&&Math.hypot(x,y)<7)return;cfD.m=1;cfD.o.classList.add('grab');cfD.o.style.transform=`translate(calc(-50% + ${x}px),calc(-100% + ${y}px))`;const h=cfHit(e);wEl.querySelectorAll('[data-cfz]').forEach(z=>z.classList.toggle('hot',z===h))});
-wEl.addEventListener('pointerup',e=>{const d=cfD;cfD=null;if(!d?.m)return;cfSkip=true;setTimeout(()=>cfSkip=false);const h=cfHit(e);h?cfAct(h.dataset.cfz):wPlace()});
-wEl.addEventListener('pointercancel',()=>{if(cfD){cfD=null;wPlace()}});
+wEl.addEventListener('pointerup',e=>{const d=cfD;cfD=null;if(!d?.m)return;cfSkip=true;setTimeout(()=>cfSkip=false);const h=cfHit(e);h?cfAct(h.dataset.cfz):zOn()?zShow():wPlace()});
+wEl.addEventListener('pointercancel',()=>{if(cfD){cfD=null;zOn()?zShow():wPlace()}});
 // ---- every other place: the same counter, filled from welt.json → places[].st (written in tools/buehnen.py) ----
 const OG={wood:['#f0d2ab','#dfb585','#a87346'],stone:['#e9e4dc','#cfc7bb','#9b9184'],grass:['#bfe08a','#9ccb68','#6f9e49'],white:['#e3edf3','#c9d9e3','#8fa6b7'],road:['#8b90a6','#737891','#4b4f66']};
 let oV=Math.random()*3|0; // which variant of the tasks; moves on with every visit
@@ -3238,7 +3298,8 @@ function wGameView(){
  const g=wGame;
  if(g.end){const best=Math.max(WS().best[p.id]||0,g.score),rec=g.score>(WS().best[p.id]||0);if(!g.paid){g.paid=1;WS().best[p.id]=best;wCoins(g.score+(g.score>=10?5:0))}
   wEl.innerHTML=`<div class="wtop"><button data-wback="place">${ic('back')}${esc(pRu(p))}</button></div><div class="card wrew"><div class="em">${g.score>=8?'🏆':'🎯'}</div><h2>${R(`${g.score} ${ruPl(g.score,'попада́ние','попада́ния','попада́ний')}`,`${g.score} Treffer`)}</h2><p>+${g.score+(g.score>=10?5:0)} ${COIN}${g.score>=10?' (с бо́нусом)':''}${rec&&g.score?' · но́вый реко́рд!':''}</p><div class="btns"><button data-wback="place" lang="ru">Гото́во</button><button class="main" data-wdo="game" lang="ru">Ещё раз</button></div></div>`;return}
- const words=p.words,right=words[(Math.random()*words.length)|0],opts=shuf([right,...shuf(words.filter(w=>w!==right)).slice(0,2)]),dur=Math.max(2.6,6-g.round*.3);
+ const words=p.words,fresh=words.filter((_,i)=>!WS().w?.[p.id]?.includes(i)),pool=fresh.length&&Math.random()<.75?fresh:words,right=pool[(Math.random()*pool.length)|0], // mostly words not caught yet
+  opts=shuf([right,...shuf(words.filter(w=>w!==right)).slice(0,2)]),dur=Math.max(2.6,6-g.round*.3);
  g.right=right;g.round++;
  wEl.innerHTML=`<div class="wtop"><button data-wback="place">${ic('back')}${esc(pRu(p))}</button></div><div class="wgame" id="wgame">
    <div class="wghd"><span>${'❤️'.repeat(g.lives)}${'🤍'.repeat(3-g.lives)}</span><span>${g.round} / 12 · 🎯 ${g.score}</span></div>
@@ -3253,7 +3314,7 @@ function wGameView(){
 function wHit(ok,el){
  const g=wGame;if(g.lock||g.over)return;g.lock=true;
  document.querySelectorAll('.wdrop').forEach(b=>{b.style.animationPlayState='paused';if(b.dataset.wg==g.opts.indexOf(g.right))b.classList.add('ok')});
- if(ok){g.score++;say(g.right[0],.85)}else{g.lives--;if(el&&!el.classList.contains('ok'))el.classList.add('no')}
+ if(ok){const l=(WS().w||={})[g.p.id]||=[],k=g.p.words.indexOf(g.right);if(!l.includes(k)){l.push(k);save()}g.score++;say(g.right[0],.85)}else{g.lives--;if(el&&!el.classList.contains('ok'))el.classList.add('no')}
  wTimer=setTimeout(()=>{if(g.over)return;if(g.lives<=0||g.round>=12)g.end=true;wGameView()},ok?500:1100);
 }
 // chat with the local (AI, worker mode „chat“)
@@ -3295,26 +3356,27 @@ wEl.onclick=e=>{if(wView?.k==='tv'&&tvClick(e))return;
  const t=e.target;
  const sp=t.closest('[data-s]');if(sp)return say(sp.dataset.s,.85);
  const cf=t.closest('[data-cf]');if(cf)return cfSkip?undefined:cfAct(cf.dataset.cf);
- const wx=t.closest('[data-wwx]');if(wx){wx.classList.toggle('open');return}
- if(t.matches('[data-wclose]'))return wMap(); // tap outside the buy card or on ✕
  if(t.closest('[data-wbonus]'))return wBonusTake();
- const qa=t.closest('[data-wqa]');if(qa&&!WS().qa){WS().qa={id:qa.dataset.wqa,i:0};save();const s=wQnow();toast(`📜 Поруче́ние при́нято! Да́льше: ${pRu(wP(s[0])).replace(/\u0301/g,'')}`);return wMap()}
+ const qa=t.closest('[data-wqa]');if(qa&&!WS().qa){WS().qa={id:qa.dataset.wqa,i:0};save();const s=wQnow();toast(`📜 Поруче́ние при́нято! Да́льше: ${pRu(wP(s[0])).replace(/\u0301/g,'')}`);zT=null;return wMap()}
  if(t.closest('[data-wq]')){wStop();wView={k:'scene',id:wView.id,q:WS().qa.id,qi:WS().qa.i,i:0,log:[]};scrollTo(0,0);return renderWelt()}
- if(t.closest('[data-wshelf]')){wView={k:'shelf'};scrollTo(0,0);return wShelf()}
+ if(t.closest('[data-wshelf]'))return wOpen({k:'shelf'});
  const bk2=t.closest('[data-wbook]');if(bk2)return wBook(bk2.dataset.wbook);
- if(t.closest('[data-whs]')){wView={k:'hshop'};hsMsg='';scrollTo(0,0);return wHshop()}
+ if(t.closest('[data-whs]')){hsMsg='';return wOpen({k:'hshop'})}
  const hy=t.closest('[data-hsy]');if(hy)return hsTap(hy.dataset.hsy,1);
  if(t.matches('[data-hsn]')||t.closest('button[data-hsn]')){hsAsk='';return wHshop()}
  const hs=t.closest('[data-hs]');if(hs)return hsTap(hs.dataset.hs);
- if(t.closest('[data-wrl]')){wView={k:'roulette'};scrollTo(0,0);return wRoulette()}
+ if(t.closest('[data-wrl]'))return wOpen({k:'roulette'});
+ if(t.closest('[data-wlearn]'))return wOpen({k:'game',id:wNext().id});
+ if(t.closest('[data-wtomap]'))return wOpen({k:'map'});
+ const en=t.closest('[data-wenter]');if(en)return wGo(en.dataset.wenter);
  const rb=t.closest('[data-rlb]');if(rb&&!RL.spin){RL.bet=+rb.dataset.rlb;RL.msg='';return wRoulette()}
  const rc=t.closest('[data-rlc]');if(rc&&!RL.spin){RL.col=rc.dataset.rlc;RL.msg='';return wRoulette()}
  if(t.closest('[data-rlspin]'))return rlSpin();
- const pin=t.closest('[data-wp]');if(pin){const id=pin.dataset.wp;return WS().open.includes(id)?wGo(id):wMap(id)}
- const buy=t.closest('[data-wbuy]');if(buy){const p=wP(buy.dataset.wbuy);if(WS().c>=p.cost){WS().open.push(p.id);wCoins(-p.cost);wGo(p.id)}return}
- const bk=t.closest('[data-wback]');if(bk){const to=bk.dataset.wback;wStop();wGame=null;wView=to==='room'?null:to==='map'?{k:'map'}:{k:'place',id:wView.id};scrollTo(0,0);return renderWelt()}
- const ro=t.closest('[data-ro]');if(ro)return roomTap(ro.dataset.ro);
- if(t.closest('.room #when')){const h=$('#when');h.classList.remove('hop2');void h.offsetWidth;h.classList.add('hop2');return henSay(true)} // tap the hen: she hops and talks
+ const pin=t.closest('[data-wp]');if(pin){const id=pin.dataset.wp;zT=null;return wMap(id)}
+ const buy=t.closest('[data-wbuy]');if(buy){const p=wP(buy.dataset.wbuy);const free=wKnown()>=wNeed(p);if(!WS().open.includes(p.id)&&(free||WS().c>=p.cost)){WS().open.push(p.id);wCoins(free?0:-p.cost);wGo(p.id)}return}
+ const bk=t.closest('[data-wback]');if(bk){const to=bk.dataset.wback;wStop();wGame=null;zT=null;rSel='';wView=to==='room'?null:to==='map'?{k:'map'}:{k:'place',id:wView.id};scrollTo(0,0);return renderWelt()}
+ const ro=t.closest('[data-ro]');if(ro)return cfSkip?undefined:roomTap(ro.dataset.ro);
+ if(t.closest('.room #when')){if(zT||rSel)return;const h=$('#when');h.classList.remove('hop2');void h.offsetWidth;h.classList.add('hop2');return henSay(true)} // tap the hen: she hops and talks
  if(t.matches('.room .rbg')){const r=t.getBoundingClientRect(),h=$('#when'); // tap the floor: she walks there
   rHen=[Math.min(92,Math.max(8,(e.clientX-r.left)/r.width*100)),Math.min(95,Math.max(58,(e.clientY-r.top)/r.height*100))];
   if(h){h.classList.add('walk');h.style.left=rHen[0]+'%';h.style.top=rHen[1]+'%';h.style.zIndex=Math.round(rHen[1])+1;clearTimeout(h._w);h._w=setTimeout(()=>h.classList.remove('walk'),950)}return}
@@ -3651,7 +3713,7 @@ function showTab(tab,keepHash){
 }
 document.querySelector('.tabbar').onclick=e=>{const b=e.target.closest('[data-tab]');if(tmLong){tmLong=false;return}if(b){showTab(b.dataset.tab);scrollTo(0,0)}};
 // long press on a tab (like iPhone): menu with what is in that tab; right click does the same on a computer
-const TM={learn:'#today,.next,.pod,#units h2',welt:'.wbon,.wact button',gram:'.seg button,h2',saved:'.seg button,.chips button',dict:'#q,#chips .chip'};
+const TM={learn:'#today,.next,.pod,#units h2',welt:'.cfp .b',gram:'.seg button,h2',saved:'.seg button,.chips button',dict:'#q,#chips .chip'};
 let tmEls=[],tmT=0,tmLong=false,tmAt=0,tmXY=null,tmTab='';
 const TMR={gram:()=>renderGram(),saved:()=>renderSaved(),welt:()=>renderWelt()};
 function tmItems(t){ // read another tab's content without showing it: laid out off screen for a moment
